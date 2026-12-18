@@ -1,5 +1,5 @@
 // Paste your Google Apps Script "Web app" URL here (see README)
-const WAITLIST_URL = "PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE";
+const WAITLIST_URL = "https://script.google.com/macros/s/AKfycby4xE3SVf3R2bwMXBhmrq_06sBjystb1hC3DxqSJK8J8KfzIjZyJtuhZH5aTt4Unw0/exec";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 // Indian mobile: optional +91 / 91 / 0, then 10 digits starting 6-9
