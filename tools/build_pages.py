@@ -1,0 +1,408 @@
+"""Build the shop, product, bag, track and policy pages from data/catalog.json.
+
+Run:  python3 tools/build_pages.py
+Every page shares the same header, footer and the icon sprite below.
+"""
+import json, os, html
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CAT = json.load(open(f"{ROOT}/data/catalog.json", encoding="utf-8"))
+V = "3"  # cache-busting version for css/js
+EMAIL = "kumawatneeraj2@gmail.com"
+IG = "https://www.instagram.com/oonvale.in/"
+SITE = "https://oonvale.in"
+
+def esc(s):
+    return html.escape(str(s), quote=True)
+
+def inr(n):
+    s = str(int(n)); head, tail = s[:-3], s[-3:]
+    while len(head) > 2: tail = head[-2:] + "," + tail; head = head[:-2]
+    return "₹" + (head + "," + tail if head else tail)
+
+SPRITE = """<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="mono" viewBox="0 0 120 80"><circle cx="44" cy="40" r="28" fill="none" stroke="currentColor" stroke-width="7"/><circle cx="76" cy="40" r="28" fill="none" stroke="currentColor" stroke-width="7"/></symbol>
+<symbol id="bag" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+</defs></svg>"""
+
+def head(title, desc, path, og_img=None, extra=""):
+    og = f'<meta property="og:image" content="{SITE}{og_img}">' if og_img else ""
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{esc(title)}</title>
+  <meta name="description" content="{esc(desc)}">
+  <meta name="theme-color" content="#1E1E1C">
+  <link rel="canonical" href="{SITE}{path}">
+  <meta property="og:title" content="{esc(title)}">
+  <meta property="og:description" content="{esc(desc)}">
+  <meta property="og:url" content="{SITE}{path}">
+  <meta property="og:site_name" content="Oonvale">
+  <meta property="og:type" content="website">
+  {og}
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css?v={V}">
+  <link rel="stylesheet" href="/shop.css?v={V}">
+  {extra}
+</head>
+<body>
+{SPRITE}
+<main class="page">
+  <header class="topbar shopbar">
+    <a href="/" class="wordmark" aria-label="Oonvale home">OONVALE</a>
+    <nav class="nav" aria-label="Main">
+      <a href="/shop/">Shop</a>
+      <a href="/track/">Track order</a>
+      <a href="/bag/" class="bag-link" aria-label="Bag"><svg width="22" height="22" aria-hidden="true"><use href="#bag"/></svg><span class="bag-count" data-bag-count hidden>0</span></a>
+    </nav>
+  </header>
+"""
+
+FOOT = f"""
+  <footer class="footer shopfoot">
+    <div class="foot-brand">
+      <svg width="40" height="27" aria-hidden="true"><use href="#mono"/></svg>
+      <span>© 2026 Oonvale · Made in India</span>
+    </div>
+    <nav class="foot-links" aria-label="Help">
+      <a href="/policies/shipping/">Shipping</a>
+      <a href="/policies/returns/">Returns &amp; exchanges</a>
+      <a href="/policies/privacy/">Privacy</a>
+      <a href="/policies/terms/">Terms</a>
+      <a href="/contact/">Contact</a>
+      <a href="{IG}" target="_blank" rel="noopener noreferrer">Instagram</a>
+    </nav>
+  </footer>
+</main>
+<script src="/shop.js?v={V}"></script>
+</body>
+</html>
+"""
+
+def write(path, content):
+    full = f"{ROOT}{path}index.html"
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    open(full, "w", encoding="utf-8").write(content)
+
+def card(p):
+    c = p["colours"][0]
+    dots = "".join(f'<span class="dot" style="--c:{x["hex"]}" title="{esc(x["name"])}"></span>' for x in p["colours"])
+    return f"""<li class="card">
+      <a href="/shop/{p['slug']}/">
+        <div class="card-img"><img src="{c['img']}" alt="{esc(p['name'])} hoodie in {esc(c['name'])}" loading="lazy" width="880" height="1100"></div>
+        <div class="card-meta">
+          <span class="no">{p['no']} · {'Back print' if p['print_view']=='back' else 'Front print'}</span>
+          <span class="name">{esc(p['name'])}</span>
+          <span class="short">{esc(p['short'])}</span>
+          <span class="row"><span class="price">{inr(p['price'])}</span><span class="dots">{dots}</span></span>
+        </div>
+      </a>
+    </li>"""
+
+# ---------------------------------------------------------------- shop grid
+def build_shop():
+    cards = "\n".join(card(p) for p in CAT["products"])
+    body = f"""
+  <section class="shop-head">
+    <p class="eyebrow">Vale 01 · 8 designs</p>
+    <h1 class="title">The first drop.</h1>
+    <p class="lede">Oversized heavyweight hoodies, made to order in India. One idea per hoodie, nothing extra. Free shipping across India.</p>
+  </section>
+  <ul class="grid">
+{cards}
+  </ul>
+  <p class="illus-note">Product images are illustrations of each design and colour. Photos of the real pieces are coming soon.</p>
+"""
+    write("/shop/", head("Shop Vale 01 — Oonvale", "8 oversized heavyweight hoodies, made to order in India. Free shipping.", "/shop/",
+                         CAT["products"][0]["colours"][0]["img"]) + body + FOOT)
+
+# ---------------------------------------------------------------- product pages
+def size_table():
+    rows = "".join(f"<tr><th>{s}</th><td>{CAT['size_chart_in'][s][0]}</td><td>{CAT['size_chart_in'][s][1]}</td></tr>" for s in CAT["sizes"])
+    return f"""<table class="sizes-table"><thead><tr><th>Size</th><th>Chest (in)</th><th>Length (in)</th></tr></thead><tbody>{rows}</tbody></table>"""
+
+def build_products():
+    for i, p in enumerate(CAT["products"]):
+        c0 = p["colours"][0]
+        swatches = "".join(
+            f'<button type="button" class="swatch" style="--c:{c["hex"]}" data-colour="{c["code"]}" aria-label="{esc(c["name"])}" aria-pressed="{"true" if j==0 else "false"}"></button>'
+            for j, c in enumerate(p["colours"]))
+        sizes = "".join(f'<button type="button" class="size" data-size="{s}" aria-pressed="false">{s}</button>' for s in CAT["sizes"])
+        others = [q for q in CAT["products"] if q["slug"] != p["slug"]]
+        more = "\n".join(card(q) for q in (others[i:] + others[:i])[:4])
+        where = {"pocket": "Small, on the left chest", "a4": "Centre chest, about 8 × 11 in", "a3": "Across the upper back, about 13 × 18 in"}[p["area"]]
+        data = json.dumps({"slug": p["slug"]})
+        body = f"""
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/shop/">Shop</a><span>/</span><span>{esc(p['name'])}</span></nav>
+  <section class="pdp" data-product='{esc(data)}'>
+    <div class="gallery">
+      <div class="main-img"><img id="main-img" src="{c0['img']}" alt="{esc(p['name'])} hoodie in {esc(c0['name'])}" width="880" height="1100"></div>
+      <div class="thumbs">
+        <button type="button" class="thumb" data-view="main" aria-pressed="true"><img src="{c0['img']}" alt="{'Back' if p['print_view']=='back' else 'Front'} view" width="880" height="1100"></button>
+        <button type="button" class="thumb" data-view="alt" aria-pressed="false"><img src="{c0['img_alt']}" alt="{'Front' if p['print_view']=='back' else 'Back'} view" width="880" height="1100"></button>
+      </div>
+      <p class="illus-note">Illustration. Real photos coming soon.</p>
+    </div>
+
+    <div class="buy">
+      <p class="no">{p['no']} · {'Back print' if p['print_view']=='back' else 'Front print'}</p>
+      <h1 class="title">{esc(p['name'])}</h1>
+      <p class="price" id="price">{inr(p['price'])}</p>
+      <p class="desc">{esc(p['long'])}</p>
+
+      <div class="field">
+        <div class="field-head"><span>Colour</span><span class="picked" id="colour-name">{esc(c0['name'])}</span></div>
+        <div class="swatches">{swatches}</div>
+      </div>
+
+      <div class="field">
+        <div class="field-head"><span>Size</span><button type="button" class="link" id="open-sizes">Size chart</button></div>
+        <div class="size-row">{sizes}</div>
+        <p class="hint">Oversized fit. Take your usual size for a relaxed look, one size down for a closer fit. 3XL is ₹100 more.</p>
+      </div>
+
+      <div class="qty-row">
+        <div class="qty" aria-label="Quantity">
+          <button type="button" data-step="-1" aria-label="Fewer">−</button><output id="qty">1</output><button type="button" data-step="1" aria-label="More">+</button>
+        </div>
+        <button type="button" class="add" id="add">Add to bag</button>
+      </div>
+      <p class="error" id="add-error" role="alert" hidden></p>
+      <p class="added" id="added" role="status" hidden>Added to your bag. <a href="/bag/">View bag</a></p>
+
+      <ul class="facts">
+        <li><strong>Fit</strong> Unisex oversized, dropped shoulders, kangaroo pocket</li>
+        <li><strong>Fabric</strong> Heavyweight brushed fleece, 90% cotton and 10% polyester</li>
+        <li><strong>Print</strong> {where}, direct-to-garment</li>
+        <li><strong>Made to order</strong> Printed in India and shipped in 2–3 working days</li>
+        <li><strong>Delivery</strong> Free across India, usually 3–5 working days after dispatch</li>
+        <li><strong>Care</strong> Wash inside out in cold water. Don't iron on the print</li>
+      </ul>
+    </div>
+  </section>
+
+  <dialog class="sheet" id="sizes-dialog" aria-labelledby="sizes-title">
+    <h2 id="sizes-title">Size chart</h2>
+    <p>Garment measurements in inches, laid flat. Chest is measured all the way around.</p>
+    {size_table()}
+    <form method="dialog"><button class="add">Close</button></form>
+  </dialog>
+
+  <section class="more">
+    <h2>More from Vale 01</h2>
+    <ul class="grid grid-4">
+{more}
+    </ul>
+  </section>
+"""
+        write(f"/shop/{p['slug']}/", head(f"{p['name']} hoodie — Oonvale", f"{p['short']} Oversized heavyweight hoodie, {inr(p['price'])}. Free shipping across India.",
+                                         f"/shop/{p['slug']}/", c0["img"]) + body + FOOT)
+
+# ---------------------------------------------------------------- bag + checkout
+STATES = ["Andaman and Nicobar Islands", "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chandigarh", "Chhattisgarh",
+  "Dadra and Nagar Haveli and Daman and Diu", "Delhi", "Goa", "Gujarat", "Haryana", "Himachal Pradesh", "Jammu and Kashmir",
+  "Jharkhand", "Karnataka", "Kerala", "Ladakh", "Lakshadweep", "Madhya Pradesh", "Maharashtra", "Manipur", "Meghalaya", "Mizoram",
+  "Nagaland", "Odisha", "Puducherry", "Punjab", "Rajasthan", "Sikkim", "Tamil Nadu", "Telangana", "Tripura", "Uttar Pradesh",
+  "Uttarakhand", "West Bengal"]
+
+def build_bag():
+    opts = "".join(f"<option>{s}</option>" for s in STATES)
+    body = f"""
+  <section class="bag-page">
+    <h1 class="title">Your bag</h1>
+
+    <div class="bag-empty" id="bag-empty" hidden>
+      <p>Your bag is empty.</p>
+      <a class="cta" href="/shop/">Shop Vale 01</a>
+    </div>
+
+    <div class="bag-layout" id="bag-layout" hidden>
+      <div>
+        <ul class="bag-items" id="bag-items"></ul>
+
+        <form class="checkout" id="checkout" novalidate>
+          <h2>Delivery details</h2>
+          <div class="form-grid">
+            <label class="span2"><span>Full name</span><input name="name" autocomplete="name" maxlength="60" required></label>
+            <label><span>Email</span><input name="email" type="email" autocomplete="email" maxlength="120" required></label>
+            <label><span>Mobile number</span><input name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="14" placeholder="10-digit mobile" required></label>
+            <label class="span2"><span>House no., building, street</span><input name="address1" autocomplete="address-line1" maxlength="90" required></label>
+            <label class="span2"><span>Area, landmark <em>(optional)</em></span><input name="address2" autocomplete="address-line2" maxlength="120"></label>
+            <label><span>City</span><input name="city" autocomplete="address-level2" maxlength="60" required></label>
+            <label><span>Pincode</span><input name="pin" inputmode="numeric" autocomplete="postal-code" maxlength="6" required></label>
+            <label class="span2"><span>State</span><select name="state" autocomplete="address-level1" required><option value="">Choose your state</option>{opts}</select></label>
+          </div>
+          <input class="hp" name="company" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="pay-note">
+            <strong>Payment</strong>
+            <p>Online payment is being set up. Place your order now and we'll email you a secure UPI payment link within 24 hours. Your hoodie goes to print once payment is in. Nothing is charged today.</p>
+          </div>
+          <button type="submit" class="add wide" id="place">Place order</button>
+          <p class="error" id="checkout-error" role="alert" hidden></p>
+          <p class="fine">By placing an order you agree to our <a href="/policies/terms/">terms</a> and <a href="/policies/returns/">returns policy</a>.</p>
+        </form>
+      </div>
+
+      <aside class="summary" aria-label="Order summary">
+        <h2>Summary</h2>
+        <dl>
+          <div><dt>Subtotal</dt><dd id="sum-sub">₹0</dd></div>
+          <div><dt>Shipping</dt><dd>Free</dd></div>
+          <div class="total"><dt>Total</dt><dd id="sum-total">₹0</dd></div>
+        </dl>
+        <ul class="ticks">
+          <li>Made to order in India</li>
+          <li>Free shipping across India</li>
+          <li>Free replacement if it arrives damaged or misprinted</li>
+        </ul>
+      </aside>
+    </div>
+
+    <div class="placed" id="placed" hidden>
+      <svg width="72" height="48" aria-hidden="true"><use href="#mono"/></svg>
+      <h2>Thank you. Order <span id="placed-no"></span> is in.</h2>
+      <p>We've emailed the details to <strong id="placed-email"></strong>. Watch for our payment link within 24 hours. Your hoodie goes to print as soon as payment is in.</p>
+      <p><a class="cta" id="placed-track" href="/track/">Track this order</a></p>
+    </div>
+  </section>
+"""
+    write("/bag/", head("Your bag — Oonvale", "Your OONVALE bag and checkout.", "/bag/", extra='<meta name="robots" content="noindex">') + body + FOOT)
+
+def build_track():
+    body = """
+  <section class="narrow">
+    <h1 class="title">Track your order</h1>
+    <p class="lede">Enter the order number from your email and the mobile number you ordered with.</p>
+    <form class="checkout" id="track-form" novalidate>
+      <div class="form-grid">
+        <label><span>Order number</span><input name="order" placeholder="OV1001" autocapitalize="characters" maxlength="12" required></label>
+        <label><span>Mobile number</span><input name="phone" type="tel" inputmode="numeric" maxlength="14" required></label>
+      </div>
+      <button type="submit" class="add wide">Check status</button>
+      <p class="error" id="track-error" role="alert" hidden></p>
+    </form>
+    <div class="track-result" id="track-result" hidden></div>
+  </section>
+"""
+    write("/track/", head("Track your order — Oonvale", "Check the status of your OONVALE order.", "/track/") + body + FOOT)
+
+# ---------------------------------------------------------------- policies
+POLICIES = {
+"/policies/shipping/": ("Shipping policy", "How and when OONVALE orders ship.", f"""
+<p>Every OONVALE hoodie is made to order in India and shipped by our print and fulfilment partner.</p>
+<h2>Where we ship</h2>
+<p>We ship to all serviceable pincodes in India. We don't ship outside India yet.</p>
+<h2>Shipping cost</h2>
+<p>Shipping is free on every order.</p>
+<h2>How long it takes</h2>
+<ul>
+  <li><strong>Printing:</strong> your order is printed and dispatched within 2–3 working days of payment.</li>
+  <li><strong>Delivery:</strong> usually 3–5 working days after dispatch. Remote pincodes can take a few days longer.</li>
+  <li>Working days are Monday to Saturday, excluding public holidays.</li>
+</ul>
+<h2>Tracking</h2>
+<p>When your order ships, we email you the courier name and tracking number. You can also check any time on the <a href="/track/">Track order</a> page.</p>
+<h2>Payment</h2>
+<p>All orders are prepaid. We don't offer cash on delivery.</p>
+<h2>Wrong address or failed delivery</h2>
+<p>Please check your address before placing the order. To change it, email us within 12 hours of paying. If a parcel comes back to us because the address was wrong or nobody accepted it, we can ship it again once you pay the re-shipping cost.</p>
+<p>Questions? Email <a href="mailto:{EMAIL}">{EMAIL}</a> with your order number.</p>
+"""),
+"/policies/returns/": ("Returns, exchanges and refunds", "OONVALE's return, exchange, cancellation and refund policy.", f"""
+<p>Each OONVALE hoodie is printed just for you after you order. Because of that, we can't take back pieces that arrive as ordered. If something is wrong with your order, we'll fix it for free.</p>
+<h2>Damaged, defective, misprinted or wrong item</h2>
+<ul>
+  <li>Email <a href="mailto:{EMAIL}">{EMAIL}</a> within 7 days of delivery.</li>
+  <li>Include your order number and clear photos of the problem. An unboxing video helps us sort it out faster.</li>
+  <li>Once we confirm the problem, we'll send a free replacement, or give you a full refund if you prefer.</li>
+  <li>The item must be unwashed and unworn, apart from trying it on.</li>
+</ul>
+<h2>Size and change of mind</h2>
+<p>We don't offer returns or exchanges for the wrong size or a change of mind. Please check the size chart on each product page before ordering. If you're unsure, email us and we'll help you choose.</p>
+<h2>Cancelling an order</h2>
+<ul>
+  <li>You can cancel free of charge before your order goes to print, usually within 12 hours of payment. Email us with your order number.</li>
+  <li>Once printing has started, the order can't be cancelled.</li>
+  <li>If an order isn't paid within 3 days, we may cancel it.</li>
+</ul>
+<h2>Refunds</h2>
+<p>Approved refunds go back to your original payment method within 5–7 working days. Your bank may take a few more days to show it.</p>
+"""),
+"/policies/privacy/": ("Privacy policy", "How OONVALE collects and uses your information.", f"""
+<p>This policy explains what information OONVALE collects on oonvale.in and how we use it. We follow India's Digital Personal Data Protection Act, 2023.</p>
+<h2>What we collect</h2>
+<ul>
+  <li><strong>When you order:</strong> your name, email, mobile number, delivery address and what you ordered.</li>
+  <li><strong>When you join the waitlist:</strong> your name and email or WhatsApp number.</li>
+  <li><strong>Your bag:</strong> the items in your bag are stored only in your own browser, so they're still there when you come back.</li>
+</ul>
+<p>We don't use advertising or tracking cookies.</p>
+<h2>How we use it</h2>
+<ul>
+  <li>To make, ship and support your order, and to send you order and payment emails.</li>
+  <li>To tell waitlist members when a drop goes live.</li>
+</ul>
+<h2>Who we share it with</h2>
+<ul>
+  <li>Our print and fulfilment partner, Qikink, and the courier delivering your order, only what they need to deliver it.</li>
+  <li>Our payment provider, when you pay.</li>
+  <li>Google, which stores our order records (Google Sheets and Gmail).</li>
+</ul>
+<p>We never sell your information.</p>
+<h2>How long we keep it</h2>
+<p>We keep order records for as long as the law requires for accounts and taxes. Waitlist details are kept until you ask us to remove them.</p>
+<h2>Your choices</h2>
+<p>You can ask to see, correct or delete your information, or to leave the waitlist, by emailing <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+"""),
+"/policies/terms/": ("Terms of use", "Terms for shopping at oonvale.in.", f"""
+<p>These terms apply when you use oonvale.in or buy from OONVALE. By placing an order you agree to them.</p>
+<h2>Products</h2>
+<ul>
+  <li>Our hoodies are made to order. Images on the site are illustrations; the real colour and print can look slightly different.</li>
+  <li>Sizes follow the size chart on each product page.</li>
+</ul>
+<h2>Prices and payment</h2>
+<ul>
+  <li>Prices are in Indian rupees and shipping within India is free.</li>
+  <li>All orders are prepaid. An order is confirmed only after we receive payment.</li>
+  <li>If we can't fulfil an order, for example because a colour or size is out of stock or a price was shown in error, we'll tell you and refund anything you paid in full.</li>
+</ul>
+<h2>Shipping, returns and privacy</h2>
+<p>See our <a href="/policies/shipping/">shipping policy</a>, <a href="/policies/returns/">returns policy</a> and <a href="/policies/privacy/">privacy policy</a>.</p>
+<h2>Designs</h2>
+<p>The OONVALE name, logo and all designs on this site belong to OONVALE. Please don't copy or sell them.</p>
+<h2>Liability</h2>
+<p>If something goes wrong with an order, our responsibility is limited to replacing the item or refunding what you paid for it.</p>
+<h2>Law</h2>
+<p>These terms are governed by the laws of India. We may update them from time to time; the version on this page applies to new orders.</p>
+<p>Questions: <a href="mailto:{EMAIL}">{EMAIL}</a></p>
+"""),
+"/contact/": ("Contact us", "Get in touch with OONVALE.", f"""
+<p>We're a small team and we read every message.</p>
+<ul class="contact-list">
+  <li><strong>Email</strong> <a href="mailto:{EMAIL}">{EMAIL}</a></li>
+  <li><strong>Instagram</strong> <a href="{IG}" target="_blank" rel="noopener noreferrer">@oonvale.in</a></li>
+</ul>
+<p>We reply within 24–48 hours. For anything about an order, please include your order number (it starts with OV).</p>
+"""),
+}
+
+def build_policies():
+    for path, (title, desc, content) in POLICIES.items():
+        body = f"""
+  <article class="narrow prose">
+    <h1 class="title">{esc(title)}</h1>
+    <p class="updated">Last updated 19 December 2026</p>
+    {content}
+  </article>
+"""
+        write(path, head(f"{title} — Oonvale", desc, path) + body + FOOT)
+
+if __name__ == "__main__":
+    build_shop(); build_products(); build_bag(); build_track(); build_policies()
+    print("built")

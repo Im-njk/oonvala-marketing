@@ -1,0 +1,446 @@
+{
+ "product": "UH32 TriLayer Comfort Oversized Hoodie",
+ "sku_prefix": "UOsHd",
+ "sizes": [
+  "S",
+  "M",
+  "L",
+  "XL",
+  "XXL",
+  "3XL"
+ ],
+ "size_chart_in": {
+  "S": [
+   40,
+   27
+  ],
+  "M": [
+   42,
+   28
+  ],
+  "L": [
+   44,
+   29
+  ],
+  "XL": [
+   46,
+   30
+  ],
+  "XXL": [
+   48,
+   31
+  ],
+  "3XL": [
+   50,
+   32
+  ]
+ },
+ "products": [
+  {
+   "slug": "the-essential",
+   "no": "01",
+   "name": "The Essential",
+   "short": "Two linked rings on the chest. Nothing more.",
+   "long": "Our quietest piece. The OONVALE rings sit small on the left chest, so the hoodie does the talking: heavy, soft and cut loose.",
+   "price": 1699,
+   "price_3xl": 1799,
+   "area": "pocket",
+   "print_view": "front",
+   "placement_sku": "lp",
+   "width_in": 4,
+   "height_in": 4,
+   "file_stem": "01-the-essential",
+   "colours": [
+    {
+     "code": "Bk",
+     "name": "Black",
+     "hex": "#1D1D1F",
+     "ink": "light",
+     "design_code": "OV01EssentialL_1",
+     "img": "/assets/p/the-essential-Bk-front.jpg",
+     "img_alt": "/assets/p/the-essential-Bk-back.jpg"
+    },
+    {
+     "code": "Nb",
+     "name": "Navy Blue",
+     "hex": "#1F2A44",
+     "ink": "light",
+     "design_code": "OV01EssentialL_1",
+     "img": "/assets/p/the-essential-Nb-front.jpg",
+     "img_alt": "/assets/p/the-essential-Nb-back.jpg"
+    },
+    {
+     "code": "Gn",
+     "name": "Bottle Green",
+     "hex": "#1F4D3A",
+     "ink": "light",
+     "design_code": "OV01EssentialL_1",
+     "img": "/assets/p/the-essential-Gn-front.jpg",
+     "img_alt": "/assets/p/the-essential-Gn-back.jpg"
+    },
+    {
+     "code": "Mn",
+     "name": "Maroon",
+     "hex": "#6B1F2A",
+     "ink": "light",
+     "design_code": "OV01EssentialL_1",
+     "img": "/assets/p/the-essential-Mn-front.jpg",
+     "img_alt": "/assets/p/the-essential-Mn-back.jpg"
+    },
+    {
+     "code": "Wh",
+     "name": "White",
+     "hex": "#F2F2F0",
+     "ink": "dark",
+     "design_code": "OV01EssentialD_1",
+     "img": "/assets/p/the-essential-Wh-front.jpg",
+     "img_alt": "/assets/p/the-essential-Wh-back.jpg"
+    }
+   ]
+  },
+  {
+   "slug": "the-signature",
+   "no": "02",
+   "name": "The Signature",
+   "short": "OONVALE across the shoulders.",
+   "long": "A clean, wide OONVALE wordmark across the upper back, with EST. 2026 underneath. Plain front, so it works for office days and weekends alike.",
+   "price": 1899,
+   "price_3xl": 1999,
+   "area": "a3",
+   "print_view": "back",
+   "placement_sku": "bk",
+   "width_in": 12.76,
+   "height_in": 18,
+   "file_stem": "02-the-signature",
+   "colours": [
+    {
+     "code": "Gn",
+     "name": "Bottle Green",
+     "hex": "#1F4D3A",
+     "ink": "light",
+     "design_code": "OV02SignatureL_1",
+     "img": "/assets/p/the-signature-Gn-back.jpg",
+     "img_alt": "/assets/p/the-signature-Gn-front.jpg"
+    },
+    {
+     "code": "Bk",
+     "name": "Black",
+     "hex": "#1D1D1F",
+     "ink": "light",
+     "design_code": "OV02SignatureL_1",
+     "img": "/assets/p/the-signature-Bk-back.jpg",
+     "img_alt": "/assets/p/the-signature-Bk-front.jpg"
+    },
+    {
+     "code": "Nb",
+     "name": "Navy Blue",
+     "hex": "#1F2A44",
+     "ink": "light",
+     "design_code": "OV02SignatureL_1",
+     "img": "/assets/p/the-signature-Nb-back.jpg",
+     "img_alt": "/assets/p/the-signature-Nb-front.jpg"
+    },
+    {
+     "code": "Wh",
+     "name": "White",
+     "hex": "#F2F2F0",
+     "ink": "dark",
+     "design_code": "OV02SignatureD_1",
+     "img": "/assets/p/the-signature-Wh-back.jpg",
+     "img_alt": "/assets/p/the-signature-Wh-front.jpg"
+    }
+   ]
+  },
+  {
+   "slug": "desi-edition",
+   "no": "03",
+   "name": "Desi Edition",
+   "short": "ऊन on the chest.",
+   "long": "ऊन means wool. The word that started the brand, set large on the chest in Devanagari with a small OONVALE beneath it.",
+   "price": 1799,
+   "price_3xl": 1899,
+   "area": "a4",
+   "print_view": "front",
+   "placement_sku": "fr",
+   "width_in": 7.8,
+   "height_in": 11,
+   "file_stem": "03-desi-edition",
+   "colours": [
+    {
+     "code": "Wh",
+     "name": "White",
+     "hex": "#F2F2F0",
+     "ink": "dark",
+     "design_code": "OV03DesiD_1",
+     "img": "/assets/p/desi-edition-Wh-front.jpg",
+     "img_alt": "/assets/p/desi-edition-Wh-back.jpg"
+    },
+    {
+     "code": "Bk",
+     "name": "Black",
+     "hex": "#1D1D1F",
+     "ink": "light",
+     "design_code": "OV03DesiL_1",
+     "img": "/assets/p/desi-edition-Bk-front.jpg",
+     "img_alt": "/assets/p/desi-edition-Bk-back.jpg"
+    },
+    {
+     "code": "Mn",
+     "name": "Maroon",
+     "hex": "#6B1F2A",
+     "ink": "light",
+     "design_code": "OV03DesiL_1",
+     "img": "/assets/p/desi-edition-Mn-front.jpg",
+     "img_alt": "/assets/p/desi-edition-Mn-back.jpg"
+    },
+    {
+     "code": "Lv",
+     "name": "Lavender",
+     "hex": "#C9BFE3",
+     "ink": "dark",
+     "design_code": "OV03DesiD_1",
+     "img": "/assets/p/desi-edition-Lv-front.jpg",
+     "img_alt": "/assets/p/desi-edition-Lv-back.jpg"
+    }
+   ]
+  },
+  {
+   "slug": "the-statement",
+   "no": "04",
+   "name": "The Statement",
+   "short": "Warmth, made simple. On the back.",
+   "long": "Our line, said once and small, under the rings on the upper back. For people who like a message that doesn't shout.",
+   "price": 1899,
+   "price_3xl": 1999,
+   "area": "a3",
+   "print_view": "back",
+   "placement_sku": "bk",
+   "width_in": 12.76,
+   "height_in": 18,
+   "file_stem": "04-the-statement",
+   "colours": [
+    {
+     "code": "Nb",
+     "name": "Navy Blue",
+     "hex": "#1F2A44",
+     "ink": "light",
+     "design_code": "OV04StatementL_1",
+     "img": "/assets/p/the-statement-Nb-back.jpg",
+     "img_alt": "/assets/p/the-statement-Nb-front.jpg"
+    },
+    {
+     "code": "Bk",
+     "name": "Black",
+     "hex": "#1D1D1F",
+     "ink": "light",
+     "design_code": "OV04StatementL_1",
+     "img": "/assets/p/the-statement-Bk-back.jpg",
+     "img_alt": "/assets/p/the-statement-Bk-front.jpg"
+    },
+    {
+     "code": "Wh",
+     "name": "White",
+     "hex": "#F2F2F0",
+     "ink": "dark",
+     "design_code": "OV04StatementD_1",
+     "img": "/assets/p/the-statement-Wh-back.jpg",
+     "img_alt": "/assets/p/the-statement-Wh-front.jpg"
+    }
+   ]
+  },
+  {
+   "slug": "pocket-tag",
+   "no": "05",
+   "name": "Pocket Tag",
+   "short": "OONVALE and ऊन on the chest.",
+   "long": "A small two-line tag on the left chest: OONVALE in English and ऊन in Hindi. Easy to wear every day.",
+   "price": 1699,
+   "price_3xl": 1799,
+   "area": "pocket",
+   "print_view": "front",
+   "placement_sku": "lp",
+   "width_in": 4,
+   "height_in": 4,
+   "file_stem": "05-pocket-tag",
+   "colours": [
+    {
+     "code": "Mn",
+     "name": "Maroon",
+     "hex": "#6B1F2A",
+     "ink": "light",
+     "design_code": "OV05PocketTagL_1",
+     "img": "/assets/p/pocket-tag-Mn-front.jpg",
+     "img_alt": "/assets/p/pocket-tag-Mn-back.jpg"
+    },
+    {
+     "code": "Bk",
+     "name": "Black",
+     "hex": "#1D1D1F",
+     "ink": "light",
+     "design_code": "OV05PocketTagL_1",
+     "img": "/assets/p/pocket-tag-Bk-front.jpg",
+     "img_alt": "/assets/p/pocket-tag-Bk-back.jpg"
+    },
+    {
+     "code": "Gn",
+     "name": "Bottle Green",
+     "hex": "#1F4D3A",
+     "ink": "light",
+     "design_code": "OV05PocketTagL_1",
+     "img": "/assets/p/pocket-tag-Gn-front.jpg",
+     "img_alt": "/assets/p/pocket-tag-Gn-back.jpg"
+    },
+    {
+     "code": "Wh",
+     "name": "White",
+     "hex": "#F2F2F0",
+     "ink": "dark",
+     "design_code": "OV05PocketTagD_1",
+     "img": "/assets/p/pocket-tag-Wh-front.jpg",
+     "img_alt": "/assets/p/pocket-tag-Wh-back.jpg"
+    }
+   ]
+  },
+  {
+   "slug": "sukoon",
+   "no": "06",
+   "name": "Sukoon",
+   "short": "सुकून, with its meaning.",
+   "long": "सुकून across the back, with a dictionary-style meaning: calm, comfort, peace of mind. The feeling of a heavy hoodie on a cold day.",
+   "price": 1899,
+   "price_3xl": 1999,
+   "area": "a3",
+   "print_view": "back",
+   "placement_sku": "bk",
+   "width_in": 12.76,
+   "height_in": 18,
+   "file_stem": "06-sukoon",
+   "colours": [
+    {
+     "code": "Bk",
+     "name": "Black",
+     "hex": "#1D1D1F",
+     "ink": "light",
+     "design_code": "OV06SukoonL_1",
+     "img": "/assets/p/sukoon-Bk-back.jpg",
+     "img_alt": "/assets/p/sukoon-Bk-front.jpg"
+    },
+    {
+     "code": "Nb",
+     "name": "Navy Blue",
+     "hex": "#1F2A44",
+     "ink": "light",
+     "design_code": "OV06SukoonL_1",
+     "img": "/assets/p/sukoon-Nb-back.jpg",
+     "img_alt": "/assets/p/sukoon-Nb-front.jpg"
+    },
+    {
+     "code": "Wh",
+     "name": "White",
+     "hex": "#F2F2F0",
+     "ink": "dark",
+     "design_code": "OV06SukoonD_1",
+     "img": "/assets/p/sukoon-Wh-back.jpg",
+     "img_alt": "/assets/p/sukoon-Wh-front.jpg"
+    }
+   ]
+  },
+  {
+   "slug": "big-rings",
+   "no": "07",
+   "name": "Big Rings",
+   "short": "The rings, large on the back.",
+   "long": "The OONVALE monogram at full size across the back, with the wordmark beneath. Our boldest piece.",
+   "price": 1899,
+   "price_3xl": 1999,
+   "area": "a3",
+   "print_view": "back",
+   "placement_sku": "bk",
+   "width_in": 12.76,
+   "height_in": 18,
+   "file_stem": "07-big-rings",
+   "colours": [
+    {
+     "code": "Lv",
+     "name": "Lavender",
+     "hex": "#C9BFE3",
+     "ink": "dark",
+     "design_code": "OV07BigRingsD_1",
+     "img": "/assets/p/big-rings-Lv-back.jpg",
+     "img_alt": "/assets/p/big-rings-Lv-front.jpg"
+    },
+    {
+     "code": "Bk",
+     "name": "Black",
+     "hex": "#1D1D1F",
+     "ink": "light",
+     "design_code": "OV07BigRingsL_1",
+     "img": "/assets/p/big-rings-Bk-back.jpg",
+     "img_alt": "/assets/p/big-rings-Bk-front.jpg"
+    },
+    {
+     "code": "LBp",
+     "name": "Light Baby Pink",
+     "hex": "#F4D4D8",
+     "ink": "dark",
+     "design_code": "OV07BigRingsD_1",
+     "img": "/assets/p/big-rings-LBp-back.jpg",
+     "img_alt": "/assets/p/big-rings-LBp-front.jpg"
+    },
+    {
+     "code": "Wh",
+     "name": "White",
+     "hex": "#F2F2F0",
+     "ink": "dark",
+     "design_code": "OV07BigRingsD_1",
+     "img": "/assets/p/big-rings-Wh-back.jpg",
+     "img_alt": "/assets/p/big-rings-Wh-front.jpg"
+    }
+   ]
+  },
+  {
+   "slug": "the-label",
+   "no": "08",
+   "name": "The Label",
+   "short": "A boxed label on the chest.",
+   "long": "Styled like a garment label: OONVALE, VALE 01 · EST. 2026 and ऊन से बना सुकून inside a thin box on the chest.",
+   "price": 1799,
+   "price_3xl": 1899,
+   "area": "a4",
+   "print_view": "front",
+   "placement_sku": "fr",
+   "width_in": 7.8,
+   "height_in": 11,
+   "file_stem": "08-label",
+   "colours": [
+    {
+     "code": "LBp",
+     "name": "Light Baby Pink",
+     "hex": "#F4D4D8",
+     "ink": "dark",
+     "design_code": "OV08LabelD_1",
+     "img": "/assets/p/the-label-LBp-front.jpg",
+     "img_alt": "/assets/p/the-label-LBp-back.jpg"
+    },
+    {
+     "code": "Bk",
+     "name": "Black",
+     "hex": "#1D1D1F",
+     "ink": "light",
+     "design_code": "OV08LabelL_1",
+     "img": "/assets/p/the-label-Bk-front.jpg",
+     "img_alt": "/assets/p/the-label-Bk-back.jpg"
+    },
+    {
+     "code": "Wh",
+     "name": "White",
+     "hex": "#F2F2F0",
+     "ink": "dark",
+     "design_code": "OV08LabelD_1",
+     "img": "/assets/p/the-label-Wh-front.jpg",
+     "img_alt": "/assets/p/the-label-Wh-back.jpg"
+    }
+   ]
+  }
+ ]
+}

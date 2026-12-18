@@ -1,0 +1,230 @@
+// OONVALE shop: bag (stored in this browser), product page, checkout and tracking.
+// Same Apps Script web app as the waitlist.
+const API_URL = "https://script.google.com/macros/s/AKfycby4xE3SVf3R2bwMXBhmrq_06sBjystb1hC3DxqSJK8J8KfzIjZyJtuhZH5aTt4Unw0/exec";
+const MAX_QTY = 5;
+
+/* ---------------- helpers ---------------- */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const inr = n => "₹" + Number(n).toLocaleString("en-IN");
+
+let catalogPromise;
+function catalog() {
+  catalogPromise = catalogPromise || fetch("/data/catalog.json?v=3").then(r => r.json());
+  return catalogPromise;
+}
+const product = (cat, slug) => cat.products.find(p => p.slug === slug);
+const colourOf = (p, code) => p && p.colours.find(c => c.code === code);
+const unitPrice = (p, size) => (size === "3XL" ? p.price_3xl : p.price);
+
+/* ---------------- bag (localStorage, with a fallback if storage is blocked) ---------------- */
+let memoryBag = [];
+function readBag() {
+  try { const v = JSON.parse(localStorage.getItem("oonvale-bag") || "[]"); return Array.isArray(v) ? v : []; }
+  catch { return memoryBag; }
+}
+function saveBag(items) {
+  memoryBag = items;
+  try { localStorage.setItem("oonvale-bag", JSON.stringify(items)); } catch { /* private mode: keep in memory */ }
+  updateCount();
+}
+function updateCount() {
+  const n = readBag().reduce((s, i) => s + i.qty, 0);
+  $$("[data-bag-count]").forEach(el => { el.textContent = n; el.hidden = n === 0; });
+}
+function addToBag(item) {
+  const bag = readBag();
+  const same = bag.find(i => i.slug === item.slug && i.colour === item.colour && i.size === item.size);
+  if (same) same.qty = Math.min(MAX_QTY, same.qty + item.qty);
+  else bag.push(item);
+  saveBag(bag);
+}
+
+/* ---------------- product page ---------------- */
+async function initProduct(root) {
+  const { slug } = JSON.parse(root.dataset.product);
+  const cat = await catalog();
+  const p = product(cat, slug);
+  const params = new URLSearchParams(location.search);
+  let colour = colourOf(p, params.get("c")) ? params.get("c") : p.colours[0].code;
+  let size = null, qty = 1, view = "main";
+
+  const mainImg = $("#main-img"), thumbs = $$(".thumb"), err = $("#add-error"), added = $("#added");
+
+  function render() {
+    const c = colourOf(p, colour);
+    mainImg.src = view === "main" ? c.img : c.img_alt;
+    mainImg.alt = `${p.name} hoodie in ${c.name}`;
+    thumbs[0].querySelector("img").src = c.img;
+    thumbs[1].querySelector("img").src = c.img_alt;
+    thumbs.forEach(t => t.setAttribute("aria-pressed", String(t.dataset.view === view)));
+    $("#colour-name").textContent = c.name;
+    $$(".swatch").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.colour === colour)));
+    $$(".size").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.size === size)));
+    $("#qty").textContent = qty;
+    $("#price").textContent = inr(unitPrice(p, size || "M"));
+  }
+
+  $$(".swatch").forEach(b => b.addEventListener("click", () => {
+    colour = b.dataset.colour; added.hidden = true;
+    history.replaceState(null, "", "?c=" + colour);
+    render();
+  }));
+  $$(".size").forEach(b => b.addEventListener("click", () => { size = b.dataset.size; err.hidden = true; added.hidden = true; render(); }));
+  thumbs.forEach(t => t.addEventListener("click", () => { view = t.dataset.view; render(); }));
+  $$(".qty button").forEach(b => b.addEventListener("click", () => {
+    qty = Math.max(1, Math.min(MAX_QTY, qty + Number(b.dataset.step))); render();
+  }));
+
+  const dlg = $("#sizes-dialog");
+  $("#open-sizes").addEventListener("click", () => (dlg.showModal ? dlg.showModal() : dlg.setAttribute("open", "")));
+
+  $("#add").addEventListener("click", () => {
+    if (!size) { err.textContent = "Please choose a size."; err.hidden = false; return; }
+    addToBag({ slug: p.slug, colour, size, qty });
+    added.hidden = false;
+    qty = 1; render();
+  });
+
+  render();
+}
+
+/* ---------------- bag + checkout page ---------------- */
+async function initBag() {
+  const cat = await catalog();
+  const list = $("#bag-items"), layout = $("#bag-layout"), empty = $("#bag-empty");
+
+  function render() {
+    // drop anything no longer in the catalogue
+    const bag = readBag().filter(i => colourOf(product(cat, i.slug), i.colour) && cat.sizes.includes(i.size));
+    if (!bag.length) { layout.hidden = true; empty.hidden = false; updateCount(); return; }
+    layout.hidden = false; empty.hidden = true;
+    let sub = 0;
+    list.innerHTML = "";
+    bag.forEach((i, idx) => {
+      const p = product(cat, i.slug), c = colourOf(p, i.colour), line = unitPrice(p, i.size) * i.qty;
+      sub += line;
+      const li = document.createElement("li");
+      li.className = "bag-item";
+      li.innerHTML = `
+        <a href="/shop/${p.slug}/?c=${c.code}" class="bag-thumb"><img src="${c.img}" alt="" width="880" height="1100"></a>
+        <div class="bag-info">
+          <a href="/shop/${p.slug}/?c=${c.code}" class="name"></a>
+          <span class="meta"></span>
+          <div class="qty small" aria-label="Quantity">
+            <button type="button" data-d="-1" aria-label="Fewer">−</button><output>${i.qty}</output><button type="button" data-d="1" aria-label="More">+</button>
+          </div>
+        </div>
+        <div class="bag-right"><span class="line">${inr(line)}</span><button type="button" class="link remove">Remove</button></div>`;
+      $(".name", li).textContent = p.name;
+      $(".meta", li).textContent = `${c.name} · ${i.size}`;
+      $$("[data-d]", li).forEach(b => b.addEventListener("click", () => {
+        const items = readBag(); const it = items[idx];
+        it.qty = Math.max(1, Math.min(MAX_QTY, it.qty + Number(b.dataset.d)));
+        saveBag(items); render();
+      }));
+      $(".remove", li).addEventListener("click", () => { const items = readBag(); items.splice(idx, 1); saveBag(items); render(); });
+      list.appendChild(li);
+    });
+    $("#sum-sub").textContent = inr(sub);
+    $("#sum-total").textContent = inr(sub);
+    saveBag(bag);
+  }
+
+  const form = $("#checkout"), err = $("#checkout-error"), btn = $("#place");
+  // remember delivery details in this browser for next time
+  try {
+    const saved = JSON.parse(localStorage.getItem("oonvale-address") || "{}");
+    Object.entries(saved).forEach(([k, v]) => { if (form.elements[k]) form.elements[k].value = v; });
+  } catch { /* ignore */ }
+
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    err.hidden = true;
+    const f = Object.fromEntries(new FormData(form).entries());
+    const phone = (f.phone || "").replace(/[\s-]/g, "");
+    const problems = [];
+    if ((f.name || "").trim().length < 2) problems.push("your full name");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test((f.email || "").trim())) problems.push("a valid email");
+    if (!/^(?:\+?91|0)?[6-9]\d{9}$/.test(phone)) problems.push("a 10-digit mobile number");
+    if ((f.address1 || "").trim().length < 5) problems.push("your house and street");
+    if ((f.city || "").trim().length < 2) problems.push("your city");
+    if (!/^[1-9]\d{5}$/.test((f.pin || "").trim())) problems.push("a 6-digit pincode");
+    if (!f.state) problems.push("your state");
+    if (problems.length) { err.textContent = "Please add " + problems.join(", ") + "."; err.hidden = false; return; }
+
+    const address = { name: f.name.trim(), email: f.email.trim(), phone, address1: f.address1.trim(), address2: (f.address2 || "").trim(),
+                      city: f.city.trim(), state: f.state, pin: f.pin.trim() };
+    try { localStorage.setItem("oonvale-address", JSON.stringify(address)); } catch { /* ignore */ }
+
+    btn.disabled = true; btn.textContent = "Placing order…";
+    try {
+      // text/plain body so the browser skips the CORS preflight
+      const res = await fetch(API_URL, { method: "POST",
+        body: JSON.stringify({ action: "order", items: readBag(), address, company: f.company || "" }) });
+      const json = await res.json();
+      if (!json.ok) throw new Error(json.error || "Something went wrong.");
+      saveBag([]);
+      layout.hidden = true;
+      $("#placed-no").textContent = json.order;
+      $("#placed-email").textContent = address.email;
+      $("#placed-track").href = `/track/?order=${encodeURIComponent(json.order)}`;
+      $("#placed").hidden = false;
+      $(".bag-page .title").hidden = true;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } catch (ex) {
+      err.textContent = ex.message && ex.message !== "Failed to fetch" ? ex.message : "Couldn't place the order right now. Please try again in a moment.";
+      err.hidden = false;
+      btn.disabled = false; btn.textContent = "Place order";
+    }
+  });
+
+  render();
+}
+
+/* ---------------- track page ---------------- */
+function initTrack(form) {
+  const err = $("#track-error"), out = $("#track-result"), btn = $("button", form);
+  const q = new URLSearchParams(location.search).get("order");
+  if (q) form.elements.order.value = q;
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    err.hidden = true; out.hidden = true;
+    const order = form.elements.order.value.trim().toUpperCase();
+    const phone = form.elements.phone.value.replace(/\D/g, "");
+    if (!/^OV\d{4,8}$/.test(order) || phone.length < 10) {
+      err.textContent = "Enter your order number (like OV1001) and your 10-digit mobile number."; err.hidden = false; return;
+    }
+    btn.disabled = true; btn.textContent = "Checking…";
+    try {
+      const res = await fetch(`${API_URL}?action=track&order=${encodeURIComponent(order)}&phone=${encodeURIComponent(phone)}`);
+      const j = await res.json();
+      if (!j.ok) throw new Error(j.error);
+      out.innerHTML = `<p class="no"></p><h2 class="status"></h2><p class="items"></p>`;
+      $(".no", out).textContent = `Order ${j.order} · ${inr(j.total)}`;
+      $(".status", out).textContent = j.status;
+      $(".items", out).textContent = j.items;
+      if (j.awb) {
+        const p = document.createElement("p");
+        p.textContent = `${j.courier ? j.courier + " · " : ""}AWB ${j.awb} · `;
+        if (/^https:\/\//.test(j.tracking)) {
+          const a = document.createElement("a"); a.href = j.tracking; a.target = "_blank"; a.rel = "noopener noreferrer"; a.textContent = "Track with courier";
+          p.appendChild(a);
+        }
+        out.appendChild(p);
+      }
+      out.hidden = false;
+    } catch (ex) {
+      err.textContent = ex.message && ex.message !== "Failed to fetch" ? ex.message : "Couldn't check right now. Please try again.";
+      err.hidden = false;
+    } finally { btn.disabled = false; btn.textContent = "Check status"; }
+  });
+}
+
+/* ---------------- boot ---------------- */
+updateCount();
+const pdp = $(".pdp[data-product]");
+if (pdp) initProduct(pdp);
+if ($("#bag-items")) initBag();
+const trackForm = $("#track-form");
+if (trackForm) initTrack(trackForm);

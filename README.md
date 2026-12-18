@@ -1,43 +1,51 @@
-# Oonvale — Coming Soon page (simple HTML/CSS)
+# OONVALE — oonvale.in
 
-Sirf 4 files hain, koi build ya framework nahi:
+Static site on GitHub Pages (no build step needed to deploy) plus a Google Apps Script backend.
 
-| File | Kya hai |
+| Path | What it is |
 |---|---|
-| `index.html` | Poora page |
-| `style.css` | Design (brand colours, fonts, mobile layout) |
-| `script.js` | Sirf waitlist form ke liye thoda JavaScript |
-| `favicon.svg` | Browser tab ka icon (OO monogram) |
-| `Code.gs` | Google Sheet mein signups save karne wala script (site ka hissa nahi) |
+| `index.html`, `style.css`, `script.js` | Home page and waitlist form |
+| `shop/`, `shop/<design>/` | Shop grid and the 8 product pages |
+| `bag/` | Bag and checkout |
+| `track/` | Order tracking |
+| `policies/…`, `contact/` | Shipping, returns, privacy, terms, contact |
+| `shop.css`, `shop.js` | Shop styles; bag, checkout and tracking code |
+| `data/catalog.json` | Products, colours, sizes, prices (generated) |
+| `assets/p/` | Product images, one front and one back per colour |
+| `assets/print/` | Print-ready design files (Qikink pulls these by URL) |
+| `backend/Code.gs`, `backend/Catalog.gs` | Apps Script: waitlist, orders, Qikink, tracking |
+| `tools/` | Python scripts that generate the data, images and pages |
 
-Local dekhne ke liye bas `index.html` ko browser mein double-click karke khol lo.
+## Change a product, price or colour
 
-## 1. Waitlist ke liye Google Sheet (5 min)
+1. Edit `DESIGNS` in `tools/catalog.py`.
+2. Run `python3 tools/catalog.py && python3 tools/render_products.py && python3 tools/build_pages.py`.
+3. Paste the new `backend/Catalog.gs` into Apps Script, then deploy a new version (step 3 below).
+4. Commit and push.
 
-1. Nayi Google Sheet banao: **Oonvale Waitlist**
-2. **Extensions → Apps Script**, `Code.gs` ka poora code paste karo, Save karo
-3. **Deploy → New deployment → Web app**
-   - Execute as: **Me**
-   - Who has access: **Anyone**
-4. Permission allow karo aur **Web app URL** copy karo
-5. `script.js` ki pehli line mein `PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE` ki jagah woh URL daalo
+## Backend setup (one time, about 10 minutes)
 
-Har signup Sheet ke "Waitlist" tab mein nayi row ban jayega. Same email/number dobara aaye toh duplicate row nahi banegi.
+The backend lives in the same Apps Script as the waitlist, bound to the **Oonvale Waitlist** Google Sheet, so the web app URL does not change.
 
-## 2. Free hosting (inme se koi ek)
+1. Open the Oonvale Waitlist sheet → **Extensions → Apps Script**.
+2. Replace everything in `Code.gs` with `backend/Code.gs`. Add a new script file named `Catalog` and paste `backend/Catalog.gs`. Save.
+3. **Deploy → Manage deployments →** pencil icon on the existing web app → **Version: New version → Deploy**. Approve the new permissions (it now sends email and calls Qikink). Same URL, nothing to change on the site.
+4. **Project Settings (gear) → Script properties → Add**:
+   - `QIKINK_CLIENT_ID` — from Qikink → Integrations → Open API
+   - `QIKINK_CLIENT_SECRET` — the sandbox secret on that page (later the live one)
+   - `QIKINK_ENV` — `sandbox` for now, `live` after Qikink approves live API
+5. Reload the Google Sheet. A new **Oonvale** menu appears. Run **Oonvale → Test Qikink connection**, then **Turn on hourly tracking sync**.
 
-**GitHub Pages**
-1. Naya repo banao, yeh files upload karo
-2. Settings → Pages → Branch: `main`, folder `/ (root)` → Save
-3. Settings → Pages → Custom domain: `oonvale.in` → Save, "Enforce HTTPS" on karo
+## Handling an order (until online payment is added)
 
-**Netlify / Vercel**
-- Folder ko drag-and-drop karke deploy karo (netlify.com → Add new site → Deploy manually), phir Domain settings mein `oonvale.in` add karo
+1. A customer orders → a row appears in the **Orders** tab with status *Awaiting payment*, and you get an email.
+2. Send the customer a UPI payment link or request for the exact total.
+3. When the money arrives: click the order's row → **Oonvale → Mark selected order as Paid**.
+4. **Oonvale → Push selected order to Qikink** sends it to print. In `live` mode Qikink takes the cost from your wallet, so keep it topped up.
+5. The hourly sync fills in Qikink status, AWB and the tracking link, and emails the customer when it ships. Customers can also check on `/track/`.
 
-## 3. oonvale.in jodna
+## Qikink live API
 
-Hosting jo DNS records bataye (GitHub Pages ke liye 4 `A` records `@` pe aur ek `CNAME` `www` pe), woh apne domain registrar ke DNS panel mein daalo. 10 min se kuch ghante lag sakte hain.
+Qikink gives sandbox access first. Place 3 test orders in sandbox (mark a test order as Paid and push it), then press **Request Live API Credentials** on the Open API page. When live access arrives, set `QIKINK_ENV` to `live` and `QIKINK_CLIENT_SECRET` to the live secret.
 
-## Test
-
-Live site pe apna number daal ke "Join the waitlist" dabao. Google Sheet mein row aani chahiye.
+Orders are sent with each colour's design code from Qikink → My Designs, the print size and placement, the print file URL in `assets/print/` and the product image as the mockup.

@@ -4,20 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Oonvale — Warmth, made simple.</title>
-  <meta name="description" content="Premium heavyweight hoodies. ऊन से बना सुकून. Vale 01 is dropping soon — join the waitlist.">
+  <meta name="description" content="Premium heavyweight hoodies. ऊन से बना सुकून. Vale 01: 8 oversized hoodies, made to order in India. Free shipping.">
   <meta name="theme-color" content="#1E1E1C">
 
   <meta property="og:title" content="Oonvale — Warmth, made simple.">
-  <meta property="og:description" content="Premium heavyweight hoodies. Vale 01 · Coming soon.">
+  <meta property="og:description" content="Premium heavyweight hoodies. Vale 01 · Pre-orders open.">
   <meta property="og:url" content="https://oonvale.in">
   <meta property="og:site_name" content="Oonvale">
   <meta property="og:type" content="website">
+  <meta property="og:image" content="https://oonvale.in/assets/p/the-essential-Bk-front.jpg">
 
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="/style.css?v=3">
+  <link rel="stylesheet" href="/shop.css?v=3">
 </head>
 <body>
 
@@ -48,6 +50,7 @@
         <rect x="12" y="326" width="48" height="24" rx="6" fill="#000" fill-opacity=".12" transform="rotate(4 36 338)"/>
         <rect x="340" y="326" width="48" height="24" rx="6" fill="#000" fill-opacity=".12" transform="rotate(-4 364 338)"/>
       </symbol>
+      <symbol id="bag" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
       <symbol id="mono" viewBox="0 0 120 80">
         <circle cx="44" cy="40" r="28" fill="none" stroke="currentColor" stroke-width="7"/>
         <circle cx="76" cy="40" r="28" fill="none" stroke="currentColor" stroke-width="7"/>
@@ -57,26 +60,30 @@
 
   <main class="page">
 
-    <header class="topbar">
+    <header class="topbar shopbar">
       <a href="/" class="wordmark" aria-label="Oonvale home">OONVALE</a>
-      <a class="ig" href="https://www.instagram.com/oonvale.in/" target="_blank" rel="noopener noreferrer">@oonvale.in</a>
+      <nav class="nav" aria-label="Main">
+        <a href="/shop/">Shop</a>
+        <a href="/track/">Track order</a>
+        <a href="/bag/" class="bag-link" aria-label="Bag"><svg width="22" height="22" aria-hidden="true"><use href="#bag"/></svg><span class="bag-count" data-bag-count hidden>0</span></a>
+      </nav>
     </header>
 
     <section class="hero">
       <div class="hero-copy">
         <svg class="hero-mono" width="96" height="64" role="img" aria-label="Oonvale monogram"><use href="#mono"/></svg>
-        <p class="eyebrow">Vale 01 · Coming soon</p>
+        <p class="eyebrow">Vale 01 · Pre-orders open</p>
         <h1>Warmth,<br>made simple.</h1>
         <p class="desi">ऊन से बना सुकून</p>
         <p class="lede">Premium heavyweight hoodies. Clean design, heavy fabric, and a fit that works at the office, on campus and all weekend.</p>
-        <a class="cta" href="#waitlist">Join the waitlist</a>
+        <a class="cta" href="/shop/">Shop Vale 01</a>
       </div>
 
       <div class="hero-art" aria-hidden="true">
         <div class="hero-disc"></div>
         <svg class="badge" viewBox="0 0 200 200">
           <defs><path id="ring" d="M100 100 m-78 0 a78 78 0 1 1 156 0 a78 78 0 1 1 -156 0"/></defs>
-          <text><textPath href="#ring">VALE 01 · COMING SOON · VALE 01 · COMING SOON ·</textPath></text>
+          <text><textPath href="#ring">VALE 01 · PRE-ORDERS OPEN · VALE 01 · PRE-ORDERS ·</textPath></text>
         </svg>
         <svg class="hero-hoodie" viewBox="0 0 400 430" style="--h:#1E1E1C">
           <use href="#hoodie-front"/>
@@ -94,74 +101,107 @@
 
     <section class="drop" aria-labelledby="drop-title">
       <div class="section-head">
-        <h2 id="drop-title">Vale 01 · 5 designs</h2>
+        <h2 id="drop-title">Vale 01 · 8 designs</h2>
         <p>One idea per hoodie. Nothing extra.</p>
       </div>
-      <ol class="designs">
-        <li>
-          <div class="art" style="background:#E3DCCE">
-            <svg viewBox="0 0 400 430" style="--h:#1E1E1C" aria-hidden="true">
-              <use href="#hoodie-front"/>
-              <svg x="236" y="140" width="34" height="23" color="#EAE3D6"><use href="#mono"/></svg>
-            </svg>
-          </div>
-          <span class="no">01 · Front</span>
+      <ul class="grid" style="margin-top:24px">
+<li class="card">
+      <a href="/shop/the-essential/">
+        <div class="card-img"><img src="/assets/p/the-essential-Bk-front.jpg" alt="The Essential hoodie in Black" loading="lazy" width="880" height="1100"></div>
+        <div class="card-meta">
+          <span class="no">01 · Front print</span>
           <span class="name">The Essential</span>
-          <span class="note">An embroidered OO monogram on the chest. Nothing more.</span>
-        </li>
-        <li>
-          <div class="art" style="background:#DCDCCB">
-            <svg viewBox="0 0 400 430" style="--h:#5B6146" aria-hidden="true">
-              <use href="#hoodie-back"/>
-              <text x="200" y="168" text-anchor="middle" class="print-word" fill="#F4F0E8">OONVALE</text>
-            </svg>
-          </div>
-          <span class="no">02 · Back</span>
+          <span class="short">Two linked rings on the chest. Nothing more.</span>
+          <span class="row"><span class="price">₹1,699</span><span class="dots"><span class="dot" style="--c:#1D1D1F" title="Black"></span><span class="dot" style="--c:#1F2A44" title="Navy Blue"></span><span class="dot" style="--c:#1F4D3A" title="Bottle Green"></span><span class="dot" style="--c:#6B1F2A" title="Maroon"></span><span class="dot" style="--c:#F2F2F0" title="White"></span></span></span>
+        </div>
+      </a>
+    </li>
+<li class="card">
+      <a href="/shop/the-signature/">
+        <div class="card-img"><img src="/assets/p/the-signature-Gn-back.jpg" alt="The Signature hoodie in Bottle Green" loading="lazy" width="880" height="1100"></div>
+        <div class="card-meta">
+          <span class="no">02 · Back print</span>
           <span class="name">The Signature</span>
-          <span class="note">A large OONVALE wordmark across the shoulders.</span>
-        </li>
-        <li>
-          <div class="art" style="background:#2A2A27">
-            <svg viewBox="0 0 400 430" style="--h:#EAE3D6" aria-hidden="true">
-              <use href="#hoodie-front"/>
-              <text x="200" y="256" text-anchor="middle" class="print-desi" fill="#B4572E">ऊन</text>
-            </svg>
-          </div>
-          <span class="no">03 · Front</span>
+          <span class="short">OONVALE across the shoulders.</span>
+          <span class="row"><span class="price">₹1,899</span><span class="dots"><span class="dot" style="--c:#1F4D3A" title="Bottle Green"></span><span class="dot" style="--c:#1D1D1F" title="Black"></span><span class="dot" style="--c:#1F2A44" title="Navy Blue"></span><span class="dot" style="--c:#F2F2F0" title="White"></span></span></span>
+        </div>
+      </a>
+    </li>
+<li class="card">
+      <a href="/shop/desi-edition/">
+        <div class="card-img"><img src="/assets/p/desi-edition-Wh-front.jpg" alt="Desi Edition hoodie in White" loading="lazy" width="880" height="1100"></div>
+        <div class="card-meta">
+          <span class="no">03 · Front print</span>
           <span class="name">Desi Edition</span>
-          <span class="note">ऊन embroidered on the chest.</span>
-        </li>
-        <li>
-          <div class="art" style="background:#E3DCCE">
-            <svg viewBox="0 0 400 430" style="--h:#6B7178" aria-hidden="true">
-              <use href="#hoodie-back"/>
-              <text x="200" y="160" text-anchor="middle" class="print-line" fill="#F4F0E8">Warmth, made simple.</text>
-            </svg>
-          </div>
-          <span class="no">04 · Back</span>
+          <span class="short">ऊन on the chest.</span>
+          <span class="row"><span class="price">₹1,799</span><span class="dots"><span class="dot" style="--c:#F2F2F0" title="White"></span><span class="dot" style="--c:#1D1D1F" title="Black"></span><span class="dot" style="--c:#6B1F2A" title="Maroon"></span><span class="dot" style="--c:#C9BFE3" title="Lavender"></span></span></span>
+        </div>
+      </a>
+    </li>
+<li class="card">
+      <a href="/shop/the-statement/">
+        <div class="card-img"><img src="/assets/p/the-statement-Nb-back.jpg" alt="The Statement hoodie in Navy Blue" loading="lazy" width="880" height="1100"></div>
+        <div class="card-meta">
+          <span class="no">04 · Back print</span>
           <span class="name">The Statement</span>
-          <span class="note">A small line on the back: Warmth, made simple.</span>
-        </li>
-        <li>
-          <div class="art" style="background:#DCDCCB">
-            <svg viewBox="0 0 400 430" style="--h:#26324A" aria-hidden="true">
-              <use href="#hoodie-front"/>
-              <svg x="236" y="140" width="34" height="23" color="#EAE3D6"><use href="#mono"/></svg>
-              <text x="0" y="0" class="print-sleeve" fill="#EAE3D6" transform="translate(41 290) rotate(-84)">OONVALE</text>
-            </svg>
-          </div>
-          <span class="no">05 · Front</span>
-          <span class="name">Sleeve Detail</span>
-          <span class="note">Vertical OONVALE on the sleeve, monogram on the chest.</span>
-        </li>
-      </ol>
+          <span class="short">Warmth, made simple. On the back.</span>
+          <span class="row"><span class="price">₹1,899</span><span class="dots"><span class="dot" style="--c:#1F2A44" title="Navy Blue"></span><span class="dot" style="--c:#1D1D1F" title="Black"></span><span class="dot" style="--c:#F2F2F0" title="White"></span></span></span>
+        </div>
+      </a>
+    </li>
+<li class="card">
+      <a href="/shop/pocket-tag/">
+        <div class="card-img"><img src="/assets/p/pocket-tag-Mn-front.jpg" alt="Pocket Tag hoodie in Maroon" loading="lazy" width="880" height="1100"></div>
+        <div class="card-meta">
+          <span class="no">05 · Front print</span>
+          <span class="name">Pocket Tag</span>
+          <span class="short">OONVALE and ऊन on the chest.</span>
+          <span class="row"><span class="price">₹1,699</span><span class="dots"><span class="dot" style="--c:#6B1F2A" title="Maroon"></span><span class="dot" style="--c:#1D1D1F" title="Black"></span><span class="dot" style="--c:#1F4D3A" title="Bottle Green"></span><span class="dot" style="--c:#F2F2F0" title="White"></span></span></span>
+        </div>
+      </a>
+    </li>
+<li class="card">
+      <a href="/shop/sukoon/">
+        <div class="card-img"><img src="/assets/p/sukoon-Bk-back.jpg" alt="Sukoon hoodie in Black" loading="lazy" width="880" height="1100"></div>
+        <div class="card-meta">
+          <span class="no">06 · Back print</span>
+          <span class="name">Sukoon</span>
+          <span class="short">सुकून, with its meaning.</span>
+          <span class="row"><span class="price">₹1,899</span><span class="dots"><span class="dot" style="--c:#1D1D1F" title="Black"></span><span class="dot" style="--c:#1F2A44" title="Navy Blue"></span><span class="dot" style="--c:#F2F2F0" title="White"></span></span></span>
+        </div>
+      </a>
+    </li>
+<li class="card">
+      <a href="/shop/big-rings/">
+        <div class="card-img"><img src="/assets/p/big-rings-Lv-back.jpg" alt="Big Rings hoodie in Lavender" loading="lazy" width="880" height="1100"></div>
+        <div class="card-meta">
+          <span class="no">07 · Back print</span>
+          <span class="name">Big Rings</span>
+          <span class="short">The rings, large on the back.</span>
+          <span class="row"><span class="price">₹1,899</span><span class="dots"><span class="dot" style="--c:#C9BFE3" title="Lavender"></span><span class="dot" style="--c:#1D1D1F" title="Black"></span><span class="dot" style="--c:#F4D4D8" title="Light Baby Pink"></span><span class="dot" style="--c:#F2F2F0" title="White"></span></span></span>
+        </div>
+      </a>
+    </li>
+<li class="card">
+      <a href="/shop/the-label/">
+        <div class="card-img"><img src="/assets/p/the-label-LBp-front.jpg" alt="The Label hoodie in Light Baby Pink" loading="lazy" width="880" height="1100"></div>
+        <div class="card-meta">
+          <span class="no">08 · Front print</span>
+          <span class="name">The Label</span>
+          <span class="short">A boxed label on the chest.</span>
+          <span class="row"><span class="price">₹1,799</span><span class="dots"><span class="dot" style="--c:#F4D4D8" title="Light Baby Pink"></span><span class="dot" style="--c:#1D1D1F" title="Black"></span><span class="dot" style="--c:#F2F2F0" title="White"></span></span></span>
+        </div>
+      </a>
+    </li>
+      </ul>
+      <div class="shop-cta"><a class="cta" href="/shop/">Shop all 8 designs</a></div>
     </section>
 
 
     <section class="waitlist" id="waitlist" aria-labelledby="waitlist-title">
       <div class="waitlist-copy">
-        <h2 id="waitlist-title">Be first in line for the first drop.</h2>
-        <p>Join the waitlist. You'll hear from us the moment Vale 01 goes live, along with an early launch offer.</p>
+        <h2 id="waitlist-title">Not ready yet? Get launch updates.</h2>
+        <p>Join the list and we'll tell you about launch offers, new colours and the next drop.</p>
       </div>
 
       <form class="form" id="waitlist-form" novalidate>
@@ -182,17 +222,27 @@
 
       <div class="form-done" id="waitlist-done" role="status" hidden>
         <strong>You're on the list. 🙌</strong>
-        <span>We'll tell you first when Vale 01 goes live.</span>
+        <span>We'll keep you posted on offers and new drops.</span>
       </div>
     </section>
 
-    <footer class="footer">
-      <svg width="40" height="27" aria-hidden="true"><use href="#mono"/></svg>
-      <span>© 2026 Oonvale · Made in India</span>
-      <a href="https://www.instagram.com/oonvale.in/" target="_blank" rel="noopener noreferrer">Instagram</a>
+    <footer class="footer shopfoot">
+      <div class="foot-brand">
+        <svg width="40" height="27" aria-hidden="true"><use href="#mono"/></svg>
+        <span>© 2026 Oonvale · Made in India</span>
+      </div>
+      <nav class="foot-links" aria-label="Help">
+        <a href="/policies/shipping/">Shipping</a>
+        <a href="/policies/returns/">Returns &amp; exchanges</a>
+        <a href="/policies/privacy/">Privacy</a>
+        <a href="/policies/terms/">Terms</a>
+        <a href="/contact/">Contact</a>
+        <a href="https://www.instagram.com/oonvale.in/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </nav>
     </footer>
 
   </main>
-  <script src="script.js?v=2"></script>
+  <script src="/script.js?v=3"></script>
+  <script src="/shop.js?v=3"></script>
 </body>
 </html>

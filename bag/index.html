@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your bag — Oonvale</title>
+  <meta name="description" content="Your OONVALE bag and checkout.">
+  <meta name="theme-color" content="#1E1E1C">
+  <link rel="canonical" href="https://oonvale.in/bag/">
+  <meta property="og:title" content="Your bag — Oonvale">
+  <meta property="og:description" content="Your OONVALE bag and checkout.">
+  <meta property="og:url" content="https://oonvale.in/bag/">
+  <meta property="og:site_name" content="Oonvale">
+  <meta property="og:type" content="website">
+  
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css?v=3">
+  <link rel="stylesheet" href="/shop.css?v=3">
+  <meta name="robots" content="noindex">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="mono" viewBox="0 0 120 80"><circle cx="44" cy="40" r="28" fill="none" stroke="currentColor" stroke-width="7"/><circle cx="76" cy="40" r="28" fill="none" stroke="currentColor" stroke-width="7"/></symbol>
+<symbol id="bag" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+</defs></svg>
+<main class="page">
+  <header class="topbar shopbar">
+    <a href="/" class="wordmark" aria-label="Oonvale home">OONVALE</a>
+    <nav class="nav" aria-label="Main">
+      <a href="/shop/">Shop</a>
+      <a href="/track/">Track order</a>
+      <a href="/bag/" class="bag-link" aria-label="Bag"><svg width="22" height="22" aria-hidden="true"><use href="#bag"/></svg><span class="bag-count" data-bag-count hidden>0</span></a>
+    </nav>
+  </header>
+
+  <section class="bag-page">
+    <h1 class="title">Your bag</h1>
+
+    <div class="bag-empty" id="bag-empty" hidden>
+      <p>Your bag is empty.</p>
+      <a class="cta" href="/shop/">Shop Vale 01</a>
+    </div>
+
+    <div class="bag-layout" id="bag-layout" hidden>
+      <div>
+        <ul class="bag-items" id="bag-items"></ul>
+
+        <form class="checkout" id="checkout" novalidate>
+          <h2>Delivery details</h2>
+          <div class="form-grid">
+            <label class="span2"><span>Full name</span><input name="name" autocomplete="name" maxlength="60" required></label>
+            <label><span>Email</span><input name="email" type="email" autocomplete="email" maxlength="120" required></label>
+            <label><span>Mobile number</span><input name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="14" placeholder="10-digit mobile" required></label>
+            <label class="span2"><span>House no., building, street</span><input name="address1" autocomplete="address-line1" maxlength="90" required></label>
+            <label class="span2"><span>Area, landmark <em>(optional)</em></span><input name="address2" autocomplete="address-line2" maxlength="120"></label>
+            <label><span>City</span><input name="city" autocomplete="address-level2" maxlength="60" required></label>
+            <label><span>Pincode</span><input name="pin" inputmode="numeric" autocomplete="postal-code" maxlength="6" required></label>
+            <label class="span2"><span>State</span><select name="state" autocomplete="address-level1" required><option value="">Choose your state</option><option>Andaman and Nicobar Islands</option><option>Andhra Pradesh</option><option>Arunachal Pradesh</option><option>Assam</option><option>Bihar</option><option>Chandigarh</option><option>Chhattisgarh</option><option>Dadra and Nagar Haveli and Daman and Diu</option><option>Delhi</option><option>Goa</option><option>Gujarat</option><option>Haryana</option><option>Himachal Pradesh</option><option>Jammu and Kashmir</option><option>Jharkhand</option><option>Karnataka</option><option>Kerala</option><option>Ladakh</option><option>Lakshadweep</option><option>Madhya Pradesh</option><option>Maharashtra</option><option>Manipur</option><option>Meghalaya</option><option>Mizoram</option><option>Nagaland</option><option>Odisha</option><option>Puducherry</option><option>Punjab</option><option>Rajasthan</option><option>Sikkim</option><option>Tamil Nadu</option><option>Telangana</option><option>Tripura</option><option>Uttar Pradesh</option><option>Uttarakhand</option><option>West Bengal</option></select></label>
+          </div>
+          <input class="hp" name="company" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="pay-note">
+            <strong>Payment</strong>
+            <p>Online payment is being set up. Place your order now and we'll email you a secure UPI payment link within 24 hours. Your hoodie goes to print once payment is in. Nothing is charged today.</p>
+          </div>
+          <button type="submit" class="add wide" id="place">Place order</button>
+          <p class="error" id="checkout-error" role="alert" hidden></p>
+          <p class="fine">By placing an order you agree to our <a href="/policies/terms/">terms</a> and <a href="/policies/returns/">returns policy</a>.</p>
+        </form>
+      </div>
+
+      <aside class="summary" aria-label="Order summary">
+        <h2>Summary</h2>
+        <dl>
+          <div><dt>Subtotal</dt><dd id="sum-sub">₹0</dd></div>
+          <div><dt>Shipping</dt><dd>Free</dd></div>
+          <div class="total"><dt>Total</dt><dd id="sum-total">₹0</dd></div>
+        </dl>
+        <ul class="ticks">
+          <li>Made to order in India</li>
+          <li>Free shipping across India</li>
+          <li>Free replacement if it arrives damaged or misprinted</li>
+        </ul>
+      </aside>
+    </div>
+
+    <div class="placed" id="placed" hidden>
+      <svg width="72" height="48" aria-hidden="true"><use href="#mono"/></svg>
+      <h2>Thank you. Order <span id="placed-no"></span> is in.</h2>
+      <p>We've emailed the details to <strong id="placed-email"></strong>. Watch for our payment link within 24 hours. Your hoodie goes to print as soon as payment is in.</p>
+      <p><a class="cta" id="placed-track" href="/track/">Track this order</a></p>
+    </div>
+  </section>
+
+  <footer class="footer shopfoot">
+    <div class="foot-brand">
+      <svg width="40" height="27" aria-hidden="true"><use href="#mono"/></svg>
+      <span>© 2026 Oonvale · Made in India</span>
+    </div>
+    <nav class="foot-links" aria-label="Help">
+      <a href="/policies/shipping/">Shipping</a>
+      <a href="/policies/returns/">Returns &amp; exchanges</a>
+      <a href="/policies/privacy/">Privacy</a>
+      <a href="/policies/terms/">Terms</a>
+      <a href="/contact/">Contact</a>
+      <a href="https://www.instagram.com/oonvale.in/" target="_blank" rel="noopener noreferrer">Instagram</a>
+    </nav>
+  </footer>
+</main>
+<script src="/shop.js?v=3"></script>
+</body>
+</html>
