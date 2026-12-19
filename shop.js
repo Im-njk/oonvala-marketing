@@ -1,6 +1,6 @@
 // OONVALE shop: bag (stored in this browser), product page, checkout and tracking.
 // Same Apps Script web app as the waitlist.
-const API_URL = "https://script.google.com/macros/s/AKfycby4xE3SVf3R2bwMXBhmrq_06sBjystb1hC3DxqSJK8J8KfzIjZyJtuhZH5aTt4Unw0/exec";
+const API_URL = window.OONVALE_ENV.api; // set in /env.js per environment
 const MAX_QTY = 5;
 
 /* ---------------- helpers ---------------- */
