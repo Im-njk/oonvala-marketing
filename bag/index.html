@@ -17,8 +17,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/style.css?v=4">
-  <link rel="stylesheet" href="/shop.css?v=4">
+  <link rel="stylesheet" href="/style.css?v=5">
+  <link rel="stylesheet" href="/shop.css?v=5">
   <meta name="robots" content="noindex">
 </head>
 <body>
@@ -63,9 +63,9 @@
           <input class="hp" name="company" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="pay-note">
             <strong>Payment</strong>
-            <p>Online payment is being set up. Place your order now and we'll email you a secure UPI payment link within 24 hours. Your hoodie goes to print once payment is in. Nothing is charged today.</p>
+            <p>Pay securely with UPI, cards, netbanking or wallets through Razorpay. Your hoodie goes to print as soon as payment is in.</p>
           </div>
-          <button type="submit" class="add wide" id="place">Place order</button>
+          <button type="submit" class="add wide" id="place">Place order and pay</button>
           <p class="error" id="checkout-error" role="alert" hidden></p>
           <p class="fine">By placing an order you agree to our <a href="/policies/terms/">terms</a> and <a href="/policies/returns/">returns policy</a>.</p>
         </form>
@@ -89,7 +89,7 @@
     <div class="placed" id="placed" hidden>
       <svg width="72" height="48" aria-hidden="true"><use href="#mono"/></svg>
       <h2>Thank you. Order <span id="placed-no"></span> is in.</h2>
-      <p>We've emailed the details to <strong id="placed-email"></strong>. Watch for our payment link within 24 hours. Your hoodie goes to print as soon as payment is in.</p>
+      <p>We've emailed the details to <strong id="placed-email"></strong>. <span id="placed-msg"></span></p>
       <p><a class="cta" id="placed-track" href="/track/">Track this order</a></p>
     </div>
   </section>
@@ -109,6 +109,6 @@
     </nav>
   </footer>
 </main>
-<script src="/shop.js?v=4"></script>
+<script src="/shop.js?v=5"></script>
 </body>
 </html>

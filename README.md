@@ -49,3 +49,17 @@ The backend lives in the same Apps Script as the waitlist, bound to the **Oonval
 Qikink gives sandbox access first. Place 3 test orders in sandbox (mark a test order as Paid and push it), then press **Request Live API Credentials** on the Open API page. When live access arrives, set `QIKINK_ENV` to `live` and `QIKINK_CLIENT_SECRET` to the live secret.
 
 Orders are sent with each colour's design code from Qikink → My Designs, the print size and placement, the print file URL in `assets/print/` and the product image as the mockup.
+
+## Razorpay (online payment)
+
+1. Razorpay Dashboard → Account & Settings → API Keys → Generate key (Test mode first).
+2. Apps Script → Project Settings → Script properties: add `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET`.
+3. Deploy → Manage deployments → edit → New version (only needed after code changes).
+4. Sheet menu Oonvale → Turn on automatic sync (checks missed payments every 10 minutes).
+
+Flow: checkout creates the order (status "Awaiting payment") and a Razorpay order for the same total →
+customer pays in Razorpay Checkout → the backend checks the signature and the payment with Razorpay,
+captures it if needed and marks the order "Paid" → emails go to you and the customer →
+on the live Qikink account (`QIKINK_ENV=live`) the order goes to Qikink automatically
+(set `QIKINK_AUTO_PUSH=off` to push by hand). Without the two Razorpay keys the site falls back
+to "pay by link". Going live: swap both keys for the `rzp_live_` pair after KYC is approved.

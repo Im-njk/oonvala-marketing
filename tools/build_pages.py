@@ -7,7 +7,7 @@ import json, os, html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CAT = json.load(open(f"{ROOT}/data/catalog.json", encoding="utf-8"))
-V = "4"  # cache-busting version for css/js
+V = "5"  # cache-busting version for css/js
 EMAIL = "kumawatneeraj2@gmail.com"
 IG = "https://www.instagram.com/oonvale.in/"
 SITE = "https://oonvale.in"
@@ -238,9 +238,9 @@ def build_bag():
           <input class="hp" name="company" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="pay-note">
             <strong>Payment</strong>
-            <p>Online payment is being set up. Place your order now and we'll email you a secure UPI payment link within 24 hours. Your hoodie goes to print once payment is in. Nothing is charged today.</p>
+            <p>Pay securely with UPI, cards, netbanking or wallets through Razorpay. Your hoodie goes to print as soon as payment is in.</p>
           </div>
-          <button type="submit" class="add wide" id="place">Place order</button>
+          <button type="submit" class="add wide" id="place">Place order and pay</button>
           <p class="error" id="checkout-error" role="alert" hidden></p>
           <p class="fine">By placing an order you agree to our <a href="/policies/terms/">terms</a> and <a href="/policies/returns/">returns policy</a>.</p>
         </form>
@@ -264,7 +264,7 @@ def build_bag():
     <div class="placed" id="placed" hidden>
       <svg width="72" height="48" aria-hidden="true"><use href="#mono"/></svg>
       <h2>Thank you. Order <span id="placed-no"></span> is in.</h2>
-      <p>We've emailed the details to <strong id="placed-email"></strong>. Watch for our payment link within 24 hours. Your hoodie goes to print as soon as payment is in.</p>
+      <p>We've emailed the details to <strong id="placed-email"></strong>. <span id="placed-msg"></span></p>
       <p><a class="cta" id="placed-track" href="/track/">Track this order</a></p>
     </div>
   </section>
@@ -348,7 +348,7 @@ POLICIES = {
 <h2>Who we share it with</h2>
 <ul>
   <li>Our print and fulfilment partner, Qikink, and the courier delivering your order, only what they need to deliver it.</li>
-  <li>Our payment provider, when you pay.</li>
+  <li>Our payment provider, Razorpay, when you pay. Card and bank details go straight to Razorpay; we never see or store them.</li>
   <li>Google, which stores our order records (Google Sheets and Gmail).</li>
 </ul>
 <p>We never sell your information.</p>

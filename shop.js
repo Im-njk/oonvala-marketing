@@ -140,6 +140,7 @@ async function initBag() {
 
   form.addEventListener("submit", async e => {
     e.preventDefault();
+    if (pending) return; // the Pay button reopens the existing order
     err.hidden = true;
     const f = Object.fromEntries(new FormData(form).entries());
     const phone = (f.phone || "").replace(/[\s-]/g, "");
@@ -164,19 +165,79 @@ async function initBag() {
         body: JSON.stringify({ action: "order", items: readBag(), address, company: f.company || "" }) });
       const json = await res.json();
       if (!json.ok) throw new Error(json.error || "Something went wrong.");
-      saveBag([]);
-      layout.hidden = true;
-      $("#placed-no").textContent = json.order;
-      $("#placed-email").textContent = address.email;
-      $("#placed-track").href = `/track/?order=${encodeURIComponent(json.order)}`;
-      $("#placed").hidden = false;
-      $(".bag-page .title").hidden = true;
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (!json.pay) { showPlaced(json.order, address.email, false); return; } // payment by link
+      pending = { order: json.order, pay: json.pay, email: address.email };
+      await openCheckout();
     } catch (ex) {
-      err.textContent = ex.message && ex.message !== "Failed to fetch" ? ex.message : "Couldn't place the order right now. Please try again in a moment.";
-      err.hidden = false;
-      btn.disabled = false; btn.textContent = "Place order";
+      showError(ex.message && ex.message !== "Failed to fetch" ? ex.message : "Couldn't place the order right now. Please try again in a moment.");
     }
+  });
+
+  // ---- Razorpay
+  let pending = null;
+  function showError(msg) { err.textContent = msg; err.hidden = false; btn.disabled = false; btn.textContent = pending ? `Pay ${inr(pending.pay.amount / 100)}` : "Place order and pay"; }
+
+  function loadRazorpay() {
+    if (window.Razorpay) return Promise.resolve();
+    return new Promise((ok, fail) => {
+      const s = document.createElement("script");
+      s.src = "https://checkout.razorpay.com/v1/checkout.js";
+      s.onload = ok; s.onerror = () => fail(new Error("Couldn't load the payment window. Check your connection and try again."));
+      document.head.appendChild(s);
+    });
+  }
+
+  async function openCheckout() {
+    btn.disabled = true; btn.textContent = "Opening payment…";
+    await loadRazorpay();
+    const { order, pay } = pending;
+    const rzp = new window.Razorpay({
+      key: pay.key, order_id: pay.order_id, amount: pay.amount, currency: pay.currency,
+      name: "OONVALE", description: `Order ${order}`, image: location.origin + "/favicon.svg",
+      prefill: pay.prefill, notes: { order }, theme: { color: "#1A1A1A" },
+      handler: resp => confirmPayment(resp),
+      modal: {
+        confirm_close: true,
+        ondismiss: () => showError(`Payment not completed. Your order ${order} is saved. Tap Pay to try again.`)
+      }
+    });
+    rzp.on("payment.failed", r => showError(`Payment failed${r && r.error && r.error.description ? ": " + r.error.description : ""}. No money was taken. Tap Pay to try again.`));
+    rzp.open();
+  }
+
+  async function confirmPayment(resp) {
+    btn.disabled = true; btn.textContent = "Confirming payment…"; err.hidden = true;
+    let json = null;
+    for (let i = 0; i < 3 && !json; i++) {
+      try {
+        const res = await fetch(API_URL, { method: "POST", body: JSON.stringify({ action: "verify", order: pending.order, ...resp }) });
+        json = await res.json();
+      } catch { await new Promise(r => setTimeout(r, 1500)); }
+    }
+    if (json && json.ok) { showPlaced(pending.order, pending.email, true); pending = null; return; }
+    // paid but not confirmed yet: the backend re-checks Razorpay every 10 minutes
+    showPlaced(pending.order, pending.email, true, json && json.error);
+  }
+
+  function showPlaced(order, email, paid, note) {
+    saveBag([]);
+    layout.hidden = true;
+    $("#placed-no").textContent = order;
+    $("#placed-email").textContent = email;
+    $("#placed-track").href = `/track/?order=${encodeURIComponent(order)}`;
+    $("#placed-msg").textContent = paid
+      ? (note || "Payment received. Your hoodie goes to print now and ships within 2–3 working days.")
+      : "Watch for our payment link within 24 hours. Your hoodie goes to print as soon as payment is in.";
+    $("#placed").hidden = false;
+    $(".bag-page .title").hidden = true;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  // after an unpaid attempt, the button reopens the same Razorpay order
+  btn.addEventListener("click", e => {
+    if (!pending) return;
+    e.preventDefault(); err.hidden = true;
+    openCheckout().catch(ex => showError(ex.message));
   });
 
   render();
@@ -189,6 +250,7 @@ function initTrack(form) {
   if (q) form.elements.order.value = q;
   form.addEventListener("submit", async e => {
     e.preventDefault();
+    if (pending) return; // the Pay button reopens the existing order
     err.hidden = true; out.hidden = true;
     const order = form.elements.order.value.trim().toUpperCase();
     const phone = form.elements.phone.value.replace(/\D/g, "");
