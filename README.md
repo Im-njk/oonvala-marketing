@@ -63,3 +63,19 @@ captures it if needed and marks the order "Paid" → emails go to you and the cu
 on the live Qikink account (`QIKINK_ENV=live`) the order goes to Qikink automatically
 (set `QIKINK_AUTO_PUSH=off` to push by hand). Without the two Razorpay keys the site falls back
 to "pay by link". Going live: swap both keys for the `rzp_live_` pair after KYC is approved.
+
+## Environments
+
+| | prod | test |
+|---|---|---|
+| Branch | `main` | `test` |
+| Website | https://oonvale.in (this repo's GitHub Pages) | https://test.oonvale.in (repo `Im-njk/oonvale-test`, built from this repo's `test` branch) |
+| Backend | Apps Script "Oonvale Waitlist" + sheet "Oonvale Waitlist" | Apps Script "Oonvale TEST backend" + sheet "Oonvale TEST" |
+| Razorpay | live keys | test-mode keys |
+| Qikink | live API (`QIKINK_ENV=live`) | sandbox (`QIKINK_ENV=sandbox`) |
+
+`env.js` picks the backend from the hostname, so the same code runs in both places.
+Workflow: commit to `test` → check on test.oonvale.in (yellow TEST bar at the bottom) →
+merge `test` into `main` to release. Backend code changes are pasted into the matching Apps Script
+project and released with Deploy → Manage deployments → New version.
+The test site's deploy workflow is kept in `tools/test-site/deploy-test.yml`.

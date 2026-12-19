@@ -1,0 +1,35 @@
+# Lives in github.com/Im-njk/oonvale-test as .github/workflows/deploy-test.yml
+# Publishes the `test` branch of Im-njk/oonvala-marketing to https://test.oonvale.in
+#   - checks every 5 minutes, and only deploys when the branch has a new commit
+#   - "Run workflow" on the Actions tab deploys straight away
+# Pages setting of this repo: Source = GitHub Actions, custom domain = test.oonvale.in
+name: Deploy test.oonvale.in
+on:
+  schedule: [{ cron: "*/5 * * * *" }]
+  workflow_dispatch: { inputs: { force: { description: "Deploy even if nothing changed", type: boolean, default: true } } }
+permissions: { contents: read, pages: write, id-token: write }
+concurrency: { group: pages, cancel-in-progress: false }
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: "https://test.oonvale.in" }
+    steps:
+      - id: head
+        run: echo "sha=$(git ls-remote https://github.com/Im-njk/oonvala-marketing.git refs/heads/test | cut -f1)" >> "$GITHUB_OUTPUT"
+      - id: seen
+        uses: actions/cache@v4
+        with: { path: .deployed, key: "test-${{ steps.head.outputs.sha }}" }
+      - if: steps.seen.outputs.cache-hit != 'true' || inputs.force
+        uses: actions/checkout@v4
+        with: { repository: Im-njk/oonvala-marketing, ref: "${{ steps.head.outputs.sha }}", path: site }
+      - if: steps.seen.outputs.cache-hit != 'true' || inputs.force
+        run: |
+          rm -rf site/.git site/.github
+          echo test.oonvale.in > site/CNAME
+          printf 'User-agent: *\nDisallow: /\n' > site/robots.txt
+          touch site/.nojekyll .deployed
+      - if: steps.seen.outputs.cache-hit != 'true' || inputs.force
+        uses: actions/upload-pages-artifact@v3
+        with: { path: site }
+      - if: steps.seen.outputs.cache-hit != 'true' || inputs.force
+        uses: actions/deploy-pages@v4
