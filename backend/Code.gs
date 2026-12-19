@@ -299,7 +299,7 @@ function pushOrder_(r) {
     var c = p.colours.filter(function (x) { return x.code === l.colour; })[0];
     return {
       search_from_my_products: 0,
-      print_type_id: "1", // DTG
+      print_type_id: prop_("QIKINK_PRINT_TYPE") || "17", // 17 = DTF (hoodies); override in Script properties
       quantity: String(l.qty),
       price: String(l.unit),
       sku: CATALOG.sku_prefix + "-" + c.code + "-" + l.size, // e.g. UOsHd-Bk-XXL
