@@ -19,8 +19,11 @@
  *   QIKINK_ENV            "sandbox" (default) or "live"
  *   RAZORPAY_KEY_ID       rzp_test_… or rzp_live_… (Razorpay → Account & Settings → API Keys)
  *   RAZORPAY_KEY_SECRET   the matching Key Secret
- *   QIKINK_AUTO_PUSH      optional; "off" stops paid orders going to Qikink automatically
- *                         (auto-push only ever happens when QIKINK_ENV is "live")
+ *   QIKINK_AUTO_PUSH      optional. Live: paid orders go to Qikink automatically unless "off".
+ *                         Sandbox: only when "on" (the test backend uses this).
+ *   QIKINK_SANDBOX_SKU    optional, sandbox only; the SKU sent in place of ours, because the
+ *                         Qikink sandbox has no UH32 hoodie (test backend: MVnHs-Wh-S)
+ *   ORDER_PREFIX          optional; order numbers start with this (default "OV"; test backend "OT")
  *   OWNER_EMAIL           optional; where new-order alerts go (default: your Google account)
  *   SITE_URL              optional; "https://test.oonvale.in" in the test backend (default oonvale.in)
  *
@@ -244,7 +247,8 @@ function settlePayment_(no, payId) {
 
   // auto-send paid orders to Qikink, but only on the live account
   var pushed = "";
-  if (prop_("QIKINK_ENV") === "live" && prop_("QIKINK_AUTO_PUSH") !== "off") {
+  var env = prop_("QIKINK_ENV") || "sandbox", auto = prop_("QIKINK_AUTO_PUSH");
+  if ((env === "live" && auto !== "off") || (env === "sandbox" && auto === "on")) {
     try {
       var q = pushOrder_(r);
       if (q.ok) {
@@ -283,10 +287,10 @@ function nextOrderNo_(sheet) {
   var col = colIndex_(sheet, "Order no");
   var last = sheet.getLastRow(), max = 1000;
   if (last > 1) sheet.getRange(2, col, last - 1, 1).getValues().forEach(function (r) {
-    var n = parseInt(String(r[0]).replace(/^OV/, ""), 10);
+    var n = parseInt(String(r[0]).replace(/^[A-Z]+/, ""), 10);
     if (n > max) max = n;
   });
-  return "OV" + (max + 1); // e.g. OV1001 — letters+digits only, well under Qikink's 15-char limit
+  return orderPrefix_() + (max + 1); // e.g. OV1001 (test: OT1001) — letters+digits only, well under Qikink's 15-char limit
 }
 
 /* ------------------------------------------------------------------ tracking (public) */
@@ -294,7 +298,7 @@ function nextOrderNo_(sheet) {
 function track_(orderNo, phone) {
   orderNo = String(orderNo || "").trim().toUpperCase();
   var digits = String(phone || "").replace(/\D/g, "").slice(-10);
-  if (!/^OV\d{4,8}$/.test(orderNo) || digits.length !== 10)
+  if (!/^O[A-Z]\d{4,8}$/.test(orderNo) || digits.length !== 10)
     return { ok: false, error: "Enter your order number (like OV1001) and the mobile number you ordered with." };
   var found = findOrder_(orderNo);
   if (!found || String(found.row["Phone"]).replace(/\D/g, "").slice(-10) !== digits)
@@ -437,7 +441,7 @@ function pushOrder_(r) {
       print_type_id: "1", // DTG ("Cotton Apparels" in Qikink)
       quantity: String(l.qty),
       price: String(l.unit),
-      sku: l.testSku || (CATALOG.sku_prefix + "-" + c.code + "-" + l.size), // e.g. UOsHd-Bk-XXL
+      sku: l.testSku || sandboxSku_() || (CATALOG.sku_prefix + "-" + c.code + "-" + l.size), // e.g. UOsHd-Bk-XXL
       designs: [{
         design_code: c.design_code,          // already in Qikink → My Designs
         width_inches: String(p.width_in),
@@ -627,6 +631,9 @@ function withLock_(fn) {
   try { return fn(); } finally { lock.releaseLock(); }
 }
 
+function orderPrefix_() { return /^[A-Z]{2}$/.test(prop_("ORDER_PREFIX") || "") ? prop_("ORDER_PREFIX") : "OV"; }
+// The Qikink sandbox catalogue has no UH32 hoodie, so the test backend sends a sample SKU there.
+function sandboxSku_() { return (prop_("QIKINK_ENV") || "sandbox") === "sandbox" ? (prop_("QIKINK_SANDBOX_SKU") || "") : ""; }
 function prop_(k) { return PropertiesService.getScriptProperties().getProperty(k); }
 function clean_(s, n) { return String(s || "").replace(/\s+/g, " ").trim().slice(0, n); }
 function plain_(s) { return String(s || "").replace(/^'/, ""); }
