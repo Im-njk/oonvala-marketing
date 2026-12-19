@@ -481,3 +481,24 @@ function safe_(s) { return /^[=+\-@]/.test(s) ? "'" + s : s; }
 function json_(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
 }
+
+/* ------------------------------------------------------------------ editor tests (Run from the editor; results go to the log) */
+
+function testQikinkConnection() {
+  token_(true);
+  console.log("Connected to Qikink (" + (prop_("QIKINK_ENV") || "sandbox") + ")");
+}
+
+// Sends one fake order to the Qikink SANDBOX only. Nothing is charged and nothing ships.
+function sandboxTestOrder() {
+  if ((prop_("QIKINK_ENV") || "sandbox") !== "sandbox") throw new Error("Only runs when QIKINK_ENV is sandbox");
+  var r = {};
+  r["Order no"] = "OVT" + String(Date.now()).slice(-8);
+  r["Total (₹)"] = 1699;
+  r["Items JSON"] = JSON.stringify([{ slug: "the-essential", colour: "Bk", size: "L", qty: 1, unit: 1699 }]);
+  r["Name"] = "Test Order"; r["Email"] = "kumawatneeraj2@gmail.com"; r["Phone"] = "+919000000000";
+  r["Address 1"] = "Test address, do not ship"; r["Address 2"] = ""; r["City"] = "Kuchaman City";
+  r["State"] = "Rajasthan"; r["Pincode"] = "341508";
+  var res = pushOrder_(r);
+  console.log(r["Order no"] + " → " + JSON.stringify(res));
+}
