@@ -7,7 +7,7 @@ import json, os, html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CAT = json.load(open(f"{ROOT}/data/catalog.json", encoding="utf-8"))
-V = "5"  # cache-busting version for css/js
+V = "6"  # cache-busting version for css/js
 EMAIL = "kumawatneeraj2@gmail.com"
 IG = "https://www.instagram.com/oonvale.in/"
 SITE = "https://oonvale.in"
@@ -72,6 +72,7 @@ FOOT = f"""
     <nav class="foot-links" aria-label="Help">
       <a href="/policies/shipping/">Shipping</a>
       <a href="/policies/returns/">Returns &amp; exchanges</a>
+      <a href="/claim/">Report a problem</a>
       <a href="/policies/privacy/">Privacy</a>
       <a href="/policies/terms/">Terms</a>
       <a href="/contact/">Contact</a>
@@ -290,6 +291,84 @@ def build_track():
 """
     write("/track/", head("Track your order — Oonvale", "Check the status of your OONVALE order.", "/track/") + body + FOOT)
 
+def build_claim():
+    reasons = [
+        ("damaged", "Arrived damaged", "Torn, stained, a hole, or damaged in transit", True),
+        ("misprint", "Print is wrong", "Misprinted, faded, cracked, or the wrong design or placement", True),
+        ("wrong_item", "Wrong item", "A different product, colour or size from what I ordered", True),
+        ("missing_item", "Something is missing", "An item from my order wasn't in the parcel", True),
+        ("size", "It doesn't fit", "The size I chose is too big or too small", False),
+        ("colour_screen", "Colour looks different from the photos", "", False),
+        ("changed_mind", "I changed my mind", "", False),
+    ]
+    opts = "".join(
+        f'<label class="reason{"" if ok else " no"}"><input type="radio" name="reason" value="{v}" required>'
+        f'<span><strong>{esc(t)}</strong>{f"<em>{esc(d)}</em>" if d else ""}</span></label>'
+        for v, t, d, ok in reasons)
+    body = f"""
+  <section class="narrow">
+    <h1 class="title">Report a problem</h1>
+    <p class="lede">If your hoodie arrived damaged, misprinted, wrong or incomplete, tell us here within {7} days of delivery and we'll put it right. Please read our <a href="/policies/returns/">returns policy</a> first.</p>
+
+    <form class="checkout" id="claim-find" novalidate>
+      <h2>1. Your order</h2>
+      <div class="form-grid">
+        <label><span>Order number</span><input name="order" placeholder="OV1001" autocapitalize="characters" maxlength="12" required></label>
+        <label><span>Mobile number</span><input name="phone" type="tel" inputmode="numeric" maxlength="14" required></label>
+      </div>
+      <button type="submit" class="add wide">Continue</button>
+      <p class="error" id="claim-find-error" role="alert" hidden></p>
+    </form>
+
+    <form class="checkout" id="claim-form" novalidate hidden>
+      <div class="track-result claim-order"><p class="no"></p><p class="items"></p><p class="until"></p></div>
+
+      <h2>2. What went wrong?</h2>
+      <div class="reasons">{opts}</div>
+      <p class="notice" id="claim-not-covered" hidden></p>
+
+      <div id="claim-more" hidden>
+        <div class="form-grid">
+          <label class="span2" id="received-wrap" hidden><span>What did you receive instead?</span><input name="received" maxlength="200" placeholder="e.g. Navy instead of Black, or M instead of L"></label>
+          <label class="span2"><span>Describe the problem</span><textarea name="details" rows="4" maxlength="1500" placeholder="Where is the problem, what does it look like, and when did you notice it?"></textarea></label>
+        </div>
+
+        <h2>3. Show us</h2>
+        <div class="howto">
+          <p><strong>Unboxing video (required).</strong> It must start with the sealed parcel and its label, then show the problem. Upload it to Google Drive, Google Photos or YouTube (unlisted), set it to "Anyone with the link", and paste the link.</p>
+          <p><strong>Photos (required).</strong> Clear photos of the problem and of the size and print labels, in a Drive or Photos album link.</p>
+        </div>
+        <div class="form-grid">
+          <label class="span2"><span>Unboxing video link</span><input name="video" type="url" inputmode="url" placeholder="https://drive.google.com/…" maxlength="500"></label>
+          <label class="span2"><span>Photos link</span><input name="photos" type="url" inputmode="url" placeholder="https://photos.app.goo.gl/…" maxlength="500"></label>
+        </div>
+
+        <h2>4. What would you like?</h2>
+        <div class="reasons two">
+          <label class="reason"><input type="radio" name="wants" value="replacement"><span><strong>A replacement</strong><em>Same hoodie, reprinted and sent free</em></span></label>
+          <label class="reason"><input type="radio" name="wants" value="refund"><span><strong>A refund</strong><em>Back to your original payment method in 5–7 working days</em></span></label>
+        </div>
+
+        <div class="confirms">
+          <label><input type="checkbox" name="sealed"> My video starts with the sealed parcel and shows the problem.</label>
+          <label><input type="checkbox" name="unworn"> The hoodie is unwashed and unworn, apart from trying it on.</label>
+          <label><input type="checkbox" name="packaging"> I've kept the original packaging and will keep the hoodie until OONVALE replies.</label>
+        </div>
+        <input class="hp" name="company" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit" class="add wide" id="claim-submit">Submit claim</button>
+        <p class="error" id="claim-error" role="alert" hidden></p>
+        <p class="fine">We check every claim by hand and reply by email within 2 working days. Claims without an unboxing video can't be approved.</p>
+      </div>
+    </form>
+
+    <div class="placed" id="claim-done" hidden>
+      <h2>Claim <span id="claim-no"></span> received.</h2>
+      <p>We've emailed you a copy. We'll check your video and photos and reply within 2 working days. Please keep the hoodie and its packaging until then.</p>
+    </div>
+  </section>
+"""
+    write("/claim/", head("Report a problem — Oonvale", "Report a damaged, misprinted, wrong or missing item from your OONVALE order.", "/claim/", extra='<meta name="robots" content="noindex">') + body + FOOT)
+
 # ---------------------------------------------------------------- policies
 POLICIES = {
 "/policies/shipping/": ("Shipping policy", "How and when OONVALE orders ship.", f"""
@@ -317,7 +396,7 @@ POLICIES = {
 <h2>Damaged, defective, misprinted or wrong item</h2>
 <ul>
   <li>Record a video while you open the parcel, starting with the sealed package and its label. <strong>We need this unboxing video to approve any claim</strong>, so please don't skip it.</li>
-  <li>Email <a href="mailto:{EMAIL}">{EMAIL}</a> within 7 days of delivery with your order number, the unboxing video and clear photos of the problem. Keep the original packaging until we reply.</li>
+  <li>Within 7 days of delivery, <a href="/claim/">report the problem here</a> with your order number, the unboxing video and clear photos. Keep the original packaging until we reply.</li>
   <li>Once we confirm the problem, we'll send a free replacement, or give you a full refund if you prefer. You don't need to send the item back unless we ask.</li>
   <li>The item must be unwashed and unworn, apart from trying it on.</li>
   <li>If the parcel looks damaged when it arrives, tell the delivery person and take a photo before opening it.</li>
@@ -407,5 +486,5 @@ def build_policies():
         write(path, head(f"{title} — Oonvale", desc, path) + body + FOOT)
 
 if __name__ == "__main__":
-    build_shop(); build_products(); build_bag(); build_track(); build_policies()
+    build_shop(); build_products(); build_bag(); build_track(); build_claim(); build_policies()
     print("built")

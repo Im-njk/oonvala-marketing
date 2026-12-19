@@ -250,11 +250,10 @@ function initTrack(form) {
   if (q) form.elements.order.value = q;
   form.addEventListener("submit", async e => {
     e.preventDefault();
-    if (pending) return; // the Pay button reopens the existing order
     err.hidden = true; out.hidden = true;
     const order = form.elements.order.value.trim().toUpperCase();
     const phone = form.elements.phone.value.replace(/\D/g, "");
-    if (!/^OV\d{4,8}$/.test(order) || phone.length < 10) {
+    if (!/^O[A-Z]\d{4,8}$/.test(order) || phone.length < 10) {
       err.textContent = "Enter your order number (like OV1001) and your 10-digit mobile number."; err.hidden = false; return;
     }
     btn.disabled = true; btn.textContent = "Checking…";
@@ -275,11 +274,90 @@ function initTrack(form) {
         }
         out.appendChild(p);
       }
+      const help = document.createElement("p");
+      help.innerHTML = `Problem with your order? <a href="/claim/?order=${encodeURIComponent(j.order)}">Report it here</a>.`;
+      out.appendChild(help);
       out.hidden = false;
     } catch (ex) {
       err.textContent = ex.message && ex.message !== "Failed to fetch" ? ex.message : "Couldn't check right now. Please try again.";
       err.hidden = false;
     } finally { btn.disabled = false; btn.textContent = "Check status"; }
+  });
+}
+
+/* ---------------- claim page ---------------- */
+const NOT_COVERED = {
+  size: "We can't take returns for size, because each hoodie is printed to order. If the size on the label is different from the size on your order, choose \"Wrong item\" instead.",
+  colour_screen: "Colours can look slightly different on screens, so this isn't covered. If you got a completely different colour from the one you ordered, choose \"Wrong item\" instead.",
+  changed_mind: "We can't take returns for a change of mind, because each hoodie is printed just for you."
+};
+function initClaim(find) {
+  const form = $("#claim-form"), ferr = $("#claim-find-error"), err = $("#claim-error");
+  const more = $("#claim-more"), nc = $("#claim-not-covered"), fbtn = $("button", find), sbtn = $("#claim-submit");
+  let who = null;
+  const q = new URLSearchParams(location.search).get("order");
+  if (q) find.elements.order.value = q;
+
+  find.addEventListener("submit", async e => {
+    e.preventDefault(); ferr.hidden = true;
+    const order = find.elements.order.value.trim().toUpperCase();
+    const phone = find.elements.phone.value.replace(/\D/g, "");
+    if (!/^O[A-Z]\d{4,8}$/.test(order) || phone.length < 10) {
+      ferr.textContent = "Enter your order number (like OV1001) and your 10-digit mobile number."; ferr.hidden = false; return;
+    }
+    fbtn.disabled = true; fbtn.textContent = "Checking…";
+    try {
+      const j = await fetch(`${API_URL}?action=claimcheck&order=${encodeURIComponent(order)}&phone=${encodeURIComponent(phone)}`).then(r => r.json());
+      if (!j.ok) throw new Error(j.error);
+      who = { order: j.order, phone };
+      $(".claim-order .no", form).textContent = `Order ${j.order}`;
+      $(".claim-order .items", form).textContent = j.items;
+      $(".claim-order .until", form).textContent = `You can report a problem until ${j.until}.`;
+      find.hidden = true; form.hidden = false;
+      form.scrollIntoView({ behavior: "smooth", block: "start" });
+    } catch (ex) {
+      ferr.textContent = ex.message && ex.message !== "Failed to fetch" ? ex.message : "Couldn't check right now. Please try again.";
+      ferr.hidden = false;
+    } finally { fbtn.disabled = false; fbtn.textContent = "Continue"; }
+  });
+
+  form.addEventListener("change", e => {
+    if (e.target.name !== "reason") return;
+    const v = e.target.value, blocked = NOT_COVERED[v];
+    nc.textContent = blocked ? blocked + " Need help with sizing for your next order? Email us." : "";
+    nc.hidden = !blocked; more.hidden = !!blocked;
+    $("#received-wrap").hidden = v !== "wrong_item";
+  });
+
+  form.addEventListener("submit", async e => {
+    e.preventDefault(); err.hidden = true;
+    const f = form.elements, reason = (form.querySelector("[name=reason]:checked") || {}).value;
+    const wants = (form.querySelector("[name=wants]:checked") || {}).value;
+    const problems = [];
+    if (!reason || NOT_COVERED[reason]) problems.push("what went wrong");
+    if (reason === "wrong_item" && f.received.value.trim().length < 3) problems.push("what you received instead");
+    if (f.details.value.trim().length < 30) problems.push("a short description of the problem (at least a sentence or two)");
+    if (!/^https:\/\/\S{8,}$/.test(f.video.value.trim())) problems.push("your unboxing video link (starting with https://)");
+    if (!/^https:\/\/\S{8,}$/.test(f.photos.value.trim())) problems.push("your photos link (starting with https://)");
+    if (!wants) problems.push("a replacement or a refund");
+    if (!(f.sealed.checked && f.unworn.checked && f.packaging.checked)) problems.push("all three confirmations");
+    if (problems.length) { err.textContent = "Please add " + problems.join(", ") + "."; err.hidden = false; return; }
+    sbtn.disabled = true; sbtn.textContent = "Submitting…";
+    try {
+      const j = await fetch(API_URL, { method: "POST", body: JSON.stringify({
+        action: "claim", order: who.order, phone: who.phone, reason, wants,
+        received: f.received.value.trim(), details: f.details.value.trim(), video: f.video.value.trim(), photos: f.photos.value.trim(),
+        sealed: f.sealed.checked, unworn: f.unworn.checked, packaging: f.packaging.checked, company: f.company.value
+      }) }).then(r => r.json());
+      if (!j.ok) throw new Error(j.error);
+      form.hidden = true;
+      $("#claim-no").textContent = j.claim;
+      $("#claim-done").hidden = false;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } catch (ex) {
+      err.textContent = ex.message && ex.message !== "Failed to fetch" ? ex.message : "Couldn't submit right now. Please try again.";
+      err.hidden = false;
+    } finally { sbtn.disabled = false; sbtn.textContent = "Submit claim"; }
   });
 }
 
@@ -290,3 +368,5 @@ if (pdp) initProduct(pdp);
 if ($("#bag-items")) initBag();
 const trackForm = $("#track-form");
 if (trackForm) initTrack(trackForm);
+const claimFind = $("#claim-find");
+if (claimFind) initClaim(claimFind);

@@ -7,6 +7,8 @@
  *                                  + a Razorpay order the browser pays with Razorpay Checkout
  *   POST {action:"verify", …}   → checks the Razorpay signature and payment, marks the order Paid
  *   GET  ?action=track&order=…&phone=…  → order status for the Track page
+ *   GET  ?action=claimcheck&order=…&phone=… → can this order still raise a claim?
+ *   POST {action:"claim", …}    → damage / misprint / wrong / missing item claim → "Claims" tab
  *
  * Qikink (sheet menu "Oonvale"):
  *   - Mark selected order as Paid
@@ -24,6 +26,8 @@
  *   QIKINK_SANDBOX_SKU    optional, sandbox only; the SKU sent in place of ours, because the
  *                         Qikink sandbox has no UH32 hoodie (test backend: MVnHs-Wh-S)
  *   ORDER_PREFIX          optional; order numbers start with this (default "OV"; test backend "OT")
+ *   CLAIMS_ALLOW_UNDELIVERED  test backend only: "on" lets paid orders raise a claim before they
+ *                         show as delivered (sandbox orders never get delivered)
  *   OWNER_EMAIL           optional; where new-order alerts go (default: your Google account)
  *   SITE_URL              optional; "https://test.oonvale.in" in the test backend (default oonvale.in)
  *
@@ -48,7 +52,22 @@ var STATES = ["Andaman and Nicobar Islands", "Andhra Pradesh", "Arunachal Prades
 // Orders tab columns (1-based positions are looked up by name, so columns can be moved)
 var COLS = ["Time", "Order no", "Status", "Name", "Email", "Phone", "Address 1", "Address 2", "City", "State",
   "Pincode", "Items", "Total (₹)", "Items JSON", "Qikink order id", "Qikink status", "AWB", "Tracking link",
-  "Courier", "Last sync", "Notes", "Razorpay order id", "Payment id"];
+  "Courier", "Last sync", "Notes", "Razorpay order id", "Payment id", "Delivered on"];
+var CLAIMS_SHEET = "Claims";
+var CLAIM_COLS = ["Time", "Claim no", "Order no", "Status", "Reason", "Details", "Received instead",
+  "Video link", "Photos link", "Wants", "Name", "Email", "Phone", "Decision note"];
+var CLAIM_DAYS = 7;
+var CLAIM_REASONS = {
+  damaged: "Arrived damaged",
+  misprint: "Print is wrong",
+  wrong_item: "Wrong item",
+  missing_item: "Something missing"
+};
+var CLAIM_NOT_COVERED = {
+  size: "We can't take returns for size. Each hoodie is printed to order, so please use the size chart before ordering. If the size you received is different from the size on your order, choose \"Wrong item\" instead.",
+  changed_mind: "We can't take returns for a change of mind, because each hoodie is printed just for you.",
+  colour_screen: "Colours can look slightly different on screens, so this isn't covered. If you got a completely different colour from the one you ordered, choose \"Wrong item\" instead."
+};
 
 /* ------------------------------------------------------------------ web app */
 
@@ -57,6 +76,7 @@ function doPost(e) {
     var data = JSON.parse(e.postData.contents);
     if (data.action === "order") return json_(createOrder_(data));
     if (data.action === "verify") return json_(verifyPayment_(data));
+    if (data.action === "claim") return json_(createClaim_(data));
     return json_(waitlist_(data));
   } catch (err) {
     console.error(err);
@@ -68,6 +88,10 @@ function doGet(e) {
   var p = (e && e.parameter) || {};
   try {
     if (p.action === "track") return json_(track_(p.order, p.phone));
+    if (p.action === "claimcheck") {
+      var c = claimCheck_(p.order, p.phone);
+      return json_(c.ok ? { ok: true, order: c.order, items: c.items, until: c.until } : c);
+    }
     return json_({ ok: true, service: "oonvale" });
   } catch (err) {
     console.error(err);
@@ -335,6 +359,10 @@ function onOpen() {
     .addSeparator()
     .addItem("Sync tracking now", "syncTracking")
     .addItem("Check Razorpay payments now", "syncPayments")
+    .addSeparator()
+    .addItem("Approve selected claim", "menuApproveClaim")
+    .addItem("Reject selected claim", "menuRejectClaim")
+    .addSeparator()
     .addItem("Turn on automatic sync", "installTrigger")
     .addSeparator()
     .addItem("Test Qikink connection", "menuTestQikink")
@@ -486,11 +514,152 @@ function syncTracking() {
     if (sh.awb && sh.tracking_link) setCell_(sheet, idx, "Tracking link", sh.tracking_link);
     if (sh.courier_provider_name) setCell_(sheet, idx, "Courier", String(sh.courier_provider_name).trim());
     setCell_(sheet, idx, "Last sync", new Date());
+    if (/Delivered/i.test(String(o.status)) && !r["Delivered on"]) setCell_(sheet, idx, "Delivered on", new Date());
     if (!hadAwb && sh.awb) {
       try { shippedEmail_(r, sh); } catch (err) { console.error(err); }
     }
   });
 }
+
+/* ------------------------------------------------------------------ claims */
+
+// Rules a claim has to pass before it reaches you:
+//  1. order number + the mobile number it was placed with
+//  2. paid, and delivered no more than CLAIM_DAYS days ago
+//  3. one open claim per order
+//  4. a covered reason (damage, misprint, wrong item, missing item); size and change of mind are refused
+//  5. an unboxing video link, a photos link, a real description, and three confirmations
+function claimCheck_(orderNo, phone) {
+  orderNo = String(orderNo || "").trim().toUpperCase();
+  var digits = String(phone || "").replace(/\D/g, "").slice(-10);
+  if (!/^O[A-Z]\d{4,8}$/.test(orderNo) || digits.length !== 10)
+    return { ok: false, error: "Enter your order number (like OV1001) and the mobile number you ordered with." };
+  var f = findOrder_(orderNo);
+  if (!f || String(f.row["Phone"]).replace(/\D/g, "").slice(-10) !== digits)
+    return { ok: false, error: "We couldn't find that order. Check the order number and mobile number." };
+  var r = f.row, status = String(r["Status"]);
+  if (status === "Awaiting payment" || status === "Cancelled")
+    return { ok: false, error: "This order wasn't paid for, so there's nothing to claim." };
+  var delivered = r["Delivered on"] ? new Date(r["Delivered on"]) : null;
+  if (!delivered && prop_("CLAIMS_ALLOW_UNDELIVERED") === "on") delivered = new Date(r["Time"]);
+  if (!delivered)
+    return { ok: false, error: "Claims open once your order is delivered. If it hasn't arrived within 10 days of shipping, email " + ownerEmail_() + " with your order number." };
+  var until = new Date(delivered.getTime() + CLAIM_DAYS * 24 * 3600 * 1000);
+  if (Date.now() > until.getTime())
+    return { ok: false, error: "The " + CLAIM_DAYS + "-day claim window for this order closed on " + day_(until) + "." };
+  var open = readRows_(claimsSheet_()).filter(function (c) {
+    return String(c["Order no"]) === orderNo && String(c["Status"]) !== "Rejected";
+  })[0];
+  if (open) return { ok: false, error: "There's already a claim for this order (" + open["Claim no"] + ", " + open["Status"] + "). We'll email you about it." };
+  return { ok: true, order: orderNo, items: String(r["Items"]), until: day_(until), row: r };
+}
+
+function createClaim_(data) {
+  if (data.company) return { ok: true, claim: "CL0000" }; // honeypot
+  var chk = claimCheck_(data.order, data.phone);
+  if (!chk.ok) return chk;
+  var reason = String(data.reason || "");
+  if (CLAIM_NOT_COVERED[reason]) return { ok: false, error: CLAIM_NOT_COVERED[reason] };
+  if (!CLAIM_REASONS[reason]) return { ok: false, error: "Please choose what went wrong." };
+  var details = clean_(data.details, 1500), received = clean_(data.received, 200);
+  var video = String(data.video || "").trim(), photos = String(data.photos || "").trim();
+  var wants = data.wants === "refund" ? "Refund" : data.wants === "replacement" ? "Replacement" : "";
+  if (details.length < 30) return { ok: false, error: "Please describe the problem in a little more detail (at least a sentence or two)." };
+  if (reason === "wrong_item" && received.length < 3) return { ok: false, error: "Tell us what you received instead (product, colour or size)." };
+  if (!/^https:\/\/\S{8,}$/.test(video)) return { ok: false, error: "Add a link to your unboxing video. We can't approve a claim without it." };
+  if (!/^https:\/\/\S{8,}$/.test(photos)) return { ok: false, error: "Add a link to clear photos of the problem." };
+  if (!wants) return { ok: false, error: "Choose a replacement or a refund." };
+  if (!(data.sealed === true && data.unworn === true && data.packaging === true))
+    return { ok: false, error: "Please confirm all three points at the end of the form." };
+
+  var r = chk.row;
+  var no = withLock_(function () {
+    var sheet = claimsSheet_();
+    var again = readRows_(sheet).filter(function (c) { return String(c["Order no"]) === chk.order && String(c["Status"]) !== "Rejected"; })[0];
+    if (again) return null;
+    var max = 1000;
+    readRows_(sheet).forEach(function (c) { var n = parseInt(String(c["Claim no"]).replace(/^[A-Z]+/, ""), 10); if (n > max) max = n; });
+    var row = {};
+    row["Time"] = new Date(); row["Claim no"] = "CL" + (max + 1); row["Order no"] = chk.order; row["Status"] = "Under review";
+    row["Reason"] = CLAIM_REASONS[reason]; row["Details"] = safe_(details); row["Received instead"] = safe_(received);
+    row["Video link"] = safe_(video); row["Photos link"] = safe_(photos); row["Wants"] = wants;
+    row["Name"] = r["Name"]; row["Email"] = r["Email"]; row["Phone"] = r["Phone"];
+    appendRow_(sheet, row);
+    return row["Claim no"];
+  });
+  if (!no) return { ok: false, error: "There's already a claim for this order. We'll email you about it." };
+
+  var name = plain_(r["Name"]), email = plain_(r["Email"]);
+  try {
+    MailApp.sendEmail(ownerEmail_(), "Claim " + no + " for " + chk.order + ": " + CLAIM_REASONS[reason],
+      "Claim " + no + " · order " + chk.order + " · wants " + wants + "\n\nReason: " + CLAIM_REASONS[reason] +
+      (received ? "\nReceived instead: " + received : "") + "\n\n" + details + "\n\nVideo: " + video + "\nPhotos: " + photos +
+      "\n\nItems: " + r["Items"] + "\nCustomer: " + name + " · " + plain_(r["Phone"]) + " · " + email +
+      "\nQikink order id: " + (r["Qikink order id"] || "-") +
+      "\n\nBefore approving:\n1. Does the video start with the sealed parcel and show the problem?\n" +
+      "2. Raise the same claim on Qikink (Returns / Support) with the video, within 7 days of delivery.\n" +
+      "3. Then in the sheet: Claims tab → select the row → Oonvale → Approve / Reject selected claim.");
+  } catch (err) { console.error(err); }
+  try {
+    MailApp.sendEmail({
+      to: email, name: "OONVALE", subject: "We've got your claim " + no + " for order " + chk.order,
+      body: "Hi " + name.split(" ")[0] + ",\n\nSorry something went wrong with your order. We've received your claim " + no +
+        " (" + CLAIM_REASONS[reason] + ") and we'll check your video and photos within 2 working days.\n\n" +
+        "Please keep the hoodie and its packaging as they are until we reply. You don't need to send anything back unless we ask.\n\n" +
+        "OONVALE"
+    });
+  } catch (err) { console.error(err); }
+  return { ok: true, claim: no, order: chk.order };
+}
+
+function menuApproveClaim() { decideClaim_(true); }
+function menuRejectClaim() { decideClaim_(false); }
+
+function decideClaim_(approve) {
+  var ui = SpreadsheetApp.getUi();
+  var sheet = SpreadsheetApp.getActiveSheet();
+  if (sheet.getName() !== CLAIMS_SHEET) return alert_("Open the Claims tab and click a cell in the claim's row first.");
+  var idx = sheet.getActiveRange().getRow();
+  if (idx < 2) return alert_("Click a cell in the claim's row first.");
+  var h = headers_(sheet), v = sheet.getRange(idx, 1, 1, h.length).getValues()[0], c = {};
+  h.forEach(function (k, i) { c[k] = v[i]; });
+  if (String(c["Status"]) !== "Under review") return alert_("Claim " + c["Claim no"] + " is already: " + c["Status"]);
+  var res = ui.prompt((approve ? "Approve " : "Reject ") + c["Claim no"] + " (" + c["Reason"] + ", wants " + c["Wants"] + ")",
+    approve ? "Optional note for the customer:" : "Why is it rejected? This goes to the customer.", ui.ButtonSet.OK_CANCEL);
+  if (res.getSelectedButton() !== ui.Button.OK) return;
+  var note = clean_(res.getResponseText(), 500);
+  if (!approve && note.length < 5) return alert_("Please give the customer a reason.");
+  var status = approve ? "Approved: " + String(c["Wants"]).toLowerCase() : "Rejected";
+  setCell_(sheet, idx, "Status", status);
+  setCell_(sheet, idx, "Decision note", (note ? note + " · " : "") + stamp_());
+  var first = plain_(c["Name"]).split(" ")[0];
+  var body = approve
+    ? "Hi " + first + ",\n\nWe've approved your claim " + c["Claim no"] + " for order " + c["Order no"] + ". " +
+      (String(c["Wants"]) === "Refund"
+        ? "Your refund is on its way to your original payment method. It usually shows within 5–7 working days."
+        : "We're printing a replacement for you and will email the tracking link when it ships.") +
+      (note ? "\n\n" + note : "") + "\n\nOONVALE"
+    : "Hi " + first + ",\n\nWe've looked at your claim " + c["Claim no"] + " for order " + c["Order no"] +
+      " and we're not able to approve it.\n\n" + note + "\n\nOur returns policy: " + SITE + "/policies/returns/\n\nOONVALE";
+  MailApp.sendEmail({ to: plain_(c["Email"]), name: "OONVALE", subject: "Your claim " + c["Claim no"] + (approve ? " is approved" : ""), body: body });
+  alert_(approve
+    ? "Approved and emailed. Now: " + (String(c["Wants"]) === "Refund"
+        ? "refund the payment in Razorpay (Transactions → this payment → Refund)."
+        : "place the replacement order on Qikink.") + " Make sure the Qikink claim is raised too."
+    : "Rejected and emailed.");
+}
+
+function claimsSheet_() {
+  var sheet = sheet_(CLAIMS_SHEET, CLAIM_COLS);
+  var have = headers_(sheet);
+  CLAIM_COLS.forEach(function (c) {
+    if (have.indexOf(c) === -1) { sheet.getRange(1, have.length + 1).setValue(c).setFontWeight("bold"); have.push(c); }
+  });
+  return sheet;
+}
+
+function ownerEmail_() { return prop_("OWNER_EMAIL") || Session.getEffectiveUser().getEmail(); }
+function day_(d) { return Utilities.formatDate(d, "Asia/Kolkata", "d MMM yyyy"); }
 
 /* ------------------------------------------------------------------ emails */
 
