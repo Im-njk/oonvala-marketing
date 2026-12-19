@@ -10,7 +10,7 @@ const inr = n => "₹" + Number(n).toLocaleString("en-IN");
 
 let catalogPromise;
 function catalog() {
-  catalogPromise = catalogPromise || fetch("/data/catalog.json?v=3").then(r => r.json());
+  catalogPromise = catalogPromise || fetch("/data/catalog.json?v=4").then(r => r.json());
   return catalogPromise;
 }
 const product = (cat, slug) => cat.products.find(p => p.slug === slug);
@@ -107,7 +107,7 @@ async function initBag() {
       const li = document.createElement("li");
       li.className = "bag-item";
       li.innerHTML = `
-        <a href="/shop/${p.slug}/?c=${c.code}" class="bag-thumb"><img src="${c.img}" alt="" width="880" height="1100"></a>
+        <a href="/shop/${p.slug}/?c=${c.code}" class="bag-thumb"><img src="${c.img}" alt="" width="784" height="980"></a>
         <div class="bag-info">
           <a href="/shop/${p.slug}/?c=${c.code}" class="name"></a>
           <span class="meta"></span>

@@ -7,7 +7,7 @@ import json, os, html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CAT = json.load(open(f"{ROOT}/data/catalog.json", encoding="utf-8"))
-V = "3"  # cache-busting version for css/js
+V = "4"  # cache-busting version for css/js
 EMAIL = "kumawatneeraj2@gmail.com"
 IG = "https://www.instagram.com/oonvale.in/"
 SITE = "https://oonvale.in"
@@ -94,7 +94,7 @@ def card(p):
     dots = "".join(f'<span class="dot" style="--c:{x["hex"]}" title="{esc(x["name"])}"></span>' for x in p["colours"])
     return f"""<li class="card">
       <a href="/shop/{p['slug']}/">
-        <div class="card-img"><img src="{c['img']}" alt="{esc(p['name'])} hoodie in {esc(c['name'])}" loading="lazy" width="880" height="1100"></div>
+        <div class="card-img"><img src="{c['img']}" alt="{esc(p['name'])} hoodie in {esc(c['name'])}" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
           <span class="no">{p['no']} · {'Back print' if p['print_view']=='back' else 'Front print'}</span>
           <span class="name">{esc(p['name'])}</span>
@@ -116,7 +116,6 @@ def build_shop():
   <ul class="grid">
 {cards}
   </ul>
-  <p class="illus-note">Product images are illustrations of each design and colour. Photos of the real pieces are coming soon.</p>
 """
     write("/shop/", head("Shop Vale 01 — Oonvale", "8 oversized heavyweight hoodies, made to order in India. Free shipping.", "/shop/",
                          CAT["products"][0]["colours"][0]["img"]) + body + FOOT)
@@ -141,12 +140,11 @@ def build_products():
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/shop/">Shop</a><span>/</span><span>{esc(p['name'])}</span></nav>
   <section class="pdp" data-product='{esc(data)}'>
     <div class="gallery">
-      <div class="main-img"><img id="main-img" src="{c0['img']}" alt="{esc(p['name'])} hoodie in {esc(c0['name'])}" width="880" height="1100"></div>
+      <div class="main-img"><img id="main-img" src="{c0['img']}" alt="{esc(p['name'])} hoodie in {esc(c0['name'])}" width="784" height="980"></div>
       <div class="thumbs">
-        <button type="button" class="thumb" data-view="main" aria-pressed="true"><img src="{c0['img']}" alt="{'Back' if p['print_view']=='back' else 'Front'} view" width="880" height="1100"></button>
-        <button type="button" class="thumb" data-view="alt" aria-pressed="false"><img src="{c0['img_alt']}" alt="{'Front' if p['print_view']=='back' else 'Back'} view" width="880" height="1100"></button>
+        <button type="button" class="thumb" data-view="main" aria-pressed="true"><img src="{c0['img']}" alt="{'Back' if p['print_view']=='back' else 'Front'} view" width="784" height="980"></button>
+        <button type="button" class="thumb" data-view="alt" aria-pressed="false"><img src="{c0['img_alt']}" alt="{'Front' if p['print_view']=='back' else 'Back'} view" width="784" height="980"></button>
       </div>
-      <p class="illus-note">Illustration. Real photos coming soon.</p>
     </div>
 
     <div class="buy">
@@ -363,7 +361,7 @@ POLICIES = {
 <p>These terms apply when you use oonvale.in or buy from OONVALE. By placing an order you agree to them.</p>
 <h2>Products</h2>
 <ul>
-  <li>Our hoodies are made to order. Images on the site are illustrations; the real colour and print can look slightly different.</li>
+  <li>Our hoodies are made to order. Product images are mockups of the actual hoodie and print; the real colour can look slightly different on your screen.</li>
   <li>Sizes follow the size chart on each product page.</li>
 </ul>
 <h2>Prices and payment</h2>

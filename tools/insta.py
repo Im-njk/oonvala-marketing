@@ -20,7 +20,7 @@ CSS = FONTS + """
 .foot{position:absolute;left:72px;right:72px;bottom:60px;display:flex;justify-content:space-between;font-size:24px;letter-spacing:.08em;opacity:.8}
 h1{font-weight:400;margin:0;letter-spacing:-.015em}
 .hi{font-family:Tiro;color:#B4572E}
-.img{background:#EAE3D6;border-radius:24px;overflow:hidden}
+.img{background:#F2F2F2;border-radius:24px;overflow:hidden}
 .img img{display:block;width:100%;height:100%;object-fit:cover}
 """
 
