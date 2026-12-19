@@ -299,10 +299,10 @@ function pushOrder_(r) {
     var c = p.colours.filter(function (x) { return x.code === l.colour; })[0];
     return {
       search_from_my_products: 0,
-      print_type_id: prop_("QIKINK_PRINT_TYPE") || "17", // 17 = DTF (hoodies); override in Script properties
+      print_type_id: "1", // DTG ("Cotton Apparels" in Qikink)
       quantity: String(l.qty),
       price: String(l.unit),
-      sku: CATALOG.sku_prefix + "-" + c.code + "-" + l.size, // e.g. UOsHd-Bk-XXL
+      sku: l.testSku || (CATALOG.sku_prefix + "-" + c.code + "-" + l.size), // e.g. UOsHd-Bk-XXL
       designs: [{
         design_code: c.design_code,          // already in Qikink → My Designs
         width_inches: String(p.width_in),
@@ -490,12 +490,14 @@ function testQikinkConnection() {
 }
 
 // Sends one fake order to the Qikink SANDBOX only. Nothing is charged and nothing ships.
+// The sandbox catalogue is older than the live one and has no UH32 hoodie, so the
+// test uses Qikink's own sample SKU (a white tee) with our real design and print file.
 function sandboxTestOrder() {
   if ((prop_("QIKINK_ENV") || "sandbox") !== "sandbox") throw new Error("Only runs when QIKINK_ENV is sandbox");
   var r = {};
   r["Order no"] = "OVT" + String(Date.now()).slice(-8);
   r["Total (₹)"] = 1699;
-  r["Items JSON"] = JSON.stringify([{ slug: "the-essential", colour: "Bk", size: "L", qty: 1, unit: 1699 }]);
+  r["Items JSON"] = JSON.stringify([{ slug: "the-essential", colour: "Bk", size: "L", qty: 1, unit: 1699, testSku: "MVnHs-Wh-S" }]);
   r["Name"] = "Test Order"; r["Email"] = "kumawatneeraj2@gmail.com"; r["Phone"] = "+919000000000";
   r["Address 1"] = "Test address, do not ship"; r["Address 2"] = ""; r["City"] = "Kuchaman City";
   r["State"] = "Rajasthan"; r["Pincode"] = "341508";
