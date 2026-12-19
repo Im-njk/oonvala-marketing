@@ -662,3 +662,11 @@ function sandboxTestOrder() {
   var res = pushOrder_(r);
   console.log(r["Order no"] + " → " + JSON.stringify(res));
 }
+
+// Checks the Razorpay keys without showing them. Logs test/live mode and the result.
+function testRazorpayConnection() {
+  if (!razorpayOn_()) throw new Error("Add RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET in Script properties");
+  var mode = /^rzp_live_/.test(prop_("RAZORPAY_KEY_ID")) ? "LIVE" : /^rzp_test_/.test(prop_("RAZORPAY_KEY_ID")) ? "TEST" : "UNKNOWN";
+  var res = razorpay_("get", "/v1/orders?count=1");
+  console.log("Razorpay " + mode + " keys → HTTP " + res.code + (res.code === 200 ? " (connected)" : " " + JSON.stringify(res.body.error || res.body)));
+}
