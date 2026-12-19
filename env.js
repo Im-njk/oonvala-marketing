@@ -5,7 +5,7 @@
 (function () {
   var BACKENDS = {
     prod: "https://script.google.com/macros/s/AKfycby4xE3SVf3R2bwMXBhmrq_06sBjystb1hC3DxqSJK8J8KfzIjZyJtuhZH5aTt4Unw0/exec",
-    test: "TEST_BACKEND_URL"
+    test: "https://script.google.com/macros/s/AKfycby2RsFZkEiOAYiUxpjIQRFl9XfmeTq7EW3MerebLbnHUmjAioOLr86g_1z8bSvbC5wMsg/exec"
   };
   var h = location.hostname;
   var name = (h === "oonvale.in" || h === "www.oonvale.in") ? "prod" : "test";
