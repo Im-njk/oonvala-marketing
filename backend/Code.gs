@@ -847,3 +847,13 @@ function testRazorpayConnection() {
   var res = razorpay_("get", "/v1/orders?count=1");
   console.log("Razorpay " + mode + " keys → HTTP " + res.code + (res.code === 200 ? " (connected)" : " " + JSON.stringify(res.body.error || res.body)));
 }
+
+// Asks Qikink what it has for the most recent order that was sent to it, and logs the answer.
+function checkLastOrderOnQikink() {
+  var rows = readRows_(ordersSheet_()).filter(function (r) { return r["Qikink order id"]; });
+  if (!rows.length) return console.log("No order has been sent to Qikink yet.");
+  var r = rows[rows.length - 1];
+  var res = qikink_("get", "/api/order/list?order_reference_no=" + encodeURIComponent(r["Order no"]));
+  console.log(r["Order no"] + " (Qikink id " + r["Qikink order id"] + ", " + (prop_("QIKINK_ENV") || "sandbox") + ") → HTTP " +
+    (res && res.code) + " " + JSON.stringify(res && res.body).slice(0, 1500));
+}
