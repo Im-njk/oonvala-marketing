@@ -209,3 +209,16 @@
 .placed-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
 .track-result .inv-row { margin-top: 14px; }
 .error.inv { margin-top: 10px; }
+
+/* categories */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.chips a { padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; font-size: 14px; color: inherit; background: transparent; }
+.chips a:hover { border-color: currentColor; }
+.chips a[aria-current="page"] { background: #1E1E1C; border-color: #1E1E1C; color: #F4F0E8; }
+.cat { margin: 8px 0 48px; }
+.cat-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.cat-head h2 { margin: 0; font-weight: 500; font-size: 26px; }
+.cat-head a { font-size: 14px; color: var(--muted); }
+.cat-blurb { margin: 6px 0 20px; color: var(--muted); }
+.shop-head .eyebrow a { color: inherit; }
+@media (max-width: 560px) { .chips { flex-wrap: nowrap; overflow-x: auto; margin-right: -20px; padding-right: 20px; scrollbar-width: none; } .chips a { white-space: nowrap; } }

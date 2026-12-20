@@ -149,11 +149,11 @@ function createOrder_(data) {
     var c = p && p.colours.filter(function (x) { return x.code === it.colour; })[0];
     var size = String(it.size || "");
     var qty = Math.floor(Number(it.qty));
-    if (!p || !c || CATALOG.sizes.indexOf(size) === -1 || !(qty >= 1 && qty <= MAX_QTY))
+    if (!p || !c || sizesOf_(p).indexOf(size) === -1 || !(qty >= 1 && qty <= MAX_QTY))
       return { ok: false, error: "One of the items is no longer available. Please refresh your bag." };
     var unit = size === "3XL" ? p.price_3xl : p.price;
     total += unit * qty;
-    lines.push({ slug: p.slug, name: p.name, colour: c.code, colourName: c.name, size: size, qty: qty, unit: unit });
+    lines.push({ slug: p.slug, name: p.name, style: p.style || "UH32", colour: c.code, colourName: c.name, size: size, qty: qty, unit: unit });
   }
 
   // 2) address
@@ -486,18 +486,11 @@ function pushOrder_(r) {
     var c = p.colours.filter(function (x) { return x.code === l.colour; })[0];
     return {
       search_from_my_products: 0,
-      print_type_id: "1", // DTG ("Cotton Apparels" in Qikink)
+      print_type_id: sandboxSku_() || l.testSku ? "1" : (p.print_type_id || "1"), // 1 = DTG, 2 = all over print
       quantity: String(l.qty),
       price: String(l.unit),
-      sku: l.testSku || sandboxSku_() || (CATALOG.sku_prefix + "-" + c.code + "-" + l.size), // e.g. UOsHd-Bk-XXL
-      designs: [{
-        design_code: c.design_code,          // already in Qikink → My Designs
-        width_inches: String(p.width_in),
-        height_inches: String(p.height_in),
-        placement_sku: p.placement_sku,       // lp / fr / bk
-        design_link: SITE + "/assets/print/" + c.design_code + ".png",
-        mockup_link: SITE + c.img
-      }]
+      sku: l.testSku || sandboxSku_() || qikinkSku_(p, c, l.size), // e.g. UOsHd-Bk-XXL, USs-Nb-L
+      designs: (sandboxSku_() && p.print_type_id === "2") ? designsFor_(p, c).slice(0, 1) : designsFor_(p, c)
     };
   });
   var name = String(r["Name"]).replace(/^'/, "").trim().split(/\s+/);
@@ -1171,6 +1164,36 @@ function itemsText_(lines) {
 
 /* ------------------------------------------------------------------ helpers */
 
+/** Sizes a product comes in (each Qikink style has its own range). */
+function sizesOf_(p) {
+  return (p.style && CATALOG.styles && CATALOG.styles[p.style]) ? CATALOG.styles[p.style].sizes : CATALOG.sizes;
+}
+
+/** Qikink SKU: style prefix - colour - size. All-over-print styles have one base colour. */
+function qikinkSku_(p, c, size) {
+  var prefix = (p.style && CATALOG.styles && CATALOG.styles[p.style]) ? CATALOG.styles[p.style].sku_prefix : CATALOG.sku_prefix;
+  return prefix + "-" + (c.sku_colour || c.code) + "-" + size;
+}
+
+/** One design per print area: the main print, the sleeve mark, or every panel of an all-over print. */
+function designsFor_(p, c) {
+  var ink = c.ink === "light" ? "L" : "D";
+  var prints = p.prints || [{ placement_sku: p.placement_sku, width_in: p.width_in, height_in: p.height_in, stem: null }];
+  return prints.map(function (pr) {
+    var code = pr.stem ? pr.stem.replace("{ink}", ink) : c.design_code;
+    if (!pr.stem && !code) code = c.design_code;
+    if (p.vale !== "02" && c.design_code) code = c.design_code; // Vale 01 codes are already in Qikink → My Designs
+    return {
+      design_code: code,
+      width_inches: String(pr.width_in),
+      height_inches: String(pr.height_in),
+      placement_sku: pr.placement_sku,      // fr / bk / lp / ls (left sleeve) / rs / ypn / wp
+      design_link: SITE + "/assets/print/" + code + ".png",
+      mockup_link: SITE + c.img
+    };
+  });
+}
+
 function productBySlug_(slug) {
   return CATALOG.products.filter(function (p) { return p.slug === slug; })[0];
 }
@@ -1285,6 +1308,20 @@ function sandboxTestOrder() {
   r["Order no"] = "OVT" + String(Date.now()).slice(-8);
   r["Total (₹)"] = 1699;
   r["Items JSON"] = JSON.stringify([{ slug: "the-essential", colour: "Bk", size: "L", qty: 1, unit: 1699, testSku: "MVnHs-Wh-S" }]);
+  r["Name"] = "Test Order"; r["Email"] = "kumawatneeraj2@gmail.com"; r["Phone"] = "+919000000000";
+  r["Address 1"] = "Test address, do not ship"; r["Address 2"] = ""; r["City"] = "Kuchaman City";
+  r["State"] = "Rajasthan"; r["Pincode"] = "341508";
+  var res = pushOrder_(r);
+  console.log(r["Order no"] + " → " + JSON.stringify(res));
+}
+
+// Sandbox check for Vale 02: a sweatshirt with a chest print and a left-sleeve print (placement "ls").
+function sandboxTestSleeveOrder() {
+  if ((prop_("QIKINK_ENV") || "sandbox") !== "sandbox") throw new Error("Only runs when QIKINK_ENV is sandbox");
+  var r = {};
+  r["Order no"] = "OVT" + String(Date.now()).slice(-8);
+  r["Total (₹)"] = 1399;
+  r["Items JSON"] = JSON.stringify([{ slug: "coordinates-sweatshirt", colour: "Bk", size: "L", qty: 1, unit: 1399, testSku: "MVnHs-Wh-S" }]);
   r["Name"] = "Test Order"; r["Email"] = "kumawatneeraj2@gmail.com"; r["Phone"] = "+919000000000";
   r["Address 1"] = "Test address, do not ship"; r["Address 2"] = ""; r["City"] = "Kuchaman City";
   r["State"] = "Rajasthan"; r["Pincode"] = "341508";

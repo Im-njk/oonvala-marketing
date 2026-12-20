@@ -36,11 +36,545 @@ var CATALOG = {
    32
   ]
  },
+ "categories": [
+  {
+   "slug": "oversized-hoodies",
+   "name": "Oversized hoodies",
+   "blurb": "Heavy 400 GSM, cut loose. Our first drop."
+  },
+  {
+   "slug": "hoodies",
+   "name": "Hoodies",
+   "blurb": "Regular, pullover, zip, acid wash and cropped."
+  },
+  {
+   "slug": "sweatshirts",
+   "name": "Sweatshirts",
+   "blurb": "Crew necks for every day, with a mark on the sleeve."
+  },
+  {
+   "slug": "jackets",
+   "name": "Jackets",
+   "blurb": "A varsity jacket and printed bombers."
+  }
+ ],
+ "styles": {
+  "UH32": {
+   "code": "UH32",
+   "name": "Oversized Hoodie",
+   "category": "oversized-hoodies",
+   "sku_prefix": "UOsHd",
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL"
+   ],
+   "size_chart_in": {
+    "S": [
+     40,
+     27
+    ],
+    "M": [
+     42,
+     28
+    ],
+    "L": [
+     44,
+     29
+    ],
+    "XL": [
+     46,
+     30
+    ],
+    "XXL": [
+     48,
+     31
+    ],
+    "3XL": [
+     50,
+     32
+    ]
+   },
+   "chart_note": "",
+   "fit": "Unisex oversized, dropped shoulders, kangaroo pocket",
+   "fabric": "400 GSM brushed fleece, 90% cotton and 10% polyester"
+  },
+  "UH24": {
+   "code": "UH24",
+   "name": "Hoodie",
+   "category": "hoodies",
+   "sku_prefix": "UHd",
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL"
+   ],
+   "size_chart_in": {
+    "S": [
+     40,
+     26
+    ],
+    "M": [
+     42,
+     27
+    ],
+    "L": [
+     44,
+     28
+    ],
+    "XL": [
+     46,
+     29
+    ],
+    "XXL": [
+     48,
+     30
+    ],
+    "3XL": [
+     50,
+     31
+    ]
+   },
+   "chart_note": "",
+   "fit": "Unisex regular fit, kangaroo pocket, ribbed cuffs and hem",
+   "fabric": "300 GSM brushed fleece, 90% cotton and 10% polyester"
+  },
+  "UH83": {
+   "code": "UH83",
+   "name": "Pullover Hoodie",
+   "category": "hoodies",
+   "sku_prefix": "UPuHd",
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL"
+   ],
+   "size_chart_in": {
+    "S": [
+     40,
+     27
+    ],
+    "M": [
+     42,
+     28
+    ],
+    "L": [
+     44,
+     29
+    ],
+    "XL": [
+     46,
+     30
+    ],
+    "XXL": [
+     48,
+     31
+    ],
+    "3XL": [
+     50,
+     32
+    ]
+   },
+   "chart_note": "",
+   "fit": "Unisex regular fit, clean hood with no drawcords, kangaroo pocket",
+   "fabric": "260 GSM terry, 90% cotton and 10% polyester"
+  },
+  "UH38": {
+   "code": "UH38",
+   "name": "Zip Hoodie",
+   "category": "hoodies",
+   "sku_prefix": "UHwZHd",
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL"
+   ],
+   "size_chart_in": {
+    "S": [
+     40,
+     26
+    ],
+    "M": [
+     42,
+     27
+    ],
+    "L": [
+     44,
+     28
+    ],
+    "XL": [
+     46,
+     29
+    ],
+    "XXL": [
+     48,
+     30
+    ],
+    "3XL": [
+     50,
+     31
+    ]
+   },
+   "chart_note": "Approximate. Measurements can differ by about an inch.",
+   "fit": "Unisex regular fit, full-length zip, split kangaroo pocket",
+   "fabric": "Heavyweight brushed fleece, cotton rich"
+  },
+  "UH62": {
+   "code": "UH62",
+   "name": "Acid Wash Hoodie",
+   "category": "hoodies",
+   "sku_prefix": "UAHD",
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL"
+   ],
+   "size_chart_in": {
+    "S": [
+     40,
+     26
+    ],
+    "M": [
+     42,
+     27
+    ],
+    "L": [
+     44,
+     28
+    ],
+    "XL": [
+     46,
+     29
+    ],
+    "XXL": [
+     48,
+     30
+    ],
+    "3XL": [
+     50,
+     31
+    ]
+   },
+   "chart_note": "",
+   "fit": "Unisex regular fit, washed by hand so every piece is a little different",
+   "fabric": "300 GSM 100% cotton, acid washed"
+  },
+  "FC32": {
+   "code": "FC32",
+   "name": "Cropped Hoodie",
+   "category": "hoodies",
+   "sku_prefix": "FCpHd",
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "size_chart_in": {
+    "XS": [
+     32,
+     16
+    ],
+    "S": [
+     34,
+     16.5
+    ],
+    "M": [
+     36,
+     17
+    ],
+    "L": [
+     38,
+     17.5
+    ],
+    "XL": [
+     40,
+     18
+    ],
+    "XXL": [
+     42,
+     18.5
+    ]
+   },
+   "chart_note": "",
+   "fit": "Women's cropped fit, sits at the waist, ribbed cuffs and hem",
+   "fabric": "300 GSM brushed fleece, 90% cotton and 10% polyester"
+  },
+  "UH26": {
+   "code": "UH26",
+   "name": "Sweatshirt",
+   "category": "sweatshirts",
+   "sku_prefix": "USs",
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL"
+   ],
+   "size_chart_in": {
+    "S": [
+     40,
+     26
+    ],
+    "M": [
+     42,
+     27
+    ],
+    "L": [
+     44,
+     28
+    ],
+    "XL": [
+     46,
+     29
+    ],
+    "XXL": [
+     48,
+     30
+    ],
+    "3XL": [
+     50,
+     31
+    ]
+   },
+   "chart_note": "",
+   "fit": "Unisex regular fit crew neck, ribbed cuffs and hem",
+   "fabric": "300 GSM brushed fleece, 90% cotton and 10% polyester"
+  },
+  "UH35": {
+   "code": "UH35",
+   "name": "Oversized Sweatshirt",
+   "category": "sweatshirts",
+   "sku_prefix": "UOSs",
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL"
+   ],
+   "size_chart_in": {
+    "S": [
+     40,
+     27
+    ],
+    "M": [
+     42,
+     28
+    ],
+    "L": [
+     44,
+     29
+    ],
+    "XL": [
+     46,
+     30
+    ],
+    "XXL": [
+     48,
+     31
+    ],
+    "3XL": [
+     50,
+     32
+    ]
+   },
+   "chart_note": "",
+   "fit": "Unisex oversized crew neck, dropped shoulders",
+   "fabric": "400 GSM brushed fleece, 90% cotton and 10% polyester"
+  },
+  "UA26": {
+   "code": "UA26",
+   "name": "Printed Sweatshirt",
+   "category": "sweatshirts",
+   "sku_prefix": "UAopUss",
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "size_chart_in": {
+    "S": [
+     40,
+     26
+    ],
+    "M": [
+     42,
+     27
+    ],
+    "L": [
+     44,
+     28
+    ],
+    "XL": [
+     46,
+     29
+    ],
+    "XXL": [
+     48,
+     30
+    ]
+   },
+   "chart_note": "Approximate. Measurements can differ by about an inch.",
+   "fit": "Unisex regular fit crew neck, contrast black rib at the neck, cuffs and hem",
+   "fabric": "240 GSM polyester fleece, printed edge to edge"
+  },
+  "UJ31": {
+   "code": "UJ31",
+   "name": "Varsity Jacket",
+   "category": "jackets",
+   "sku_prefix": "UVarJac",
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL"
+   ],
+   "size_chart_in": {
+    "S": [
+     40,
+     26
+    ],
+    "M": [
+     42,
+     27
+    ],
+    "L": [
+     44,
+     28
+    ],
+    "XL": [
+     46,
+     29
+    ],
+    "XXL": [
+     48,
+     30
+    ],
+    "3XL": [
+     50,
+     31
+    ]
+   },
+   "chart_note": "",
+   "fit": "Unisex varsity jacket, snap buttons, off-white sleeves, striped rib collar and cuffs",
+   "fabric": "300 GSM cotton fleece body"
+  },
+  "UA30": {
+   "code": "UA30",
+   "name": "Bomber Jacket",
+   "category": "jackets",
+   "sku_prefix": "UAopBrJac",
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "size_chart_in": {
+    "S": [
+     40,
+     26
+    ],
+    "M": [
+     42,
+     27
+    ],
+    "L": [
+     44,
+     28
+    ],
+    "XL": [
+     46,
+     29
+    ],
+    "XXL": [
+     48,
+     30
+    ]
+   },
+   "chart_note": "Approximate. Measurements can differ by about an inch.",
+   "fit": "Unisex bomber, full zip, black rib collar, cuffs and hem, side pockets",
+   "fabric": "240 GSM polyester fleece, printed edge to edge"
+  },
+  "FA30": {
+   "code": "FA30",
+   "name": "Women's Bomber Jacket",
+   "category": "jackets",
+   "sku_prefix": "FAopWBrJac",
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "size_chart_in": {
+    "XS": [
+     32,
+     19
+    ],
+    "S": [
+     34,
+     20
+    ],
+    "M": [
+     36,
+     21
+    ],
+    "L": [
+     38,
+     22
+    ],
+    "XL": [
+     40,
+     23
+    ],
+    "XXL": [
+     42,
+     24
+    ]
+   },
+   "chart_note": "",
+   "fit": "Women's cropped bomber, full zip, black rib collar, cuffs and hem, side pockets",
+   "fabric": "240 GSM polyester fleece, printed edge to edge"
+  }
+ },
  "products": [
   {
    "slug": "the-essential",
    "no": "01",
    "name": "The Essential",
+   "design": "The Essential",
+   "vale": "01",
+   "style": "UH32",
+   "category": "oversized-hoodies",
    "short": "Two linked rings on the chest. Nothing more.",
    "long": "Our quietest piece. The OONVALE rings sit small on the left chest, so the hoodie does the talking: heavy, soft and cut loose.",
    "price": 1699,
@@ -50,7 +584,15 @@ var CATALOG = {
    "placement_sku": "lp",
    "width_in": 4,
    "height_in": 4,
-   "file_stem": "01-the-essential",
+   "print_type_id": "1",
+   "prints": [
+    {
+     "placement_sku": "lp",
+     "width_in": 4,
+     "height_in": 4,
+     "stem": "OV01Essential"
+    }
+   ],
    "colours": [
     {
      "code": "Bk",
@@ -103,6 +645,10 @@ var CATALOG = {
    "slug": "the-signature",
    "no": "02",
    "name": "The Signature",
+   "design": "The Signature",
+   "vale": "01",
+   "style": "UH32",
+   "category": "oversized-hoodies",
    "short": "OONVALE across the shoulders.",
    "long": "A clean, wide OONVALE wordmark across the upper back, with EST. 2026 underneath. Plain front, so it works for office days and weekends alike.",
    "price": 1899,
@@ -112,7 +658,15 @@ var CATALOG = {
    "placement_sku": "bk",
    "width_in": 12.76,
    "height_in": 18,
-   "file_stem": "02-the-signature",
+   "print_type_id": "1",
+   "prints": [
+    {
+     "placement_sku": "bk",
+     "width_in": 12.76,
+     "height_in": 18,
+     "stem": "OV02Signature"
+    }
+   ],
    "colours": [
     {
      "code": "Gn",
@@ -156,6 +710,10 @@ var CATALOG = {
    "slug": "desi-edition",
    "no": "03",
    "name": "Desi Edition",
+   "design": "Desi Edition",
+   "vale": "01",
+   "style": "UH32",
+   "category": "oversized-hoodies",
    "short": "ऊन on the chest.",
    "long": "ऊन means wool. The word that started the brand, set large on the chest in Devanagari with a small OONVALE beneath it.",
    "price": 1799,
@@ -165,7 +723,15 @@ var CATALOG = {
    "placement_sku": "fr",
    "width_in": 7.8,
    "height_in": 11,
-   "file_stem": "03-desi-edition",
+   "print_type_id": "1",
+   "prints": [
+    {
+     "placement_sku": "fr",
+     "width_in": 7.8,
+     "height_in": 11,
+     "stem": "OV03Desi"
+    }
+   ],
    "colours": [
     {
      "code": "Wh",
@@ -209,6 +775,10 @@ var CATALOG = {
    "slug": "the-statement",
    "no": "04",
    "name": "The Statement",
+   "design": "The Statement",
+   "vale": "01",
+   "style": "UH32",
+   "category": "oversized-hoodies",
    "short": "Warmth, made simple. On the back.",
    "long": "Our line, said once and small, under the rings on the upper back. For people who like a message that doesn't shout.",
    "price": 1899,
@@ -218,7 +788,15 @@ var CATALOG = {
    "placement_sku": "bk",
    "width_in": 12.76,
    "height_in": 18,
-   "file_stem": "04-the-statement",
+   "print_type_id": "1",
+   "prints": [
+    {
+     "placement_sku": "bk",
+     "width_in": 12.76,
+     "height_in": 18,
+     "stem": "OV04Statement"
+    }
+   ],
    "colours": [
     {
      "code": "Nb",
@@ -253,6 +831,10 @@ var CATALOG = {
    "slug": "pocket-tag",
    "no": "05",
    "name": "Pocket Tag",
+   "design": "Pocket Tag",
+   "vale": "01",
+   "style": "UH32",
+   "category": "oversized-hoodies",
    "short": "OONVALE and ऊन on the chest.",
    "long": "A small two-line tag on the left chest: OONVALE in English and ऊन in Hindi. Easy to wear every day.",
    "price": 1699,
@@ -262,7 +844,15 @@ var CATALOG = {
    "placement_sku": "lp",
    "width_in": 4,
    "height_in": 4,
-   "file_stem": "05-pocket-tag",
+   "print_type_id": "1",
+   "prints": [
+    {
+     "placement_sku": "lp",
+     "width_in": 4,
+     "height_in": 4,
+     "stem": "OV05PocketTag"
+    }
+   ],
    "colours": [
     {
      "code": "Mn",
@@ -306,6 +896,10 @@ var CATALOG = {
    "slug": "sukoon",
    "no": "06",
    "name": "Sukoon",
+   "design": "Sukoon",
+   "vale": "01",
+   "style": "UH32",
+   "category": "oversized-hoodies",
    "short": "सुकून, with its meaning.",
    "long": "सुकून across the back, with a dictionary-style meaning: calm, comfort, peace of mind. The feeling of a heavy hoodie on a cold day.",
    "price": 1899,
@@ -315,7 +909,15 @@ var CATALOG = {
    "placement_sku": "bk",
    "width_in": 12.76,
    "height_in": 18,
-   "file_stem": "06-sukoon",
+   "print_type_id": "1",
+   "prints": [
+    {
+     "placement_sku": "bk",
+     "width_in": 12.76,
+     "height_in": 18,
+     "stem": "OV06Sukoon"
+    }
+   ],
    "colours": [
     {
      "code": "Bk",
@@ -350,6 +952,10 @@ var CATALOG = {
    "slug": "big-rings",
    "no": "07",
    "name": "Big Rings",
+   "design": "Big Rings",
+   "vale": "01",
+   "style": "UH32",
+   "category": "oversized-hoodies",
    "short": "The rings, large on the back.",
    "long": "The OONVALE monogram at full size across the back, with the wordmark beneath. Our boldest piece.",
    "price": 1899,
@@ -359,7 +965,15 @@ var CATALOG = {
    "placement_sku": "bk",
    "width_in": 12.76,
    "height_in": 18,
-   "file_stem": "07-big-rings",
+   "print_type_id": "1",
+   "prints": [
+    {
+     "placement_sku": "bk",
+     "width_in": 12.76,
+     "height_in": 18,
+     "stem": "OV07BigRings"
+    }
+   ],
    "colours": [
     {
      "code": "Lv",
@@ -403,6 +1017,10 @@ var CATALOG = {
    "slug": "the-label",
    "no": "08",
    "name": "The Label",
+   "design": "The Label",
+   "vale": "01",
+   "style": "UH32",
+   "category": "oversized-hoodies",
    "short": "A boxed label on the chest.",
    "long": "Styled like a garment label: OONVALE, VALE 01 · EST. 2026 and ऊन से बना सुकून inside a thin box on the chest.",
    "price": 1799,
@@ -412,7 +1030,15 @@ var CATALOG = {
    "placement_sku": "fr",
    "width_in": 7.8,
    "height_in": 11,
-   "file_stem": "08-label",
+   "print_type_id": "1",
+   "prints": [
+    {
+     "placement_sku": "fr",
+     "width_in": 7.8,
+     "height_in": 11,
+     "stem": "OV08Label"
+    }
+   ],
    "colours": [
     {
      "code": "LBp",
@@ -442,6 +1068,2475 @@ var CATALOG = {
      "img_alt": "/assets/p/the-label-Wh-back.jpg"
     }
    ]
+  },
+  {
+   "slug": "coordinates-hoodie",
+   "no": "09",
+   "name": "Coordinates Hoodie",
+   "design": "Coordinates",
+   "vale": "02",
+   "style": "UH24",
+   "category": "hoodies",
+   "short": "Where we're from, on the chest.",
+   "long": "The rings over 27.15° N · 74.85° E, the coordinates of the town where OONVALE began, with MADE IN INDIA underneath.",
+   "price": 1599,
+   "price_3xl": 1699,
+   "area": "a4",
+   "print_view": "front",
+   "print_desc": "Centre chest, plus a small mark down the left sleeve",
+   "print_type_id": "1",
+   "prints": [
+    {
+     "placement_sku": "fr",
+     "width_in": 7.8,
+     "height_in": 11,
+     "stem": "OV12Coordinates{ink}_1"
+    },
+    {
+     "placement_sku": "ls",
+     "width_in": 3.5,
+     "height_in": 12,
+     "stem": "OVS2SleeveOon{ink}_1"
+    }
+   ],
+   "colours": [
+    {
+     "code": "Bk",
+     "name": "Black",
+     "hex": "#1D1D1F",
+     "ink": "light",
+     "img": "/assets/p/coordinates-hoodie-Bk-front.jpg",
+     "img_alt": "/assets/p/coordinates-hoodie-Bk-back.jpg",
+     "img_sleeve": "/assets/p/coordinates-hoodie-Bk-sleeve.jpg",
+     "design_codes": [
+      "OV12CoordinatesL_1",
+      "OVS2SleeveOonL_1"
+     ]
+    },
+    {
+     "code": "Nb",
+     "name": "Navy Blue",
+     "hex": "#1F2A44",
+     "ink": "light",
+     "img": "/assets/p/coordinates-hoodie-Nb-front.jpg",
+     "img_alt": "/assets/p/coordinates-hoodie-Nb-back.jpg",
+     "img_sleeve": "/assets/p/coordinates-hoodie-Nb-sleeve.jpg",
+     "design_codes": [
+      "OV12CoordinatesL_1",
+      "OVS2SleeveOonL_1"
+     ]
+    },
+    {
+     "code": "Gn",
+     "name": "Bottle Green",
+     "hex": "#1F4D3A",
+     "ink": "light",
+     "img": "/assets/p/coordinates-hoodie-Gn-front.jpg",
+     "img_alt": "/assets/p/coordinates-hoodie-Gn-back.jpg",
+     "img_sleeve": "/assets/p/coordinates-hoodie-Gn-sleeve.jpg",
+     "design_codes": [
+      "OV12CoordinatesL_1",
+      "OVS2SleeveOonL_1"
+     ]
+    },
+    {
+     "code": "Mn",
+     "name": "Maroon",
+     "hex": "#6B1F2A",
+     "ink": "light",
+     "img": "/assets/p/coordinates-hoodie-Mn-front.jpg",
+     "img_alt": "/assets/p/coordinates-hoodie-Mn-back.jpg",
+     "img_sleeve": "/assets/p/coordinates-hoodie-Mn-sleeve.jpg",
+     "design_codes": [
+      "OV12CoordinatesL_1",
+      "OVS2SleeveOonL_1"
+     ]
+    },
+    {
+     "code": "Wh",
+     "name": "White",
+     "hex": "#F2F2F0",
+     "ink": "dark",
+     "img": "/assets/p/coordinates-hoodie-Wh-front.jpg",
+     "img_alt": "/assets/p/coordinates-hoodie-Wh-back.jpg",
+     "img_sleeve": "/assets/p/coordinates-hoodie-Wh-sleeve.jpg",
+     "design_codes": [
+      "OV12CoordinatesD_1",
+      "OVS2SleeveOonD_1"
+     ]
+    },
+    {
+     "code": "Lv",
+     "name": "Lavender",
+     "hex": "#C9BFE3",
+     "ink": "dark",
+     "img": "/assets/p/coordinates-hoodie-Lv-front.jpg",
+     "img_alt": "/assets/p/coordinates-hoodie-Lv-back.jpg",
+     "img_sleeve": "/assets/p/coordinates-hoodie-Lv-sleeve.jpg",
+     "design_codes": [
+      "OV12CoordinatesD_1",
+      "OVS2SleeveOonD_1"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "slow-days-hoodie",
+   "no": "10",
+   "name": "Slow Days Hoodie",
+   "design": "Slow Days",
+   "vale": "02",
+   "style": "UH24",
+   "category": "hoodies",
+   "short": "slow days, warm layers. On the back.",
+   "long": "Our favourite kind of day, written large across the upper back in a soft serif, with the rings beneath.",
+   "price": 1799,
+   "price_3xl": 1899,
+   "area": "a3",
+   "print_view": "back",
+   "print_desc": "Across the upper back, plus a small mark down the left sleeve",
+   "print_type_id": "1",
+   "prints": [
+    {
+     "placement_sku": "bk",
+     "width_in": 12.76,
+     "height_in": 18,
+     "stem": "OV14SlowDays{ink}_1"
+    },
+    {
+     "placement_sku": "ls",
+     "width_in": 3.5,
+     "height_in": 12,
+     "stem": "OVS1SleeveWordmark{ink}_1"
+    }
+   ],
+   "colours": [
+    {
+     "code": "Bk",
+     "name": "Black",
+     "hex": "#1D1D1F",
+     "ink": "light",
+     "img": "/assets/p/slow-days-hoodie-Bk-back.jpg",
+     "img_alt": "/assets/p/slow-days-hoodie-Bk-front.jpg",
+     "img_sleeve": "/assets/p/slow-days-hoodie-Bk-sleeve.jpg",
+     "design_codes": [
+      "OV14SlowDaysL_1",
+      "OVS1SleeveWordmarkL_1"
+     ]
+    },
+    {
+     "code": "Nb",
+     "name": "Navy Blue",
+     "hex": "#1F2A44",
+     "ink": "light",
+     "img": "/assets/p/slow-days-hoodie-Nb-back.jpg",
+     "img_alt": "/assets/p/slow-days-hoodie-Nb-front.jpg",
+     "img_sleeve": "/assets/p/slow-days-hoodie-Nb-sleeve.jpg",
+     "design_codes": [
+      "OV14SlowDaysL_1",
+      "OVS1SleeveWordmarkL_1"
+     ]
+    },
+    {
+     "code": "Mn",
+     "name": "Maroon",
+     "hex": "#6B1F2A",
+     "ink": "light",
+     "img": "/assets/p/slow-days-hoodie-Mn-back.jpg",
+     "img_alt": "/assets/p/slow-days-hoodie-Mn-front.jpg",
+     "img_sleeve": "/assets/p/slow-days-hoodie-Mn-sleeve.jpg",
+     "design_codes": [
+      "OV14SlowDaysL_1",
+      "OVS1SleeveWordmarkL_1"
+     ]
+    },
+    {
+     "code": "Wh",
+     "name": "White",
+     "hex": "#F2F2F0",
+     "ink": "dark",
+     "img": "/assets/p/slow-days-hoodie-Wh-back.jpg",
+     "img_alt": "/assets/p/slow-days-hoodie-Wh-front.jpg",
+     "img_sleeve": "/assets/p/slow-days-hoodie-Wh-sleeve.jpg",
+     "design_codes": [
+      "OV14SlowDaysD_1",
+      "OVS1SleeveWordmarkD_1"
+     ]
+    },
+    {
+     "code": "Lv",
+     "name": "Lavender",
+     "hex": "#C9BFE3",
+     "ink": "dark",
+     "img": "/assets/p/slow-days-hoodie-Lv-back.jpg",
+     "img_alt": "/assets/p/slow-days-hoodie-Lv-front.jpg",
+     "img_sleeve": "/assets/p/slow-days-hoodie-Lv-sleeve.jpg",
+     "design_codes": [
+      "OV14SlowDaysD_1",
+      "OVS1SleeveWordmarkD_1"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "the-crest-hoodie",
+   "no": "11",
+   "name": "The Crest Hoodie",
+   "design": "The Crest",
+   "vale": "02",
+   "style": "UH24",
+   "category": "hoodies",
+   "short": "ऊन inside a round crest.",
+   "long": "A round seal with OONVALE around the top, EST · 2026 around the bottom and ऊन in the middle.",
+   "price": 1599,
+   "price_3xl": 1699,
+   "area": "a4",
+   "print_view": "front",
+   "print_desc": "Centre chest, plus a small mark down the left sleeve",
+   "print_type_id": "1",
+   "prints": [
+    {
+     "placement_sku": "fr",
+     "width_in": 7.8,
+     "height_in": 11,
+     "stem": "OV16TheCrest{ink}_1"
+    },
+    {
+     "placement_sku": "ls",
+     "width_in": 3.5,
+     "height_in": 12,
+     "stem": "OVS1SleeveWordmark{ink}_1"
+    }
+   ],
+   "colours": [
+    {
+     "code": "Bk",
+     "name": "Black",
+     "hex": "#1D1D1F",
+     "ink": "light",
+     "img": "/assets/p/the-crest-hoodie-Bk-front.jpg",
+     "img_alt": "/assets/p/the-crest-hoodie-Bk-back.jpg",
+     "img_sleeve": "/assets/p/the-crest-hoodie-Bk-sleeve.jpg",
+     "design_codes": [
+      "OV16TheCrestL_1",
+      "OVS1SleeveWordmarkL_1"
+     ]
+    },
+    {
+     "code": "Gn",
+     "name": "Bottle Green",
+     "hex": "#1F4D3A",
+     "ink": "light",
+     "img": "/assets/p/the-crest-hoodie-Gn-front.jpg",
+     "img_alt": "/assets/p/the-crest-hoodie-Gn-back.jpg",
+     "img_sleeve": "/assets/p/the-crest-hoodie-Gn-sleeve.jpg",
+     "design_codes": [
+      "OV16TheCrestL_1",
+      "OVS1SleeveWordmarkL_1"
+     ]
+    },
+    {
+     "code": "Nb",
+     "name": "Navy Blue",
+     "hex": "#1F2A44",
+     "ink": "light",
+     "img": "/assets/p/the-crest-hoodie-Nb-front.jpg",
+     "img_alt": "/assets/p/the-crest-hoodie-Nb-back.jpg",
+     "img_sleeve": "/assets/p/the-crest-hoodie-Nb-sleeve.jpg",
+     "design_codes": [
+      "OV16TheCrestL_1",
+      "OVS1SleeveWordmarkL_1"
+     ]
+    },
+    {
+     "code": "Wh",
+     "name": "White",
+     "hex": "#F2F2F0",
+     "ink": "dark",
+     "img": "/assets/p/the-crest-hoodie-Wh-front.jpg",
+     "img_alt": "/assets/p/the-crest-hoodie-Wh-back.jpg",
+     "img_sleeve": "/assets/p/the-crest-hoodie-Wh-sleeve.jpg",
+     "design_codes": [
+      "OV16TheCrestD_1",
+      "OVS1SleeveWordmarkD_1"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "the-crest-pullover-hoodie",
+   "no": "12",
+   "name": "The Crest Pullover Hoodie",
+   "design": "The Crest",
+   "vale": "02",
+   "style": "UH83",
+   "category": "hoodies",
+   "short": "ऊन inside a round crest.",
+   "long": "A round seal with OONVALE around the top, EST · 2026 around the bottom and ऊन in the middle.",
+   "price": 1549,
+   "price_3xl": 1649,
+   "area": "a4",
+   "print_view": "front",
+   "print_desc": "Centre chest, plus a small mark down the left sleeve",
+   "print_type_id": "1",
+   "prints": [
+    {
+     "placement_sku": "fr",
+     "width_in": 7.8,
+     "height_in": 11,
+     "stem": "OV16TheCrest{ink}_1"
+    },
+    {
+     "placement_sku": "ls",
+     "width_in": 3.5,
+     "height_in": 12,
+     "stem": "OVS1SleeveWordmark{ink}_1"
+    }
+   ],
+   "colours": [
+    {
+     "code": "Bk",
+     "name": "Black",
+     "hex": "#1D1D1F",
+     "ink": "light",
+     "img": "/assets/p/the-crest-pullover-hoodie-Bk-front.jpg",
+     "img_alt": "/assets/p/the-crest-pullover-hoodie-Bk-back.jpg",
+     "img_sleeve": "/assets/p/the-crest-pullover-hoodie-Bk-sleeve.jpg",
+     "design_codes": [
+      "OV16TheCrestL_1",
+      "OVS1SleeveWordmarkL_1"
+     ]
+    },
+    {
+     "code": "Nb",
+     "name": "Navy Blue",
+     "hex": "#1F2A44",
+     "ink": "light",
+     "img": "/assets/p/the-crest-pullover-hoodie-Nb-front.jpg",
+     "img_alt": "/assets/p/the-crest-pullover-hoodie-Nb-back.jpg",
+     "img_sleeve": "/assets/p/the-crest-pullover-hoodie-Nb-sleeve.jpg",
+     "design_codes": [
+      "OV16TheCrestL_1",
+      "OVS1SleeveWordmarkL_1"
+     ]
+    },
+    {
+     "code": "Wh",
+     "name": "White",
+     "hex": "#F2F2F0",
+     "ink": "dark",
+     "img": "/assets/p/the-crest-pullover-hoodie-Wh-front.jpg",
+     "img_alt": "/assets/p/the-crest-pullover-hoodie-Wh-back.jpg",
+     "img_sleeve": "/assets/p/the-crest-pullover-hoodie-Wh-sleeve.jpg",
+     "design_codes": [
+      "OV16TheCrestD_1",
+      "OVS1SleeveWordmarkD_1"
+     ]
+    },
+    {
+     "code": "OFw",
+     "name": "Off White",
+     "hex": "#EDE8DC",
+     "ink": "dark",
+     "img": "/assets/p/the-crest-pullover-hoodie-OFw-front.jpg",
+     "img_alt": "/assets/p/the-crest-pullover-hoodie-OFw-back.jpg",
+     "img_sleeve": "/assets/p/the-crest-pullover-hoodie-OFw-sleeve.jpg",
+     "design_codes": [
+      "OV16TheCrestD_1",
+      "OVS1SleeveWordmarkD_1"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "coordinates-pullover-hoodie",
+   "no": "13",
+   "name": "Coordinates Pullover Hoodie",
+   "design": "Coordinates",
+   "vale": "02",
+   "style": "UH83",
+   "category": "hoodies",
+   "short": "Where we're from, on the chest.",
+   "long": "The rings over 27.15° N · 74.85° E, the coordinates of the town where OONVALE began, with MADE IN INDIA underneath.",
+   "price": 1549,
+   "price_3xl": 1649,
+   "area": "a4",
+   "print_view": "front",
+   "print_desc": "Centre chest, plus a small mark down the left sleeve",
+   "print_type_id": "1",
+   "prints": [
+    {
+     "placement_sku": "fr",
+     "width_in": 7.8,
+     "height_in": 11,
+     "stem": "OV12Coordinates{ink}_1"
+    },
+    {
+     "placement_sku": "ls",
+     "width_in": 3.5,
+     "height_in": 12,
+     "stem": "OVS2SleeveOon{ink}_1"
+    }
+   ],
+   "colours": [
+    {
+     "code": "Bk",
+     "name": "Black",
+     "hex": "#1D1D1F",
+     "ink": "light",
+     "img": "/assets/p/coordinates-pullover-hoodie-Bk-front.jpg",
+     "img_alt": "/assets/p/coordinates-pullover-hoodie-Bk-back.jpg",
+     "img_sleeve": "/assets/p/coordinates-pullover-hoodie-Bk-sleeve.jpg",
+     "design_codes": [
+      "OV12CoordinatesL_1",
+      "OVS2SleeveOonL_1"
+     ]
+    },
+    {
+     "code": "Nb",
+     "name": "Navy Blue",
+     "hex": "#1F2A44",
+     "ink": "light",
+     "img": "/assets/p/coordinates-pullover-hoodie-Nb-front.jpg",
+     "img_alt": "/assets/p/coordinates-pullover-hoodie-Nb-back.jpg",
+     "img_sleeve": "/assets/p/coordinates-pullover-hoodie-Nb-sleeve.jpg",
+     "design_codes": [
+      "OV12CoordinatesL_1",
+      "OVS2SleeveOonL_1"
+     ]
+    },
+    {
+     "code": "OFw",
+     "name": "Off White",
+     "hex": "#EDE8DC",
+     "ink": "dark",
+     "img": "/assets/p/coordinates-pullover-hoodie-OFw-front.jpg",
+     "img_alt": "/assets/p/coordinates-pullover-hoodie-OFw-back.jpg",
+     "img_sleeve": "/assets/p/coordinates-pullover-hoodie-OFw-sleeve.jpg",
+     "design_codes": [
+      "OV12CoordinatesD_1",
+      "OVS2SleeveOonD_1"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "winter-club-pullover-hoodie",
+   "no": "14",
+   "name": "Winter Club Pullover Hoodie",
+   "design": "Winter Club",
+   "vale": "02",
+   "style": "UH83",
+   "category": "hoodies",
+   "short": "OONVALE Winter Club, with a big 26.",
+   "long": "An arched OONVALE in a heavy serif, WINTER CLUB beneath it and a big 26 for the year we started. Varsity spirit, nothing loud.",
+   "price": 1549,
+   "price_3xl": 1649,
+   "area": "a4",
+   "print_view": "front",
+   "print_desc": "Centre chest, plus a small mark down the left sleeve",
+   "print_type_id": "1",
+   "prints": [
+    {
+     "placement_sku": "fr",
+     "width_in": 7.8,
+     "height_in": 11,
+     "stem": "OV09WinterClub{ink}_1"
+    },
+    {
+     "placement_sku": "ls",
+     "width_in": 3.5,
+     "height_in": 12,
+     "stem": "OVS2SleeveOon{ink}_1"
+    }
+   ],
+   "colours": [
+    {
+     "code": "Nb",
+     "name": "Navy Blue",
+     "hex": "#1F2A44",
+     "ink": "light",
+     "img": "/assets/p/winter-club-pullover-hoodie-Nb-front.jpg",
+     "img_alt": "/assets/p/winter-club-pullover-hoodie-Nb-back.jpg",
+     "img_sleeve": "/assets/p/winter-club-pullover-hoodie-Nb-sleeve.jpg",
+     "design_codes": [
+      "OV09WinterClubL_1",
+      "OVS2SleeveOonL_1"
+     ]
+    },
+    {
+     "code": "Bk",
+     "name": "Black",
+     "hex": "#1D1D1F",
+     "ink": "light",
+     "img": "/assets/p/winter-club-pullover-hoodie-Bk-front.jpg",
+     "img_alt": "/assets/p/winter-club-pullover-hoodie-Bk-back.jpg",
+     "img_sleeve": "/assets/p/winter-club-pullover-hoodie-Bk-sleeve.jpg",
+     "design_codes": [
+      "OV09WinterClubL_1",
+      "OVS2SleeveOonL_1"
+     ]
+    },
+    {
+     "code": "Wh",
+     "name": "White",
+     "hex": "#F2F2F0",
+     "ink": "dark",
+     "img": "/assets/p/winter-club-pullover-hoodie-Wh-front.jpg",
+     "img_alt": "/assets/p/winter-club-pullover-hoodie-Wh-back.jpg",
+     "img_sleeve": "/assets/p/winter-club-pullover-hoodie-Wh-sleeve.jpg",
+     "design_codes": [
+      "OV09WinterClubD_1",
+      "OVS2SleeveOonD_1"
+     ]
+    },
+    {
+     "code": "OFw",
+     "name": "Off White",
+     "hex": "#EDE8DC",
+     "ink": "dark",
+     "img": "/assets/p/winter-club-pullover-hoodie-OFw-front.jpg",
+     "img_alt": "/assets/p/winter-club-pullover-hoodie-OFw-back.jpg",
+     "img_sleeve": "/assets/p/winter-club-pullover-hoodie-OFw-sleeve.jpg",
+     "design_codes": [
+      "OV09WinterClubD_1",
+      "OVS2SleeveOonD_1"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "varsity-o-zip-hoodie",
+   "no": "15",
+   "name": "Varsity O Zip Hoodie",
+   "design": "Varsity O",
+   "vale": "02",
+   "style": "UH38",
+   "category": "hoodies",
+   "short": "A varsity O on the chest.",
+   "long": "A big serif O inside a double ring, like a patch on an old college jacket. Small on the left chest.",
+   "price": 2049,
+   "price_3xl": 2149,
+   "area": "pocket",
+   "print_view": "front",
+   "print_desc": "Small on the left chest, plus a small mark down the left sleeve",
+   "print_type_id": "1",
+   "prints": [
+    {
+     "placement_sku": "lp",
+     "width_in": 4,
+     "height_in": 4,
+     "stem": "OV15VarsityO{ink}_1"
+    },
+    {
+     "placement_sku": "ls",
+     "width_in": 3.5,
+     "height_in": 12,
+     "stem": "OVS1SleeveWordmark{ink}_1"
+    }
+   ],
+   "colours": [
+    {
+     "code": "Bk",
+     "name": "Black",
+     "hex": "#1D1D1F",
+     "ink": "light",
+     "img": "/assets/p/varsity-o-zip-hoodie-Bk-front.jpg",
+     "img_alt": "/assets/p/varsity-o-zip-hoodie-Bk-back.jpg",
+     "img_sleeve": "/assets/p/varsity-o-zip-hoodie-Bk-sleeve.jpg",
+     "design_codes": [
+      "OV15VarsityOL_1",
+      "OVS1SleeveWordmarkL_1"
+     ]
+    },
+    {
+     "code": "Wh",
+     "name": "White",
+     "hex": "#F2F2F0",
+     "ink": "dark",
+     "img": "/assets/p/varsity-o-zip-hoodie-Wh-front.jpg",
+     "img_alt": "/assets/p/varsity-o-zip-hoodie-Wh-back.jpg",
+     "img_sleeve": "/assets/p/varsity-o-zip-hoodie-Wh-sleeve.jpg",
+     "design_codes": [
+      "OV15VarsityOD_1",
+      "OVS1SleeveWordmarkD_1"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "the-thread-zip-hoodie",
+   "no": "16",
+   "name": "The Thread Zip Hoodie",
+   "design": "The Thread",
+   "vale": "02",
+   "style": "UH38",
+   "category": "hoodies",
+   "short": "One line that becomes the rings.",
+   "long": "A single unbroken thread runs across the upper back and loops into the OONVALE rings: one thread, made warm.",
+   "price": 2349,
+   "price_3xl": 2449,
+   "area": "a3",
+   "print_view": "back",
+   "print_desc": "Across the upper back, plus a small mark down the left sleeve",
+   "print_type_id": "1",
+   "prints": [
+    {
+     "placement_sku": "bk",
+     "width_in": 12.76,
+     "height_in": 18,
+     "stem": "OV13TheThread{ink}_1"
+    },
+    {
+     "placement_sku": "ls",
+     "width_in": 3.5,
+     "height_in": 12,
+     "stem": "OVS2SleeveOon{ink}_1"
+    }
+   ],
+   "colours": [
+    {
+     "code": "Bk",
+     "name": "Black",
+     "hex": "#1D1D1F",
+     "ink": "light",
+     "img": "/assets/p/the-thread-zip-hoodie-Bk-back.jpg",
+     "img_alt": "/assets/p/the-thread-zip-hoodie-Bk-front.jpg",
+     "img_sleeve": "/assets/p/the-thread-zip-hoodie-Bk-sleeve.jpg",
+     "design_codes": [
+      "OV13TheThreadL_1",
+      "OVS2SleeveOonL_1"
+     ]
+    },
+    {
+     "code": "Wh",
+     "name": "White",
+     "hex": "#F2F2F0",
+     "ink": "dark",
+     "img": "/assets/p/the-thread-zip-hoodie-Wh-back.jpg",
+     "img_alt": "/assets/p/the-thread-zip-hoodie-Wh-front.jpg",
+     "img_sleeve": "/assets/p/the-thread-zip-hoodie-Wh-sleeve.jpg",
+     "design_codes": [
+      "OV13TheThreadD_1",
+      "OVS2SleeveOonD_1"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "slow-days-zip-hoodie",
+   "no": "17",
+   "name": "Slow Days Zip Hoodie",
+   "design": "Slow Days",
+   "vale": "02",
+   "style": "UH38",
+   "category": "hoodies",
+   "short": "slow days, warm layers. On the back.",
+   "long": "Our favourite kind of day, written large across the upper back in a soft serif, with the rings beneath.",
+   "price": 2349,
+   "price_3xl": 2449,
+   "area": "a3",
+   "print_view": "back",
+   "print_desc": "Across the upper back, plus a small mark down the left sleeve",
+   "print_type_id": "1",
+   "prints": [
+    {
+     "placement_sku": "bk",
+     "width_in": 12.76,
+     "height_in": 18,
+     "stem": "OV14SlowDays{ink}_1"
+    },
+    {
+     "placement_sku": "ls",
+     "width_in": 3.5,
+     "height_in": 12,
+     "stem": "OVS1SleeveWordmark{ink}_1"
+    }
+   ],
+   "colours": [
+    {
+     "code": "Bk",
+     "name": "Black",
+     "hex": "#1D1D1F",
+     "ink": "light",
+     "img": "/assets/p/slow-days-zip-hoodie-Bk-back.jpg",
+     "img_alt": "/assets/p/slow-days-zip-hoodie-Bk-front.jpg",
+     "img_sleeve": "/assets/p/slow-days-zip-hoodie-Bk-sleeve.jpg",
+     "design_codes": [
+      "OV14SlowDaysL_1",
+      "OVS1SleeveWordmarkL_1"
+     ]
+    },
+    {
+     "code": "Wh",
+     "name": "White",
+     "hex": "#F2F2F0",
+     "ink": "dark",
+     "img": "/assets/p/slow-days-zip-hoodie-Wh-back.jpg",
+     "img_alt": "/assets/p/slow-days-zip-hoodie-Wh-front.jpg",
+     "img_sleeve": "/assets/p/slow-days-zip-hoodie-Wh-sleeve.jpg",
+     "design_codes": [
+      "OV14SlowDaysD_1",
+      "OVS1SleeveWordmarkD_1"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "slow-days-acid-wash-hoodie",
+   "no": "18",
+   "name": "Slow Days Acid Wash Hoodie",
+   "design": "Slow Days",
+   "vale": "02",
+   "style": "UH62",
+   "category": "hoodies",
+   "short": "slow days, warm layers. On the back.",
+   "long": "Our favourite kind of day, written large across the upper back in a soft serif, with the rings beneath.",
+   "price": 2099,
+   "price_3xl": 2199,
+   "area": "a3",
+   "print_view": "back",
+   "print_desc": "Across the upper back",
+   "print_type_id": "1",
+   "prints": [
+    {
+     "placement_sku": "bk",
+     "width_in": 12.76,
+     "height_in": 18,
+     "stem": "OV14SlowDays{ink}_1"
+    }
+   ],
+   "colours": [
+    {
+     "code": "Bk",
+     "name": "Black",
+     "hex": "#1D1D1F",
+     "ink": "light",
+     "img": "/assets/p/slow-days-acid-wash-hoodie-Bk-back.jpg",
+     "img_alt": "/assets/p/slow-days-acid-wash-hoodie-Bk-front.jpg",
+     "design_codes": [
+      "OV14SlowDaysL_1"
+     ]
+    },
+    {
+     "code": "Mn",
+     "name": "Maroon",
+     "hex": "#6B1F2A",
+     "ink": "light",
+     "img": "/assets/p/slow-days-acid-wash-hoodie-Mn-back.jpg",
+     "img_alt": "/assets/p/slow-days-acid-wash-hoodie-Mn-front.jpg",
+     "design_codes": [
+      "OV14SlowDaysL_1"
+     ]
+    },
+    {
+     "code": "Nb",
+     "name": "Navy Blue",
+     "hex": "#1F2A44",
+     "ink": "light",
+     "img": "/assets/p/slow-days-acid-wash-hoodie-Nb-back.jpg",
+     "img_alt": "/assets/p/slow-days-acid-wash-hoodie-Nb-front.jpg",
+     "design_codes": [
+      "OV14SlowDaysL_1"
+     ]
+    },
+    {
+     "code": "Gn",
+     "name": "Bottle Green",
+     "hex": "#1F4D3A",
+     "ink": "light",
+     "img": "/assets/p/slow-days-acid-wash-hoodie-Gn-back.jpg",
+     "img_alt": "/assets/p/slow-days-acid-wash-hoodie-Gn-front.jpg",
+     "design_codes": [
+      "OV14SlowDaysL_1"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "the-thread-acid-wash-hoodie",
+   "no": "19",
+   "name": "The Thread Acid Wash Hoodie",
+   "design": "The Thread",
+   "vale": "02",
+   "style": "UH62",
+   "category": "hoodies",
+   "short": "One line that becomes the rings.",
+   "long": "A single unbroken thread runs across the upper back and loops into the OONVALE rings: one thread, made warm.",
+   "price": 2099,
+   "price_3xl": 2199,
+   "area": "a3",
+   "print_view": "back",
+   "print_desc": "Across the upper back",
+   "print_type_id": "1",
+   "prints": [
+    {
+     "placement_sku": "bk",
+     "width_in": 12.76,
+     "height_in": 18,
+     "stem": "OV13TheThread{ink}_1"
+    }
+   ],
+   "colours": [
+    {
+     "code": "Nb",
+     "name": "Navy Blue",
+     "hex": "#1F2A44",
+     "ink": "light",
+     "img": "/assets/p/the-thread-acid-wash-hoodie-Nb-back.jpg",
+     "img_alt": "/assets/p/the-thread-acid-wash-hoodie-Nb-front.jpg",
+     "design_codes": [
+      "OV13TheThreadL_1"
+     ]
+    },
+    {
+     "code": "Bk",
+     "name": "Black",
+     "hex": "#1D1D1F",
+     "ink": "light",
+     "img": "/assets/p/the-thread-acid-wash-hoodie-Bk-back.jpg",
+     "img_alt": "/assets/p/the-thread-acid-wash-hoodie-Bk-front.jpg",
+     "design_codes": [
+      "OV13TheThreadL_1"
+     ]
+    },
+    {
+     "code": "Gn",
+     "name": "Bottle Green",
+     "hex": "#1F4D3A",
+     "ink": "light",
+     "img": "/assets/p/the-thread-acid-wash-hoodie-Gn-back.jpg",
+     "img_alt": "/assets/p/the-thread-acid-wash-hoodie-Gn-front.jpg",
+     "design_codes": [
+      "OV13TheThreadL_1"
+     ]
+    },
+    {
+     "code": "Mn",
+     "name": "Maroon",
+     "hex": "#6B1F2A",
+     "ink": "light",
+     "img": "/assets/p/the-thread-acid-wash-hoodie-Mn-back.jpg",
+     "img_alt": "/assets/p/the-thread-acid-wash-hoodie-Mn-front.jpg",
+     "design_codes": [
+      "OV13TheThreadL_1"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "off-duty-acid-wash-hoodie",
+   "no": "20",
+   "name": "Off Duty Acid Wash Hoodie",
+   "design": "Off Duty",
+   "vale": "02",
+   "style": "UH62",
+   "category": "hoodies",
+   "short": "off duty. on comfort.",
+   "long": "Two short lines on the chest, set in a soft serif: off duty, on comfort. For weekends, late nights and the days in between.",
+   "price": 1899,
+   "price_3xl": 1999,
+   "area": "a4",
+   "print_view": "front",
+   "print_desc": "Centre chest",
+   "print_type_id": "1",
+   "prints": [
+    {
+     "placement_sku": "fr",
+     "width_in": 7.8,
+     "height_in": 11,
+     "stem": "OV11OffDuty{ink}_1"
+    }
+   ],
+   "colours": [
+    {
+     "code": "Mn",
+     "name": "Maroon",
+     "hex": "#6B1F2A",
+     "ink": "light",
+     "img": "/assets/p/off-duty-acid-wash-hoodie-Mn-front.jpg",
+     "img_alt": "/assets/p/off-duty-acid-wash-hoodie-Mn-back.jpg",
+     "design_codes": [
+      "OV11OffDutyL_1"
+     ]
+    },
+    {
+     "code": "Bk",
+     "name": "Black",
+     "hex": "#1D1D1F",
+     "ink": "light",
+     "img": "/assets/p/off-duty-acid-wash-hoodie-Bk-front.jpg",
+     "img_alt": "/assets/p/off-duty-acid-wash-hoodie-Bk-back.jpg",
+     "design_codes": [
+      "OV11OffDutyL_1"
+     ]
+    },
+    {
+     "code": "Nb",
+     "name": "Navy Blue",
+     "hex": "#1F2A44",
+     "ink": "light",
+     "img": "/assets/p/off-duty-acid-wash-hoodie-Nb-front.jpg",
+     "img_alt": "/assets/p/off-duty-acid-wash-hoodie-Nb-back.jpg",
+     "design_codes": [
+      "OV11OffDutyL_1"
+     ]
+    },
+    {
+     "code": "Gn",
+     "name": "Bottle Green",
+     "hex": "#1F4D3A",
+     "ink": "light",
+     "img": "/assets/p/off-duty-acid-wash-hoodie-Gn-front.jpg",
+     "img_alt": "/assets/p/off-duty-acid-wash-hoodie-Gn-back.jpg",
+     "design_codes": [
+      "OV11OffDutyL_1"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "off-duty-cropped-hoodie",
+   "no": "21",
+   "name": "Off Duty Cropped Hoodie",
+   "design": "Off Duty",
+   "vale": "02",
+   "style": "FC32",
+   "category": "hoodies",
+   "short": "off duty. on comfort.",
+   "long": "Two short lines on the chest, set in a soft serif: off duty, on comfort. For weekends, late nights and the days in between.",
+   "price": 1099,
+   "price_3xl": 1099,
+   "area": "crop-a4",
+   "print_view": "front",
+   "print_desc": "Centre chest",
+   "print_type_id": "1",
+   "prints": [
+    {
+     "placement_sku": "fr",
+     "width_in": 6.6,
+     "height_in": 9.3,
+     "stem": "OV11OffDuty{ink}_1"
+    }
+   ],
+   "colours": [
+    {
+     "code": "Bk",
+     "name": "Black",
+     "hex": "#1D1D1F",
+     "ink": "light",
+     "img": "/assets/p/off-duty-cropped-hoodie-Bk-front.jpg",
+     "img_alt": "/assets/p/off-duty-cropped-hoodie-Bk-back.jpg",
+     "design_codes": [
+      "OV11OffDutyL_1"
+     ]
+    },
+    {
+     "code": "Mn",
+     "name": "Maroon",
+     "hex": "#6B1F2A",
+     "ink": "light",
+     "img": "/assets/p/off-duty-cropped-hoodie-Mn-front.jpg",
+     "img_alt": "/assets/p/off-duty-cropped-hoodie-Mn-back.jpg",
+     "design_codes": [
+      "OV11OffDutyL_1"
+     ]
+    },
+    {
+     "code": "LBp",
+     "name": "Light Baby Pink",
+     "hex": "#F4D4D8",
+     "ink": "dark",
+     "img": "/assets/p/off-duty-cropped-hoodie-LBp-front.jpg",
+     "img_alt": "/assets/p/off-duty-cropped-hoodie-LBp-back.jpg",
+     "design_codes": [
+      "OV11OffDutyD_1"
+     ]
+    },
+    {
+     "code": "MYl",
+     "name": "Mustard Yellow",
+     "hex": "#D8A630",
+     "ink": "dark",
+     "img": "/assets/p/off-duty-cropped-hoodie-MYl-front.jpg",
+     "img_alt": "/assets/p/off-duty-cropped-hoodie-MYl-back.jpg",
+     "design_codes": [
+      "OV11OffDutyD_1"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "the-crest-cropped-hoodie",
+   "no": "22",
+   "name": "The Crest Cropped Hoodie",
+   "design": "The Crest",
+   "vale": "02",
+   "style": "FC32",
+   "category": "hoodies",
+   "short": "ऊन inside a round crest.",
+   "long": "A round seal with OONVALE around the top, EST · 2026 around the bottom and ऊन in the middle.",
+   "price": 1099,
+   "price_3xl": 1099,
+   "area": "crop-a4",
+   "print_view": "front",
+   "print_desc": "Centre chest",
+   "print_type_id": "1",
+   "prints": [
+    {
+     "placement_sku": "fr",
+     "width_in": 6.6,
+     "height_in": 9.3,
+     "stem": "OV16TheCrest{ink}_1"
+    }
+   ],
+   "colours": [
+    {
+     "code": "Bk",
+     "name": "Black",
+     "hex": "#1D1D1F",
+     "ink": "light",
+     "img": "/assets/p/the-crest-cropped-hoodie-Bk-front.jpg",
+     "img_alt": "/assets/p/the-crest-cropped-hoodie-Bk-back.jpg",
+     "design_codes": [
+      "OV16TheCrestL_1"
+     ]
+    },
+    {
+     "code": "Mn",
+     "name": "Maroon",
+     "hex": "#6B1F2A",
+     "ink": "light",
+     "img": "/assets/p/the-crest-cropped-hoodie-Mn-front.jpg",
+     "img_alt": "/assets/p/the-crest-cropped-hoodie-Mn-back.jpg",
+     "design_codes": [
+      "OV16TheCrestL_1"
+     ]
+    },
+    {
+     "code": "LBp",
+     "name": "Light Baby Pink",
+     "hex": "#F4D4D8",
+     "ink": "dark",
+     "img": "/assets/p/the-crest-cropped-hoodie-LBp-front.jpg",
+     "img_alt": "/assets/p/the-crest-cropped-hoodie-LBp-back.jpg",
+     "design_codes": [
+      "OV16TheCrestD_1"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "varsity-o-cropped-hoodie",
+   "no": "23",
+   "name": "Varsity O Cropped Hoodie",
+   "design": "Varsity O",
+   "vale": "02",
+   "style": "FC32",
+   "category": "hoodies",
+   "short": "A varsity O on the chest.",
+   "long": "A big serif O inside a double ring, like a patch on an old college jacket. Small on the left chest.",
+   "price": 1049,
+   "price_3xl": 1049,
+   "area": "pocket",
+   "print_view": "front",
+   "print_desc": "Small on the left chest",
+   "print_type_id": "1",
+   "prints": [
+    {
+     "placement_sku": "lp",
+     "width_in": 4,
+     "height_in": 4,
+     "stem": "OV15VarsityO{ink}_1"
+    }
+   ],
+   "colours": [
+    {
+     "code": "Mn",
+     "name": "Maroon",
+     "hex": "#6B1F2A",
+     "ink": "light",
+     "img": "/assets/p/varsity-o-cropped-hoodie-Mn-front.jpg",
+     "img_alt": "/assets/p/varsity-o-cropped-hoodie-Mn-back.jpg",
+     "design_codes": [
+      "OV15VarsityOL_1"
+     ]
+    },
+    {
+     "code": "Bk",
+     "name": "Black",
+     "hex": "#1D1D1F",
+     "ink": "light",
+     "img": "/assets/p/varsity-o-cropped-hoodie-Bk-front.jpg",
+     "img_alt": "/assets/p/varsity-o-cropped-hoodie-Bk-back.jpg",
+     "design_codes": [
+      "OV15VarsityOL_1"
+     ]
+    },
+    {
+     "code": "LBp",
+     "name": "Light Baby Pink",
+     "hex": "#F4D4D8",
+     "ink": "dark",
+     "img": "/assets/p/varsity-o-cropped-hoodie-LBp-front.jpg",
+     "img_alt": "/assets/p/varsity-o-cropped-hoodie-LBp-back.jpg",
+     "design_codes": [
+      "OV15VarsityOD_1"
+     ]
+    },
+    {
+     "code": "MYl",
+     "name": "Mustard Yellow",
+     "hex": "#D8A630",
+     "ink": "dark",
+     "img": "/assets/p/varsity-o-cropped-hoodie-MYl-front.jpg",
+     "img_alt": "/assets/p/varsity-o-cropped-hoodie-MYl-back.jpg",
+     "design_codes": [
+      "OV15VarsityOD_1"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "winter-club-sweatshirt",
+   "no": "24",
+   "name": "Winter Club Sweatshirt",
+   "design": "Winter Club",
+   "vale": "02",
+   "style": "UH26",
+   "category": "sweatshirts",
+   "short": "OONVALE Winter Club, with a big 26.",
+   "long": "An arched OONVALE in a heavy serif, WINTER CLUB beneath it and a big 26 for the year we started. Varsity spirit, nothing loud.",
+   "price": 1399,
+   "price_3xl": 1499,
+   "area": "a4",
+   "print_view": "front",
+   "print_desc": "Centre chest, plus a small mark down the left sleeve",
+   "print_type_id": "1",
+   "prints": [
+    {
+     "placement_sku": "fr",
+     "width_in": 7.8,
+     "height_in": 11,
+     "stem": "OV09WinterClub{ink}_1"
+    },
+    {
+     "placement_sku": "ls",
+     "width_in": 3.5,
+     "height_in": 12,
+     "stem": "OVS2SleeveOon{ink}_1"
+    }
+   ],
+   "colours": [
+    {
+     "code": "Nb",
+     "name": "Navy Blue",
+     "hex": "#1F2A44",
+     "ink": "light",
+     "img": "/assets/p/winter-club-sweatshirt-Nb-front.jpg",
+     "img_alt": "/assets/p/winter-club-sweatshirt-Nb-back.jpg",
+     "img_sleeve": "/assets/p/winter-club-sweatshirt-Nb-sleeve.jpg",
+     "design_codes": [
+      "OV09WinterClubL_1",
+      "OVS2SleeveOonL_1"
+     ]
+    },
+    {
+     "code": "Bk",
+     "name": "Black",
+     "hex": "#1D1D1F",
+     "ink": "light",
+     "img": "/assets/p/winter-club-sweatshirt-Bk-front.jpg",
+     "img_alt": "/assets/p/winter-club-sweatshirt-Bk-back.jpg",
+     "img_sleeve": "/assets/p/winter-club-sweatshirt-Bk-sleeve.jpg",
+     "design_codes": [
+      "OV09WinterClubL_1",
+      "OVS2SleeveOonL_1"
+     ]
+    },
+    {
+     "code": "Mn",
+     "name": "Maroon",
+     "hex": "#6B1F2A",
+     "ink": "light",
+     "img": "/assets/p/winter-club-sweatshirt-Mn-front.jpg",
+     "img_alt": "/assets/p/winter-club-sweatshirt-Mn-back.jpg",
+     "img_sleeve": "/assets/p/winter-club-sweatshirt-Mn-sleeve.jpg",
+     "design_codes": [
+      "OV09WinterClubL_1",
+      "OVS2SleeveOonL_1"
+     ]
+    },
+    {
+     "code": "OG",
+     "name": "Olive Green",
+     "hex": "#4E5433",
+     "ink": "light",
+     "img": "/assets/p/winter-club-sweatshirt-OG-front.jpg",
+     "img_alt": "/assets/p/winter-club-sweatshirt-OG-back.jpg",
+     "img_sleeve": "/assets/p/winter-club-sweatshirt-OG-sleeve.jpg",
+     "design_codes": [
+      "OV09WinterClubL_1",
+      "OVS2SleeveOonL_1"
+     ]
+    },
+    {
+     "code": "Wh",
+     "name": "White",
+     "hex": "#F2F2F0",
+     "ink": "dark",
+     "img": "/assets/p/winter-club-sweatshirt-Wh-front.jpg",
+     "img_alt": "/assets/p/winter-club-sweatshirt-Wh-back.jpg",
+     "img_sleeve": "/assets/p/winter-club-sweatshirt-Wh-sleeve.jpg",
+     "design_codes": [
+      "OV09WinterClubD_1",
+      "OVS2SleeveOonD_1"
+     ]
+    },
+    {
+     "code": "Lv",
+     "name": "Lavender",
+     "hex": "#C9BFE3",
+     "ink": "dark",
+     "img": "/assets/p/winter-club-sweatshirt-Lv-front.jpg",
+     "img_alt": "/assets/p/winter-club-sweatshirt-Lv-back.jpg",
+     "img_sleeve": "/assets/p/winter-club-sweatshirt-Lv-sleeve.jpg",
+     "design_codes": [
+      "OV09WinterClubD_1",
+      "OVS2SleeveOonD_1"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "coordinates-sweatshirt",
+   "no": "25",
+   "name": "Coordinates Sweatshirt",
+   "design": "Coordinates",
+   "vale": "02",
+   "style": "UH26",
+   "category": "sweatshirts",
+   "short": "Where we're from, on the chest.",
+   "long": "The rings over 27.15° N · 74.85° E, the coordinates of the town where OONVALE began, with MADE IN INDIA underneath.",
+   "price": 1399,
+   "price_3xl": 1499,
+   "area": "a4",
+   "print_view": "front",
+   "print_desc": "Centre chest, plus a small mark down the left sleeve",
+   "print_type_id": "1",
+   "prints": [
+    {
+     "placement_sku": "fr",
+     "width_in": 7.8,
+     "height_in": 11,
+     "stem": "OV12Coordinates{ink}_1"
+    },
+    {
+     "placement_sku": "ls",
+     "width_in": 3.5,
+     "height_in": 12,
+     "stem": "OVS2SleeveOon{ink}_1"
+    }
+   ],
+   "colours": [
+    {
+     "code": "OG",
+     "name": "Olive Green",
+     "hex": "#4E5433",
+     "ink": "light",
+     "img": "/assets/p/coordinates-sweatshirt-OG-front.jpg",
+     "img_alt": "/assets/p/coordinates-sweatshirt-OG-back.jpg",
+     "img_sleeve": "/assets/p/coordinates-sweatshirt-OG-sleeve.jpg",
+     "design_codes": [
+      "OV12CoordinatesL_1",
+      "OVS2SleeveOonL_1"
+     ]
+    },
+    {
+     "code": "Bk",
+     "name": "Black",
+     "hex": "#1D1D1F",
+     "ink": "light",
+     "img": "/assets/p/coordinates-sweatshirt-Bk-front.jpg",
+     "img_alt": "/assets/p/coordinates-sweatshirt-Bk-back.jpg",
+     "img_sleeve": "/assets/p/coordinates-sweatshirt-Bk-sleeve.jpg",
+     "design_codes": [
+      "OV12CoordinatesL_1",
+      "OVS2SleeveOonL_1"
+     ]
+    },
+    {
+     "code": "Nb",
+     "name": "Navy Blue",
+     "hex": "#1F2A44",
+     "ink": "light",
+     "img": "/assets/p/coordinates-sweatshirt-Nb-front.jpg",
+     "img_alt": "/assets/p/coordinates-sweatshirt-Nb-back.jpg",
+     "img_sleeve": "/assets/p/coordinates-sweatshirt-Nb-sleeve.jpg",
+     "design_codes": [
+      "OV12CoordinatesL_1",
+      "OVS2SleeveOonL_1"
+     ]
+    },
+    {
+     "code": "Wh",
+     "name": "White",
+     "hex": "#F2F2F0",
+     "ink": "dark",
+     "img": "/assets/p/coordinates-sweatshirt-Wh-front.jpg",
+     "img_alt": "/assets/p/coordinates-sweatshirt-Wh-back.jpg",
+     "img_sleeve": "/assets/p/coordinates-sweatshirt-Wh-sleeve.jpg",
+     "design_codes": [
+      "OV12CoordinatesD_1",
+      "OVS2SleeveOonD_1"
+     ]
+    },
+    {
+     "code": "LBp",
+     "name": "Light Baby Pink",
+     "hex": "#F4D4D8",
+     "ink": "dark",
+     "img": "/assets/p/coordinates-sweatshirt-LBp-front.jpg",
+     "img_alt": "/assets/p/coordinates-sweatshirt-LBp-back.jpg",
+     "img_sleeve": "/assets/p/coordinates-sweatshirt-LBp-sleeve.jpg",
+     "design_codes": [
+      "OV12CoordinatesD_1",
+      "OVS2SleeveOonD_1"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "off-duty-sweatshirt",
+   "no": "26",
+   "name": "Off Duty Sweatshirt",
+   "design": "Off Duty",
+   "vale": "02",
+   "style": "UH26",
+   "category": "sweatshirts",
+   "short": "off duty. on comfort.",
+   "long": "Two short lines on the chest, set in a soft serif: off duty, on comfort. For weekends, late nights and the days in between.",
+   "price": 1399,
+   "price_3xl": 1499,
+   "area": "a4",
+   "print_view": "front",
+   "print_desc": "Centre chest, plus a small mark down the left sleeve",
+   "print_type_id": "1",
+   "prints": [
+    {
+     "placement_sku": "fr",
+     "width_in": 7.8,
+     "height_in": 11,
+     "stem": "OV11OffDuty{ink}_1"
+    },
+    {
+     "placement_sku": "ls",
+     "width_in": 3.5,
+     "height_in": 12,
+     "stem": "OVS1SleeveWordmark{ink}_1"
+    }
+   ],
+   "colours": [
+    {
+     "code": "Bk",
+     "name": "Black",
+     "hex": "#1D1D1F",
+     "ink": "light",
+     "img": "/assets/p/off-duty-sweatshirt-Bk-front.jpg",
+     "img_alt": "/assets/p/off-duty-sweatshirt-Bk-back.jpg",
+     "img_sleeve": "/assets/p/off-duty-sweatshirt-Bk-sleeve.jpg",
+     "design_codes": [
+      "OV11OffDutyL_1",
+      "OVS1SleeveWordmarkL_1"
+     ]
+    },
+    {
+     "code": "Mn",
+     "name": "Maroon",
+     "hex": "#6B1F2A",
+     "ink": "light",
+     "img": "/assets/p/off-duty-sweatshirt-Mn-front.jpg",
+     "img_alt": "/assets/p/off-duty-sweatshirt-Mn-back.jpg",
+     "img_sleeve": "/assets/p/off-duty-sweatshirt-Mn-sleeve.jpg",
+     "design_codes": [
+      "OV11OffDutyL_1",
+      "OVS1SleeveWordmarkL_1"
+     ]
+    },
+    {
+     "code": "Wh",
+     "name": "White",
+     "hex": "#F2F2F0",
+     "ink": "dark",
+     "img": "/assets/p/off-duty-sweatshirt-Wh-front.jpg",
+     "img_alt": "/assets/p/off-duty-sweatshirt-Wh-back.jpg",
+     "img_sleeve": "/assets/p/off-duty-sweatshirt-Wh-sleeve.jpg",
+     "design_codes": [
+      "OV11OffDutyD_1",
+      "OVS1SleeveWordmarkD_1"
+     ]
+    },
+    {
+     "code": "LBp",
+     "name": "Light Baby Pink",
+     "hex": "#F4D4D8",
+     "ink": "dark",
+     "img": "/assets/p/off-duty-sweatshirt-LBp-front.jpg",
+     "img_alt": "/assets/p/off-duty-sweatshirt-LBp-back.jpg",
+     "img_sleeve": "/assets/p/off-duty-sweatshirt-LBp-sleeve.jpg",
+     "design_codes": [
+      "OV11OffDutyD_1",
+      "OVS1SleeveWordmarkD_1"
+     ]
+    },
+    {
+     "code": "Lv",
+     "name": "Lavender",
+     "hex": "#C9BFE3",
+     "ink": "dark",
+     "img": "/assets/p/off-duty-sweatshirt-Lv-front.jpg",
+     "img_alt": "/assets/p/off-duty-sweatshirt-Lv-back.jpg",
+     "img_sleeve": "/assets/p/off-duty-sweatshirt-Lv-sleeve.jpg",
+     "design_codes": [
+      "OV11OffDutyD_1",
+      "OVS1SleeveWordmarkD_1"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "winter-club-oversized-sweatshirt",
+   "no": "27",
+   "name": "Winter Club Oversized Sweatshirt",
+   "design": "Winter Club",
+   "vale": "02",
+   "style": "UH35",
+   "category": "sweatshirts",
+   "short": "OONVALE Winter Club, with a big 26.",
+   "long": "An arched OONVALE in a heavy serif, WINTER CLUB beneath it and a big 26 for the year we started. Varsity spirit, nothing loud.",
+   "price": 1649,
+   "price_3xl": 1749,
+   "area": "a4",
+   "print_view": "front",
+   "print_desc": "Centre chest",
+   "print_type_id": "1",
+   "prints": [
+    {
+     "placement_sku": "fr",
+     "width_in": 7.8,
+     "height_in": 11,
+     "stem": "OV09WinterClub{ink}_1"
+    }
+   ],
+   "colours": [
+    {
+     "code": "Bk",
+     "name": "Black",
+     "hex": "#1D1D1F",
+     "ink": "light",
+     "img": "/assets/p/winter-club-oversized-sweatshirt-Bk-front.jpg",
+     "img_alt": "/assets/p/winter-club-oversized-sweatshirt-Bk-back.jpg",
+     "design_codes": [
+      "OV09WinterClubL_1"
+     ]
+    },
+    {
+     "code": "Nb",
+     "name": "Navy Blue",
+     "hex": "#1F2A44",
+     "ink": "light",
+     "img": "/assets/p/winter-club-oversized-sweatshirt-Nb-front.jpg",
+     "img_alt": "/assets/p/winter-club-oversized-sweatshirt-Nb-back.jpg",
+     "design_codes": [
+      "OV09WinterClubL_1"
+     ]
+    },
+    {
+     "code": "Gn",
+     "name": "Bottle Green",
+     "hex": "#1F4D3A",
+     "ink": "light",
+     "img": "/assets/p/winter-club-oversized-sweatshirt-Gn-front.jpg",
+     "img_alt": "/assets/p/winter-club-oversized-sweatshirt-Gn-back.jpg",
+     "design_codes": [
+      "OV09WinterClubL_1"
+     ]
+    },
+    {
+     "code": "Mn",
+     "name": "Maroon",
+     "hex": "#6B1F2A",
+     "ink": "light",
+     "img": "/assets/p/winter-club-oversized-sweatshirt-Mn-front.jpg",
+     "img_alt": "/assets/p/winter-club-oversized-sweatshirt-Mn-back.jpg",
+     "design_codes": [
+      "OV09WinterClubL_1"
+     ]
+    },
+    {
+     "code": "Wh",
+     "name": "White",
+     "hex": "#F2F2F0",
+     "ink": "dark",
+     "img": "/assets/p/winter-club-oversized-sweatshirt-Wh-front.jpg",
+     "img_alt": "/assets/p/winter-club-oversized-sweatshirt-Wh-back.jpg",
+     "design_codes": [
+      "OV09WinterClubD_1"
+     ]
+    },
+    {
+     "code": "Lv",
+     "name": "Lavender",
+     "hex": "#C9BFE3",
+     "ink": "dark",
+     "img": "/assets/p/winter-club-oversized-sweatshirt-Lv-front.jpg",
+     "img_alt": "/assets/p/winter-club-oversized-sweatshirt-Lv-back.jpg",
+     "design_codes": [
+      "OV09WinterClubD_1"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "the-thread-oversized-sweatshirt",
+   "no": "28",
+   "name": "The Thread Oversized Sweatshirt",
+   "design": "The Thread",
+   "vale": "02",
+   "style": "UH35",
+   "category": "sweatshirts",
+   "short": "One line that becomes the rings.",
+   "long": "A single unbroken thread runs across the upper back and loops into the OONVALE rings: one thread, made warm.",
+   "price": 1849,
+   "price_3xl": 1949,
+   "area": "a3",
+   "print_view": "back",
+   "print_desc": "Across the upper back",
+   "print_type_id": "1",
+   "prints": [
+    {
+     "placement_sku": "bk",
+     "width_in": 12.76,
+     "height_in": 18,
+     "stem": "OV13TheThread{ink}_1"
+    }
+   ],
+   "colours": [
+    {
+     "code": "Bk",
+     "name": "Black",
+     "hex": "#1D1D1F",
+     "ink": "light",
+     "img": "/assets/p/the-thread-oversized-sweatshirt-Bk-back.jpg",
+     "img_alt": "/assets/p/the-thread-oversized-sweatshirt-Bk-front.jpg",
+     "design_codes": [
+      "OV13TheThreadL_1"
+     ]
+    },
+    {
+     "code": "Gn",
+     "name": "Bottle Green",
+     "hex": "#1F4D3A",
+     "ink": "light",
+     "img": "/assets/p/the-thread-oversized-sweatshirt-Gn-back.jpg",
+     "img_alt": "/assets/p/the-thread-oversized-sweatshirt-Gn-front.jpg",
+     "design_codes": [
+      "OV13TheThreadL_1"
+     ]
+    },
+    {
+     "code": "Wh",
+     "name": "White",
+     "hex": "#F2F2F0",
+     "ink": "dark",
+     "img": "/assets/p/the-thread-oversized-sweatshirt-Wh-back.jpg",
+     "img_alt": "/assets/p/the-thread-oversized-sweatshirt-Wh-front.jpg",
+     "design_codes": [
+      "OV13TheThreadD_1"
+     ]
+    },
+    {
+     "code": "LBp",
+     "name": "Light Baby Pink",
+     "hex": "#F4D4D8",
+     "ink": "dark",
+     "img": "/assets/p/the-thread-oversized-sweatshirt-LBp-back.jpg",
+     "img_alt": "/assets/p/the-thread-oversized-sweatshirt-LBp-front.jpg",
+     "design_codes": [
+      "OV13TheThreadD_1"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "slow-days-oversized-sweatshirt",
+   "no": "29",
+   "name": "Slow Days Oversized Sweatshirt",
+   "design": "Slow Days",
+   "vale": "02",
+   "style": "UH35",
+   "category": "sweatshirts",
+   "short": "slow days, warm layers. On the back.",
+   "long": "Our favourite kind of day, written large across the upper back in a soft serif, with the rings beneath.",
+   "price": 1849,
+   "price_3xl": 1949,
+   "area": "a3",
+   "print_view": "back",
+   "print_desc": "Across the upper back",
+   "print_type_id": "1",
+   "prints": [
+    {
+     "placement_sku": "bk",
+     "width_in": 12.76,
+     "height_in": 18,
+     "stem": "OV14SlowDays{ink}_1"
+    }
+   ],
+   "colours": [
+    {
+     "code": "Nb",
+     "name": "Navy Blue",
+     "hex": "#1F2A44",
+     "ink": "light",
+     "img": "/assets/p/slow-days-oversized-sweatshirt-Nb-back.jpg",
+     "img_alt": "/assets/p/slow-days-oversized-sweatshirt-Nb-front.jpg",
+     "design_codes": [
+      "OV14SlowDaysL_1"
+     ]
+    },
+    {
+     "code": "Bk",
+     "name": "Black",
+     "hex": "#1D1D1F",
+     "ink": "light",
+     "img": "/assets/p/slow-days-oversized-sweatshirt-Bk-back.jpg",
+     "img_alt": "/assets/p/slow-days-oversized-sweatshirt-Bk-front.jpg",
+     "design_codes": [
+      "OV14SlowDaysL_1"
+     ]
+    },
+    {
+     "code": "Wh",
+     "name": "White",
+     "hex": "#F2F2F0",
+     "ink": "dark",
+     "img": "/assets/p/slow-days-oversized-sweatshirt-Wh-back.jpg",
+     "img_alt": "/assets/p/slow-days-oversized-sweatshirt-Wh-front.jpg",
+     "design_codes": [
+      "OV14SlowDaysD_1"
+     ]
+    },
+    {
+     "code": "Lv",
+     "name": "Lavender",
+     "hex": "#C9BFE3",
+     "ink": "dark",
+     "img": "/assets/p/slow-days-oversized-sweatshirt-Lv-back.jpg",
+     "img_alt": "/assets/p/slow-days-oversized-sweatshirt-Lv-front.jpg",
+     "design_codes": [
+      "OV14SlowDaysD_1"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "ring-monogram-printed-sweatshirt",
+   "no": "30",
+   "name": "Ring Monogram Printed Sweatshirt",
+   "design": "Ring Monogram",
+   "vale": "02",
+   "style": "UA26",
+   "category": "sweatshirts",
+   "short": "The rings, repeated all over.",
+   "long": "Small OONVALE rings in a staggered repeat, printed edge to edge, with the wordmark running down the left sleeve.",
+   "price": 1249,
+   "price_3xl": 1249,
+   "area": "aop",
+   "print_view": "model",
+   "print_desc": "All over, printed edge to edge, with OONVALE down the left sleeve",
+   "print_type_id": "2",
+   "prints": [
+    {
+     "placement_sku": "fr",
+     "width_in": 24,
+     "height_in": 30,
+     "stem": "OVA1RingMonogram{ink}_fr_UA26"
+    },
+    {
+     "placement_sku": "bk",
+     "width_in": 24,
+     "height_in": 30,
+     "stem": "OVA1RingMonogram{ink}_bk_UA26"
+    },
+    {
+     "placement_sku": "ls",
+     "width_in": 16,
+     "height_in": 28,
+     "stem": "OVA1RingMonogram{ink}_ls_UA26"
+    },
+    {
+     "placement_sku": "rs",
+     "width_in": 16,
+     "height_in": 28,
+     "stem": "OVA1RingMonogram{ink}_rs_UA26"
+    }
+   ],
+   "colours": [
+    {
+     "code": "Ch",
+     "name": "Charcoal",
+     "hex": "#1E1E1C",
+     "ink": "light",
+     "img": "/assets/p/ring-monogram-printed-sweatshirt-Ch-model.jpg",
+     "img_alt": "/assets/p/ring-monogram-printed-sweatshirt-Ch-pattern.jpg",
+     "design_codes": [
+      "OVA1RingMonogramL_fr_UA26",
+      "OVA1RingMonogramL_bk_UA26",
+      "OVA1RingMonogramL_ls_UA26",
+      "OVA1RingMonogramL_rs_UA26"
+     ],
+     "sku_colour": "Wh"
+    },
+    {
+     "code": "Oat",
+     "name": "Oat",
+     "hex": "#EAE3D6",
+     "ink": "dark",
+     "img": "/assets/p/ring-monogram-printed-sweatshirt-Oat-model.jpg",
+     "img_alt": "/assets/p/ring-monogram-printed-sweatshirt-Oat-pattern.jpg",
+     "design_codes": [
+      "OVA1RingMonogramD_fr_UA26",
+      "OVA1RingMonogramD_bk_UA26",
+      "OVA1RingMonogramD_ls_UA26",
+      "OVA1RingMonogramD_rs_UA26"
+     ],
+     "sku_colour": "Wh"
+    }
+   ],
+   "tile_stem": "OVA1RingMonogram{ink}_tile"
+  },
+  {
+   "slug": "thread-lines-printed-sweatshirt",
+   "no": "31",
+   "name": "Thread Lines Printed Sweatshirt",
+   "design": "Thread Lines",
+   "vale": "02",
+   "style": "UA26",
+   "category": "sweatshirts",
+   "short": "Flowing thread lines, all over.",
+   "long": "Our thread drawing repeated in rows across the whole garment, with the wordmark running down the left sleeve.",
+   "price": 1249,
+   "price_3xl": 1249,
+   "area": "aop",
+   "print_view": "model",
+   "print_desc": "All over, printed edge to edge, with OONVALE down the left sleeve",
+   "print_type_id": "2",
+   "prints": [
+    {
+     "placement_sku": "fr",
+     "width_in": 24,
+     "height_in": 30,
+     "stem": "OVA2ThreadLines{ink}_fr_UA26"
+    },
+    {
+     "placement_sku": "bk",
+     "width_in": 24,
+     "height_in": 30,
+     "stem": "OVA2ThreadLines{ink}_bk_UA26"
+    },
+    {
+     "placement_sku": "ls",
+     "width_in": 16,
+     "height_in": 28,
+     "stem": "OVA2ThreadLines{ink}_ls_UA26"
+    },
+    {
+     "placement_sku": "rs",
+     "width_in": 16,
+     "height_in": 28,
+     "stem": "OVA2ThreadLines{ink}_rs_UA26"
+    }
+   ],
+   "colours": [
+    {
+     "code": "Ch",
+     "name": "Charcoal",
+     "hex": "#1E1E1C",
+     "ink": "light",
+     "img": "/assets/p/thread-lines-printed-sweatshirt-Ch-model.jpg",
+     "img_alt": "/assets/p/thread-lines-printed-sweatshirt-Ch-pattern.jpg",
+     "design_codes": [
+      "OVA2ThreadLinesL_fr_UA26",
+      "OVA2ThreadLinesL_bk_UA26",
+      "OVA2ThreadLinesL_ls_UA26",
+      "OVA2ThreadLinesL_rs_UA26"
+     ],
+     "sku_colour": "Wh"
+    },
+    {
+     "code": "Oat",
+     "name": "Oat",
+     "hex": "#EAE3D6",
+     "ink": "dark",
+     "img": "/assets/p/thread-lines-printed-sweatshirt-Oat-model.jpg",
+     "img_alt": "/assets/p/thread-lines-printed-sweatshirt-Oat-pattern.jpg",
+     "design_codes": [
+      "OVA2ThreadLinesD_fr_UA26",
+      "OVA2ThreadLinesD_bk_UA26",
+      "OVA2ThreadLinesD_ls_UA26",
+      "OVA2ThreadLinesD_rs_UA26"
+     ],
+     "sku_colour": "Wh"
+    }
+   ],
+   "tile_stem": "OVA2ThreadLines{ink}_tile"
+  },
+  {
+   "slug": "varsity-o-varsity-jacket",
+   "no": "32",
+   "name": "Varsity O Varsity Jacket",
+   "design": "Varsity O",
+   "vale": "02",
+   "style": "UJ31",
+   "category": "jackets",
+   "short": "A varsity O on the chest.",
+   "long": "A big serif O inside a double ring, like a patch on an old college jacket. Small on the left chest.",
+   "price": 1799,
+   "price_3xl": 1899,
+   "area": "pocket",
+   "print_view": "front",
+   "print_desc": "Small on the left chest, plus a small mark down the left sleeve",
+   "print_type_id": "1",
+   "prints": [
+    {
+     "placement_sku": "lp",
+     "width_in": 4,
+     "height_in": 4,
+     "stem": "OV15VarsityO{ink}_1"
+    },
+    {
+     "placement_sku": "ls",
+     "width_in": 3.5,
+     "height_in": 12,
+     "stem": "OVS1SleeveWordmarkD_1"
+    }
+   ],
+   "colours": [
+    {
+     "code": "Nb",
+     "name": "Navy Blue",
+     "hex": "#1F2A44",
+     "ink": "light",
+     "img": "/assets/p/varsity-o-varsity-jacket-Nb-front.jpg",
+     "img_alt": "/assets/p/varsity-o-varsity-jacket-Nb-back.jpg",
+     "design_codes": [
+      "OV15VarsityOL_1",
+      "OVS1SleeveWordmarkD_1"
+     ]
+    },
+    {
+     "code": "Bk",
+     "name": "Black",
+     "hex": "#1D1D1F",
+     "ink": "light",
+     "img": "/assets/p/varsity-o-varsity-jacket-Bk-front.jpg",
+     "img_alt": "/assets/p/varsity-o-varsity-jacket-Bk-back.jpg",
+     "design_codes": [
+      "OV15VarsityOL_1",
+      "OVS1SleeveWordmarkD_1"
+     ]
+    },
+    {
+     "code": "Gn",
+     "name": "Bottle Green",
+     "hex": "#1F4D3A",
+     "ink": "light",
+     "img": "/assets/p/varsity-o-varsity-jacket-Gn-front.jpg",
+     "img_alt": "/assets/p/varsity-o-varsity-jacket-Gn-back.jpg",
+     "design_codes": [
+      "OV15VarsityOL_1",
+      "OVS1SleeveWordmarkD_1"
+     ]
+    },
+    {
+     "code": "Mn",
+     "name": "Maroon",
+     "hex": "#6B1F2A",
+     "ink": "light",
+     "img": "/assets/p/varsity-o-varsity-jacket-Mn-front.jpg",
+     "img_alt": "/assets/p/varsity-o-varsity-jacket-Mn-back.jpg",
+     "design_codes": [
+      "OV15VarsityOL_1",
+      "OVS1SleeveWordmarkD_1"
+     ]
+    },
+    {
+     "code": "Rd",
+     "name": "Red",
+     "hex": "#A3232C",
+     "ink": "light",
+     "img": "/assets/p/varsity-o-varsity-jacket-Rd-front.jpg",
+     "img_alt": "/assets/p/varsity-o-varsity-jacket-Rd-back.jpg",
+     "design_codes": [
+      "OV15VarsityOL_1",
+      "OVS1SleeveWordmarkD_1"
+     ]
+    },
+    {
+     "code": "Lv",
+     "name": "Lavender",
+     "hex": "#C9BFE3",
+     "ink": "dark",
+     "img": "/assets/p/varsity-o-varsity-jacket-Lv-front.jpg",
+     "img_alt": "/assets/p/varsity-o-varsity-jacket-Lv-back.jpg",
+     "design_codes": [
+      "OV15VarsityOD_1",
+      "OVS1SleeveWordmarkD_1"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "winter-club-varsity-jacket",
+   "no": "33",
+   "name": "Winter Club Varsity Jacket",
+   "design": "Winter Club",
+   "vale": "02",
+   "style": "UJ31",
+   "category": "jackets",
+   "short": "OONVALE Winter Club, with a big 26.",
+   "long": "An arched OONVALE in a heavy serif, WINTER CLUB beneath it and a big 26 for the year we started. Varsity spirit, nothing loud.",
+   "price": 1899,
+   "price_3xl": 1999,
+   "area": "back-a4",
+   "print_view": "back",
+   "print_desc": "Upper back, plus a small mark down the left sleeve",
+   "print_type_id": "1",
+   "prints": [
+    {
+     "placement_sku": "bk",
+     "width_in": 8.3,
+     "height_in": 11.7,
+     "stem": "OV09WinterClub{ink}_1"
+    },
+    {
+     "placement_sku": "ls",
+     "width_in": 3.5,
+     "height_in": 12,
+     "stem": "OVS2SleeveOonD_1"
+    }
+   ],
+   "colours": [
+    {
+     "code": "Mn",
+     "name": "Maroon",
+     "hex": "#6B1F2A",
+     "ink": "light",
+     "img": "/assets/p/winter-club-varsity-jacket-Mn-back.jpg",
+     "img_alt": "/assets/p/winter-club-varsity-jacket-Mn-front.jpg",
+     "design_codes": [
+      "OV09WinterClubL_1",
+      "OVS2SleeveOonD_1"
+     ]
+    },
+    {
+     "code": "Nb",
+     "name": "Navy Blue",
+     "hex": "#1F2A44",
+     "ink": "light",
+     "img": "/assets/p/winter-club-varsity-jacket-Nb-back.jpg",
+     "img_alt": "/assets/p/winter-club-varsity-jacket-Nb-front.jpg",
+     "design_codes": [
+      "OV09WinterClubL_1",
+      "OVS2SleeveOonD_1"
+     ]
+    },
+    {
+     "code": "Bk",
+     "name": "Black",
+     "hex": "#1D1D1F",
+     "ink": "light",
+     "img": "/assets/p/winter-club-varsity-jacket-Bk-back.jpg",
+     "img_alt": "/assets/p/winter-club-varsity-jacket-Bk-front.jpg",
+     "design_codes": [
+      "OV09WinterClubL_1",
+      "OVS2SleeveOonD_1"
+     ]
+    },
+    {
+     "code": "Gn",
+     "name": "Bottle Green",
+     "hex": "#1F4D3A",
+     "ink": "light",
+     "img": "/assets/p/winter-club-varsity-jacket-Gn-back.jpg",
+     "img_alt": "/assets/p/winter-club-varsity-jacket-Gn-front.jpg",
+     "design_codes": [
+      "OV09WinterClubL_1",
+      "OVS2SleeveOonD_1"
+     ]
+    },
+    {
+     "code": "Lv",
+     "name": "Lavender",
+     "hex": "#C9BFE3",
+     "ink": "dark",
+     "img": "/assets/p/winter-club-varsity-jacket-Lv-back.jpg",
+     "img_alt": "/assets/p/winter-club-varsity-jacket-Lv-front.jpg",
+     "design_codes": [
+      "OV09WinterClubD_1",
+      "OVS2SleeveOonD_1"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "the-crest-varsity-jacket",
+   "no": "34",
+   "name": "The Crest Varsity Jacket",
+   "design": "The Crest",
+   "vale": "02",
+   "style": "UJ31",
+   "category": "jackets",
+   "short": "ऊन inside a round crest.",
+   "long": "A round seal with OONVALE around the top, EST · 2026 around the bottom and ऊन in the middle.",
+   "price": 1899,
+   "price_3xl": 1999,
+   "area": "back-a4",
+   "print_view": "back",
+   "print_desc": "Upper back, plus a small mark down the left sleeve",
+   "print_type_id": "1",
+   "prints": [
+    {
+     "placement_sku": "bk",
+     "width_in": 8.3,
+     "height_in": 11.7,
+     "stem": "OV16TheCrest{ink}_1"
+    },
+    {
+     "placement_sku": "ls",
+     "width_in": 3.5,
+     "height_in": 12,
+     "stem": "OVS1SleeveWordmarkD_1"
+    }
+   ],
+   "colours": [
+    {
+     "code": "Gn",
+     "name": "Bottle Green",
+     "hex": "#1F4D3A",
+     "ink": "light",
+     "img": "/assets/p/the-crest-varsity-jacket-Gn-back.jpg",
+     "img_alt": "/assets/p/the-crest-varsity-jacket-Gn-front.jpg",
+     "design_codes": [
+      "OV16TheCrestL_1",
+      "OVS1SleeveWordmarkD_1"
+     ]
+    },
+    {
+     "code": "Bk",
+     "name": "Black",
+     "hex": "#1D1D1F",
+     "ink": "light",
+     "img": "/assets/p/the-crest-varsity-jacket-Bk-back.jpg",
+     "img_alt": "/assets/p/the-crest-varsity-jacket-Bk-front.jpg",
+     "design_codes": [
+      "OV16TheCrestL_1",
+      "OVS1SleeveWordmarkD_1"
+     ]
+    },
+    {
+     "code": "Nb",
+     "name": "Navy Blue",
+     "hex": "#1F2A44",
+     "ink": "light",
+     "img": "/assets/p/the-crest-varsity-jacket-Nb-back.jpg",
+     "img_alt": "/assets/p/the-crest-varsity-jacket-Nb-front.jpg",
+     "design_codes": [
+      "OV16TheCrestL_1",
+      "OVS1SleeveWordmarkD_1"
+     ]
+    },
+    {
+     "code": "Lv",
+     "name": "Lavender",
+     "hex": "#C9BFE3",
+     "ink": "dark",
+     "img": "/assets/p/the-crest-varsity-jacket-Lv-back.jpg",
+     "img_alt": "/assets/p/the-crest-varsity-jacket-Lv-front.jpg",
+     "design_codes": [
+      "OV16TheCrestD_1",
+      "OVS1SleeveWordmarkD_1"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "ring-monogram-bomber-jacket",
+   "no": "35",
+   "name": "Ring Monogram Bomber Jacket",
+   "design": "Ring Monogram",
+   "vale": "02",
+   "style": "UA30",
+   "category": "jackets",
+   "short": "The rings, repeated all over.",
+   "long": "Small OONVALE rings in a staggered repeat, printed edge to edge, with the wordmark running down the left sleeve.",
+   "price": 1649,
+   "price_3xl": 1649,
+   "area": "aop",
+   "print_view": "model",
+   "print_desc": "All over, printed edge to edge, with OONVALE down the left sleeve",
+   "print_type_id": "2",
+   "prints": [
+    {
+     "placement_sku": "fr",
+     "width_in": 24,
+     "height_in": 28,
+     "stem": "OVA1RingMonogram{ink}_fr_UA30"
+    },
+    {
+     "placement_sku": "bk",
+     "width_in": 24,
+     "height_in": 28,
+     "stem": "OVA1RingMonogram{ink}_bk_UA30"
+    },
+    {
+     "placement_sku": "ls",
+     "width_in": 16,
+     "height_in": 28,
+     "stem": "OVA1RingMonogram{ink}_ls_UA30"
+    },
+    {
+     "placement_sku": "rs",
+     "width_in": 16,
+     "height_in": 28,
+     "stem": "OVA1RingMonogram{ink}_rs_UA30"
+    },
+    {
+     "placement_sku": "ypn",
+     "width_in": 24,
+     "height_in": 8,
+     "stem": "OVA1RingMonogram{ink}_ypn_UA30"
+    },
+    {
+     "placement_sku": "wp",
+     "width_in": 8,
+     "height_in": 8,
+     "stem": "OVA1RingMonogram{ink}_wp_UA30"
+    }
+   ],
+   "colours": [
+    {
+     "code": "Ch",
+     "name": "Charcoal",
+     "hex": "#1E1E1C",
+     "ink": "light",
+     "img": "/assets/p/ring-monogram-bomber-jacket-Ch-model.jpg",
+     "img_alt": "/assets/p/ring-monogram-bomber-jacket-Ch-pattern.jpg",
+     "design_codes": [
+      "OVA1RingMonogramL_fr_UA30",
+      "OVA1RingMonogramL_bk_UA30",
+      "OVA1RingMonogramL_ls_UA30",
+      "OVA1RingMonogramL_rs_UA30",
+      "OVA1RingMonogramL_ypn_UA30",
+      "OVA1RingMonogramL_wp_UA30"
+     ],
+     "sku_colour": "Bk"
+    },
+    {
+     "code": "Oat",
+     "name": "Oat",
+     "hex": "#EAE3D6",
+     "ink": "dark",
+     "img": "/assets/p/ring-monogram-bomber-jacket-Oat-model.jpg",
+     "img_alt": "/assets/p/ring-monogram-bomber-jacket-Oat-pattern.jpg",
+     "design_codes": [
+      "OVA1RingMonogramD_fr_UA30",
+      "OVA1RingMonogramD_bk_UA30",
+      "OVA1RingMonogramD_ls_UA30",
+      "OVA1RingMonogramD_rs_UA30",
+      "OVA1RingMonogramD_ypn_UA30",
+      "OVA1RingMonogramD_wp_UA30"
+     ],
+     "sku_colour": "Bk"
+    }
+   ],
+   "tile_stem": "OVA1RingMonogram{ink}_tile"
+  },
+  {
+   "slug": "thread-lines-bomber-jacket",
+   "no": "36",
+   "name": "Thread Lines Bomber Jacket",
+   "design": "Thread Lines",
+   "vale": "02",
+   "style": "UA30",
+   "category": "jackets",
+   "short": "Flowing thread lines, all over.",
+   "long": "Our thread drawing repeated in rows across the whole garment, with the wordmark running down the left sleeve.",
+   "price": 1649,
+   "price_3xl": 1649,
+   "area": "aop",
+   "print_view": "model",
+   "print_desc": "All over, printed edge to edge, with OONVALE down the left sleeve",
+   "print_type_id": "2",
+   "prints": [
+    {
+     "placement_sku": "fr",
+     "width_in": 24,
+     "height_in": 28,
+     "stem": "OVA2ThreadLines{ink}_fr_UA30"
+    },
+    {
+     "placement_sku": "bk",
+     "width_in": 24,
+     "height_in": 28,
+     "stem": "OVA2ThreadLines{ink}_bk_UA30"
+    },
+    {
+     "placement_sku": "ls",
+     "width_in": 16,
+     "height_in": 28,
+     "stem": "OVA2ThreadLines{ink}_ls_UA30"
+    },
+    {
+     "placement_sku": "rs",
+     "width_in": 16,
+     "height_in": 28,
+     "stem": "OVA2ThreadLines{ink}_rs_UA30"
+    },
+    {
+     "placement_sku": "ypn",
+     "width_in": 24,
+     "height_in": 8,
+     "stem": "OVA2ThreadLines{ink}_ypn_UA30"
+    },
+    {
+     "placement_sku": "wp",
+     "width_in": 8,
+     "height_in": 8,
+     "stem": "OVA2ThreadLines{ink}_wp_UA30"
+    }
+   ],
+   "colours": [
+    {
+     "code": "Ch",
+     "name": "Charcoal",
+     "hex": "#1E1E1C",
+     "ink": "light",
+     "img": "/assets/p/thread-lines-bomber-jacket-Ch-model.jpg",
+     "img_alt": "/assets/p/thread-lines-bomber-jacket-Ch-pattern.jpg",
+     "design_codes": [
+      "OVA2ThreadLinesL_fr_UA30",
+      "OVA2ThreadLinesL_bk_UA30",
+      "OVA2ThreadLinesL_ls_UA30",
+      "OVA2ThreadLinesL_rs_UA30",
+      "OVA2ThreadLinesL_ypn_UA30",
+      "OVA2ThreadLinesL_wp_UA30"
+     ],
+     "sku_colour": "Bk"
+    },
+    {
+     "code": "Oat",
+     "name": "Oat",
+     "hex": "#EAE3D6",
+     "ink": "dark",
+     "img": "/assets/p/thread-lines-bomber-jacket-Oat-model.jpg",
+     "img_alt": "/assets/p/thread-lines-bomber-jacket-Oat-pattern.jpg",
+     "design_codes": [
+      "OVA2ThreadLinesD_fr_UA30",
+      "OVA2ThreadLinesD_bk_UA30",
+      "OVA2ThreadLinesD_ls_UA30",
+      "OVA2ThreadLinesD_rs_UA30",
+      "OVA2ThreadLinesD_ypn_UA30",
+      "OVA2ThreadLinesD_wp_UA30"
+     ],
+     "sku_colour": "Bk"
+    }
+   ],
+   "tile_stem": "OVA2ThreadLines{ink}_tile"
+  },
+  {
+   "slug": "ring-monogram-womens-bomber-jacket",
+   "no": "37",
+   "name": "Ring Monogram Women's Bomber Jacket",
+   "design": "Ring Monogram",
+   "vale": "02",
+   "style": "FA30",
+   "category": "jackets",
+   "short": "The rings, repeated all over.",
+   "long": "Small OONVALE rings in a staggered repeat, printed edge to edge, with the wordmark running down the left sleeve.",
+   "price": 1549,
+   "price_3xl": 1549,
+   "area": "aop",
+   "print_view": "model",
+   "print_desc": "All over, printed edge to edge, with OONVALE down the left sleeve",
+   "print_type_id": "2",
+   "prints": [
+    {
+     "placement_sku": "fr",
+     "width_in": 22,
+     "height_in": 24,
+     "stem": "OVA1RingMonogram{ink}_fr_FA30"
+    },
+    {
+     "placement_sku": "bk",
+     "width_in": 22,
+     "height_in": 24,
+     "stem": "OVA1RingMonogram{ink}_bk_FA30"
+    },
+    {
+     "placement_sku": "ls",
+     "width_in": 15,
+     "height_in": 26,
+     "stem": "OVA1RingMonogram{ink}_ls_FA30"
+    },
+    {
+     "placement_sku": "rs",
+     "width_in": 15,
+     "height_in": 26,
+     "stem": "OVA1RingMonogram{ink}_rs_FA30"
+    },
+    {
+     "placement_sku": "ypn",
+     "width_in": 22,
+     "height_in": 7,
+     "stem": "OVA1RingMonogram{ink}_ypn_FA30"
+    },
+    {
+     "placement_sku": "wp",
+     "width_in": 7,
+     "height_in": 7,
+     "stem": "OVA1RingMonogram{ink}_wp_FA30"
+    }
+   ],
+   "colours": [
+    {
+     "code": "Ch",
+     "name": "Charcoal",
+     "hex": "#1E1E1C",
+     "ink": "light",
+     "img": "/assets/p/ring-monogram-womens-bomber-jacket-Ch-model.jpg",
+     "img_alt": "/assets/p/ring-monogram-womens-bomber-jacket-Ch-pattern.jpg",
+     "design_codes": [
+      "OVA1RingMonogramL_fr_FA30",
+      "OVA1RingMonogramL_bk_FA30",
+      "OVA1RingMonogramL_ls_FA30",
+      "OVA1RingMonogramL_rs_FA30",
+      "OVA1RingMonogramL_ypn_FA30",
+      "OVA1RingMonogramL_wp_FA30"
+     ],
+     "sku_colour": "Wh"
+    },
+    {
+     "code": "Oat",
+     "name": "Oat",
+     "hex": "#EAE3D6",
+     "ink": "dark",
+     "img": "/assets/p/ring-monogram-womens-bomber-jacket-Oat-model.jpg",
+     "img_alt": "/assets/p/ring-monogram-womens-bomber-jacket-Oat-pattern.jpg",
+     "design_codes": [
+      "OVA1RingMonogramD_fr_FA30",
+      "OVA1RingMonogramD_bk_FA30",
+      "OVA1RingMonogramD_ls_FA30",
+      "OVA1RingMonogramD_rs_FA30",
+      "OVA1RingMonogramD_ypn_FA30",
+      "OVA1RingMonogramD_wp_FA30"
+     ],
+     "sku_colour": "Wh"
+    }
+   ],
+   "tile_stem": "OVA1RingMonogram{ink}_tile"
+  },
+  {
+   "slug": "thread-lines-womens-bomber-jacket",
+   "no": "38",
+   "name": "Thread Lines Women's Bomber Jacket",
+   "design": "Thread Lines",
+   "vale": "02",
+   "style": "FA30",
+   "category": "jackets",
+   "short": "Flowing thread lines, all over.",
+   "long": "Our thread drawing repeated in rows across the whole garment, with the wordmark running down the left sleeve.",
+   "price": 1549,
+   "price_3xl": 1549,
+   "area": "aop",
+   "print_view": "model",
+   "print_desc": "All over, printed edge to edge, with OONVALE down the left sleeve",
+   "print_type_id": "2",
+   "prints": [
+    {
+     "placement_sku": "fr",
+     "width_in": 22,
+     "height_in": 24,
+     "stem": "OVA2ThreadLines{ink}_fr_FA30"
+    },
+    {
+     "placement_sku": "bk",
+     "width_in": 22,
+     "height_in": 24,
+     "stem": "OVA2ThreadLines{ink}_bk_FA30"
+    },
+    {
+     "placement_sku": "ls",
+     "width_in": 15,
+     "height_in": 26,
+     "stem": "OVA2ThreadLines{ink}_ls_FA30"
+    },
+    {
+     "placement_sku": "rs",
+     "width_in": 15,
+     "height_in": 26,
+     "stem": "OVA2ThreadLines{ink}_rs_FA30"
+    },
+    {
+     "placement_sku": "ypn",
+     "width_in": 22,
+     "height_in": 7,
+     "stem": "OVA2ThreadLines{ink}_ypn_FA30"
+    },
+    {
+     "placement_sku": "wp",
+     "width_in": 7,
+     "height_in": 7,
+     "stem": "OVA2ThreadLines{ink}_wp_FA30"
+    }
+   ],
+   "colours": [
+    {
+     "code": "Ch",
+     "name": "Charcoal",
+     "hex": "#1E1E1C",
+     "ink": "light",
+     "img": "/assets/p/thread-lines-womens-bomber-jacket-Ch-model.jpg",
+     "img_alt": "/assets/p/thread-lines-womens-bomber-jacket-Ch-pattern.jpg",
+     "design_codes": [
+      "OVA2ThreadLinesL_fr_FA30",
+      "OVA2ThreadLinesL_bk_FA30",
+      "OVA2ThreadLinesL_ls_FA30",
+      "OVA2ThreadLinesL_rs_FA30",
+      "OVA2ThreadLinesL_ypn_FA30",
+      "OVA2ThreadLinesL_wp_FA30"
+     ],
+     "sku_colour": "Wh"
+    },
+    {
+     "code": "Oat",
+     "name": "Oat",
+     "hex": "#EAE3D6",
+     "ink": "dark",
+     "img": "/assets/p/thread-lines-womens-bomber-jacket-Oat-model.jpg",
+     "img_alt": "/assets/p/thread-lines-womens-bomber-jacket-Oat-pattern.jpg",
+     "design_codes": [
+      "OVA2ThreadLinesD_fr_FA30",
+      "OVA2ThreadLinesD_bk_FA30",
+      "OVA2ThreadLinesD_ls_FA30",
+      "OVA2ThreadLinesD_rs_FA30",
+      "OVA2ThreadLinesD_ypn_FA30",
+      "OVA2ThreadLinesD_wp_FA30"
+     ],
+     "sku_colour": "Wh"
+    }
+   ],
+   "tile_stem": "OVA2ThreadLines{ink}_tile"
   }
  ]
 };

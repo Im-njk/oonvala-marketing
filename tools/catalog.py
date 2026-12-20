@@ -1,10 +1,14 @@
-"""Single source of truth for the Vale 01 catalogue.
+"""Single source of truth for the whole catalogue (Vale 01 + Vale 02).
 
 Writes:
   data/catalog.json      - used by the shop pages
-  backend/Catalog.gs   - same data for the Apps Script backend
+  backend/Catalog.gs     - same data for the Apps Script backend
+
+A product is one design on one Qikink style. Each product lists its prints
+(placement on Qikink + size + print-file stem); the design code for a colour is
+stem + ink letter (L = light ink for dark garments, D = dark ink for light ones).
 """
-import json, os
+import json, os, math
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -16,96 +20,326 @@ COLOURS = {
     "Wh":  {"name": "White",           "hex": "#F2F2F0"},
     "LBp": {"name": "Light Baby Pink", "hex": "#F4D4D8"},
     "Lv":  {"name": "Lavender",        "hex": "#C9BFE3"},
+    "OG":  {"name": "Olive Green",     "hex": "#4E5433"},
+    "OFw": {"name": "Off White",       "hex": "#EDE8DC"},
+    "MYl": {"name": "Mustard Yellow",  "hex": "#D8A630"},
+    "Rd":  {"name": "Red",             "hex": "#A3232C"},
+    # all-over-print colourways (the garment is printed edge to edge)
+    "Ch":  {"name": "Charcoal",        "hex": "#1E1E1C"},
+    "Oat": {"name": "Oat",             "hex": "#EAE3D6"},
 }
-SIZES = ["S", "M", "L", "XL", "XXL", "3XL"]
-# Qikink UH32 size chart (inches, garment measurements)
-SIZE_CHART = {"S": [40, 27], "M": [42, 28], "L": [44, 29], "XL": [46, 30], "XXL": [48, 31], "3XL": [50, 32]}
+DARK_INK_ON = {"Wh", "LBp", "Lv", "OFw", "MYl", "Oat"}  # light garments get dark ink
 
-# area -> (Qikink placement_sku, width in, height in, view)
+CATEGORIES = [
+    ("oversized-hoodies", "Oversized hoodies", "Heavy 400 GSM, cut loose. Our first drop."),
+    ("hoodies", "Hoodies", "Regular, pullover, zip, acid wash and cropped."),
+    ("sweatshirts", "Sweatshirts", "Crew necks for every day, with a mark on the sleeve."),
+    ("jackets", "Jackets", "A varsity jacket and printed bombers."),
+]
+
+# Qikink styles. size chart: size -> (chest, length) in inches, laid flat measurements from Qikink
+STYLES = {
+    "UH32": dict(name="Oversized Hoodie", category="oversized-hoodies", sku="UOsHd", cost=735,
+                 sizes=["S", "M", "L", "XL", "XXL", "3XL"],
+                 chart={"S": (40, 27), "M": (42, 28), "L": (44, 29), "XL": (46, 30), "XXL": (48, 31), "3XL": (50, 32)},
+                 fit="Unisex oversized, dropped shoulders, kangaroo pocket",
+                 fabric="400 GSM brushed fleece, 90% cotton and 10% polyester", sleeve=False),
+    "UH24": dict(name="Hoodie", category="hoodies", sku="UHd", cost=515,
+                 sizes=["S", "M", "L", "XL", "XXL", "3XL"],
+                 chart={"S": (40, 26), "M": (42, 27), "L": (44, 28), "XL": (46, 29), "XXL": (48, 30), "3XL": (50, 31)},
+                 fit="Unisex regular fit, kangaroo pocket, ribbed cuffs and hem",
+                 fabric="300 GSM brushed fleece, 90% cotton and 10% polyester", sleeve=True),
+    "UH83": dict(name="Pullover Hoodie", category="hoodies", sku="UPuHd", cost=504,
+                 sizes=["S", "M", "L", "XL", "XXL", "3XL"],
+                 chart={"S": (40, 27), "M": (42, 28), "L": (44, 29), "XL": (46, 30), "XXL": (48, 31), "3XL": (50, 32)},
+                 fit="Unisex regular fit, clean hood with no drawcords, kangaroo pocket",
+                 fabric="260 GSM terry, 90% cotton and 10% polyester", sleeve=True),
+    "UH38": dict(name="Zip Hoodie", category="hoodies", sku="UHwZHd", cost=819,
+                 sizes=["S", "M", "L", "XL", "XXL", "3XL"],
+                 chart={"S": (40, 26), "M": (42, 27), "L": (44, 28), "XL": (46, 29), "XXL": (48, 30), "3XL": (50, 31)},
+                 chart_note="Approximate. Measurements can differ by about an inch.",
+                 fit="Unisex regular fit, full-length zip, split kangaroo pocket",
+                 fabric="Heavyweight brushed fleece, cotton rich", sleeve=True),
+    "UH62": dict(name="Acid Wash Hoodie", category="hoodies", sku="UAHD", cost=798,
+                 sizes=["S", "M", "L", "XL", "XXL", "3XL"],
+                 chart={"S": (40, 26), "M": (42, 27), "L": (44, 28), "XL": (46, 29), "XXL": (48, 30), "3XL": (50, 31)},
+                 fit="Unisex regular fit, washed by hand so every piece is a little different",
+                 fabric="300 GSM 100% cotton, acid washed", sleeve=False, photos=True),
+    "FC32": dict(name="Cropped Hoodie", category="hoodies", sku="FCpHd", cost=362,
+                 sizes=["XS", "S", "M", "L", "XL", "XXL"],
+                 chart={"XS": (32, 16), "S": (34, 16.5), "M": (36, 17), "L": (38, 17.5), "XL": (40, 18), "XXL": (42, 18.5)},
+                 fit="Women's cropped fit, sits at the waist, ribbed cuffs and hem",
+                 fabric="300 GSM brushed fleece, 90% cotton and 10% polyester", sleeve=False),
+    "UH26": dict(name="Sweatshirt", category="sweatshirts", sku="USs", cost=410,
+                 sizes=["S", "M", "L", "XL", "XXL", "3XL"],
+                 chart={"S": (40, 26), "M": (42, 27), "L": (44, 28), "XL": (46, 29), "XXL": (48, 30), "3XL": (50, 31)},
+                 fit="Unisex regular fit crew neck, ribbed cuffs and hem",
+                 fabric="300 GSM brushed fleece, 90% cotton and 10% polyester", sleeve=True),
+    "UH35": dict(name="Oversized Sweatshirt", category="sweatshirts", sku="UOSs", cost=651,
+                 sizes=["S", "M", "L", "XL", "XXL", "3XL"],
+                 chart={"S": (40, 27), "M": (42, 28), "L": (44, 29), "XL": (46, 30), "XXL": (48, 31), "3XL": (50, 32)},
+                 fit="Unisex oversized crew neck, dropped shoulders",
+                 fabric="400 GSM brushed fleece, 90% cotton and 10% polyester", sleeve=False),
+    "UA26": dict(name="Printed Sweatshirt", category="sweatshirts", sku="UAopUss", sku_colour="Wh", cost=572, aop=True,
+                 sizes=["S", "M", "L", "XL", "XXL"],
+                 chart={"S": (40, 26), "M": (42, 27), "L": (44, 28), "XL": (46, 29), "XXL": (48, 30)},
+                 chart_note="Approximate. Measurements can differ by about an inch.",
+                 fit="Unisex regular fit crew neck, contrast black rib at the neck, cuffs and hem",
+                 fabric="240 GSM polyester fleece, printed edge to edge", sleeve=True,
+                 panels={"fr": (24, 30), "bk": (24, 30), "ls": (16, 28), "rs": (16, 28)}),
+    "UJ31": dict(name="Varsity Jacket", category="jackets", sku="UVarJac", cost=683,
+                 sizes=["S", "M", "L", "XL", "XXL", "3XL"],
+                 chart={"S": (40, 26), "M": (42, 27), "L": (44, 28), "XL": (46, 29), "XXL": (48, 30), "3XL": (50, 31)},
+                 fit="Unisex varsity jacket, snap buttons, off-white sleeves, striped rib collar and cuffs",
+                 fabric="300 GSM cotton fleece body", sleeve=True, sleeve_ink="D"),
+    "UA30": dict(name="Bomber Jacket", category="jackets", sku="UAopBrJac", sku_colour="Bk", cost=797, aop=True,
+                 sizes=["S", "M", "L", "XL", "XXL"],
+                 chart={"S": (40, 26), "M": (42, 27), "L": (44, 28), "XL": (46, 29), "XXL": (48, 30)},
+                 chart_note="Approximate. Measurements can differ by about an inch.",
+                 fit="Unisex bomber, full zip, black rib collar, cuffs and hem, side pockets",
+                 fabric="240 GSM polyester fleece, printed edge to edge", sleeve=True,
+                 panels={"fr": (24, 28), "bk": (24, 28), "ls": (16, 28), "rs": (16, 28), "ypn": (24, 8), "wp": (8, 8)}),
+    "FA30": dict(name="Women's Bomber Jacket", category="jackets", sku="FAopWBrJac", sku_colour="Wh", cost=750, aop=True,
+                 sizes=["XS", "S", "M", "L", "XL", "XXL"],
+                 chart={"XS": (32, 19), "S": (34, 20), "M": (36, 21), "L": (38, 22), "XL": (40, 23), "XXL": (42, 24)},
+                 fit="Women's cropped bomber, full zip, black rib collar, cuffs and hem, side pockets",
+                 fabric="240 GSM polyester fleece, printed edge to edge", sleeve=True,
+                 panels={"fr": (22, 24), "bk": (22, 24), "ls": (15, 26), "rs": (15, 26), "ypn": (22, 7), "wp": (7, 7)}),
+}
+
+# print areas: placement on Qikink, width, height (inches), and print-cost with GST
 AREAS = {
-    "pocket": ("lp", 4, 4, "front"),
-    "a4": ("fr", 7.8, 11, "front"),
-    "a3": ("bk", 12.76, 18, "back"),
+    "pocket": ("lp", 4, 4, 105),
+    "a4": ("fr", 7.8, 11, 147),
+    "a3": ("bk", 12.76, 18, 259),
+    "back-a4": ("bk", 8.3, 11.7, 147),
+    "crop-a4": ("fr", 6.6, 9.3, 147),
 }
+SLEEVE = ("ls", 3.5, 12, 105)
+SHIP = 100
 
-# slug, no, name, file stem, area, price, light-ink colours, dark-ink colours, short line, long text
-DESIGNS = [
-    ("the-essential", "01", "The Essential", "01-the-essential", "pocket", 1699,
-     ["Bk", "Nb", "Gn", "Mn"], ["Wh"],
+# ---------------------------------------------------------------- Vale 01 (UH32, unchanged)
+VALE01 = [
+    ("the-essential", "01", "The Essential", "OV01Essential", "pocket", 1699, ["Bk", "Nb", "Gn", "Mn"], ["Wh"],
      "Two linked rings on the chest. Nothing more.",
      "Our quietest piece. The OONVALE rings sit small on the left chest, so the hoodie does the talking: heavy, soft and cut loose."),
-    ("the-signature", "02", "The Signature", "02-the-signature", "a3", 1899,
-     ["Bk", "Gn", "Nb"], ["Wh"],
+    ("the-signature", "02", "The Signature", "OV02Signature", "a3", 1899, ["Bk", "Gn", "Nb"], ["Wh"],
      "OONVALE across the shoulders.",
      "A clean, wide OONVALE wordmark across the upper back, with EST. 2026 underneath. Plain front, so it works for office days and weekends alike."),
-    ("desi-edition", "03", "Desi Edition", "03-desi-edition", "a4", 1799,
-     ["Bk", "Mn"], ["Wh", "Lv"],
+    ("desi-edition", "03", "Desi Edition", "OV03Desi", "a4", 1799, ["Bk", "Mn"], ["Wh", "Lv"],
      "ऊन on the chest.",
      "ऊन means wool. The word that started the brand, set large on the chest in Devanagari with a small OONVALE beneath it."),
-    ("the-statement", "04", "The Statement", "04-the-statement", "a3", 1899,
-     ["Nb", "Bk"], ["Wh"],
+    ("the-statement", "04", "The Statement", "OV04Statement", "a3", 1899, ["Nb", "Bk"], ["Wh"],
      "Warmth, made simple. On the back.",
      "Our line, said once and small, under the rings on the upper back. For people who like a message that doesn't shout."),
-    ("pocket-tag", "05", "Pocket Tag", "05-pocket-tag", "pocket", 1699,
-     ["Mn", "Bk", "Gn"], ["Wh"],
+    ("pocket-tag", "05", "Pocket Tag", "OV05PocketTag", "pocket", 1699, ["Mn", "Bk", "Gn"], ["Wh"],
      "OONVALE and ऊन on the chest.",
      "A small two-line tag on the left chest: OONVALE in English and ऊन in Hindi. Easy to wear every day."),
-    ("sukoon", "06", "Sukoon", "06-sukoon", "a3", 1899,
-     ["Bk", "Nb"], ["Wh"],
+    ("sukoon", "06", "Sukoon", "OV06Sukoon", "a3", 1899, ["Bk", "Nb"], ["Wh"],
      "सुकून, with its meaning.",
      "सुकून across the back, with a dictionary-style meaning: calm, comfort, peace of mind. The feeling of a heavy hoodie on a cold day."),
-    ("big-rings", "07", "Big Rings", "07-big-rings", "a3", 1899,
-     ["Bk"], ["Lv", "LBp", "Wh"],
+    ("big-rings", "07", "Big Rings", "OV07BigRings", "a3", 1899, ["Bk"], ["Lv", "LBp", "Wh"],
      "The rings, large on the back.",
      "The OONVALE monogram at full size across the back, with the wordmark beneath. Our boldest piece."),
-    ("the-label", "08", "The Label", "08-label", "a4", 1799,
-     ["Bk"], ["Wh", "LBp"],
+    ("the-label", "08", "The Label", "OV08Label", "a4", 1799, ["Bk"], ["Wh", "LBp"],
      "A boxed label on the chest.",
      "Styled like a garment label: OONVALE, VALE 01 · EST. 2026 and ऊन से बना सुकून inside a thin box on the chest."),
 ]
+HERO01 = {"the-essential": "Bk", "the-signature": "Gn", "desi-edition": "Wh", "the-statement": "Nb",
+          "pocket-tag": "Mn", "sukoon": "Bk", "big-rings": "Lv", "the-label": "LBp"}
 
-HERO = {"the-essential": "Bk", "the-signature": "Gn", "desi-edition": "Wh", "the-statement": "Nb",
-        "pocket-tag": "Mn", "sukoon": "Bk", "big-rings": "Lv", "the-label": "LBp"}
+# ---------------------------------------------------------------- Vale 02 designs
+# key: (name, stem, area, sleeve stem, short, long)
+DESIGNS = {
+    "winter-club": ("Winter Club", "OV09WinterClub", "a4", "OVS2SleeveOon",
+                    "OONVALE Winter Club, with a big 26.",
+                    "An arched OONVALE in a heavy serif, WINTER CLUB beneath it and a big 26 for the year we started. Varsity spirit, nothing loud."),
+    "off-duty": ("Off Duty", "OV11OffDuty", "a4", "OVS1SleeveWordmark",
+                 "off duty. on comfort.",
+                 "Two short lines on the chest, set in a soft serif: off duty, on comfort. For weekends, late nights and the days in between."),
+    "coordinates": ("Coordinates", "OV12Coordinates", "a4", "OVS2SleeveOon",
+                    "Where we're from, on the chest.",
+                    "The rings over 27.15° N · 74.85° E, the coordinates of the town where OONVALE began, with MADE IN INDIA underneath."),
+    "the-thread": ("The Thread", "OV13TheThread", "a3", "OVS2SleeveOon",
+                   "One line that becomes the rings.",
+                   "A single unbroken thread runs across the upper back and loops into the OONVALE rings: one thread, made warm."),
+    "slow-days": ("Slow Days", "OV14SlowDays", "a3", "OVS1SleeveWordmark",
+                  "slow days, warm layers. On the back.",
+                  "Our favourite kind of day, written large across the upper back in a soft serif, with the rings beneath."),
+    "varsity-o": ("Varsity O", "OV15VarsityO", "pocket", "OVS1SleeveWordmark",
+                  "A varsity O on the chest.",
+                  "A big serif O inside a double ring, like a patch on an old college jacket. Small on the left chest."),
+    "the-crest": ("The Crest", "OV16TheCrest", "a4", "OVS1SleeveWordmark",
+                  "ऊन inside a round crest.",
+                  "A round seal with OONVALE around the top, EST · 2026 around the bottom and ऊन in the middle."),
+    "ring-monogram": ("Ring Monogram", "OVA1RingMonogram", "aop", None,
+                      "The rings, repeated all over.",
+                      "Small OONVALE rings in a staggered repeat, printed edge to edge, with the wordmark running down the left sleeve."),
+    "thread-lines": ("Thread Lines", "OVA2ThreadLines", "aop", None,
+                     "Flowing thread lines, all over.",
+                     "Our thread drawing repeated in rows across the whole garment, with the wordmark running down the left sleeve."),
+}
 
-def design_code(no, stem, ink):
-    # codes exactly as they sit in Qikink > My Designs
-    base = {"01": "OV01Essential", "02": "OV02Signature", "03": "OV03Desi", "04": "OV04Statement",
-            "05": "OV05PocketTag", "06": "OV06Sukoon", "07": "OV07BigRings", "08": "OV08Label"}[no]
-    return f"{base}{'L' if ink == 'light' else 'D'}_1"
+# style -> list of (design, area override or None, light-ink colours, dark-ink colours)
+LINEUP = {
+    "UH24": [("coordinates", None, ["Bk", "Nb", "Gn", "Mn"], ["Wh", "Lv"]),
+             ("slow-days", None, ["Bk", "Nb", "Mn"], ["Wh", "Lv"]),
+             ("the-crest", None, ["Bk", "Gn", "Nb"], ["Wh"])],
+    "UH83": [("the-crest", None, ["Bk", "Nb"], ["Wh", "OFw"]),
+             ("coordinates", None, ["Bk", "Nb"], ["OFw"]),
+             ("winter-club", None, ["Nb", "Bk"], ["Wh", "OFw"])],
+    "UH38": [("varsity-o", None, ["Bk"], ["Wh"]),
+             ("the-thread", None, ["Bk"], ["Wh"]),
+             ("slow-days", None, ["Bk"], ["Wh"])],
+    "UH62": [("slow-days", None, ["Bk", "Mn", "Nb", "Gn"], []),
+             ("the-thread", None, ["Nb", "Bk", "Gn", "Mn"], []),
+             ("off-duty", None, ["Mn", "Bk", "Nb", "Gn"], [])],
+    "FC32": [("off-duty", "crop-a4", ["Bk", "Mn"], ["LBp", "MYl"]),
+             ("the-crest", "crop-a4", ["Bk", "Mn"], ["LBp"]),
+             ("varsity-o", None, ["Mn", "Bk"], ["LBp", "MYl"])],
+    "UH26": [("winter-club", None, ["Nb", "Bk", "Mn", "OG"], ["Wh", "Lv"]),
+             ("coordinates", None, ["OG", "Bk", "Nb"], ["Wh", "LBp"]),
+             ("off-duty", None, ["Bk", "Mn"], ["Wh", "LBp", "Lv"])],
+    "UH35": [("winter-club", None, ["Bk", "Nb", "Gn", "Mn"], ["Wh", "Lv"]),
+             ("the-thread", None, ["Bk", "Gn"], ["Wh", "LBp"]),
+             ("slow-days", None, ["Nb", "Bk"], ["Wh", "Lv"])],
+    "UA26": [("ring-monogram", None, ["Ch"], ["Oat"]),
+             ("thread-lines", None, ["Ch"], ["Oat"])],
+    "UJ31": [("varsity-o", None, ["Nb", "Bk", "Gn", "Mn", "Rd"], ["Lv"]),
+             ("winter-club", "back-a4", ["Mn", "Nb", "Bk", "Gn"], ["Lv"]),
+             ("the-crest", "back-a4", ["Gn", "Bk", "Nb"], ["Lv"])],
+    "UA30": [("ring-monogram", None, ["Ch"], ["Oat"]),
+             ("thread-lines", None, ["Ch"], ["Oat"])],
+    "FA30": [("ring-monogram", None, ["Ch"], ["Oat"]),
+             ("thread-lines", None, ["Oat"], ["Ch"])],
+}
+# Keep the light-ink / dark-ink rule for AOP: Ch = charcoal ground with oat rings (L), Oat = oat ground (D)
+for st in ("UA26", "UA30", "FA30"):
+    LINEUP[st] = [(d, a, [c for c in l + dk if c == "Ch"], [c for c in l + dk if c == "Oat"]) for d, a, l, dk in LINEUP[st]]
+
+
+def round_price(x):
+    """Round up to the next 50, minus 1: 1561 -> 1599, 1541 -> 1549."""
+    return int(math.ceil(x / 50.0) * 50 - 1)
+
+
+def price_for(style, area, sleeve):
+    s = STYLES[style]
+    if s.get("aop"):
+        cost = s["cost"] + SHIP
+    else:
+        cost = s["cost"] + AREAS[area][3] + (SLEEVE[3] if sleeve else 0) + SHIP
+    return round_price(cost * 1.8)
+
+
+def colour(code, ink, img_base, views):
+    c = {"code": code, "name": COLOURS[code]["name"], "hex": COLOURS[code]["hex"], "ink": "light" if ink == "L" else "dark"}
+    c.update({k: f"{img_base}-{code}-{v}.jpg" for k, v in views.items()})
+    return c
+
+
+def style_info(code):
+    s = STYLES[code]
+    return {"code": code, "name": s["name"], "category": s["category"], "sku_prefix": s["sku"],
+            "sizes": s["sizes"], "size_chart_in": {k: list(v) for k, v in s["chart"].items()},
+            "chart_note": s.get("chart_note", ""), "fit": s["fit"], "fabric": s["fabric"]}
+
 
 def build():
     products = []
-    for slug, no, name, stem, area, price, light, dark, short, long in DESIGNS:
-        placement, w, h, view = AREAS[area]
-        colours = []
+    # Vale 01 on UH32, exactly as before (design codes already in Qikink)
+    for slug, no, name, stem, area, price, light, dark, short, long in VALE01:
+        placement, w, h, _ = AREAS[area]
+        view = "back" if placement == "bk" else "front"
+        cols = []
         for code in light + dark:
-            ink = "light" if code in light else "dark"
-            colours.append({
-                "code": code, "name": COLOURS[code]["name"], "hex": COLOURS[code]["hex"],
-                "ink": ink, "design_code": design_code(no, stem, ink),
-                "img": f"/assets/p/{slug}-{code}-{view}.jpg",
-                "img_alt": f"/assets/p/{slug}-{code}-{'back' if view == 'front' else 'front'}.jpg",
-            })
-        hero = HERO[slug]
-        colours.sort(key=lambda c: c["code"] != hero)  # hero colour first: shown on cards and as the default
+            ink = "L" if code in light else "D"
+            c = colour(code, ink, f"/assets/p/{slug}", {})
+            c["design_code"] = stem + ink + "_1"
+            c["img"] = f"/assets/p/{slug}-{code}-{view}.jpg"
+            c["img_alt"] = f"/assets/p/{slug}-{code}-{'back' if view == 'front' else 'front'}.jpg"
+            cols.append(c)
+        cols.sort(key=lambda c: c["code"] != HERO01[slug])
         products.append({
-            "slug": slug, "no": no, "name": name, "short": short, "long": long,
-            "price": price, "price_3xl": price + 100,
-            "area": area, "print_view": view, "placement_sku": placement,
-            "width_in": w, "height_in": h, "file_stem": stem,
-            "colours": colours,
+            "slug": slug, "no": no, "name": name, "design": name, "vale": "01", "style": "UH32",
+            "category": "oversized-hoodies", "short": short, "long": long,
+            "price": price, "price_3xl": price + 100, "area": area, "print_view": view,
+            "placement_sku": placement, "width_in": w, "height_in": h,
+            "print_type_id": "1",
+            "prints": [{"placement_sku": placement, "width_in": w, "height_in": h, "stem": stem}],
+            "colours": cols,
         })
-    catalog = {"product": "UH32 TriLayer Comfort Oversized Hoodie", "sku_prefix": "UOsHd",
-               "sizes": SIZES, "size_chart_in": SIZE_CHART, "products": products}
+
+    # Vale 02 on the other styles
+    n = 9
+    for style, items in LINEUP.items():
+        s = STYLES[style]
+        for key, area_override, light, dark in items:
+            dname, stem, area, sleeve_stem, short, long = DESIGNS[key]
+            slug = f"{key}-{s['name'].lower().replace(chr(39), '').replace(' ', '-')}"
+            if s.get("aop"):
+                panels = s["panels"]
+                prints = [{"placement_sku": pl, "width_in": w, "height_in": h, "stem": f"{stem}{{ink}}_{pl}_{style}"}
+                          for pl, (w, h) in panels.items()]
+                view, area_used, has_sleeve = "model", "aop", True
+                print_desc = "All over, printed edge to edge, with OONVALE down the left sleeve"
+                views = {"img": "model", "img_alt": "pattern"}
+            else:
+                area_used = area_override or area
+                placement, w, h, _ = AREAS[area_used]
+                view = "back" if placement == "bk" else "front"
+                has_sleeve = s["sleeve"]
+                prints = [{"placement_sku": placement, "width_in": w, "height_in": h, "stem": stem + "{ink}_1"}]
+                if has_sleeve:
+                    ink_fixed = s.get("sleeve_ink")
+                    prints.append({"placement_sku": SLEEVE[0], "width_in": SLEEVE[1], "height_in": SLEEVE[2],
+                                   "stem": sleeve_stem + (ink_fixed or "{ink}") + "_1"})
+                where = {"pocket": "small on the left chest", "a4": "centre chest", "crop-a4": "centre chest",
+                         "a3": "across the upper back", "back-a4": "upper back"}[area_used]
+                print_desc = where[0].upper() + where[1:] + (", plus a small mark down the left sleeve" if has_sleeve else "")
+                views = {"img": view, "img_alt": "back" if view == "front" else "front"}
+                if has_sleeve and style != "UJ31":
+                    views["img_sleeve"] = "sleeve"
+            price = price_for(style, area_used, has_sleeve)
+            cols = []
+            for code in light + dark:
+                ink = "L" if code in light else "D"
+                c = colour(code, ink, f"/assets/p/{slug}", views)
+                c["design_codes"] = [pr["stem"].replace("{ink}", ink) for pr in prints]
+                if s.get("sku_colour"):
+                    c["sku_colour"] = s["sku_colour"]
+                cols.append(c)
+            has_3xl = "3XL" in s["sizes"]
+            products.append({
+                "slug": slug, "no": f"{n:02d}", "name": f"{dname} {s['name']}", "design": dname, "vale": "02",
+                "style": style, "category": s["category"], "short": short, "long": long,
+                "price": price, "price_3xl": price + 100 if has_3xl else price,
+                "area": area_used, "print_view": view, "print_desc": print_desc,
+                "print_type_id": "2" if s.get("aop") else "1",
+                "prints": prints, "colours": cols,
+            })
+            if s.get("aop"):
+                products[-1]["tile_stem"] = stem + "{ink}_tile"
+            n += 1
+
+    catalog = {
+        "product": "UH32 TriLayer Comfort Oversized Hoodie", "sku_prefix": "UOsHd",  # legacy fields for Vale 01
+        "sizes": STYLES["UH32"]["sizes"], "size_chart_in": {k: list(v) for k, v in STYLES["UH32"]["chart"].items()},
+        "categories": [{"slug": a, "name": b, "blurb": c} for a, b, c in CATEGORIES],
+        "styles": {k: style_info(k) for k in STYLES},
+        "products": products,
+    }
     os.makedirs(f"{ROOT}/data", exist_ok=True)
     with open(f"{ROOT}/data/catalog.json", "w", encoding="utf-8") as f:
         json.dump(catalog, f, ensure_ascii=False, indent=1)
-    os.makedirs(f"{ROOT}/backend", exist_ok=True)
     with open(f"{ROOT}/backend/Catalog.gs", "w", encoding="utf-8") as f:
         f.write("// Generated by tools/catalog.py from the same data as data/catalog.json. Do not edit by hand.\n")
         f.write("var CATALOG = " + json.dumps(catalog, ensure_ascii=False, indent=1) + ";\n")
     return catalog
 
+
 if __name__ == "__main__":
     c = build()
     print(len(c["products"]), "products,", sum(len(p["colours"]) for p in c["products"]), "colourways")
+    for p in c["products"]:
+        print(f'{p["no"]} {p["style"]:5} {p["slug"]:34} ₹{p["price"]:>5}  {len(p["colours"])} colours  {[x["placement_sku"] for x in p["prints"]]}')

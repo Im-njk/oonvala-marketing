@@ -7,7 +7,7 @@ import json, os, html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CAT = json.load(open(f"{ROOT}/data/catalog.json", encoding="utf-8"))
-V = "8"  # cache-busting version for css/js
+V = "9"  # cache-busting version for css/js
 EMAIL = "kumawatneeraj2@gmail.com"
 IG = "https://www.instagram.com/oonvale.in/"
 SITE = "https://oonvale.in"
@@ -19,6 +19,17 @@ def inr(n):
     s = str(int(n)); head, tail = s[:-3], s[-3:]
     while len(head) > 2: tail = head[-2:] + "," + tail; head = head[:-2]
     return "₹" + (head + "," + tail if head else tail)
+
+STYLES = CAT["styles"]
+CATS = CAT["categories"]
+
+def kind(p):
+    """What the garment is, in lower case: hoodie, sweatshirt, varsity jacket..."""
+    return STYLES[p["style"]]["name"].lower().replace("women's ", "")
+
+def label(p):
+    side = "All-over print" if p["print_view"] == "model" else ("Back print" if p["print_view"] == "back" else "Front print")
+    return f"{p['no']} · {STYLES[p['style']]['name'] if p.get('vale') == '02' else 'Oversized Hoodie'} · {side}"
 
 SPRITE = """<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="mono" viewBox="0 0 120 80"><circle cx="44" cy="40" r="28" fill="none" stroke="currentColor" stroke-width="7"/><circle cx="76" cy="40" r="28" fill="none" stroke="currentColor" stroke-width="7"/></symbol>
@@ -96,9 +107,9 @@ def card(p):
     dots = "".join(f'<span class="dot" style="--c:{x["hex"]}" title="{esc(x["name"])}"></span>' for x in p["colours"])
     return f"""<li class="card">
       <a href="/shop/{p['slug']}/">
-        <div class="card-img"><img src="{c['img']}" alt="{esc(p['name'])} hoodie in {esc(c['name'])}" loading="lazy" width="784" height="980"></div>
+        <div class="card-img"><img src="{c['img']}" alt="{esc(p['name'])} in {esc(c['name'])}" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
-          <span class="no">{p['no']} · {'Back print' if p['print_view']=='back' else 'Front print'}</span>
+          <span class="no">{esc(label(p))}</span>
           <span class="name">{esc(p['name'])}</span>
           <span class="short">{esc(p['short'])}</span>
           <span class="row"><span class="price">{inr(p['price'])}</span><span class="dots">{dots}</span></span>
@@ -106,51 +117,100 @@ def card(p):
       </a>
     </li>"""
 
-# ---------------------------------------------------------------- shop grid
+# ---------------------------------------------------------------- shop grid + categories
+def chips(active):
+    items = [("", "All", "/shop/")] + [(c["slug"], c["name"], f"/shop/{c['slug']}/") for c in CATS]
+    return '<nav class="chips" aria-label="Categories">' + "".join(
+        f'<a href="{href}"{" aria-current=\"page\"" if slug == active else ""}>{esc(name)}</a>' for slug, name, href in items) + "</nav>"
+
 def build_shop():
-    cards = "\n".join(card(p) for p in CAT["products"])
+    sections = []
+    for c in CATS:
+        ps = [p for p in CAT["products"] if p["category"] == c["slug"]]
+        cards = "\n".join(card(p) for p in ps)
+        sections.append(f"""
+  <section class="cat" id="{c['slug']}">
+    <div class="cat-head"><h2>{esc(c['name'])}</h2><a href="/shop/{c['slug']}/">See all {len(ps)}</a></div>
+    <p class="cat-blurb">{esc(c['blurb'])}</p>
+    <ul class="grid">
+{cards}
+    </ul>
+  </section>""")
+    n = len(CAT["products"])
     body = f"""
   <section class="shop-head">
-    <p class="eyebrow">Vale 01 · 8 designs</p>
-    <h1 class="title">The first drop.</h1>
-    <p class="lede">Oversized heavyweight hoodies, made to order in India. One idea per hoodie, nothing extra. Free shipping across India.</p>
+    <p class="eyebrow">Vale 01 + Vale 02 · {n} pieces</p>
+    <h1 class="title">The shop.</h1>
+    <p class="lede">Hoodies, sweatshirts and jackets, made to order in India. One idea per piece, nothing extra. Free shipping across India.</p>
+    {chips("")}
+  </section>
+{"".join(sections)}
+"""
+    write("/shop/", head("Shop — Oonvale", f"{n} hoodies, sweatshirts and jackets, made to order in India. Free shipping.", "/shop/",
+                         CAT["products"][0]["colours"][0]["img"]) + body + FOOT)
+    for c in CATS:
+        ps = [p for p in CAT["products"] if p["category"] == c["slug"]]
+        cards = "\n".join(card(p) for p in ps)
+        body = f"""
+  <section class="shop-head">
+    <p class="eyebrow"><a href="/shop/">Shop</a> · {len(ps)} pieces</p>
+    <h1 class="title">{esc(c['name'])}</h1>
+    <p class="lede">{esc(c['blurb'])} Made to order in India, free shipping.</p>
+    {chips(c['slug'])}
   </section>
   <ul class="grid">
 {cards}
   </ul>
 """
-    write("/shop/", head("Shop Vale 01 — Oonvale", "8 oversized heavyweight hoodies, made to order in India. Free shipping.", "/shop/",
-                         CAT["products"][0]["colours"][0]["img"]) + body + FOOT)
+        write(f"/shop/{c['slug']}/", head(f"{c['name']} — Oonvale", f"{c['blurb']} Made to order in India. Free shipping.",
+                                         f"/shop/{c['slug']}/", ps[0]["colours"][0]["img"]) + body + FOOT)
 
 # ---------------------------------------------------------------- product pages
-def size_table():
-    rows = "".join(f"<tr><th>{s}</th><td>{CAT['size_chart_in'][s][0]}</td><td>{CAT['size_chart_in'][s][1]}</td></tr>" for s in CAT["sizes"])
-    return f"""<table class="sizes-table"><thead><tr><th>Size</th><th>Chest (in)</th><th>Length (in)</th></tr></thead><tbody>{rows}</tbody></table>"""
+def size_table(st):
+    chart = st["size_chart_in"]
+    rows = "".join(f"<tr><th>{s}</th><td>{chart[s][0]}</td><td>{chart[s][1]}</td></tr>" for s in st["sizes"])
+    note = f'<p class="hint">{esc(st["chart_note"])}</p>' if st.get("chart_note") else ""
+    return f"""<table class="sizes-table"><thead><tr><th>Size</th><th>Chest (in)</th><th>Length (in)</th></tr></thead><tbody>{rows}</tbody></table>{note}"""
+
+FIT_HINT = {
+    "UH32": "Oversized fit. Take your usual size for a relaxed look, one size down for a closer fit.",
+    "UH35": "Oversized fit. Take your usual size for a relaxed look, one size down for a closer fit.",
+    "FC32": "Cropped fit that sits at the waist. Take your usual size.",
+    "FA30": "Cropped bomber that sits at the waist. Take your usual size.",
+}
 
 def build_products():
     for i, p in enumerate(CAT["products"]):
         c0 = p["colours"][0]
+        st = STYLES[p["style"]]
+        views = [("img", "Print"), ("img_alt", "Other side")] + ([("img_sleeve", "Sleeve")] if "img_sleeve" in c0 else [])
+        thumbs = "".join(f'<button type="button" class="thumb" data-view="{k}" aria-pressed="{"true" if j == 0 else "false"}"><img src="{c0[k]}" alt="{lab} view" width="784" height="980"></button>'
+                         for j, (k, lab) in enumerate(views))
+        has3 = "3XL" in st["sizes"] and p["price_3xl"] != p["price"]
+        hint = FIT_HINT.get(p["style"], "Regular fit. Take your usual size.") + (" 3XL is ₹100 more." if has3 else "")
+        where = p.get("print_desc") or {"pocket": "Small, on the left chest", "a4": "Centre chest, about 8 × 11 in", "a3": "Across the upper back, about 13 × 18 in"}[p["area"]]
+        method = "printed edge to edge (sublimation)" if p["print_type_id"] == "2" else "direct-to-garment"
+        fit = st["fit"] if p.get("vale") == "02" else "Unisex oversized, dropped shoulders, kangaroo pocket"
+        fabric = st["fabric"] if p.get("vale") == "02" else "Heavyweight brushed fleece, 90% cotton and 10% polyester"
+        same = [q for q in CAT["products"] if q["slug"] != p["slug"] and q["category"] == p["category"]]
+        others = same + [q for q in CAT["products"] if q["slug"] != p["slug"] and q["category"] != p["category"]]
+        catname = next(c["name"] for c in CATS if c["slug"] == p["category"])
         swatches = "".join(
             f'<button type="button" class="swatch" style="--c:{c["hex"]}" data-colour="{c["code"]}" aria-label="{esc(c["name"])}" aria-pressed="{"true" if j==0 else "false"}"></button>'
             for j, c in enumerate(p["colours"]))
-        sizes = "".join(f'<button type="button" class="size" data-size="{s}" aria-pressed="false">{s}</button>' for s in CAT["sizes"])
-        others = [q for q in CAT["products"] if q["slug"] != p["slug"]]
-        more = "\n".join(card(q) for q in (others[i:] + others[:i])[:4])
-        where = {"pocket": "Small, on the left chest", "a4": "Centre chest, about 8 × 11 in", "a3": "Across the upper back, about 13 × 18 in"}[p["area"]]
+        sizes = "".join(f'<button type="button" class="size" data-size="{s}" aria-pressed="false">{s}</button>' for s in st["sizes"])
+        more = "\n".join(card(q) for q in others[:4])
         data = json.dumps({"slug": p["slug"]})
         body = f"""
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/shop/">Shop</a><span>/</span><span>{esc(p['name'])}</span></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/shop/">Shop</a><span>/</span><a href="/shop/{p['category']}/">{esc(catname)}</a><span>/</span><span>{esc(p['name'])}</span></nav>
   <section class="pdp" data-product='{esc(data)}'>
     <div class="gallery">
-      <div class="main-img"><img id="main-img" src="{c0['img']}" alt="{esc(p['name'])} hoodie in {esc(c0['name'])}" width="784" height="980"></div>
-      <div class="thumbs">
-        <button type="button" class="thumb" data-view="main" aria-pressed="true"><img src="{c0['img']}" alt="{'Back' if p['print_view']=='back' else 'Front'} view" width="784" height="980"></button>
-        <button type="button" class="thumb" data-view="alt" aria-pressed="false"><img src="{c0['img_alt']}" alt="{'Front' if p['print_view']=='back' else 'Back'} view" width="784" height="980"></button>
-      </div>
+      <div class="main-img"><img id="main-img" src="{c0['img']}" alt="{esc(p['name'])} in {esc(c0['name'])}" width="784" height="980"></div>
+      <div class="thumbs">{thumbs}</div>
     </div>
 
     <div class="buy">
-      <p class="no">{p['no']} · {'Back print' if p['print_view']=='back' else 'Front print'}</p>
+      <p class="no">{esc(label(p))}</p>
       <h1 class="title">{esc(p['name'])}</h1>
       <p class="price" id="price">{inr(p['price'])}</p>
       <p class="desc">{esc(p['long'])}</p>
@@ -163,7 +223,7 @@ def build_products():
       <div class="field">
         <div class="field-head"><span>Size</span><button type="button" class="link" id="open-sizes">Size chart</button></div>
         <div class="size-row">{sizes}</div>
-        <p class="hint">Oversized fit. Take your usual size for a relaxed look, one size down for a closer fit. 3XL is ₹100 more.</p>
+        <p class="hint">{esc(hint)}</p>
       </div>
 
       <div class="qty-row">
@@ -176,9 +236,9 @@ def build_products():
       <p class="added" id="added" role="status" hidden>Added to your bag. <a href="/bag/">View bag</a></p>
 
       <ul class="facts">
-        <li><strong>Fit</strong> Unisex oversized, dropped shoulders, kangaroo pocket</li>
-        <li><strong>Fabric</strong> Heavyweight brushed fleece, 90% cotton and 10% polyester</li>
-        <li><strong>Print</strong> {where}, direct-to-garment</li>
+        <li><strong>Fit</strong> {esc(fit)}</li>
+        <li><strong>Fabric</strong> {esc(fabric)}</li>
+        <li><strong>Print</strong> {esc(where)}, {method}</li>
         <li><strong>Made to order</strong> Printed in India and shipped in 2–3 working days</li>
         <li><strong>Delivery</strong> Free across India, usually 3–5 working days after dispatch</li>
         <li><strong>Care</strong> Wash inside out in cold water. Don't iron on the print</li>
@@ -189,18 +249,18 @@ def build_products():
   <dialog class="sheet" id="sizes-dialog" aria-labelledby="sizes-title">
     <h2 id="sizes-title">Size chart</h2>
     <p>Garment measurements in inches, laid flat. Chest is measured all the way around.</p>
-    {size_table()}
+    {size_table(st)}
     <form method="dialog"><button class="add">Close</button></form>
   </dialog>
 
   <section class="more">
-    <h2>More from Vale 01</h2>
+    <h2>More {esc(catname.lower())}</h2>
     <ul class="grid grid-4">
 {more}
     </ul>
   </section>
 """
-        write(f"/shop/{p['slug']}/", head(f"{p['name']} hoodie — Oonvale", f"{p['short']} Oversized heavyweight hoodie, {inr(p['price'])}. Free shipping across India.",
+        write(f"/shop/{p['slug']}/", head(f"{p['name']}{'' if p.get('vale') == '02' else ' hoodie'} — Oonvale", f"{p['short']} {st['name'] if p.get('vale') == '02' else 'Oversized heavyweight hoodie'}, {inr(p['price'])}. Free shipping across India.",
                                          f"/shop/{p['slug']}/", c0["img"]) + body + FOOT)
 
 # ---------------------------------------------------------------- bag + checkout
@@ -218,7 +278,7 @@ def build_bag():
 
     <div class="bag-empty" id="bag-empty" hidden>
       <p>Your bag is empty.</p>
-      <a class="cta" href="/shop/">Shop Vale 01</a>
+      <a class="cta" href="/shop/">Go to the shop</a>
     </div>
 
     <div class="bag-layout" id="bag-layout" hidden>
@@ -240,7 +300,7 @@ def build_bag():
           <input class="hp" name="company" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="pay-note">
             <strong>Payment</strong>
-            <p>Pay securely with UPI, cards, netbanking or wallets through Razorpay. Your hoodie goes to print as soon as payment is in.</p>
+            <p>Pay securely with UPI, cards, netbanking or wallets through Razorpay. Your order goes to print as soon as payment is in.</p>
           </div>
           <button type="submit" class="add wide" id="place">Place order and pay</button>
           <p class="error" id="checkout-error" role="alert" hidden></p>

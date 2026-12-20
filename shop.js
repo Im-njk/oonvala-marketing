@@ -10,12 +10,14 @@ const inr = n => "₹" + Number(n).toLocaleString("en-IN");
 
 let catalogPromise;
 function catalog() {
-  catalogPromise = catalogPromise || fetch("/data/catalog.json?v=4").then(r => r.json());
+  catalogPromise = catalogPromise || fetch("/data/catalog.json?v=5").then(r => r.json());
   return catalogPromise;
 }
 const product = (cat, slug) => cat.products.find(p => p.slug === slug);
 const colourOf = (p, code) => p && p.colours.find(c => c.code === code);
 const unitPrice = (p, size) => (size === "3XL" ? p.price_3xl : p.price);
+const sizesOf = (cat, p) => (p && cat.styles && cat.styles[p.style] ? cat.styles[p.style].sizes : cat.sizes);
+const styleName = (cat, p) => (p && p.vale === "02" && cat.styles ? cat.styles[p.style].name : "Hoodie");
 
 /* ---------------- bag (localStorage, with a fallback if storage is blocked) ---------------- */
 let memoryBag = [];
@@ -47,16 +49,15 @@ async function initProduct(root) {
   const p = product(cat, slug);
   const params = new URLSearchParams(location.search);
   let colour = colourOf(p, params.get("c")) ? params.get("c") : p.colours[0].code;
-  let size = null, qty = 1, view = "main";
+  let size = null, qty = 1, view = "img";
 
   const mainImg = $("#main-img"), thumbs = $$(".thumb"), err = $("#add-error"), added = $("#added");
 
   function render() {
     const c = colourOf(p, colour);
-    mainImg.src = view === "main" ? c.img : c.img_alt;
-    mainImg.alt = `${p.name} hoodie in ${c.name}`;
-    thumbs[0].querySelector("img").src = c.img;
-    thumbs[1].querySelector("img").src = c.img_alt;
+    mainImg.src = c[view] || c.img;
+    mainImg.alt = `${p.name} in ${c.name}`;
+    thumbs.forEach(t => { if (c[t.dataset.view]) t.querySelector("img").src = c[t.dataset.view]; });
     thumbs.forEach(t => t.setAttribute("aria-pressed", String(t.dataset.view === view)));
     $("#colour-name").textContent = c.name;
     $$(".swatch").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.colour === colour)));
@@ -96,7 +97,7 @@ async function initBag() {
 
   function render() {
     // drop anything no longer in the catalogue
-    const bag = readBag().filter(i => colourOf(product(cat, i.slug), i.colour) && cat.sizes.includes(i.size));
+    const bag = readBag().filter(i => colourOf(product(cat, i.slug), i.colour) && sizesOf(cat, product(cat, i.slug)).includes(i.size));
     if (!bag.length) { layout.hidden = true; empty.hidden = false; updateCount(); return; }
     layout.hidden = false; empty.hidden = true;
     let sub = 0;
@@ -117,7 +118,7 @@ async function initBag() {
         </div>
         <div class="bag-right"><span class="line">${inr(line)}</span><button type="button" class="link remove">Remove</button></div>`;
       $(".name", li).textContent = p.name;
-      $(".meta", li).textContent = `${c.name} · ${i.size}`;
+      $(".meta", li).textContent = `${p.vale === "02" ? styleName(cat, p) + " · " : ""}${c.name} · ${i.size}`;
       $$("[data-d]", li).forEach(b => b.addEventListener("click", () => {
         const items = readBag(); const it = items[idx];
         it.qty = Math.max(1, Math.min(MAX_QTY, it.qty + Number(b.dataset.d)));
