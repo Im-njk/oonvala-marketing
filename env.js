@@ -1,5 +1,5 @@
 /* Which backend this copy of the site talks to.
-   oonvale.in            → prod  (live Razorpay, live Qikink)
+   oonvale.in, dashboard.oonvale.in → prod  (live Razorpay, live Qikink)
    test.oonvale.in       → test  (Razorpay test mode, Qikink sandbox)
    localhost / 127.0.0.1 → test */
 (function () {
@@ -8,9 +8,9 @@
     test: "https://script.google.com/macros/s/AKfycby2RsFZkEiOAYiUxpjIQRFl9XfmeTq7EW3MerebLbnHUmjAioOLr86g_1z8bSvbC5wMsg/exec"
   };
   var h = location.hostname;
-  var name = (h === "oonvale.in" || h === "www.oonvale.in") ? "prod" : "test";
+  var name = (h === "oonvale.in" || h === "www.oonvale.in" || h === "dashboard.oonvale.in") ? "prod" : "test";
   window.OONVALE_ENV = { name: name, api: BACKENDS[name] };
-  if (name === "test") {
+  if (name === "test" && !/^\/dashboard\//.test(location.pathname)) {
     document.addEventListener("DOMContentLoaded", function () {
       var b = document.createElement("div");
       b.textContent = "TEST SITE · test payments only · no real orders";

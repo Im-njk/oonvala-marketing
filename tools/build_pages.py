@@ -7,7 +7,7 @@ import json, os, html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CAT = json.load(open(f"{ROOT}/data/catalog.json", encoding="utf-8"))
-V = "7"  # cache-busting version for css/js
+V = "8"  # cache-busting version for css/js
 EMAIL = "kumawatneeraj2@gmail.com"
 IG = "https://www.instagram.com/oonvale.in/"
 SITE = "https://oonvale.in"
@@ -80,7 +80,7 @@ FOOT = f"""
     </nav>
   </footer>
 </main>
-<script src="/env.js?v=2"></script>
+<script src="/env.js?v=3"></script>
 <script src="/shop.js?v={V}"></script>
 </body>
 </html>
@@ -465,7 +465,25 @@ POLICIES = {
 <p>Questions: <a href="mailto:{EMAIL}">{EMAIL}</a></p>
 """),
 "/contact/": ("Contact us", "Get in touch with OONVALE.", f"""
-<p>We're a small team and we read every message.</p>
+<p>We're a small team and we read every message. Send us a note below and we'll reply by email within 24–48 hours.</p>
+<form class="checkout" id="contact-form" novalidate>
+  <div class="form-grid">
+    <label><span>Your name</span><input name="name" autocomplete="name" maxlength="80" required></label>
+    <label><span>Email</span><input name="email" type="email" autocomplete="email" maxlength="120" required></label>
+    <label><span>Mobile number <em>(optional)</em></span><input name="phone" type="tel" inputmode="numeric" maxlength="14"></label>
+    <label><span>Order number <em>(if it's about an order)</em></span><input name="order" placeholder="OV1001" autocapitalize="characters" maxlength="12"></label>
+    <label class="span2"><span>What's it about?</span><select name="topic">
+      <option>Order status</option><option>Size help</option><option>Payment</option>
+      <option>Damaged or wrong item</option><option>Bulk or collab</option><option selected>Something else</option></select></label>
+    <label class="span2"><span>Message</span><textarea name="message" rows="5" maxlength="2000" required></textarea></label>
+  </div>
+  <input class="hp" name="company" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <button type="submit" class="add wide">Send message</button>
+  <p class="error" id="contact-error" role="alert" hidden></p>
+  <p class="fine" id="contact-claim" hidden>For a damaged, misprinted or wrong item, please <a href="/claim/">report it here</a> with your unboxing video. That's the fastest way to get it fixed.</p>
+</form>
+<div class="placed" id="contact-done" hidden><h2>Message sent.</h2><p>Thanks! We've emailed you a copy and we'll reply within 24–48 hours. Your reference is <strong id="contact-no"></strong>.</p></div>
+<h2>Other ways to reach us</h2>
 <ul class="contact-list">
   <li><strong>Email</strong> <a href="mailto:{EMAIL}">{EMAIL}</a></li>
   <li><strong>Instagram</strong> <a href="{IG}" target="_blank" rel="noopener noreferrer">@oonvale.in</a></li>

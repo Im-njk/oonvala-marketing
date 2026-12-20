@@ -398,6 +398,32 @@ function initClaim(find) {
   });
 }
 
+/* ---------------- contact page ---------------- */
+function initContact(form) {
+  const err = $("#contact-error"), btn = $("button[type=submit]", form);
+  form.elements.topic.addEventListener("change", () => { $("#contact-claim").hidden = form.elements.topic.value !== "Damaged or wrong item"; });
+  form.addEventListener("submit", async e => {
+    e.preventDefault(); err.hidden = true;
+    const f = form.elements, problems = [];
+    if (f.name.value.trim().length < 2) problems.push("your name");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.value.trim())) problems.push("a valid email");
+    if (f.order.value.trim() && !/^O[A-Z]\d{4,8}$/i.test(f.order.value.trim())) problems.push("an order number like OV1001 (or leave it empty)");
+    if (f.message.value.trim().length < 10) problems.push("a message");
+    if (problems.length) { err.textContent = "Please add " + problems.join(", ") + "."; err.hidden = false; return; }
+    btn.disabled = true; btn.textContent = "Sending…";
+    try {
+      const j = await fetch(API_URL, { method: "POST", body: JSON.stringify({ action: "query",
+        name: f.name.value.trim(), email: f.email.value.trim(), phone: f.phone.value.trim(), order: f.order.value.trim(),
+        topic: f.topic.value, message: f.message.value.trim(), company: f.company.value }) }).then(r => r.json());
+      if (!j.ok) throw new Error(j.error);
+      form.hidden = true; $("#contact-no").textContent = j.query; $("#contact-done").hidden = false;
+    } catch (ex) {
+      err.textContent = ex.message && ex.message !== "Failed to fetch" ? ex.message : "Couldn't send right now. Please email us instead.";
+      err.hidden = false;
+    } finally { btn.disabled = false; btn.textContent = "Send message"; }
+  });
+}
+
 /* ---------------- boot ---------------- */
 updateCount();
 const pdp = $(".pdp[data-product]");
@@ -407,3 +433,5 @@ const trackForm = $("#track-form");
 if (trackForm) initTrack(trackForm);
 const claimFind = $("#claim-find");
 if (claimFind) initClaim(claimFind);
+const contactForm = $("#contact-form");
+if (contactForm) initContact(contactForm);

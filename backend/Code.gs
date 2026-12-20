@@ -9,6 +9,8 @@
  *   GET  ?action=track&order=…&phone=…  → order status for the Track page
  *   GET  ?action=claimcheck&order=…&phone=… → can this order still raise a claim?
  *   GET  ?action=invoice&order=…&phone=…  → the paid order's invoice as a PDF (base64)
+ *   POST {action:"query", …}    → contact-form message → "Queries" tab
+ *   POST {action:"admin", op, token, …} → the owner dashboard (login, orders, analytics, claims, queries)
  *   POST {action:"claim", …}    → damage / misprint / wrong / missing item claim → "Claims" tab
  *
  * Qikink (sheet menu "Oonvale"):
@@ -31,6 +33,9 @@
  *   SELLER_ADDRESS        optional; seller address on invoices (one line, or lines split by " | ")
  *   SELLER_GSTIN          optional; once registered under GST. Empty: invoices say GST isn't charged
  *   INVOICE_PREFIX        optional; invoice numbers start with this (default "OON"; test backend "TST")
+ *   ADMIN_EMAIL           optional; the only account that can sign in to the dashboard
+ *                         (default kumawatneeraj2@gmail.com). The password is set from the sheet
+ *                         menu (Oonvale → Set dashboard password) and only its salted hash is kept.
  *   CLAIMS_ALLOW_UNDELIVERED  test backend only: "on" lets paid orders raise a claim before they
  *                         show as delivered (sandbox orders never get delivered)
  *   OWNER_EMAIL           optional; where new-order alerts go (default: your Google account)
@@ -82,6 +87,8 @@ function doPost(e) {
     if (data.action === "order") return json_(createOrder_(data));
     if (data.action === "verify") return json_(verifyPayment_(data));
     if (data.action === "claim") return json_(createClaim_(data));
+    if (data.action === "query") return json_(createQuery_(data));
+    if (data.action === "admin") return json_(admin_(data));
     return json_(waitlist_(data));
   } catch (err) {
     console.error(err);
@@ -373,6 +380,10 @@ function onOpen() {
     .addSeparator()
     .addItem("Turn on automatic sync", "installTrigger")
     .addSeparator()
+    .addItem("Set dashboard password", "menuSetDashboardPassword")
+    .addItem("Sign out of the dashboard everywhere", "menuSignOutEverywhere")
+    .addItem("Unlock dashboard sign-in", "menuUnlockDashboard")
+    .addSeparator()
     .addItem("Test Qikink connection", "menuTestQikink")
     .addToUi();
 }
@@ -528,6 +539,335 @@ function syncTracking() {
       try { shippedEmail_(r, sh); } catch (err) { console.error(err); }
     }
   });
+}
+
+/* ------------------------------------------------------------------ customer queries (contact form) */
+
+var QUERIES_SHEET = "Queries";
+var QUERY_COLS = ["Time", "Query no", "Status", "Topic", "Name", "Email", "Phone", "Order no", "Message", "Reply", "Replied at"];
+var QUERY_TOPICS = ["Order status", "Size help", "Payment", "Damaged or wrong item", "Bulk or collab", "Something else"];
+
+function queriesSheet_() { return sheet_(QUERIES_SHEET, QUERY_COLS); }
+
+function createQuery_(data) {
+  if (data.company) return { ok: true, query: "Q0000" }; // honeypot
+  var name = clean_(data.name, 80), email = clean_(data.email, 120), phone = String(data.phone || "").replace(/\D/g, "").slice(-10);
+  var order = clean_(data.order, 12).toUpperCase(), msg = String(data.message || "").trim().slice(0, 2000);
+  var topic = QUERY_TOPICS.indexOf(data.topic) !== -1 ? data.topic : "Something else";
+  if (name.length < 2) return { ok: false, error: "Please add your name." };
+  if (!EMAIL_RE.test(email)) return { ok: false, error: "Please add a valid email so we can reply." };
+  if (order && !/^O[A-Z]\d{4,8}$/.test(order)) return { ok: false, error: "Order numbers look like OV1001." };
+  if (msg.length < 10) return { ok: false, error: "Please tell us a little more." };
+  var no = withLock_(function () {
+    var sheet = queriesSheet_(), max = 1000;
+    readRows_(sheet).forEach(function (q) { var n = parseInt(String(q["Query no"]).replace(/^[A-Z]+/, ""), 10); if (n > max) max = n; });
+    var row = { "Time": new Date(), "Query no": "Q" + (max + 1), "Status": "Open", "Topic": topic, "Name": safe_(name), "Email": safe_(email),
+      "Phone": phone ? "'" + phone : "", "Order no": order, "Message": safe_(msg) };
+    appendRow_(sheet, row);
+    return row["Query no"];
+  });
+  try {
+    MailApp.sendEmail(ownerEmail_(), "Query " + no + ": " + topic + (order ? " · " + order : ""),
+      name + " <" + email + ">" + (phone ? " · " + phone : "") + "\n\n" + msg + "\n\nReply from the dashboard.");
+  } catch (err) { console.error(err); }
+  try {
+    MailApp.sendEmail({ to: email, name: "OONVALE", subject: "We've got your message (" + no + ")",
+      body: "Hi " + name.split(" ")[0] + ",\n\nThanks for writing to OONVALE. We've got your message and we'll reply within 24–48 hours.\n\n" +
+        "Your message:\n" + msg + "\n\nOONVALE" });
+  } catch (err) { console.error(err); }
+  return { ok: true, query: no };
+}
+
+/* ------------------------------------------------------------------ owner dashboard */
+
+var ADMIN_DEFAULT = "kumawatneeraj2@gmail.com";
+var SESSION_HOURS = 12, LOGIN_TRIES = 5, LOCK_MINUTES = 15;
+
+function adminEmail_() { return String(prop_("ADMIN_EMAIL") || ADMIN_DEFAULT).toLowerCase(); }
+function hex_(bytes) { return bytes.map(function (b) { return ("0" + (b & 0xff).toString(16)).slice(-2); }).join(""); }
+function pwHash_(pw, salt) {
+  var h = salt + "|" + pw;
+  for (var i = 0; i < 2000; i++) h = hex_(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, h + salt, Utilities.Charset.UTF_8));
+  return h;
+}
+function sameText_(a, b) { // constant-time compare
+  a = String(a); b = String(b);
+  var d = a.length ^ b.length;
+  for (var i = 0; i < Math.max(a.length, b.length); i++) d |= (a.charCodeAt(i) || 0) ^ (b.charCodeAt(i) || 0);
+  return d === 0;
+}
+function sessionSecret_() {
+  var p = PropertiesService.getScriptProperties(), s = p.getProperty("ADMIN_SESSION_SECRET");
+  if (!s) { s = Utilities.getUuid() + Utilities.getUuid(); p.setProperty("ADMIN_SESSION_SECRET", s); }
+  return s;
+}
+function makeToken_(email) {
+  var body = email + "|" + (Date.now() + SESSION_HOURS * 3600 * 1000);
+  return Utilities.base64EncodeWebSafe(body) + "." + hmacHex_(body, sessionSecret_());
+}
+function checkToken_(token) {
+  var parts = String(token || "").split(".");
+  if (parts.length !== 2) return false;
+  var body;
+  try { body = Utilities.newBlob(Utilities.base64DecodeWebSafe(parts[0])).getDataAsString(); } catch (e) { return false; }
+  if (!sameText_(hmacHex_(body, sessionSecret_()), parts[1])) return false;
+  var bits = body.split("|");
+  return bits[0] === adminEmail_() && Number(bits[1]) > Date.now();
+}
+
+function adminLogin_(email, pw) {
+  var cache = CacheService.getScriptCache(), fails = Number(cache.get("admin_fails") || 0);
+  if (fails >= LOGIN_TRIES) return { ok: false, error: "Too many wrong tries. Sign-in is paused for " + LOCK_MINUTES + " minutes." };
+  var salt = prop_("ADMIN_PW_SALT"), hash = prop_("ADMIN_PW_HASH");
+  if (!salt || !hash) return { ok: false, error: "No dashboard password yet. In the Google Sheet: Oonvale → Set dashboard password." };
+  var good = String(email || "").trim().toLowerCase() === adminEmail_() && sameText_(pwHash_(String(pw || ""), salt), hash);
+  if (!good) {
+    cache.put("admin_fails", String(fails + 1), LOCK_MINUTES * 60);
+    return { ok: false, error: "That email and password don't match." };
+  }
+  cache.remove("admin_fails");
+  return { ok: true, token: makeToken_(adminEmail_()), hours: SESSION_HOURS, email: adminEmail_() };
+}
+
+function menuSetDashboardPassword() {
+  var ui = SpreadsheetApp.getUi();
+  var a = ui.prompt("Set dashboard password", "Sign-in email: " + adminEmail_() + "\nNew password (at least 10 characters, with a number):", ui.ButtonSet.OK_CANCEL);
+  if (a.getSelectedButton() !== ui.Button.OK) return;
+  var pw = a.getResponseText();
+  if (pw.length < 10 || !/\d/.test(pw) || !/[A-Za-z]/.test(pw)) return alert_("Use at least 10 characters with letters and a number.");
+  var b = ui.prompt("Confirm password", "Type the same password again:", ui.ButtonSet.OK_CANCEL);
+  if (b.getSelectedButton() !== ui.Button.OK) return;
+  if (b.getResponseText() !== pw) return alert_("The two passwords didn't match. Nothing was changed.");
+  var salt = Utilities.getUuid();
+  var p = PropertiesService.getScriptProperties();
+  p.setProperty("ADMIN_PW_SALT", salt);
+  p.setProperty("ADMIN_PW_HASH", pwHash_(pw, salt));
+  p.setProperty("ADMIN_SESSION_SECRET", Utilities.getUuid() + Utilities.getUuid()); // signs out old sessions
+  CacheService.getScriptCache().remove("admin_fails");
+  alert_("Dashboard password set. Only its hash is stored. Sign in with " + adminEmail_() + ".");
+}
+function menuSignOutEverywhere() {
+  PropertiesService.getScriptProperties().setProperty("ADMIN_SESSION_SECRET", Utilities.getUuid() + Utilities.getUuid());
+  alert_("Done. Every dashboard session has been signed out.");
+}
+function menuUnlockDashboard() { CacheService.getScriptCache().remove("admin_fails"); alert_("Dashboard sign-in unlocked."); }
+
+function admin_(d) {
+  if (d.op === "login") return adminLogin_(d.email, d.password);
+  if (!checkToken_(d.token)) return { ok: false, auth: false, error: "Please sign in again." };
+  switch (d.op) {
+    case "overview": return adminOverview_();
+    case "orders": return { ok: true, orders: readRows_(ordersSheet_()).map(orderLite_).reverse() };
+    case "order": return adminOrder_(d.no);
+    case "markPaid": return adminMarkPaid_(d.no);
+    case "push": return adminPush_(d.no);
+    case "sync": syncTracking(); syncPayments(); return { ok: true };
+    case "note": return adminNote_(d.no, d.text);
+    case "cancel": return adminCancel_(d.no, d.reason);
+    case "claims": return { ok: true, claims: readRows_(claimsSheet_()).map(claimLite_).reverse() };
+    case "decideClaim": return adminDecideClaim_(d.claim, d.approve, d.note);
+    case "queries": return { ok: true, queries: readRows_(queriesSheet_()).map(queryLite_).reverse() };
+    case "replyQuery": return adminReplyQuery_(d.query, d.text, d.close);
+    case "closeQuery": return adminSetQuery_(d.query, "Closed");
+    case "waitlist": return { ok: true, waitlist: readRows_(sheet_(WAITLIST_SHEET, ["Time", "Name", "Contact", "Type", "Source"])).map(function (w) {
+      return { time: iso_(w["Time"]), name: plain_(w["Name"]), contact: plain_(w["Contact"]), type: w["Type"], source: w["Source"] };
+    }).reverse() };
+    case "invoice": var f = findOrder_(String(d.no || "").toUpperCase());
+      if (!f || !isPaid_(f.row)) return { ok: false, error: "No invoice: the order isn't paid." };
+      var pdf = invoicePdf_(ensureInvoice_(f.row["Order no"]));
+      return { ok: true, filename: pdf.getName(), pdf: Utilities.base64Encode(pdf.getBytes()) };
+    case "health": return adminHealth_();
+  }
+  return { ok: false, error: "Unknown action." };
+}
+
+function iso_(v) { return v instanceof Date ? v.toISOString() : (v ? String(v) : ""); }
+
+function orderLite_(r) {
+  var lines = []; try { lines = JSON.parse(r["Items JSON"]); } catch (e) {}
+  return {
+    no: String(r["Order no"]), time: iso_(r["Time"]), status: String(r["Status"]), stage: stage_(r), public: publicStatus_(r),
+    name: plain_(r["Name"]), phone: plain_(r["Phone"]), email: plain_(r["Email"]), city: plain_(r["City"]), state: r["State"],
+    total: Number(r["Total (₹)"]) || 0, units: lines.reduce(function (a, l) { return a + (Number(l.qty) || 0); }, 0),
+    items: String(r["Items"]), qikink: String(r["Qikink order id"] || ""), qstatus: String(r["Qikink status"] || ""),
+    awb: plain_(r["AWB"]), courier: String(r["Courier"] || ""), tracking: String(r["Tracking link"] || ""),
+    invoice: String(r["Invoice no"] || ""), delivered: iso_(r["Delivered on"])
+  };
+}
+
+// One word for where an order is, used for filters and colours in the dashboard.
+function stage_(r) {
+  var s = String(r["Status"]), q = String(r["Qikink status"] || "");
+  if (s === "Cancelled") return "cancelled";
+  if (s === "Awaiting payment") return "unpaid";
+  if (s === "Paid") return "paid";
+  if (/RTO|Returned/i.test(q)) return "rto";
+  if (/Delivered/i.test(q)) return "delivered";
+  if (r["AWB"] || /Out for Delivery|In-Transit|Picked Up|PIcked Up|Manifested|Dispatch/i.test(q)) return "shipped";
+  return "printing";
+}
+
+function adminOrder_(no) {
+  var f = findOrder_(String(no || "").toUpperCase());
+  if (!f) return { ok: false, error: "Order not found." };
+  var r = f.row, lines = []; try { lines = JSON.parse(r["Items JSON"]); } catch (e) {}
+  var o = orderLite_(r);
+  o.lines = lines;
+  o.address = [plain_(r["Address 1"]), plain_(r["Address 2"]), plain_(r["City"]) + ", " + r["State"] + " " + plain_(r["Pincode"])].filter(function (x) { return x && x.trim(); });
+  o.pincode = plain_(r["Pincode"]);
+  o.notes = String(r["Notes"] || "").split("\n").filter(String);
+  o.razorpayOrder = String(r["Razorpay order id"] || ""); o.payment = String(r["Payment id"] || "");
+  o.invoiceDate = iso_(r["Invoice date"]); o.lastSync = iso_(r["Last sync"]);
+  o.claims = readRows_(claimsSheet_()).filter(function (c) { return String(c["Order no"]) === o.no; }).map(claimLite_);
+  o.queries = readRows_(queriesSheet_()).filter(function (q) { return String(q["Order no"]) === o.no; }).map(queryLite_);
+  return { ok: true, order: o };
+}
+
+function adminMarkPaid_(no) {
+  var f = findOrder_(String(no || "").toUpperCase());
+  if (!f) return { ok: false, error: "Order not found." };
+  if (f.row["Status"] !== "Awaiting payment") return { ok: false, error: "This order is already " + f.row["Status"] + "." };
+  setCell_(f.sheet, f.index, "Status", "Paid");
+  note_(f, "Marked paid from dashboard " + stamp_());
+  try { ensureInvoice_(String(f.row["Order no"])); } catch (err) { console.error(err); }
+  return { ok: true };
+}
+
+function adminPush_(no) {
+  var f = findOrder_(String(no || "").toUpperCase());
+  if (!f) return { ok: false, error: "Order not found." };
+  var r = f.row;
+  if (r["Qikink order id"]) return { ok: false, error: "Already on Qikink (id " + r["Qikink order id"] + ")." };
+  if (r["Status"] !== "Paid") return { ok: false, error: "Only paid orders can go to Qikink." };
+  var env = prop_("QIKINK_ENV") || "sandbox";
+  var res = pushOrder_(r);
+  if (!res.ok) { note_(f, "Qikink error " + stamp_() + ": " + res.error); return { ok: false, error: "Qikink said: " + res.error }; }
+  setCell_(f.sheet, f.index, "Qikink order id", String(res.order_id));
+  setCell_(f.sheet, f.index, "Status", "Sent to Qikink");
+  note_(findOrder_(String(r["Order no"])), "Pushed to Qikink " + env + " from dashboard " + stamp_());
+  return { ok: true, qikink: String(res.order_id) };
+}
+
+function adminNote_(no, text) {
+  var f = findOrder_(String(no || "").toUpperCase()), t = clean_(text, 500);
+  if (!f) return { ok: false, error: "Order not found." };
+  if (t.length < 2) return { ok: false, error: "Write a note first." };
+  note_(f, safe_(t) + " (" + stamp_() + ")");
+  return { ok: true };
+}
+
+function adminCancel_(no, reason) {
+  var f = findOrder_(String(no || "").toUpperCase());
+  if (!f) return { ok: false, error: "Order not found." };
+  if (f.row["Status"] !== "Awaiting payment") return { ok: false, error: "Only unpaid orders can be cancelled here. For a paid order, refund it in Razorpay and cancel it on Qikink first." };
+  setCell_(f.sheet, f.index, "Status", "Cancelled");
+  note_(f, "Cancelled from dashboard " + stamp_() + (reason ? ": " + clean_(reason, 200) : ""));
+  return { ok: true };
+}
+
+function claimLite_(c) {
+  return { no: String(c["Claim no"]), time: iso_(c["Time"]), order: String(c["Order no"]), status: String(c["Status"]),
+    reason: String(c["Reason"]), details: plain_(c["Details"]), received: plain_(c["Received instead"]),
+    video: plain_(c["Video link"]), photos: plain_(c["Photos link"]), wants: String(c["Wants"]),
+    name: plain_(c["Name"]), email: plain_(c["Email"]), phone: plain_(c["Phone"]), note: String(c["Decision note"] || "") };
+}
+
+function adminDecideClaim_(no, approve, note) {
+  var sheet = claimsSheet_(), rows = readRows_(sheet), i = -1;
+  rows.forEach(function (c, k) { if (String(c["Claim no"]) === String(no)) i = k; });
+  if (i < 0) return { ok: false, error: "Claim not found." };
+  var c = rows[i], idx = i + 2;
+  if (String(c["Status"]) !== "Under review") return { ok: false, error: "This claim is already: " + c["Status"] };
+  note = clean_(note, 500);
+  if (!approve && note.length < 5) return { ok: false, error: "Tell the customer why it's rejected." };
+  setCell_(sheet, idx, "Status", approve ? "Approved: " + String(c["Wants"]).toLowerCase() : "Rejected");
+  setCell_(sheet, idx, "Decision note", (note ? note + " · " : "") + stamp_());
+  claimEmail_(c, approve, note);
+  return { ok: true };
+}
+
+function claimEmail_(c, approve, note) {
+  var first = plain_(c["Name"]).split(" ")[0];
+  var body = approve
+    ? "Hi " + first + ",\n\nWe've approved your claim " + c["Claim no"] + " for order " + c["Order no"] + ". " +
+      (String(c["Wants"]) === "Refund"
+        ? "Your refund is on its way to your original payment method. It usually shows within 5–7 working days."
+        : "We're printing a replacement for you and will email the tracking link when it ships.") +
+      (note ? "\n\n" + note : "") + "\n\nOONVALE"
+    : "Hi " + first + ",\n\nWe've looked at your claim " + c["Claim no"] + " for order " + c["Order no"] +
+      " and we're not able to approve it.\n\n" + note + "\n\nOur returns policy: " + SITE + "/policies/returns/\n\nOONVALE";
+  MailApp.sendEmail({ to: plain_(c["Email"]), name: "OONVALE", subject: "Your claim " + c["Claim no"] + (approve ? " is approved" : ""), body: body });
+}
+
+function queryLite_(q) {
+  return { no: String(q["Query no"]), time: iso_(q["Time"]), status: String(q["Status"]), topic: String(q["Topic"]),
+    name: plain_(q["Name"]), email: plain_(q["Email"]), phone: plain_(q["Phone"]), order: String(q["Order no"] || ""),
+    message: plain_(q["Message"]), reply: plain_(q["Reply"]), repliedAt: iso_(q["Replied at"]) };
+}
+
+function findQuery_(no) {
+  var sheet = queriesSheet_(), rows = readRows_(sheet);
+  for (var i = 0; i < rows.length; i++) if (String(rows[i]["Query no"]) === String(no)) return { sheet: sheet, index: i + 2, row: rows[i] };
+  return null;
+}
+
+function adminReplyQuery_(no, text, close) {
+  var f = findQuery_(no), t = String(text || "").trim().slice(0, 4000);
+  if (!f) return { ok: false, error: "Query not found." };
+  if (t.length < 2) return { ok: false, error: "Write a reply first." };
+  var q = f.row;
+  MailApp.sendEmail({ to: plain_(q["Email"]), name: "OONVALE", replyTo: ownerEmail_(),
+    subject: "Re: your message to OONVALE (" + q["Query no"] + ")",
+    body: t + "\n\n— OONVALE\n\n> " + plain_(q["Message"]).replace(/\n/g, "\n> ") });
+  var old = plain_(q["Reply"]);
+  setCell_(f.sheet, f.index, "Reply", safe_((old ? old + "\n---\n" : "") + t));
+  setCell_(f.sheet, f.index, "Replied at", new Date());
+  setCell_(f.sheet, f.index, "Status", close ? "Closed" : "Replied");
+  return { ok: true };
+}
+
+function adminSetQuery_(no, status) {
+  var f = findQuery_(no);
+  if (!f) return { ok: false, error: "Query not found." };
+  setCell_(f.sheet, f.index, "Status", status);
+  return { ok: true };
+}
+
+function adminOverview_() {
+  var orders = readRows_(ordersSheet_()).map(orderLite_);
+  var claims = readRows_(claimsSheet_()), queries = readRows_(queriesSheet_());
+  var wl = readRows_(sheet_(WAITLIST_SHEET, ["Time", "Name", "Contact", "Type", "Source"]));
+  var day = 24 * 3600 * 1000, now = Date.now(), attention = [];
+  orders.forEach(function (o) {
+    var age = now - new Date(o.time).getTime();
+    if (o.stage === "paid" && age > 2 * 3600 * 1000) attention.push({ kind: "push", order: o.no, text: "Paid but not sent to Qikink yet" });
+    if (o.stage === "printing" && age > 4 * day) attention.push({ kind: "late", order: o.no, text: "No shipping update for " + Math.floor(age / day) + " days" });
+    if (o.stage === "rto") attention.push({ kind: "rto", order: o.no, text: "Coming back to Qikink (RTO): contact the customer" });
+  });
+  claims.forEach(function (c) { if (String(c["Status"]) === "Under review") attention.push({ kind: "claim", claim: String(c["Claim no"]), order: String(c["Order no"]), text: "Claim waiting for your decision: " + c["Reason"] }); });
+  queries.forEach(function (q) { if (String(q["Status"]) === "Open") attention.push({ kind: "query", query: String(q["Query no"]), text: "Unanswered message: " + q["Topic"] + " from " + plain_(q["Name"]) }); });
+  return {
+    ok: true, now: new Date().toISOString(),
+    orders: orders.map(function (o) { return { no: o.no, time: o.time, stage: o.stage, total: o.total, units: o.units, state: o.state }; }),
+    lines: readRows_(ordersSheet_()).filter(isPaid_).map(function (r) {
+      var t = iso_(r["Time"]); try { return JSON.parse(r["Items JSON"]).map(function (l) { return { time: t, name: l.name, colour: l.colourName, size: l.size, qty: l.qty, amount: l.unit * l.qty }; }); } catch (e) { return []; }
+    }).reduce(function (a, b) { return a.concat(b); }, []),
+    waitlist: wl.map(function (w) { return iso_(w["Time"]); }),
+    openClaims: claims.filter(function (c) { return String(c["Status"]) === "Under review"; }).length,
+    openQueries: queries.filter(function (q) { return String(q["Status"]) === "Open"; }).length,
+    attention: attention
+  };
+}
+
+function adminHealth_() {
+  var key = prop_("RAZORPAY_KEY_ID") || "";
+  var triggers = ScriptApp.getProjectTriggers().map(function (t) { return t.getHandlerFunction(); });
+  var rows = readRows_(ordersSheet_()), lastSync = "";
+  rows.forEach(function (r) { var v = iso_(r["Last sync"]); if (v > lastSync) lastSync = v; });
+  return { ok: true, site: SITE, qikink: prop_("QIKINK_ENV") || "sandbox", qikinkAuto: (prop_("QIKINK_ENV") === "live" && prop_("QIKINK_AUTO_PUSH") !== "off") || (prop_("QIKINK_AUTO_PUSH") === "on"),
+    razorpay: /^rzp_live_/.test(key) ? "live" : /^rzp_test_/.test(key) ? "test" : "not set",
+    paymentSync: triggers.indexOf("syncPayments") !== -1, trackingSync: triggers.indexOf("syncTracking") !== -1,
+    lastTrackingSync: lastSync, invoicePrefix: prop_("INVOICE_PREFIX") || "OON", gstin: prop_("SELLER_GSTIN") || "" };
 }
 
 /* ------------------------------------------------------------------ invoices */
