@@ -631,10 +631,10 @@ function adminLogin_(email, pw) {
 
 function menuSetDashboardPassword() {
   var ui = SpreadsheetApp.getUi();
-  var a = ui.prompt("Set dashboard password", "Sign-in email: " + adminEmail_() + "\nNew password (at least 10 characters, with a number):", ui.ButtonSet.OK_CANCEL);
+  var a = ui.prompt("Set dashboard password", "Sign-in email: " + adminEmail_() + "\nNew password (at least 8 characters, with letters and a number):", ui.ButtonSet.OK_CANCEL);
   if (a.getSelectedButton() !== ui.Button.OK) return;
   var pw = a.getResponseText();
-  if (pw.length < 10 || !/\d/.test(pw) || !/[A-Za-z]/.test(pw)) return alert_("Use at least 10 characters with letters and a number.");
+  if (pw.length < 8 || !/\d/.test(pw) || !/[A-Za-z]/.test(pw)) return alert_("Use at least 8 characters with letters and a number.");
   var b = ui.prompt("Confirm password", "Type the same password again:", ui.ButtonSet.OK_CANCEL);
   if (b.getSelectedButton() !== ui.Button.OK) return;
   if (b.getResponseText() !== pw) return alert_("The two passwords didn't match. Nothing was changed.");
