@@ -7,7 +7,7 @@ import json, os, html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CAT = json.load(open(f"{ROOT}/data/catalog.json", encoding="utf-8"))
-V = "6"  # cache-busting version for css/js
+V = "7"  # cache-busting version for css/js
 EMAIL = "kumawatneeraj2@gmail.com"
 IG = "https://www.instagram.com/oonvale.in/"
 SITE = "https://oonvale.in"
@@ -267,7 +267,7 @@ def build_bag():
       <svg width="72" height="48" aria-hidden="true"><use href="#mono"/></svg>
       <h2>Thank you. Order <span id="placed-no"></span> is in.</h2>
       <p>We've emailed the details to <strong id="placed-email"></strong>. <span id="placed-msg"></span></p>
-      <p><a class="cta" id="placed-track" href="/track/">Track this order</a></p>
+      <p class="placed-actions"><a class="cta" id="placed-track" href="/track/">Track this order</a> <button type="button" class="cta ghost" id="placed-invoice" hidden>Download invoice</button></p>
     </div>
   </section>
 """

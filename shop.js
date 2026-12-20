@@ -166,7 +166,7 @@ async function initBag() {
       const json = await res.json();
       if (!json.ok) throw new Error(json.error || "Something went wrong.");
       if (!json.pay) { showPlaced(json.order, address.email, false); return; } // payment by link
-      pending = { order: json.order, pay: json.pay, email: address.email };
+      pending = { order: json.order, pay: json.pay, email: address.email, phone: address.phone };
       await openCheckout();
     } catch (ex) {
       showError(ex.message && ex.message !== "Failed to fetch" ? ex.message : "Couldn't place the order right now. Please try again in a moment.");
@@ -214,12 +214,17 @@ async function initBag() {
         json = await res.json();
       } catch { await new Promise(r => setTimeout(r, 1500)); }
     }
-    if (json && json.ok) { showPlaced(pending.order, pending.email, true); pending = null; return; }
+    if (json && json.ok) { showPlaced(pending.order, pending.email, true, null, pending.phone); pending = null; return; }
     // paid but not confirmed yet: the backend re-checks Razorpay every 10 minutes
     showPlaced(pending.order, pending.email, true, json && json.error);
   }
 
-  function showPlaced(order, email, paid, note) {
+  function showPlaced(order, email, paid, note, phone) {
+    const ib = $("#placed-invoice");
+    if (ib && paid && !note && phone) {
+      ib.hidden = false;
+      ib.onclick = () => downloadInvoice(order, phone, ib);
+    }
     saveBag([]);
     layout.hidden = true;
     $("#placed-no").textContent = order;
@@ -241,6 +246,32 @@ async function initBag() {
   });
 
   render();
+}
+
+/* ---------------- invoice ---------------- */
+async function downloadInvoice(order, phone, btn) {
+  const label = btn.textContent;
+  btn.disabled = true; btn.textContent = "Preparing invoice…";
+  try {
+    const j = await fetch(`${API_URL}?action=invoice&order=${encodeURIComponent(order)}&phone=${encodeURIComponent(phone)}`).then(r => r.json());
+    if (!j.ok) throw new Error(j.error);
+    const bytes = Uint8Array.from(atob(j.pdf), c => c.charCodeAt(0));
+    const url = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
+    const a = document.createElement("a");
+    a.href = url; a.download = j.filename || `OONVALE-invoice-${order}.pdf`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+    btn.textContent = "Invoice downloaded";
+    setTimeout(() => { btn.textContent = label; btn.disabled = false; }, 2500);
+  } catch (ex) {
+    btn.textContent = label; btn.disabled = false;
+    alertLine(btn, ex.message && ex.message !== "Failed to fetch" ? ex.message : "Couldn't get the invoice right now. Please try again.");
+  }
+}
+function alertLine(after, msg) {
+  let p = after.parentElement.querySelector(".error.inv");
+  if (!p) { p = document.createElement("p"); p.className = "error inv"; p.setAttribute("role", "alert"); after.parentElement.after(p); }
+  p.textContent = msg;
 }
 
 /* ---------------- track page ---------------- */
@@ -273,6 +304,12 @@ function initTrack(form) {
           p.appendChild(a);
         }
         out.appendChild(p);
+      }
+      if (j.invoice) {
+        const p = document.createElement("p"); p.className = "inv-row";
+        const b = document.createElement("button"); b.type = "button"; b.className = "cta ghost"; b.textContent = "Download invoice";
+        b.addEventListener("click", () => downloadInvoice(j.order, phone, b));
+        p.appendChild(b); out.appendChild(p);
       }
       const help = document.createElement("p");
       help.innerHTML = `Problem with your order? <a href="/claim/?order=${encodeURIComponent(j.order)}">Report it here</a>.`;

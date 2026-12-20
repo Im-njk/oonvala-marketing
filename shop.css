@@ -202,3 +202,10 @@
 .claim-order { margin: 0; }
 .claim-order .until { color: var(--muted); font-size: 14px; }
 @media (max-width: 640px) { .reasons.two { flex-direction: column; } }
+
+/* invoice buttons */
+.cta.ghost { background: transparent; color: var(--charcoal); border: 1.5px solid var(--charcoal); cursor: pointer; font: inherit; }
+.cta.ghost:disabled { opacity: .6; cursor: progress; }
+.placed-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.track-result .inv-row { margin-top: 14px; }
+.error.inv { margin-top: 10px; }

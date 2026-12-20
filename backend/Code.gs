@@ -8,6 +8,7 @@
  *   POST {action:"verify", …}   → checks the Razorpay signature and payment, marks the order Paid
  *   GET  ?action=track&order=…&phone=…  → order status for the Track page
  *   GET  ?action=claimcheck&order=…&phone=… → can this order still raise a claim?
+ *   GET  ?action=invoice&order=…&phone=…  → the paid order's invoice as a PDF (base64)
  *   POST {action:"claim", …}    → damage / misprint / wrong / missing item claim → "Claims" tab
  *
  * Qikink (sheet menu "Oonvale"):
@@ -26,6 +27,10 @@
  *   QIKINK_SANDBOX_SKU    optional, sandbox only; the SKU sent in place of ours, because the
  *                         Qikink sandbox has no UH32 hoodie (test backend: MVnHs-Wh-S)
  *   ORDER_PREFIX          optional; order numbers start with this (default "OV"; test backend "OT")
+ *   SELLER_NAME           optional; seller name on invoices (default "OONVALE")
+ *   SELLER_ADDRESS        optional; seller address on invoices (one line, or lines split by " | ")
+ *   SELLER_GSTIN          optional; once registered under GST. Empty: invoices say GST isn't charged
+ *   INVOICE_PREFIX        optional; invoice numbers start with this (default "OON"; test backend "TST")
  *   CLAIMS_ALLOW_UNDELIVERED  test backend only: "on" lets paid orders raise a claim before they
  *                         show as delivered (sandbox orders never get delivered)
  *   OWNER_EMAIL           optional; where new-order alerts go (default: your Google account)
@@ -52,7 +57,7 @@ var STATES = ["Andaman and Nicobar Islands", "Andhra Pradesh", "Arunachal Prades
 // Orders tab columns (1-based positions are looked up by name, so columns can be moved)
 var COLS = ["Time", "Order no", "Status", "Name", "Email", "Phone", "Address 1", "Address 2", "City", "State",
   "Pincode", "Items", "Total (₹)", "Items JSON", "Qikink order id", "Qikink status", "AWB", "Tracking link",
-  "Courier", "Last sync", "Notes", "Razorpay order id", "Payment id", "Delivered on"];
+  "Courier", "Last sync", "Notes", "Razorpay order id", "Payment id", "Delivered on", "Invoice no", "Invoice date"];
 var CLAIMS_SHEET = "Claims";
 var CLAIM_COLS = ["Time", "Claim no", "Order no", "Status", "Reason", "Details", "Received instead",
   "Video link", "Photos link", "Wants", "Name", "Email", "Phone", "Decision note"];
@@ -88,6 +93,7 @@ function doGet(e) {
   var p = (e && e.parameter) || {};
   try {
     if (p.action === "track") return json_(track_(p.order, p.phone));
+    if (p.action === "invoice") return json_(invoiceDownload_(p.order, p.phone));
     if (p.action === "claimcheck") {
       var c = claimCheck_(p.order, p.phone);
       return json_(c.ok ? { ok: true, order: c.order, items: c.items, until: c.until } : c);
@@ -288,7 +294,9 @@ function settlePayment_(no, payId) {
   }
 
   try { paidOwner_(no, a, lines, total, payId, pushed); } catch (err) { console.error(err); }
-  try { paidCustomer_(no, a, lines, total); } catch (err) { console.error(err); }
+  var pdf = null;
+  try { pdf = invoicePdf_(ensureInvoice_(no)); } catch (err) { console.error("invoice", err); }
+  try { paidCustomer_(no, a, lines, total, pdf); } catch (err) { console.error(err); }
   return true;
 }
 
@@ -331,7 +339,7 @@ function track_(orderNo, phone) {
   return {
     ok: true, order: orderNo, status: publicStatus_(r), items: String(r["Items"]),
     total: r["Total (₹)"], awb: String(r["AWB"] || ""), tracking: String(r["Tracking link"] || ""),
-    courier: String(r["Courier"] || "")
+    courier: String(r["Courier"] || ""), invoice: isPaid_(r)
   };
 }
 
@@ -378,6 +386,7 @@ function menuMarkPaid() {
   if (ok !== ui.Button.YES) return;
   setCell_(sel.sheet, sel.index, "Status", "Paid");
   note_(sel, "Marked paid " + stamp_());
+  try { ensureInvoice_(String(sel.row["Order no"])); } catch (err) { console.error(err); }
 }
 
 function menuPushToQikink() {
@@ -519,6 +528,107 @@ function syncTracking() {
       try { shippedEmail_(r, sh); } catch (err) { console.error(err); }
     }
   });
+}
+
+/* ------------------------------------------------------------------ invoices */
+
+// Invoice numbers run in order within each financial year (April–March): OON/26-27/0001.
+// A number is given once, the first time a paid order needs an invoice, and never changes.
+function isPaid_(r) { return ["Awaiting payment", "Cancelled", ""].indexOf(String(r["Status"])) === -1; }
+
+function ensureInvoice_(orderNo) {
+  return withLock_(function () {
+    var f = findOrder_(orderNo);
+    if (!f || !isPaid_(f.row)) throw new Error("Order " + orderNo + " isn't paid");
+    if (f.row["Invoice no"]) return findOrder_(orderNo).row;
+    var now = new Date(), y = Number(Utilities.formatDate(now, "Asia/Kolkata", "yyyy"));
+    var m = Number(Utilities.formatDate(now, "Asia/Kolkata", "M"));
+    var start = m >= 4 ? y : y - 1;
+    var fy = String(start).slice(2) + "-" + String(start + 1).slice(2);
+    var pre = /^[A-Z]{2,6}$/.test(prop_("INVOICE_PREFIX") || "") ? prop_("INVOICE_PREFIX") : "OON";
+    var props = PropertiesService.getScriptProperties();
+    var key = "INVOICE_SEQ_" + fy;
+    var n = Number(props.getProperty(key) || 0) + 1;
+    props.setProperty(key, String(n));
+    var no = pre + "/" + fy + "/" + ("000" + n).slice(-4);
+    setCell_(f.sheet, f.index, "Invoice no", no);
+    setCell_(f.sheet, f.index, "Invoice date", now);
+    return findOrder_(orderNo).row;
+  });
+}
+
+function invoiceDownload_(orderNo, phone) {
+  var t = track_(orderNo, phone);
+  if (!t.ok) return t;
+  var f = findOrder_(t.order);
+  if (!isPaid_(f.row)) return { ok: false, error: "The invoice is ready once the order is paid." };
+  var pdf = invoicePdf_(ensureInvoice_(t.order));
+  return { ok: true, filename: pdf.getName(), pdf: Utilities.base64Encode(pdf.getBytes()) };
+}
+
+function invoicePdf_(r) {
+  var html = invoiceHtml_(r);
+  return Utilities.newBlob(html, "text/html", "invoice.html").getAs("application/pdf")
+    .setName("OONVALE-invoice-" + String(r["Order no"]) + ".pdf");
+}
+
+function esc_(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+}
+function money_(n) { return "₹" + Number(n).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+
+function invoiceHtml_(r) {
+  var lines = JSON.parse(r["Items JSON"]);
+  var seller = prop_("SELLER_NAME") || "OONVALE";
+  var addr = String(prop_("SELLER_ADDRESS") || "").split(" | ").filter(String);
+  var gstin = prop_("SELLER_GSTIN");
+  var d = function (v) { return v ? Utilities.formatDate(new Date(v), "Asia/Kolkata", "d MMM yyyy") : ""; };
+  var paidOn = r["Invoice date"] || new Date();
+  var ship = [plain_(r["Address 1"]), plain_(r["Address 2"]), plain_(r["City"]) + ", " + r["State"] + " " + plain_(r["Pincode"])]
+    .filter(function (x) { return x && x.trim(); });
+  var method = (String(r["Notes"]).match(/Paid via Razorpay [^(]*\((\w+)\)/) || [])[1];
+  var rows = lines.map(function (l, i) {
+    return "<tr><td>" + (i + 1) + "</td><td><b>" + esc_(l.name) + " Hoodie</b><br><span class=m>" + esc_(l.colourName) +
+      " · Size " + esc_(l.size) + " · Unisex oversized hoodie, printed to order</span></td><td class=r>" + l.qty +
+      "</td><td class=r>" + money_(l.unit) + "</td><td class=r>" + money_(l.unit * l.qty) + "</td></tr>";
+  }).join("");
+  var total = Number(r["Total (₹)"]);
+  return '<!DOCTYPE html><html><head><meta charset="utf-8"><style>' +
+    "body{font-family:Helvetica,Arial,sans-serif;color:#1a1a1a;font-size:11pt;margin:36px 40px}" +
+    "h1{font-size:22pt;letter-spacing:6px;margin:0}.tag{color:#777;margin:2px 0 0;font-size:10pt}" +
+    ".top{display:table;width:100%}.top>div{display:table-cell;vertical-align:top}.right{text-align:right}" +
+    ".doc{font-size:15pt;font-weight:bold;margin:0 0 6px}table.meta td{padding:1px 0 1px 14px;font-size:10pt}" +
+    ".cols{display:table;width:100%;margin:26px 0 18px}.cols>div{display:table-cell;width:50%;vertical-align:top;font-size:10pt;line-height:1.5}" +
+    ".lbl{font-size:8.5pt;letter-spacing:1px;color:#777;text-transform:uppercase;margin-bottom:3px}" +
+    "table.items{width:100%;border-collapse:collapse;font-size:10pt}table.items th{background:#f2efe9;text-align:left;padding:8px;font-size:9pt}" +
+    "table.items td{padding:9px 8px;border-bottom:1px solid #e5e1da;vertical-align:top}.r,table.items th.r{text-align:right}.m{color:#666;font-size:9pt}" +
+    "table.tot{margin-left:auto;margin-top:12px;font-size:10.5pt}table.tot td{padding:4px 8px}table.tot .g td{font-weight:bold;font-size:12pt;border-top:1.5px solid #1a1a1a;padding-top:8px}" +
+    ".note{margin-top:28px;font-size:9pt;color:#555;line-height:1.55}.foot{margin-top:30px;font-size:8.5pt;color:#888;border-top:1px solid #e5e1da;padding-top:10px}" +
+    "</style></head><body>" +
+    '<div class=top><div><h1>OONVALE</h1><p class=tag>Warmth, made simple.</p>' +
+    '<p style="font-size:10pt;line-height:1.5;margin:12px 0 0">' + (seller !== "OONVALE" ? esc_(seller) + "<br>" : "") + addr.map(esc_).join("<br>") + (addr.length ? "<br>" : "") +
+    esc_(ownerEmail_()) + " · " + esc_(SITE.replace("https://", "")) + (gstin ? "<br>GSTIN: " + esc_(gstin) : "") + "</p></div>" +
+    '<div class=right><p class=doc>' + (gstin ? "TAX INVOICE" : "INVOICE") + "</p><table class=meta align=right>" +
+    "<tr><td>Invoice no</td><td><b>" + esc_(r["Invoice no"]) + "</b></td></tr>" +
+    "<tr><td>Invoice date</td><td>" + d(paidOn) + "</td></tr>" +
+    "<tr><td>Order no</td><td>" + esc_(r["Order no"]) + "</td></tr>" +
+    "<tr><td>Order date</td><td>" + d(r["Time"]) + "</td></tr></table></div></div>" +
+    "<div class=cols><div><div class=lbl>Billed and shipped to</div><b>" + esc_(plain_(r["Name"])) + "</b><br>" + ship.map(esc_).join("<br>") +
+    "<br>" + esc_(plain_(r["Phone"])) + "<br>" + esc_(plain_(r["Email"])) + "</div>" +
+    "<div><div class=lbl>Payment</div>Paid in full" + (method ? " by " + esc_(method.toUpperCase()) : "") + " via Razorpay<br>" +
+    (r["Payment id"] ? "Payment id: " + esc_(r["Payment id"]) + "<br>" : "") + "Place of supply: " + esc_(r["State"]) + "</div></div>" +
+    "<table class=items><tr><th>#</th><th>Item</th><th class=r>Qty</th><th class=r>Price</th><th class=r>Amount</th></tr>" + rows + "</table>" +
+    "<table class=tot><tr><td>Subtotal</td><td class=r>" + money_(total) + "</td></tr><tr><td>Shipping</td><td class=r>Free</td></tr>" +
+    "<tr class=g><td>Total paid</td><td class=r>" + money_(total) + "</td></tr></table>" +
+    "<div class=note>" + (gstin
+      ? "Prices include GST."
+      : "The seller is not registered under GST, so no GST has been charged on this invoice.") +
+    "<br>Problem with your order? Report it within 7 days of delivery at " + esc_(SITE.replace("https://", "")) + "/claim/ . " +
+    "Returns policy: " + esc_(SITE.replace("https://", "")) + "/policies/returns/</div>" +
+    "<div class=foot>This is a computer-generated invoice and needs no signature. Thank you for shopping with OONVALE.</div>" +
+    "</body></html>";
 }
 
 /* ------------------------------------------------------------------ claims */
@@ -692,13 +802,15 @@ function paidOwner_(no, a, lines, total, payId, pushed) {
     (pushed || "Next: Oonvale → Push selected order to Qikink."));
 }
 
-function paidCustomer_(no, a, lines, total) {
+function paidCustomer_(no, a, lines, total, pdf) {
   MailApp.sendEmail({
     to: a.email, name: "OONVALE", subject: "Payment received for order " + no,
+    attachments: pdf ? [pdf] : [],
     body: "Hi " + a.name.split(" ")[0] + ",\n\nThanks for ordering from OONVALE. We've received your payment.\n\nOrder " + no + "\n" +
       itemsText_(lines) + "\nTotal paid: ₹" + total + " (free shipping)\n\n" +
       "Your hoodie is made to order. It's printed and dispatched within 2–3 working days, and we'll email you the tracking link when it ships.\n\n" +
-      "Track your order: " + SITE + "/track/\n\nWarmth, made simple.\nOONVALE"
+      (pdf ? "Your invoice is attached. " : "") + "You can also download it any time from the Track page.\n\n" +
+      "Track your order: " + SITE + "/track/?order=" + no + "\n\nWarmth, made simple.\nOONVALE"
   });
 }
 
