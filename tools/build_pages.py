@@ -489,14 +489,14 @@ POLICIES = {
 <h2>What we collect</h2>
 <ul>
   <li><strong>When you order:</strong> your name, email, mobile number, delivery address and what you ordered.</li>
-  <li><strong>When you join the waitlist:</strong> your name and email or WhatsApp number.</li>
+  <li><strong>When you join our mailing list:</strong> your name and email or WhatsApp number.</li>
   <li><strong>Your bag:</strong> the items in your bag are stored only in your own browser, so they're still there when you come back.</li>
 </ul>
 <p>We don't use advertising or tracking cookies.</p>
 <h2>How we use it</h2>
 <ul>
   <li>To make, ship and support your order, and to send you order and payment emails.</li>
-  <li>To tell waitlist members when a drop goes live.</li>
+  <li>To tell people on our mailing list about offers and new drops.</li>
 </ul>
 <h2>Who we share it with</h2>
 <ul>
@@ -506,9 +506,9 @@ POLICIES = {
 </ul>
 <p>We never sell your information.</p>
 <h2>How long we keep it</h2>
-<p>We keep order records for as long as the law requires for accounts and taxes. Waitlist details are kept until you ask us to remove them.</p>
+<p>We keep order records for as long as the law requires for accounts and taxes. Mailing list details are kept until you ask us to remove them.</p>
 <h2>Your choices</h2>
-<p>You can ask to see, correct or delete your information, or to leave the waitlist, by emailing <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+<p>You can ask to see, correct or delete your information, or to leave the mailing list, by emailing <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
 """),
 "/policies/terms/": ("Terms of use", "Terms for shopping at oonvale.in.", f"""
 <p>These terms apply when you use oonvale.in or buy from OONVALE. By placing an order you agree to them.</p>

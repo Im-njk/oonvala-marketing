@@ -58,6 +58,6 @@ form.addEventListener("submit", async (e) => {
   } catch {
     showError("Couldn't save that right now. Please try again in a moment.");
     button.disabled = false;
-    button.textContent = "Join the waitlist";
+    button.textContent = "Join the list";
   }
 });
