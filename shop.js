@@ -43,6 +43,23 @@ function addToBag(item) {
 }
 
 /* ---------------- product page ---------------- */
+/* ---------------- product analytics (views and add to bag, shown on the dashboard) ---------------- */
+function visitorId() {
+  try {
+    let v = localStorage.getItem("oonvale-visitor");
+    if (!v) { v = Array.from(crypto.getRandomValues(new Uint8Array(12)), b => (b % 36).toString(36)).join(""); localStorage.setItem("oonvale-visitor", v); }
+    return v;
+  } catch (e) { return "anon" + Math.random().toString(36).slice(2, 12); }
+}
+function trackEvent(event, data) {
+  if (/^(localhost|127\.)/.test(location.hostname)) return;
+  const body = JSON.stringify({ action: "event", event, visitor: visitorId(), ...data });
+  try {
+    if (navigator.sendBeacon && navigator.sendBeacon(API_URL, new Blob([body], { type: "text/plain" }))) return;
+  } catch (e) {}
+  fetch(API_URL, { method: "POST", body, mode: "no-cors", keepalive: true }).catch(() => {});
+}
+
 async function initProduct(root) {
   const { slug } = JSON.parse(root.dataset.product);
   const cat = await catalog();
@@ -50,6 +67,10 @@ async function initProduct(root) {
   const params = new URLSearchParams(location.search);
   let colour = colourOf(p, params.get("c")) ? params.get("c") : p.colours[0].code;
   let size = null, qty = 1, view = "img";
+  try {
+    const k = "oonvale-viewed-" + slug;
+    if (!sessionStorage.getItem(k)) { sessionStorage.setItem(k, "1"); trackEvent("view", { slug }); }
+  } catch (e) { trackEvent("view", { slug }); }
 
   const mainImg = $("#main-img"), thumbs = $$(".thumb"), err = $("#add-error"), added = $("#added");
 
@@ -85,6 +106,7 @@ async function initProduct(root) {
   $("#add").addEventListener("click", () => {
     if (!size) { err.textContent = "Please choose a size."; err.hidden = false; return; }
     addToBag({ slug: p.slug, colour, size, qty });
+    trackEvent("add", { slug: p.slug, colour, size });
     added.hidden = false;
     qty = 1; render();
   });

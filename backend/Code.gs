@@ -88,6 +88,7 @@ function doPost(e) {
     if (data.action === "verify") return json_(verifyPayment_(data));
     if (data.action === "claim") return json_(createClaim_(data));
     if (data.action === "query") return json_(createQuery_(data));
+    if (data.action === "event") return json_(trackEvent_(data));
     if (data.action === "admin") return json_(admin_(data));
     return json_(waitlist_(data));
   } catch (err) {
@@ -536,6 +537,49 @@ function syncTracking() {
 
 /* ------------------------------------------------------------------ customer queries (contact form) */
 
+/* ---------------- product analytics: who opened a product, who added it to the bag ---------------- */
+var EVENTS_SHEET = "Product events";
+var EVENT_COLS = ["Time", "Event", "Product", "Colour", "Size", "Visitor"];
+function eventsSheet_() { return sheet_(EVENTS_SHEET, EVENT_COLS); }
+
+/** POST {action:"event", event:"view"|"add", slug, colour?, size?, visitor}. Sent by the store with sendBeacon. */
+function trackEvent_(d) {
+  var ev = String(d.event || ""), slug = String(d.slug || ""), visitor = String(d.visitor || "");
+  if (!/^(view|add)$/.test(ev) || !productBySlug_(slug) || !/^[a-z0-9]{8,32}$/.test(visitor)) return { ok: false };
+  var cache = CacheService.getScriptCache();
+  var budget = "evn:" + visitor, used = Number(cache.get(budget) || 0);
+  if (used >= 150) return { ok: true, skipped: true };          // at most 150 events per visitor per hour
+  cache.put(budget, String(used + 1), 3600);
+  if (ev === "view") {                                            // one view per product per visitor every 30 min
+    var seen = "evv:" + visitor + ":" + slug;
+    if (cache.get(seen)) return { ok: true, skipped: true };
+    cache.put(seen, "1", 1800);
+  }
+  var p = productBySlug_(slug);
+  var colour = p.colours.some(function (c) { return c.code === d.colour; }) ? d.colour : "";
+  var size = sizesOf_(p).indexOf(d.size) >= 0 ? d.size : "";
+  eventsSheet_().appendRow([new Date(), ev, slug, colour, size, visitor]);
+  return { ok: true };
+}
+
+/** Everything the dashboard's Products page needs: the catalogue, every event, and every paid line. */
+function adminProducts_() {
+  var products = CATALOG.products.map(function (p) {
+    var st = (CATALOG.styles && CATALOG.styles[p.style]) || {};
+    return { slug: p.slug, name: p.name, no: p.no, style: st.name || "Oversized Hoodie", category: p.category || "oversized-hoodies",
+             img: p.colours[0].img, price: p.price };
+  });
+  var events = readRows_(eventsSheet_()).map(function (r) {
+    return [new Date(r["Time"]).getTime(), r["Event"] === "add" ? 1 : 0, String(r["Product"]), String(r["Visitor"])];
+  });
+  var sales = [];
+  readRows_(ordersSheet_()).filter(isPaid_).forEach(function (r) {
+    var t = new Date(r["Time"]).getTime();
+    try { JSON.parse(r["Items JSON"]).forEach(function (l) { sales.push([t, l.slug, l.qty, l.unit * l.qty]); }); } catch (e) {}
+  });
+  return { ok: true, products: products, categories: CATALOG.categories || [], events: events, sales: sales };
+}
+
 var QUERIES_SHEET = "Queries";
 var QUERY_COLS = ["Time", "Query no", "Status", "Topic", "Name", "Email", "Phone", "Order no", "Message", "Reply", "Replied at"];
 var QUERY_TOPICS = ["Order status", "Size help", "Payment", "Damaged or wrong item", "Bulk or collab", "Something else"];
@@ -670,6 +714,7 @@ function admin_(d) {
       var pdf = invoicePdf_(ensureInvoice_(f.row["Order no"]));
       return { ok: true, filename: pdf.getName(), pdf: Utilities.base64Encode(pdf.getBytes()) };
     case "health": return adminHealth_();
+    case "products": return adminProducts_();
   }
   return { ok: false, error: "Unknown action." };
 }

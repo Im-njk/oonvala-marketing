@@ -142,7 +142,7 @@
   const VIEWS = {
     overview: ["Overview", viewOverview], orders: ["Orders", viewOrders], order: ["Order", viewOrder],
     shipping: ["Shipping", viewShipping], claims: ["Claims", viewClaims], messages: ["Messages", viewMessages],
-    waitlist: ["Waitlist", viewWaitlist], settings: ["Settings", viewSettings], more: ["More", viewMore]
+    products: ["Products", viewProducts], waitlist: ["Waitlist", viewWaitlist], settings: ["Settings", viewSettings], more: ["More", viewMore]
   };
   let current = null, renderSeq = 0;
   function route(fresh) {
@@ -606,6 +606,68 @@
         h("tbody", {}, waitlist.map(w => h("tr", {}, h("td", { text: w.name || "–" }), h("td", { text: w.contact }), h("td", { text: fmtDate(w.time) }))))) : h("p", { class: "empty", text: "No sign-ups yet." })));
   }
 
+  /* ---------------- products: views, add to bag, sales ---------------- */
+  async function viewProducts(_, fresh) {
+    const d = await load("products", fresh);
+    let range = store.get("oonvale-dash-range") || "30";
+    let cat = store.get("oonvale-dash-pcat") || "all";
+    let sort = store.get("oonvale-dash-psort") || "views";
+    const wrap = h("div", {});
+    const pct = (a, b) => b ? Math.round(a / b * 100) + "%" : "–";
+    const paint = () => {
+      const now = new Date(), day = 86400000;
+      const startToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+      const from = range === "all" ? 0 : range === "1" ? startToday : startToday - (Number(range) - 1) * day;
+      const stats = new Map(d.products.map(p => [p.slug, { p, views: 0, adds: 0, viewers: new Set(), adders: new Set(), sold: 0, revenue: 0 }]));
+      d.events.forEach(([t, isAdd, slug, v]) => {
+        const s = stats.get(slug); if (!s || t < from) return;
+        if (isAdd) { s.adds++; s.adders.add(v); } else { s.views++; s.viewers.add(v); }
+      });
+      d.sales.forEach(([t, slug, q, amt]) => { const s = stats.get(slug); if (s && t >= from) { s.sold += q; s.revenue += amt; } });
+      let rows = [...stats.values()].filter(s => cat === "all" || s.p.category === cat);
+      const key = { views: s => s.views, adds: s => s.adds, rate: s => s.viewers.size ? s.adders.size / s.viewers.size : -1, sold: s => s.sold, revenue: s => s.revenue }[sort];
+      rows.sort((a, b) => key(b) - key(a) || b.views - a.views || a.p.no.localeCompare(b.p.no));
+      const sum = f => rows.reduce((a, s) => a + f(s), 0);
+      const allViewers = new Set(), allAdders = new Set();
+      rows.forEach(s => { s.viewers.forEach(v => allViewers.add(v)); s.adders.forEach(v => allAdders.add(v)); });
+
+      const segBtns = RANGES.map(([k, l]) => h("button", { type: "button", "aria-pressed": String(k === range), text: l, on: { click: () => { range = k; store.set("oonvale-dash-range", k); paint(); } } }));
+      const cats = [["all", "All"]].concat(d.categories.map(c => [c.slug, c.name]));
+      const catSel = h("select", { class: "select", "aria-label": "Category", on: { change: e => { cat = e.target.value; store.set("oonvale-dash-pcat", cat); paint(); } } },
+        cats.map(([k, l]) => h("option", { value: k, text: l, ...(k === cat ? { selected: "" } : {}) })));
+      const th = (k, label, cls) => h("th", { class: "r sortable" + (cls ? " " + cls : ""), "aria-sort": sort === k ? "descending" : "none" },
+        h("button", { type: "button", text: label + (sort === k ? " ↓" : ""), on: { click: () => { sort = k; store.set("oonvale-dash-psort", k); paint(); } } }));
+      const top = [...rows].sort((a, b) => b.views - a.views).filter(s => s.views).slice(0, 6).map(s => ({ label: s.p.name, value: s.views }));
+      const topAdds = [...rows].sort((a, b) => b.adds - a.adds).filter(s => s.adds).slice(0, 6).map(s => ({ label: s.p.name, value: s.adds }));
+
+      wrap.replaceChildren(
+        h("div", { class: "filters" }, h("div", { class: "seg", role: "group", "aria-label": "Date range" }, segBtns), catSel),
+        h("div", { class: "tiles" },
+          tile("Product views", num(sum(s => s.views)), `${num(allViewers.size)} visitor${allViewers.size === 1 ? "" : "s"}`),
+          tile("Added to bag", num(sum(s => s.adds)), `${num(allAdders.size)} visitor${allAdders.size === 1 ? "" : "s"}`),
+          tile("Add-to-bag rate", pct(allAdders.size, allViewers.size), "Visitors who added something"),
+          tile("Sold", num(sum(s => s.sold)), inr(sum(s => s.revenue)) + " from paid orders")),
+        h("div", { class: "grid g-2" },
+          h("section", { class: "card" }, h("h2", { text: "Most viewed" }), h("p", { class: "sub", text: "Times a product page was opened" }), h("div", { class: "mt" }, hbars(top))),
+          h("section", { class: "card" }, h("h2", { text: "Most added to bag" }), h("p", { class: "sub", text: "Add to bag clicks" }), h("div", { class: "mt" }, hbars(topAdds)))),
+        h("section", { class: "card flush mt" }, h("div", { class: "table-scroll" }, h("table", { class: "data products" },
+          h("thead", {}, h("tr", {}, h("th", { text: "Product" }), th("views", "Views"), th("adds", "Added"), th("rate", "Add rate", "hide-s"), th("sold", "Sold"), th("revenue", "Revenue", "hide-s"))),
+          h("tbody", {}, rows.map(s => h("tr", {},
+            h("td", {}, h("a", { class: "prod", href: STORE + "/shop/" + s.p.slug + "/", target: "_blank", rel: "noopener noreferrer" },
+              h("img", { src: STORE + s.p.img, alt: "", width: "40", height: "50", loading: "lazy" }),
+              h("span", {}, h("b", { text: s.p.name }), h("span", { class: "sub", text: `${s.p.no} · ${s.p.style} · ${inr(s.p.price)}` })))),
+            h("td", { class: "r", text: num(s.views) }),
+            h("td", { class: "r", text: num(s.adds) }),
+            h("td", { class: "r hide-s", text: pct(s.adders.size, s.viewers.size) }),
+            h("td", { class: "r", text: num(s.sold) }),
+            h("td", { class: "r hide-s", text: s.revenue ? inr(s.revenue) : "–" }))))))),
+        h("p", { class: "sub mt", text: "A view is counted once per visitor per product every 30 minutes. Add rate = visitors who added it ÷ visitors who opened it. Your own visits count too." })
+      );
+    };
+    paint();
+    return wrap;
+  }
+
   /* ---------------- settings ---------------- */
   async function viewSettings(_, fresh) {
     const s = await load("health", fresh);
@@ -635,6 +697,7 @@
   function viewMore() {
     return h("div", { class: "card" }, h("ul", { class: "more-list" },
       h("li", {}, h("a", { href: "#shipping" }, icon("i-truck", 22), "Shipping")),
+      h("li", {}, h("a", { href: "#products" }, icon("i-chart", 22), "Products")),
       h("li", {}, h("a", { href: "#waitlist" }, icon("i-users", 22), "Waitlist")),
       h("li", {}, h("a", { href: "#settings" }, icon("i-gear", 22), "Settings")),
       h("li", {}, h("a", { href: STORE, target: "_blank", rel: "noopener noreferrer" }, icon("i-ext", 22), "Open store")),
@@ -649,7 +712,7 @@
     clearInterval(autoTimer);
     autoTimer = setInterval(() => {
       const typing = /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || "");
-      if (document.visibilityState === "visible" && $("#modal").hidden && !typing && ["overview", "orders", "claims", "messages", "shipping"].includes(current.name)) { cache.clear(); render(true); }
+      if (document.visibilityState === "visible" && $("#modal").hidden && !typing && ["overview", "orders", "claims", "messages", "shipping", "products"].includes(current.name)) { cache.clear(); render(true); }
     }, 180000);
   }
   document.addEventListener("click", e => { if (e.target.closest("[data-signout]")) { e.preventDefault(); signOut(false); } });

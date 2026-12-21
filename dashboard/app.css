@@ -348,3 +348,14 @@ dl.kv dd { margin: 0; overflow-wrap: anywhere; }
   .actions .btn { flex: 1 1 auto; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* products analytics */
+.table-scroll { overflow-x: auto; }
+table.products .prod { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; min-width: 220px; }
+table.products .prod img { width: 40px; height: 50px; object-fit: cover; border-radius: 6px; background: #EEE; flex: none; }
+table.products .prod b { display: block; font-weight: 500; }
+table.products .prod .sub { font-size: 12px; }
+table.data th.sortable button { all: unset; cursor: pointer; }
+table.data th.sortable button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 4px; }
+.filters .select { min-height: 36px; border: 1px solid var(--line); border-radius: 999px; padding: 0 12px; background: var(--card, #fff); color: inherit; font: inherit; font-size: 14px; }
+@media (max-width: 640px) { table.data .hide-s { display: none; } table.products .prod { min-width: 0; } }
