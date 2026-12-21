@@ -55,10 +55,12 @@ async function initProduct(root) {
 
   function render() {
     const c = colourOf(p, colour);
-    mainImg.src = c[view] || c.img;
+    const realBtn = view.startsWith("real:") ? thumbs.find(t => t.dataset.src === view.slice(5)) : null;
+    mainImg.src = realBtn ? realBtn.dataset.src : (c[view] || c.img);
+    const note = $("#real-note"); if (note) note.hidden = !realBtn;
     mainImg.alt = `${p.name} in ${c.name}`;
-    thumbs.forEach(t => { if (c[t.dataset.view]) t.querySelector("img").src = c[t.dataset.view]; });
-    thumbs.forEach(t => t.setAttribute("aria-pressed", String(t.dataset.view === view)));
+    thumbs.forEach(t => { if (t.dataset.view && c[t.dataset.view]) t.querySelector("img").src = c[t.dataset.view]; });
+    thumbs.forEach(t => t.setAttribute("aria-pressed", String((t.dataset.view || "real:" + t.dataset.src) === view)));
     $("#colour-name").textContent = c.name;
     $$(".swatch").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.colour === colour)));
     $$(".size").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.size === size)));
@@ -72,7 +74,7 @@ async function initProduct(root) {
     render();
   }));
   $$(".size").forEach(b => b.addEventListener("click", () => { size = b.dataset.size; err.hidden = true; added.hidden = true; render(); }));
-  thumbs.forEach(t => t.addEventListener("click", () => { view = t.dataset.view; render(); }));
+  thumbs.forEach(t => t.addEventListener("click", () => { view = t.dataset.view || "real:" + t.dataset.src; render(); }));
   $$(".qty button").forEach(b => b.addEventListener("click", () => {
     qty = Math.max(1, Math.min(MAX_QTY, qty + Number(b.dataset.step))); render();
   }));

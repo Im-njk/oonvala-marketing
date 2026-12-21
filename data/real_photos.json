@@ -1,0 +1,144 @@
+{
+ "UH26": [
+  {
+   "src": "/assets/real/UH26-1.jpg",
+   "caption": "Front"
+  },
+  {
+   "src": "/assets/real/UH26-2.jpg",
+   "caption": "Back"
+  },
+  {
+   "src": "/assets/real/UH26-3.jpg",
+   "caption": "Side"
+  },
+  {
+   "src": "/assets/real/UH26-4.jpg",
+   "caption": "Styled"
+  }
+ ],
+ "UH24": [
+  {
+   "src": "/assets/real/UH24-1.jpg",
+   "caption": "Front"
+  },
+  {
+   "src": "/assets/real/UH24-2.jpg",
+   "caption": "Front, sky blue"
+  },
+  {
+   "src": "/assets/real/UH24-3.jpg",
+   "caption": "Hood and drawcords"
+  }
+ ],
+ "UH83": [
+  {
+   "src": "/assets/real/UH83-1.jpg",
+   "caption": "Black"
+  },
+  {
+   "src": "/assets/real/UH83-2.jpg",
+   "caption": "White"
+  },
+  {
+   "src": "/assets/real/UH83-3.jpg",
+   "caption": "Front"
+  },
+  {
+   "src": "/assets/real/UH83-4.jpg",
+   "caption": "Back, off white"
+  }
+ ],
+ "UH62": [
+  {
+   "src": "/assets/real/UH62-1.jpg",
+   "caption": "Maroon"
+  },
+  {
+   "src": "/assets/real/UH62-2.jpg",
+   "caption": "Maroon, styled"
+  },
+  {
+   "src": "/assets/real/UH62-3.jpg",
+   "caption": "Bottle green"
+  },
+  {
+   "src": "/assets/real/UH62-4.jpg",
+   "caption": "Wash close-up"
+  }
+ ],
+ "FC32": [
+  {
+   "src": "/assets/real/FC32-1.jpg",
+   "caption": "Front"
+  },
+  {
+   "src": "/assets/real/FC32-2.jpg",
+   "caption": "Hood up"
+  }
+ ],
+ "UH35": [
+  {
+   "src": "/assets/real/UH35-1.jpg",
+   "caption": "Front"
+  },
+  {
+   "src": "/assets/real/UH35-2.jpg",
+   "caption": "Back"
+  },
+  {
+   "src": "/assets/real/UH35-3.jpg",
+   "caption": "Side"
+  },
+  {
+   "src": "/assets/real/UH35-4.jpg",
+   "caption": "Styled"
+  }
+ ],
+ "UJ31": [
+  {
+   "src": "/assets/real/UJ31-1.jpg",
+   "caption": "Black, front"
+  },
+  {
+   "src": "/assets/real/UJ31-2.jpg",
+   "caption": "Navy, back"
+  },
+  {
+   "src": "/assets/real/UJ31-3.jpg",
+   "caption": "Lavender"
+  },
+  {
+   "src": "/assets/real/UJ31-4.jpg",
+   "caption": "Snap buttons"
+  }
+ ],
+ "FA30": [
+  {
+   "src": "/assets/real/FA30-1.jpg",
+   "caption": "Styled"
+  },
+  {
+   "src": "/assets/real/FA30-2.jpg",
+   "caption": "Side"
+  }
+ ],
+ "UH38": [
+  {
+   "src": "/assets/real/UH38-1.jpg",
+   "caption": "Side"
+  }
+ ],
+ "UA30": [
+  {
+   "src": "/assets/real/UA30-1.jpg",
+   "caption": "On model"
+  }
+ ],
+ "UA26": [
+  {
+   "src": "/assets/real/UA26-1.jpg",
+   "caption": "On model"
+  }
+ ]
+}

@@ -7,7 +7,7 @@ import json, os, html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CAT = json.load(open(f"{ROOT}/data/catalog.json", encoding="utf-8"))
-V = "9"  # cache-busting version for css/js
+V = "10"  # cache-busting version for css/js
 EMAIL = "kumawatneeraj2@gmail.com"
 IG = "https://www.instagram.com/oonvale.in/"
 SITE = "https://oonvale.in"
@@ -21,6 +21,7 @@ def inr(n):
     return "₹" + (head + "," + tail if head else tail)
 
 STYLES = CAT["styles"]
+REAL = json.load(open(os.path.join(ROOT, "data", "real_photos.json"), encoding="utf-8")) if os.path.exists(os.path.join(ROOT, "data", "real_photos.json")) else {}
 CATS = CAT["categories"]
 
 def kind(p):
@@ -195,6 +196,9 @@ def build_products():
         same = [q for q in CAT["products"] if q["slug"] != p["slug"] and q["category"] == p["category"]]
         others = same + [q for q in CAT["products"] if q["slug"] != p["slug"] and q["category"] != p["category"]]
         catname = next(c["name"] for c in CATS if c["slug"] == p["category"])
+        real = REAL.get(p["style"], []) if p.get("vale") == "02" else []
+        if real:
+            thumbs += "".join(f'<button type="button" class="thumb real" data-src="{r["src"]}" aria-pressed="false"><img src="{r["src"]}" alt="Plain {esc(st["name"].lower())}: {esc(r["caption"].lower())}" width="784" height="980" loading="lazy"></button>' for r in real)
         swatches = "".join(
             f'<button type="button" class="swatch" style="--c:{c["hex"]}" data-colour="{c["code"]}" aria-label="{esc(c["name"])}" aria-pressed="{"true" if j==0 else "false"}"></button>'
             for j, c in enumerate(p["colours"]))
@@ -207,6 +211,7 @@ def build_products():
     <div class="gallery">
       <div class="main-img"><img id="main-img" src="{c0['img']}" alt="{esc(p['name'])} in {esc(c0['name'])}" width="784" height="980"></div>
       <div class="thumbs">{thumbs}</div>
+      {'<p class="real-note" id="real-note" hidden>Real photo of the plain ' + esc(st['name'].lower()) + ' from our maker, shown without the OONVALE print. Colour may differ.</p>' if real else ''}
     </div>
 
     <div class="buy">
