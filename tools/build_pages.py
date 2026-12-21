@@ -7,7 +7,7 @@ import json, os, html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CAT = json.load(open(f"{ROOT}/data/catalog.json", encoding="utf-8"))
-V = "10"  # cache-busting version for css/js
+V = "11"  # cache-busting version for css/js
 EMAIL = "kumawatneeraj2@gmail.com"
 IG = "https://www.instagram.com/oonvale.in/"
 SITE = "https://oonvale.in"
@@ -238,7 +238,8 @@ def build_products():
         <button type="button" class="add" id="add">Add to bag</button>
       </div>
       <p class="error" id="add-error" role="alert" hidden></p>
-      <p class="added" id="added" role="status" hidden>Added to your bag. <a href="/bag/">View bag</a></p>
+      <a class="go-bag" id="go-bag" href="/bag/">Go to bag <span class="go-bag-n" data-bag-count hidden>0</span></a>
+      <p class="added" id="added" role="status" hidden>Added to your bag.</p>
 
       <ul class="facts">
         <li><strong>Fit</strong> {esc(fit)}</li>

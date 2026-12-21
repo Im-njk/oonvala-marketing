@@ -225,3 +225,12 @@
 @media (max-width: 560px) { .chips { flex-wrap: nowrap; overflow-x: auto; margin-right: -20px; padding-right: 20px; scrollbar-width: none; } .chips a { white-space: nowrap; } }
 
 .real-note { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
+
+/* go to bag, under add to bag */
+.go-bag { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; margin-top: 10px;
+  border: 1px solid var(--charcoal); border-radius: 999px; color: var(--charcoal); text-decoration: none; font-weight: 500; }
+.go-bag:hover { background: var(--charcoal); color: var(--paper); }
+.go-bag-n { min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: var(--charcoal); color: var(--paper);
+  font-size: 12px; display: inline-flex; align-items: center; justify-content: center; }
+.go-bag:hover .go-bag-n { background: var(--paper); color: var(--charcoal); }
+.go-bag-n[hidden] { display: none; }
