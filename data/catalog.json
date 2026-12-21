@@ -1,4 +1,22 @@
 {
+ "offer": {
+  "name": "Launch offer",
+  "ends": "2027-01-10T23:59:59+05:30",
+  "tiers": [
+   [
+    1,
+    15
+   ],
+   [
+    2,
+    20
+   ],
+   [
+    3,
+    25
+   ]
+  ]
+ },
  "product": "UH32 TriLayer Comfort Oversized Hoodie",
  "sku_prefix": "UOsHd",
  "sizes": [

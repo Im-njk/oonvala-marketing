@@ -17,8 +17,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/style.css?v=12">
-  <link rel="stylesheet" href="/shop.css?v=12">
+  <link rel="stylesheet" href="/style.css?v=13">
+  <link rel="stylesheet" href="/shop.css?v=13">
   <meta name="robots" content="noindex">
 </head>
 <body>
@@ -75,9 +75,11 @@
         <h2>Summary</h2>
         <dl>
           <div><dt>Subtotal</dt><dd id="sum-sub">₹0</dd></div>
+          <div id="sum-offer-row" class="offer-row" hidden><dt id="sum-offer-label">Launch offer</dt><dd id="sum-offer">−₹0</dd></div>
           <div><dt>Shipping</dt><dd>Free</dd></div>
           <div class="total"><dt>Total</dt><dd id="sum-total">₹0</dd></div>
         </dl>
+        <p class="offer-nudge" id="offer-nudge" hidden></p>
         <ul class="ticks">
           <li>Made to order in India</li>
           <li>Free shipping across India</li>
@@ -111,6 +113,6 @@
   </footer>
 </main>
 <script src="/env.js?v=3"></script>
-<script src="/shop.js?v=12"></script>
+<script src="/shop.js?v=13"></script>
 </body>
 </html>

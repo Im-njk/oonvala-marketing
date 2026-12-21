@@ -234,3 +234,18 @@
   font-size: 12px; display: inline-flex; align-items: center; justify-content: center; }
 .go-bag:hover .go-bag-n { background: var(--paper); color: var(--charcoal); }
 .go-bag-n[hidden] { display: none; }
+
+/* launch offer */
+.offer-bar { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 14px; padding: 9px 16px;
+  background: #B4572E; color: #FBF6EE; font-size: 13.5px; text-align: center; line-height: 1.35; }
+.offer-bar strong { letter-spacing: .08em; text-transform: uppercase; font-size: 12.5px; }
+.offer-bar .ends { opacity: .9; }
+.price .was, .bag-right .was { color: var(--muted); font-weight: 400; text-decoration: line-through; }
+.price .now { color: #B4572E; }
+.price .off { display: inline-block; margin-left: 4px; padding: 2px 8px; border-radius: 999px; background: #B4572E; color: #FBF6EE; font-size: .62em; vertical-align: middle; font-weight: 500; }
+.card .price .off { font-size: 11px; padding: 1px 6px; }
+.card .price .was { font-size: 13px; }
+.offer-tip { margin: -4px 0 6px; font-size: 14px; color: #B4572E; font-weight: 500; }
+.offer-row dt, .offer-row dd { color: #B4572E; }
+.offer-nudge { margin: 12px 0 0; padding: 10px 12px; border-radius: 10px; background: #F6E6DC; color: #7A3517; font-size: 14px; }
+.summary dl div[hidden] { display: none; }

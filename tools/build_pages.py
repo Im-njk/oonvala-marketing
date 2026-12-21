@@ -7,7 +7,7 @@ import json, os, html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CAT = json.load(open(f"{ROOT}/data/catalog.json", encoding="utf-8"))
-V = "12"  # cache-busting version for css/js
+V = "13"  # cache-busting version for css/js
 EMAIL = "kumawatneeraj2@gmail.com"
 IG = "https://www.instagram.com/oonvale.in/"
 SITE = "https://oonvale.in"
@@ -113,7 +113,7 @@ def card(p):
           <span class="no">{esc(label(p))}</span>
           <span class="name">{esc(p['name'])}</span>
           <span class="short">{esc(p['short'])}</span>
-          <span class="row"><span class="price">{inr(p['price'])}</span><span class="dots">{dots}</span></span>
+          <span class="row"><span class="price" data-price="{p['price']}">{inr(p['price'])}</span><span class="dots">{dots}</span></span>
         </div>
       </a>
     </li>"""
@@ -218,6 +218,7 @@ def build_products():
       <p class="no">{esc(label(p))}</p>
       <h1 class="title">{esc(p['name'])}</h1>
       <p class="price" id="price">{inr(p['price'])}</p>
+      <p class="offer-tip" id="offer-tip" hidden></p>
       <p class="desc">{esc(p['long'])}</p>
 
       <div class="field">
@@ -318,9 +319,11 @@ def build_bag():
         <h2>Summary</h2>
         <dl>
           <div><dt>Subtotal</dt><dd id="sum-sub">₹0</dd></div>
+          <div id="sum-offer-row" class="offer-row" hidden><dt id="sum-offer-label">Launch offer</dt><dd id="sum-offer">−₹0</dd></div>
           <div><dt>Shipping</dt><dd>Free</dd></div>
           <div class="total"><dt>Total</dt><dd id="sum-total">₹0</dd></div>
         </dl>
+        <p class="offer-nudge" id="offer-nudge" hidden></p>
         <ul class="ticks">
           <li>Made to order in India</li>
           <li>Free shipping across India</li>

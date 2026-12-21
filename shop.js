@@ -16,6 +16,29 @@ function catalog() {
 const product = (cat, slug) => cat.products.find(p => p.slug === slug);
 const colourOf = (p, code) => p && p.colours.find(c => c.code === code);
 const unitPrice = (p, size) => (size === "3XL" ? p.price_3xl : p.price);
+/* launch offer: same rule as offerPct_() in the backend, which decides the real amount */
+function offerPct(cat, pieces) {
+  const o = cat.offer;
+  if (!o || !pieces || Date.now() > new Date(o.ends).getTime()) return 0;
+  let pct = 0; o.tiers.forEach(([n, p]) => { if (pieces >= n) pct = p; }); return pct;
+}
+const offerPrice = (unit, pct) => pct ? Math.round(unit * (100 - pct) / 100 / 10) * 10 - 1 : unit;
+const priceHtml = (unit, pct) => pct ? `<s class="was">${inr(unit)}</s> <span class="now">${inr(offerPrice(unit, pct))}</span> <span class="off">${pct}% off</span>` : inr(unit);
+function offerBar(cat) {
+  const o = cat.offer, pct = offerPct(cat, 1);
+  if (!pct || $("#offer-bar")) return;
+  const days = Math.max(0, Math.ceil((new Date(o.ends) - Date.now()) / 86400000));
+  const tiers = o.tiers.map(([n, p]) => n === 1 ? `${p}% off everything` : `${p}% off on ${n}${n === o.tiers[o.tiers.length - 1][0] ? "+" : ""} pieces`).join(" · ");
+  const bar = document.createElement("div");
+  bar.id = "offer-bar"; bar.className = "offer-bar"; bar.setAttribute("role", "note");
+  bar.innerHTML = `<strong>${o.name}</strong><span>${tiers}</span><span class="ends">${days <= 1 ? "Ends today" : `Ends in ${days} days`}</span>`;
+  document.body.prepend(bar);
+}
+async function initOffer() {
+  const cat = await catalog(), pct = offerPct(cat, 1);
+  offerBar(cat);
+  if (pct) $$("[data-price]").forEach(el => { el.innerHTML = priceHtml(Number(el.dataset.price), pct); });
+}
 const sizesOf = (cat, p) => (p && cat.styles && cat.styles[p.style] ? cat.styles[p.style].sizes : cat.sizes);
 const styleName = (cat, p) => (p && p.vale === "02" && cat.styles ? cat.styles[p.style].name : "Hoodie");
 
@@ -86,7 +109,10 @@ async function initProduct(root) {
     $$(".swatch").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.colour === colour)));
     $$(".size").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.size === size)));
     $("#qty").textContent = qty;
-    $("#price").textContent = inr(unitPrice(p, size || "M"));
+    const pct1 = offerPct(cat, 1);
+    $("#price").innerHTML = priceHtml(unitPrice(p, size || "M"), pct1);
+    const tip = $("#offer-tip");
+    if (tip) { tip.hidden = !pct1; if (pct1) tip.textContent = "Buy 2 for " + offerPct(cat, 2) + "% off each, 3 or more for " + offerPct(cat, 99) + "% off. Mix any designs."; }
   }
 
   $$(".swatch").forEach(b => b.addEventListener("click", () => {
@@ -124,11 +150,12 @@ async function initBag() {
     const bag = readBag().filter(i => colourOf(product(cat, i.slug), i.colour) && sizesOf(cat, product(cat, i.slug)).includes(i.size));
     if (!bag.length) { layout.hidden = true; empty.hidden = false; updateCount(); return; }
     layout.hidden = false; empty.hidden = true;
-    let sub = 0;
+    let sub = 0, mrp = 0;
+    const pieces = bag.reduce((a, i) => a + i.qty, 0), pct = offerPct(cat, pieces);
     list.innerHTML = "";
     bag.forEach((i, idx) => {
-      const p = product(cat, i.slug), c = colourOf(p, i.colour), line = unitPrice(p, i.size) * i.qty;
-      sub += line;
+      const p = product(cat, i.slug), c = colourOf(p, i.colour), base = unitPrice(p, i.size), line = offerPrice(base, pct) * i.qty;
+      sub += line; mrp += base * i.qty;
       const li = document.createElement("li");
       li.className = "bag-item";
       li.innerHTML = `
@@ -140,7 +167,7 @@ async function initBag() {
             <button type="button" data-d="-1" aria-label="Fewer">−</button><output>${i.qty}</output><button type="button" data-d="1" aria-label="More">+</button>
           </div>
         </div>
-        <div class="bag-right"><span class="line">${inr(line)}</span><button type="button" class="link remove">Remove</button></div>`;
+        <div class="bag-right"><span class="line">${pct ? `<s class="was">${inr(base * i.qty)}</s> ` : ""}${inr(line)}</span><button type="button" class="link remove">Remove</button></div>`;
       $(".name", li).textContent = p.name;
       $(".meta", li).textContent = `${p.vale === "02" ? styleName(cat, p) + " · " : ""}${c.name} · ${i.size}`;
       $$("[data-d]", li).forEach(b => b.addEventListener("click", () => {
@@ -151,8 +178,19 @@ async function initBag() {
       $(".remove", li).addEventListener("click", () => { const items = readBag(); items.splice(idx, 1); saveBag(items); render(); });
       list.appendChild(li);
     });
-    $("#sum-sub").textContent = inr(sub);
+    $("#sum-sub").textContent = inr(mrp);
     $("#sum-total").textContent = inr(sub);
+    const offRow = $("#sum-offer-row");
+    if (offRow) {
+      offRow.hidden = !pct;
+      if (pct) { $("#sum-offer-label").textContent = `${cat.offer.name} (${pct}% off)`; $("#sum-offer").textContent = "−" + inr(mrp - sub); }
+    }
+    const nudge = $("#offer-nudge"), next = cat.offer && cat.offer.tiers.find(([n]) => n > pieces);
+    if (nudge) {
+      const np = next ? offerPct(cat, next[0]) : 0;
+      nudge.hidden = !(pct && next && np > pct);
+      if (!nudge.hidden) nudge.textContent = `Add ${next[0] - pieces} more piece${next[0] - pieces > 1 ? "s" : ""} and get ${np}% off everything in your bag.`;
+    }
     saveBag(bag);
   }
 
@@ -451,6 +489,7 @@ function initContact(form) {
 
 /* ---------------- boot ---------------- */
 updateCount();
+initOffer();
 const pdp = $(".pdp[data-product]");
 if (pdp) initProduct(pdp);
 if ($("#bag-items")) initBag();

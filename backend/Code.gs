@@ -156,6 +156,12 @@ function createOrder_(data) {
     total += unit * qty;
     lines.push({ slug: p.slug, name: p.name, style: p.style || "UH32", colour: c.code, colourName: c.name, size: size, qty: qty, unit: unit });
   }
+  // launch offer: the same rule the store shows, applied here so the browser can't change it
+  var pieces = lines.reduce(function (a, l) { return a + l.qty; }, 0), pct = offerPct_(pieces);
+  if (pct) {
+    total = 0;
+    lines.forEach(function (l) { l.mrp = l.unit; l.unit = offerPrice_(l.unit, pct); l.offer = pct; total += l.unit * l.qty; });
+  }
 
   // 2) address
   var a = data.address || {};
@@ -968,11 +974,14 @@ function invoiceHtml_(r) {
     .filter(function (x) { return x && x.trim(); });
   var method = (String(r["Notes"]).match(/Paid via Razorpay [^(]*\((\w+)\)/) || [])[1];
   var rows = lines.map(function (l, i) {
-    return "<tr><td>" + (i + 1) + "</td><td><b>" + esc_(l.name) + " Hoodie</b><br><span class=m>" + esc_(l.colourName) +
-      " · Size " + esc_(l.size) + " · Unisex oversized hoodie, printed to order</span></td><td class=r>" + l.qty +
-      "</td><td class=r>" + money_(l.unit) + "</td><td class=r>" + money_(l.unit * l.qty) + "</td></tr>";
+    return "<tr><td>" + (i + 1) + "</td><td><b>" + esc_(l.name) + (!l.style || l.style === "UH32" ? " Hoodie" : "") + "</b><br><span class=m>" + esc_(l.colourName) +
+      " · Size " + esc_(l.size) + " · " + esc_(!l.style || l.style === "UH32" ? "Unisex oversized hoodie" : ((CATALOG.styles || {})[l.style] || {}).name || "Apparel") + ", printed to order</span></td><td class=r>" + l.qty +
+      "</td><td class=r>" + (l.mrp ? "<s style=\"color:#888\">" + money_(l.mrp) + "</s> " : "") + money_(l.unit) +
+      "</td><td class=r>" + money_(l.unit * l.qty) + "</td></tr>";
   }).join("");
   var total = Number(r["Total (₹)"]);
+  var saved = lines.reduce(function (a, l) { return a + (l.mrp ? (l.mrp - l.unit) * l.qty : 0); }, 0);
+  var offerPct = (lines.filter(function (l) { return l.offer; })[0] || {}).offer;
   return '<!DOCTYPE html><html><head><meta charset="utf-8"><style>' +
     "body{font-family:Helvetica,Arial,sans-serif;color:#1a1a1a;font-size:11pt;margin:36px 40px}" +
     "h1{font-size:22pt;letter-spacing:6px;margin:0}.tag{color:#777;margin:2px 0 0;font-size:10pt}" +
@@ -998,7 +1007,8 @@ function invoiceHtml_(r) {
     "<div><div class=lbl>Payment</div>Paid in full" + (method ? " by " + esc_(method.toUpperCase()) : "") + " via Razorpay<br>" +
     (r["Payment id"] ? "Payment id: " + esc_(r["Payment id"]) + "<br>" : "") + "Place of supply: " + esc_(r["State"]) + "</div></div>" +
     "<table class=items><tr><th>#</th><th>Item</th><th class=r>Qty</th><th class=r>Price</th><th class=r>Amount</th></tr>" + rows + "</table>" +
-    "<table class=tot><tr><td>Subtotal</td><td class=r>" + money_(total) + "</td></tr><tr><td>Shipping</td><td class=r>Free</td></tr>" +
+    "<table class=tot>" + (saved ? "<tr><td>Launch offer (" + offerPct + "% off)</td><td class=r>−" + money_(saved) + "</td></tr>" : "") +
+    "<tr><td>Subtotal</td><td class=r>" + money_(total) + "</td></tr><tr><td>Shipping</td><td class=r>Free</td></tr>" +
     "<tr class=g><td>Total paid</td><td class=r>" + money_(total) + "</td></tr></table>" +
     "<div class=note>" + (gstin
       ? "Prices include GST."
@@ -1238,6 +1248,17 @@ function designsFor_(p, c) {
     };
   });
 }
+
+/** % off for this many pieces while the offer runs, else 0. Same rule as offerPct() in shop.js. */
+function offerPct_(pieces, now) {
+  var o = CATALOG.offer;
+  if (!o || !pieces || (now || new Date()) > new Date(o.ends)) return 0;
+  var pct = 0;
+  o.tiers.forEach(function (t) { if (pieces >= t[0]) pct = t[1]; });
+  return pct;
+}
+/** Offer price: % off, rounded to the nearest ten and ending in 9 (1699 at 15% → 1439). */
+function offerPrice_(unit, pct) { return Math.round(unit * (100 - pct) / 100 / 10) * 10 - 1; }
 
 function productBySlug_(slug) {
   return CATALOG.products.filter(function (p) { return p.slug === slug; })[0];

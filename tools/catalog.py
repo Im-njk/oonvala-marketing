@@ -323,6 +323,8 @@ def build():
             n += 1
 
     catalog = {
+        # Launch offer: % off every piece, by how many pieces are in the bag. Ends at "ends" (IST).
+        "offer": {"name": "Launch offer", "ends": "2027-01-10T23:59:59+05:30", "tiers": [[1, 15], [2, 20], [3, 25]]},
         "product": "UH32 TriLayer Comfort Oversized Hoodie", "sku_prefix": "UOsHd",  # legacy fields for Vale 01
         "sizes": STYLES["UH32"]["sizes"], "size_chart_in": {k: list(v) for k, v in STYLES["UH32"]["chart"].items()},
         "categories": [{"slug": a, "name": b, "blurb": c} for a, b, c in CATEGORIES],
