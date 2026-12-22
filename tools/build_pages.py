@@ -7,7 +7,7 @@ import json, os, html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CAT = json.load(open(f"{ROOT}/data/catalog.json", encoding="utf-8"))
-V = "18"  # cache-busting version for css/js
+V = "19"  # cache-busting version for css/js
 EMAIL = "kumawatneeraj2@gmail.com"
 IG = "https://www.instagram.com/oonvale.in/"
 SITE = "https://oonvale.in"
@@ -186,7 +186,7 @@ def build_products():
     for i, p in enumerate(CAT["products"]):
         c0 = p["colours"][0]
         st = STYLES[p["style"]]
-        views = [("img", "Print"), ("img_alt", "Other side")] + ([("img_sleeve", "Sleeve")] if "img_sleeve" in c0 else [])
+        views = [("img", "Print"), ("img_alt", "Other side")] + ([("img_sleeve", "Sleeve")] if "img_sleeve" in c0 else []) + ([("img_detail", "Up close")] if "img_detail" in c0 else [])
         thumbs = "".join(f'<button type="button" class="thumb" data-view="{k}" aria-pressed="{"true" if j == 0 else "false"}"><img src="{c0[k]}" alt="{lab} view" width="784" height="980"></button>'
                          for j, (k, lab) in enumerate(views))
         has3 = "3XL" in st["sizes"] and p["price_3xl"] != p["price"]

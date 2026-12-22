@@ -10,7 +10,7 @@ const inr = n => "₹" + Number(n).toLocaleString("en-IN");
 
 let catalogPromise;
 function catalog() {
-  catalogPromise = catalogPromise || fetch("/data/catalog.json?v=10").then(r => r.json());
+  catalogPromise = catalogPromise || fetch("/data/catalog.json?v=11").then(r => r.json());
   return catalogPromise;
 }
 const product = (cat, slug) => cat.products.find(p => p.slug === slug);

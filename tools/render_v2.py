@@ -56,6 +56,36 @@ def design(code, ppi):
     im = im.resize((max(1, round(im.width * s)), max(1, round(im.height * s))), Image.LANCZOS)
     return np.asarray(im).astype(np.float32) / 255
 
+# Studio backdrops instead of a flat colour: a soft lit plaster wall, picked per product so the shop grid varies.
+BACKDROPS = [("#E7DDCC", "#CFC2AC"), ("#D5D9CC", "#B5BBA9"), ("#E3CDBB", "#C9AC95"),
+             ("#DAD6CF", "#BDB7AD"), ("#D2D8DE", "#B3BBC4")]
+_bd = {}
+def backdrop(i, shape=(1006, 784)):
+    if i in _bd:
+        return _bd[i]
+    hi, lo = [np.array([int(h[k:k + 2], 16) for k in (1, 3, 5)], np.float32) / 255 for h in BACKDROPS[i]]
+    H, W = shape
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    light = np.exp(-(((xx - W * 0.3) / (W * 0.9)) ** 2 + ((yy - H * 0.2) / (H * 0.85)) ** 2))   # soft key light, top left
+    img = lo + (hi - lo) * light[..., None]
+    rng = np.random.default_rng(7 + i)
+    grain = cv2.GaussianBlur(rng.normal(0, 1, (H, W)).astype(np.float32), (0, 0), 1.2)
+    blot = cv2.GaussianBlur(rng.normal(0, 1, (H // 8, W // 8)).astype(np.float32), (0, 0), 3)
+    blot = cv2.resize(blot, (W, H))
+    img = img * (1 + 0.018 * grain[..., None] + 0.03 * blot[..., None])                      # plaster texture
+    floor = np.clip((yy - H * 0.86) / 40, 0, 1)[..., None]                                     # a ledge at the bottom
+    img = img * (1 - 0.07 * floor)
+    _bd[i] = np.clip(img, 0, 1)
+    return _bd[i]
+
+def with_backdrop(img, m, i):
+    """Garment over the backdrop, with a soft contact shadow under it."""
+    bd = backdrop(i).copy()
+    sh = cv2.GaussianBlur(m[..., 0], (0, 0), 22)
+    sh = np.roll(np.roll(sh, 16, axis=0), 10, axis=1)
+    bd *= (1 - 0.32 * sh[..., None])
+    return img * m + bd * (1 - m)
+
 def tint(style, view, hexc):
     pk = load(f"{BL}/{style}-{view}.png")
     m = pk[..., 0:1] ** 1.6                       # a little tighter, so no light fringe at the edge
@@ -106,6 +136,8 @@ def render_dtg(p, c, view):
     else:
         g, m, Sn = tint(st, view, c["hex"])
         img = g.copy()
+        if not os.path.exists(f"{BL}/{st}-{view}-rgb.png"):
+            img = with_backdrop(img, m, p.get("_bd", 0))
         shade = np.clip(Sn / np.maximum(cv2.GaussianBlur(Sn, (0, 0), 18)[..., None], 1e-3), 0.7, 1.2)
     spots = SPOTS[st].get(view, {})
     for pr in p["prints"]:
@@ -140,7 +172,8 @@ def render_pattern_card(p, c):
 
 def main(only=None):
     n = 0
-    for p in cat["products"]:
+    for i, p in enumerate(cat["products"]):
+        p["_bd"] = (i * 2 + len(p["slug"])) % len(BACKDROPS)
         if p.get("vale") not in ("02", "03") or (only and not any(o in p["slug"] for o in only)):
             continue
         if p["print_type_id"] != "2" and p["style"] != "UH62" and not os.path.exists(f"{BL}/{p['style']}-front.png"):

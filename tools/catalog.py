@@ -459,6 +459,9 @@ def build():
             n += 1
 
     vary_heroes(products)
+    for p in products:                      # close-up of fabric and print, made by tools/detail_cards.py
+        for c in p["colours"]:
+            c["img_detail"] = f"/assets/p/{p['slug']}-{c['code']}-detail.jpg"
     catalog = {
         # Launch offer: % off every piece, by how many pieces are in the bag. Ends at "ends" (IST).
         "offer": {"name": "Launch offer", "ends": "2027-01-10T23:59:59+05:30", "tiers": [[1, 15], [2, 20], [3, 25]]},
