@@ -280,6 +280,25 @@ def style_info(code):
             "chart_note": s.get("chart_note", ""), "fit": s["fit"], "fabric": s["fabric"]}
 
 
+# Default (first) colour per product: rotate through the palette so neighbouring cards in a category
+# never share a colour, instead of everything opening in black. Same order as the shop (newest vale first).
+HERO_CYCLE = ["Nb", "Gn", "Lv", "Mn", "Wh", "OG", "Bk", "LBp", "Mnt", "Cor", "MYl", "Gm", "OFw", "Rd", "Ch", "Oat"]
+
+def vary_heroes(products):
+    shown = sorted(products, key=lambda p: -int(p["vale"]))
+    for cat in dict.fromkeys(p["category"] for p in shown):
+        recent, k = [], 0
+        for p in [q for q in shown if q["category"] == cat]:
+            codes = [c["code"] for c in p["colours"]]
+            if len(codes) < 2:
+                continue
+            order = HERO_CYCLE[k:] + HERO_CYCLE[:k]
+            pick = next((c for c in order if c in codes and c not in recent), codes[0])
+            k = (HERO_CYCLE.index(pick) + 1) % len(HERO_CYCLE) if pick in HERO_CYCLE else k
+            p["colours"].sort(key=lambda c: c["code"] != pick)
+            recent = (recent + [pick])[-3:]
+
+
 def build():
     products = []
     # Vale 01 on UH32, exactly as before (design codes already in Qikink)
@@ -391,6 +410,7 @@ def build():
             })
             n += 1
 
+    vary_heroes(products)
     catalog = {
         # Launch offer: % off every piece, by how many pieces are in the bag. Ends at "ends" (IST).
         "offer": {"name": "Launch offer", "ends": "2027-01-10T23:59:59+05:30", "tiers": [[1, 15], [2, 20], [3, 25]]},
