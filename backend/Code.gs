@@ -1234,8 +1234,9 @@ function qikinkSku_(p, c, size) {
 function designsFor_(p, c) {
   var ink = c.ink === "light" ? "L" : "D";
   var prints = p.prints || [{ placement_sku: p.placement_sku, width_in: p.width_in, height_in: p.height_in, stem: null }];
-  return prints.map(function (pr) {
-    var code = pr.stem ? pr.stem.replace("{ink}", ink) : c.design_code;
+  return prints.map(function (pr, i) {
+    var code = pr.stem ? pr.stem.replace("{ink}", c.way || ink) : c.design_code;
+    if (c.design_codes && c.design_codes.length === prints.length) code = c.design_codes[i];
     if (!pr.stem && !code) code = c.design_code;
     if (p.vale === "01" && c.design_code) code = c.design_code; // Vale 01 codes are already in Qikink → My Designs
     return {

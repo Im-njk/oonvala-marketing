@@ -11,7 +11,7 @@ for p in cat["products"]:
     if p["print_type_id"] != "2":
         continue
     for c in p["colours"]:
-        ink = "L" if c["ink"] == "light" else "D"
+        ink = c.get("way") or ("L" if c["ink"] == "light" else "D")
         tile = Image.open(f"{PF}/{p['tile_stem'].replace('{ink}', ink)}.png").convert("RGB")
         tile = tile.resize((DPI * 10, DPI * 10), Image.LANCZOS)
         for pr in p["prints"]:
@@ -25,9 +25,11 @@ for p in cat["products"]:
                 for x in range(0, w, tile.width):
                     panel.paste(tile, (x, y))
             if pr["placement_sku"] == "ls":
-                mark = Image.open(f"{PF}/OVS1SleeveWordmark{ink}_1.png").convert("RGBA")
+                mink = "D" if ink == "D" else "L"
+                mark = Image.open(f"{PF}/OVS1SleeveWordmark{mink}_1.png").convert("RGBA")
                 mark = mark.resize((int(3.5 * DPI), int(12 * DPI)), Image.LANCZOS)
-                bg = (30, 30, 28) if ink == "L" else (234, 227, 214)
+                hx = c["hex"].lstrip("#")
+                bg = tuple(int(hx[i:i + 2], 16) for i in (0, 2, 4))
                 band = Image.new("RGB", (mark.width + 60, mark.height + 60), bg)
                 band.paste(mark, (30, 30), mark)
                 panel.paste(band, ((w - band.width) // 2, int(2.5 * DPI)))

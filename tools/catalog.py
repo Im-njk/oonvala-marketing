@@ -27,6 +27,9 @@ COLOURS = {
     # all-over-print colourways (the garment is printed edge to edge)
     "Ch":  {"name": "Charcoal",        "hex": "#1E1E1C"},
     "Oat": {"name": "Oat",             "hex": "#EAE3D6"},
+    "Nvy": {"name": "Midnight Navy",   "hex": "#1F2A44"},
+    "Olv": {"name": "Olive",           "hex": "#3D4630"},
+    "Rst": {"name": "Rust",            "hex": "#A94F2A"},
 }
 DARK_INK_ON = {"Wh", "LBp", "Lv", "OFw", "MYl", "Oat"}  # light garments get dark ink
 
@@ -269,7 +272,8 @@ AOP3 = {
     "peaks": ("Peaks", "OVA36Peaks", "Mountain lines and suns, all over.",
               "One continuous mountain line in rows, each peak with a small rust sun and a dotted trail beneath."),
 }
-AOP3_STYLES = {"UA30": ["Ch", "Oat"], "FA30": ["Oat", "Ch"]}
+AOP3_STYLES = {"UA30": ["Ch", "Nvy", "Olv", "Rst", "Oat"], "FA30": ["Oat", "Rst", "Nvy", "Olv", "Ch"]}
+AOP3_WAY = {"Ch": "L", "Oat": "D", "Nvy": "N", "Olv": "O", "Rst": "R"}  # which tile colourway each ground uses
 
 def round_price(x):
     """Round up to the next 50, minus 1: 1561 -> 1599, 1541 -> 1549."""
@@ -300,7 +304,7 @@ def style_info(code):
 
 # Default (first) colour per product: rotate through the palette so neighbouring cards in a category
 # never share a colour, instead of everything opening in black. Same order as the shop (newest vale first).
-HERO_CYCLE = ["Nb", "Gn", "Lv", "Mn", "Wh", "OG", "Bk", "LBp", "Mnt", "Cor", "MYl", "Gm", "OFw", "Rd", "Ch", "Oat"]
+HERO_CYCLE = ["Nb", "Gn", "Lv", "Mn", "Wh", "OG", "Bk", "Rst", "Nvy", "Olv", "LBp", "Mnt", "Cor", "MYl", "Gm", "OFw", "Rd", "Ch", "Oat"]
 
 def vary_heroes(products):
     shown = sorted(products, key=lambda p: -int(p["vale"]))
@@ -438,9 +442,10 @@ def build():
             views = {"img": "model", "img_alt": "pattern"}
             cols = []
             for code in cols_order:
-                ink = "L" if code == "Ch" else "D"
-                c = colour(code, ink, f"/assets/p/{slug}", views)
-                c["design_codes"] = [pr["stem"].replace("{ink}", ink) for pr in prints]
+                way = AOP3_WAY[code]
+                c = colour(code, "D" if code == "Oat" else "L", f"/assets/p/{slug}", views)
+                c["way"] = way
+                c["design_codes"] = [pr["stem"].replace("{ink}", way) for pr in prints]
                 c["sku_colour"] = s["sku_colour"]
                 cols.append(c)
             products.append({

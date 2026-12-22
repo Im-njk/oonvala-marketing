@@ -2941,6 +2941,18 @@ var CATALOG = {
    ],
    "colours": [
     {
+     "code": "Rd",
+     "name": "Red",
+     "hex": "#A3232C",
+     "ink": "light",
+     "img": "/assets/p/varsity-o-varsity-jacket-Rd-front.jpg",
+     "img_alt": "/assets/p/varsity-o-varsity-jacket-Rd-back.jpg",
+     "design_codes": [
+      "OV15VarsityOL_1",
+      "OVS1SleeveWordmarkD_1"
+     ]
+    },
+    {
      "code": "Nb",
      "name": "Navy Blue",
      "hex": "#1F2A44",
@@ -2983,18 +2995,6 @@ var CATALOG = {
      "ink": "light",
      "img": "/assets/p/varsity-o-varsity-jacket-Mn-front.jpg",
      "img_alt": "/assets/p/varsity-o-varsity-jacket-Mn-back.jpg",
-     "design_codes": [
-      "OV15VarsityOL_1",
-      "OVS1SleeveWordmarkD_1"
-     ]
-    },
-    {
-     "code": "Rd",
-     "name": "Red",
-     "hex": "#A3232C",
-     "ink": "light",
-     "img": "/assets/p/varsity-o-varsity-jacket-Rd-front.jpg",
-     "img_alt": "/assets/p/varsity-o-varsity-jacket-Rd-back.jpg",
      "design_codes": [
       "OV15VarsityOL_1",
       "OVS1SleeveWordmarkD_1"
@@ -3046,12 +3046,12 @@ var CATALOG = {
    ],
    "colours": [
     {
-     "code": "Gn",
-     "name": "Bottle Green",
-     "hex": "#1F4D3A",
+     "code": "Nb",
+     "name": "Navy Blue",
+     "hex": "#1F2A44",
      "ink": "light",
-     "img": "/assets/p/winter-club-varsity-jacket-Gn-back.jpg",
-     "img_alt": "/assets/p/winter-club-varsity-jacket-Gn-front.jpg",
+     "img": "/assets/p/winter-club-varsity-jacket-Nb-back.jpg",
+     "img_alt": "/assets/p/winter-club-varsity-jacket-Nb-front.jpg",
      "design_codes": [
       "OV09WinterClubL_1",
       "OVS2SleeveOonD_1"
@@ -3070,24 +3070,24 @@ var CATALOG = {
      ]
     },
     {
-     "code": "Nb",
-     "name": "Navy Blue",
-     "hex": "#1F2A44",
-     "ink": "light",
-     "img": "/assets/p/winter-club-varsity-jacket-Nb-back.jpg",
-     "img_alt": "/assets/p/winter-club-varsity-jacket-Nb-front.jpg",
-     "design_codes": [
-      "OV09WinterClubL_1",
-      "OVS2SleeveOonD_1"
-     ]
-    },
-    {
      "code": "Bk",
      "name": "Black",
      "hex": "#1D1D1F",
      "ink": "light",
      "img": "/assets/p/winter-club-varsity-jacket-Bk-back.jpg",
      "img_alt": "/assets/p/winter-club-varsity-jacket-Bk-front.jpg",
+     "design_codes": [
+      "OV09WinterClubL_1",
+      "OVS2SleeveOonD_1"
+     ]
+    },
+    {
+     "code": "Gn",
+     "name": "Bottle Green",
+     "hex": "#1F4D3A",
+     "ink": "light",
+     "img": "/assets/p/winter-club-varsity-jacket-Gn-back.jpg",
+     "img_alt": "/assets/p/winter-club-varsity-jacket-Gn-front.jpg",
      "design_codes": [
       "OV09WinterClubL_1",
       "OVS2SleeveOonD_1"
@@ -3139,18 +3139,6 @@ var CATALOG = {
    ],
    "colours": [
     {
-     "code": "Lv",
-     "name": "Lavender",
-     "hex": "#C9BFE3",
-     "ink": "dark",
-     "img": "/assets/p/the-crest-varsity-jacket-Lv-back.jpg",
-     "img_alt": "/assets/p/the-crest-varsity-jacket-Lv-front.jpg",
-     "design_codes": [
-      "OV16TheCrestD_1",
-      "OVS1SleeveWordmarkD_1"
-     ]
-    },
-    {
      "code": "Gn",
      "name": "Bottle Green",
      "hex": "#1F4D3A",
@@ -3183,6 +3171,18 @@ var CATALOG = {
      "img_alt": "/assets/p/the-crest-varsity-jacket-Nb-front.jpg",
      "design_codes": [
       "OV16TheCrestL_1",
+      "OVS1SleeveWordmarkD_1"
+     ]
+    },
+    {
+     "code": "Lv",
+     "name": "Lavender",
+     "hex": "#C9BFE3",
+     "ink": "dark",
+     "img": "/assets/p/the-crest-varsity-jacket-Lv-back.jpg",
+     "img_alt": "/assets/p/the-crest-varsity-jacket-Lv-front.jpg",
+     "design_codes": [
+      "OV16TheCrestD_1",
       "OVS1SleeveWordmarkD_1"
      ]
     }
@@ -8508,12 +8508,31 @@ var CATALOG = {
    ],
    "colours": [
     {
+     "code": "Rst",
+     "name": "Rust",
+     "hex": "#A94F2A",
+     "ink": "light",
+     "img": "/assets/p/patang-sky-bomber-jacket-Rst-model.jpg",
+     "img_alt": "/assets/p/patang-sky-bomber-jacket-Rst-pattern.jpg",
+     "way": "R",
+     "design_codes": [
+      "OVA31PatangSkyR_fr_UA30",
+      "OVA31PatangSkyR_bk_UA30",
+      "OVA31PatangSkyR_ls_UA30",
+      "OVA31PatangSkyR_rs_UA30",
+      "OVA31PatangSkyR_ypn_UA30",
+      "OVA31PatangSkyR_wp_UA30"
+     ],
+     "sku_colour": "Bk"
+    },
+    {
      "code": "Ch",
      "name": "Charcoal",
      "hex": "#1E1E1C",
      "ink": "light",
      "img": "/assets/p/patang-sky-bomber-jacket-Ch-model.jpg",
      "img_alt": "/assets/p/patang-sky-bomber-jacket-Ch-pattern.jpg",
+     "way": "L",
      "design_codes": [
       "OVA31PatangSkyL_fr_UA30",
       "OVA31PatangSkyL_bk_UA30",
@@ -8525,12 +8544,49 @@ var CATALOG = {
      "sku_colour": "Bk"
     },
     {
+     "code": "Nvy",
+     "name": "Midnight Navy",
+     "hex": "#1F2A44",
+     "ink": "light",
+     "img": "/assets/p/patang-sky-bomber-jacket-Nvy-model.jpg",
+     "img_alt": "/assets/p/patang-sky-bomber-jacket-Nvy-pattern.jpg",
+     "way": "N",
+     "design_codes": [
+      "OVA31PatangSkyN_fr_UA30",
+      "OVA31PatangSkyN_bk_UA30",
+      "OVA31PatangSkyN_ls_UA30",
+      "OVA31PatangSkyN_rs_UA30",
+      "OVA31PatangSkyN_ypn_UA30",
+      "OVA31PatangSkyN_wp_UA30"
+     ],
+     "sku_colour": "Bk"
+    },
+    {
+     "code": "Olv",
+     "name": "Olive",
+     "hex": "#3D4630",
+     "ink": "light",
+     "img": "/assets/p/patang-sky-bomber-jacket-Olv-model.jpg",
+     "img_alt": "/assets/p/patang-sky-bomber-jacket-Olv-pattern.jpg",
+     "way": "O",
+     "design_codes": [
+      "OVA31PatangSkyO_fr_UA30",
+      "OVA31PatangSkyO_bk_UA30",
+      "OVA31PatangSkyO_ls_UA30",
+      "OVA31PatangSkyO_rs_UA30",
+      "OVA31PatangSkyO_ypn_UA30",
+      "OVA31PatangSkyO_wp_UA30"
+     ],
+     "sku_colour": "Bk"
+    },
+    {
      "code": "Oat",
      "name": "Oat",
      "hex": "#EAE3D6",
      "ink": "dark",
      "img": "/assets/p/patang-sky-bomber-jacket-Oat-model.jpg",
      "img_alt": "/assets/p/patang-sky-bomber-jacket-Oat-pattern.jpg",
+     "way": "D",
      "design_codes": [
       "OVA31PatangSkyD_fr_UA30",
       "OVA31PatangSkyD_bk_UA30",
@@ -8600,19 +8656,20 @@ var CATALOG = {
    ],
    "colours": [
     {
-     "code": "Oat",
-     "name": "Oat",
-     "hex": "#EAE3D6",
-     "ink": "dark",
-     "img": "/assets/p/bauhaus-grid-bomber-jacket-Oat-model.jpg",
-     "img_alt": "/assets/p/bauhaus-grid-bomber-jacket-Oat-pattern.jpg",
+     "code": "Nvy",
+     "name": "Midnight Navy",
+     "hex": "#1F2A44",
+     "ink": "light",
+     "img": "/assets/p/bauhaus-grid-bomber-jacket-Nvy-model.jpg",
+     "img_alt": "/assets/p/bauhaus-grid-bomber-jacket-Nvy-pattern.jpg",
+     "way": "N",
      "design_codes": [
-      "OVA32BauhausGridD_fr_UA30",
-      "OVA32BauhausGridD_bk_UA30",
-      "OVA32BauhausGridD_ls_UA30",
-      "OVA32BauhausGridD_rs_UA30",
-      "OVA32BauhausGridD_ypn_UA30",
-      "OVA32BauhausGridD_wp_UA30"
+      "OVA32BauhausGridN_fr_UA30",
+      "OVA32BauhausGridN_bk_UA30",
+      "OVA32BauhausGridN_ls_UA30",
+      "OVA32BauhausGridN_rs_UA30",
+      "OVA32BauhausGridN_ypn_UA30",
+      "OVA32BauhausGridN_wp_UA30"
      ],
      "sku_colour": "Bk"
     },
@@ -8623,6 +8680,7 @@ var CATALOG = {
      "ink": "light",
      "img": "/assets/p/bauhaus-grid-bomber-jacket-Ch-model.jpg",
      "img_alt": "/assets/p/bauhaus-grid-bomber-jacket-Ch-pattern.jpg",
+     "way": "L",
      "design_codes": [
       "OVA32BauhausGridL_fr_UA30",
       "OVA32BauhausGridL_bk_UA30",
@@ -8630,6 +8688,60 @@ var CATALOG = {
       "OVA32BauhausGridL_rs_UA30",
       "OVA32BauhausGridL_ypn_UA30",
       "OVA32BauhausGridL_wp_UA30"
+     ],
+     "sku_colour": "Bk"
+    },
+    {
+     "code": "Olv",
+     "name": "Olive",
+     "hex": "#3D4630",
+     "ink": "light",
+     "img": "/assets/p/bauhaus-grid-bomber-jacket-Olv-model.jpg",
+     "img_alt": "/assets/p/bauhaus-grid-bomber-jacket-Olv-pattern.jpg",
+     "way": "O",
+     "design_codes": [
+      "OVA32BauhausGridO_fr_UA30",
+      "OVA32BauhausGridO_bk_UA30",
+      "OVA32BauhausGridO_ls_UA30",
+      "OVA32BauhausGridO_rs_UA30",
+      "OVA32BauhausGridO_ypn_UA30",
+      "OVA32BauhausGridO_wp_UA30"
+     ],
+     "sku_colour": "Bk"
+    },
+    {
+     "code": "Rst",
+     "name": "Rust",
+     "hex": "#A94F2A",
+     "ink": "light",
+     "img": "/assets/p/bauhaus-grid-bomber-jacket-Rst-model.jpg",
+     "img_alt": "/assets/p/bauhaus-grid-bomber-jacket-Rst-pattern.jpg",
+     "way": "R",
+     "design_codes": [
+      "OVA32BauhausGridR_fr_UA30",
+      "OVA32BauhausGridR_bk_UA30",
+      "OVA32BauhausGridR_ls_UA30",
+      "OVA32BauhausGridR_rs_UA30",
+      "OVA32BauhausGridR_ypn_UA30",
+      "OVA32BauhausGridR_wp_UA30"
+     ],
+     "sku_colour": "Bk"
+    },
+    {
+     "code": "Oat",
+     "name": "Oat",
+     "hex": "#EAE3D6",
+     "ink": "dark",
+     "img": "/assets/p/bauhaus-grid-bomber-jacket-Oat-model.jpg",
+     "img_alt": "/assets/p/bauhaus-grid-bomber-jacket-Oat-pattern.jpg",
+     "way": "D",
+     "design_codes": [
+      "OVA32BauhausGridD_fr_UA30",
+      "OVA32BauhausGridD_bk_UA30",
+      "OVA32BauhausGridD_ls_UA30",
+      "OVA32BauhausGridD_rs_UA30",
+      "OVA32BauhausGridD_ypn_UA30",
+      "OVA32BauhausGridD_wp_UA30"
      ],
      "sku_colour": "Bk"
     }
@@ -8692,12 +8804,31 @@ var CATALOG = {
    ],
    "colours": [
     {
+     "code": "Olv",
+     "name": "Olive",
+     "hex": "#3D4630",
+     "ink": "light",
+     "img": "/assets/p/moon-phases-bomber-jacket-Olv-model.jpg",
+     "img_alt": "/assets/p/moon-phases-bomber-jacket-Olv-pattern.jpg",
+     "way": "O",
+     "design_codes": [
+      "OVA33MoonPhasesO_fr_UA30",
+      "OVA33MoonPhasesO_bk_UA30",
+      "OVA33MoonPhasesO_ls_UA30",
+      "OVA33MoonPhasesO_rs_UA30",
+      "OVA33MoonPhasesO_ypn_UA30",
+      "OVA33MoonPhasesO_wp_UA30"
+     ],
+     "sku_colour": "Bk"
+    },
+    {
      "code": "Ch",
      "name": "Charcoal",
      "hex": "#1E1E1C",
      "ink": "light",
      "img": "/assets/p/moon-phases-bomber-jacket-Ch-model.jpg",
      "img_alt": "/assets/p/moon-phases-bomber-jacket-Ch-pattern.jpg",
+     "way": "L",
      "design_codes": [
       "OVA33MoonPhasesL_fr_UA30",
       "OVA33MoonPhasesL_bk_UA30",
@@ -8709,12 +8840,49 @@ var CATALOG = {
      "sku_colour": "Bk"
     },
     {
+     "code": "Nvy",
+     "name": "Midnight Navy",
+     "hex": "#1F2A44",
+     "ink": "light",
+     "img": "/assets/p/moon-phases-bomber-jacket-Nvy-model.jpg",
+     "img_alt": "/assets/p/moon-phases-bomber-jacket-Nvy-pattern.jpg",
+     "way": "N",
+     "design_codes": [
+      "OVA33MoonPhasesN_fr_UA30",
+      "OVA33MoonPhasesN_bk_UA30",
+      "OVA33MoonPhasesN_ls_UA30",
+      "OVA33MoonPhasesN_rs_UA30",
+      "OVA33MoonPhasesN_ypn_UA30",
+      "OVA33MoonPhasesN_wp_UA30"
+     ],
+     "sku_colour": "Bk"
+    },
+    {
+     "code": "Rst",
+     "name": "Rust",
+     "hex": "#A94F2A",
+     "ink": "light",
+     "img": "/assets/p/moon-phases-bomber-jacket-Rst-model.jpg",
+     "img_alt": "/assets/p/moon-phases-bomber-jacket-Rst-pattern.jpg",
+     "way": "R",
+     "design_codes": [
+      "OVA33MoonPhasesR_fr_UA30",
+      "OVA33MoonPhasesR_bk_UA30",
+      "OVA33MoonPhasesR_ls_UA30",
+      "OVA33MoonPhasesR_rs_UA30",
+      "OVA33MoonPhasesR_ypn_UA30",
+      "OVA33MoonPhasesR_wp_UA30"
+     ],
+     "sku_colour": "Bk"
+    },
+    {
      "code": "Oat",
      "name": "Oat",
      "hex": "#EAE3D6",
      "ink": "dark",
      "img": "/assets/p/moon-phases-bomber-jacket-Oat-model.jpg",
      "img_alt": "/assets/p/moon-phases-bomber-jacket-Oat-pattern.jpg",
+     "way": "D",
      "design_codes": [
       "OVA33MoonPhasesD_fr_UA30",
       "OVA33MoonPhasesD_bk_UA30",
@@ -8790,6 +8958,7 @@ var CATALOG = {
      "ink": "light",
      "img": "/assets/p/chai-break-bomber-jacket-Ch-model.jpg",
      "img_alt": "/assets/p/chai-break-bomber-jacket-Ch-pattern.jpg",
+     "way": "L",
      "design_codes": [
       "OVA34ChaiBreakL_fr_UA30",
       "OVA34ChaiBreakL_bk_UA30",
@@ -8801,12 +8970,67 @@ var CATALOG = {
      "sku_colour": "Bk"
     },
     {
+     "code": "Nvy",
+     "name": "Midnight Navy",
+     "hex": "#1F2A44",
+     "ink": "light",
+     "img": "/assets/p/chai-break-bomber-jacket-Nvy-model.jpg",
+     "img_alt": "/assets/p/chai-break-bomber-jacket-Nvy-pattern.jpg",
+     "way": "N",
+     "design_codes": [
+      "OVA34ChaiBreakN_fr_UA30",
+      "OVA34ChaiBreakN_bk_UA30",
+      "OVA34ChaiBreakN_ls_UA30",
+      "OVA34ChaiBreakN_rs_UA30",
+      "OVA34ChaiBreakN_ypn_UA30",
+      "OVA34ChaiBreakN_wp_UA30"
+     ],
+     "sku_colour": "Bk"
+    },
+    {
+     "code": "Olv",
+     "name": "Olive",
+     "hex": "#3D4630",
+     "ink": "light",
+     "img": "/assets/p/chai-break-bomber-jacket-Olv-model.jpg",
+     "img_alt": "/assets/p/chai-break-bomber-jacket-Olv-pattern.jpg",
+     "way": "O",
+     "design_codes": [
+      "OVA34ChaiBreakO_fr_UA30",
+      "OVA34ChaiBreakO_bk_UA30",
+      "OVA34ChaiBreakO_ls_UA30",
+      "OVA34ChaiBreakO_rs_UA30",
+      "OVA34ChaiBreakO_ypn_UA30",
+      "OVA34ChaiBreakO_wp_UA30"
+     ],
+     "sku_colour": "Bk"
+    },
+    {
+     "code": "Rst",
+     "name": "Rust",
+     "hex": "#A94F2A",
+     "ink": "light",
+     "img": "/assets/p/chai-break-bomber-jacket-Rst-model.jpg",
+     "img_alt": "/assets/p/chai-break-bomber-jacket-Rst-pattern.jpg",
+     "way": "R",
+     "design_codes": [
+      "OVA34ChaiBreakR_fr_UA30",
+      "OVA34ChaiBreakR_bk_UA30",
+      "OVA34ChaiBreakR_ls_UA30",
+      "OVA34ChaiBreakR_rs_UA30",
+      "OVA34ChaiBreakR_ypn_UA30",
+      "OVA34ChaiBreakR_wp_UA30"
+     ],
+     "sku_colour": "Bk"
+    },
+    {
      "code": "Oat",
      "name": "Oat",
      "hex": "#EAE3D6",
      "ink": "dark",
      "img": "/assets/p/chai-break-bomber-jacket-Oat-model.jpg",
      "img_alt": "/assets/p/chai-break-bomber-jacket-Oat-pattern.jpg",
+     "way": "D",
      "design_codes": [
       "OVA34ChaiBreakD_fr_UA30",
       "OVA34ChaiBreakD_bk_UA30",
@@ -8876,12 +9100,31 @@ var CATALOG = {
    ],
    "colours": [
     {
+     "code": "Oat",
+     "name": "Oat",
+     "hex": "#EAE3D6",
+     "ink": "dark",
+     "img": "/assets/p/golden-hours-bomber-jacket-Oat-model.jpg",
+     "img_alt": "/assets/p/golden-hours-bomber-jacket-Oat-pattern.jpg",
+     "way": "D",
+     "design_codes": [
+      "OVA35GoldenHoursD_fr_UA30",
+      "OVA35GoldenHoursD_bk_UA30",
+      "OVA35GoldenHoursD_ls_UA30",
+      "OVA35GoldenHoursD_rs_UA30",
+      "OVA35GoldenHoursD_ypn_UA30",
+      "OVA35GoldenHoursD_wp_UA30"
+     ],
+     "sku_colour": "Bk"
+    },
+    {
      "code": "Ch",
      "name": "Charcoal",
      "hex": "#1E1E1C",
      "ink": "light",
      "img": "/assets/p/golden-hours-bomber-jacket-Ch-model.jpg",
      "img_alt": "/assets/p/golden-hours-bomber-jacket-Ch-pattern.jpg",
+     "way": "L",
      "design_codes": [
       "OVA35GoldenHoursL_fr_UA30",
       "OVA35GoldenHoursL_bk_UA30",
@@ -8893,19 +9136,56 @@ var CATALOG = {
      "sku_colour": "Bk"
     },
     {
-     "code": "Oat",
-     "name": "Oat",
-     "hex": "#EAE3D6",
-     "ink": "dark",
-     "img": "/assets/p/golden-hours-bomber-jacket-Oat-model.jpg",
-     "img_alt": "/assets/p/golden-hours-bomber-jacket-Oat-pattern.jpg",
+     "code": "Nvy",
+     "name": "Midnight Navy",
+     "hex": "#1F2A44",
+     "ink": "light",
+     "img": "/assets/p/golden-hours-bomber-jacket-Nvy-model.jpg",
+     "img_alt": "/assets/p/golden-hours-bomber-jacket-Nvy-pattern.jpg",
+     "way": "N",
      "design_codes": [
-      "OVA35GoldenHoursD_fr_UA30",
-      "OVA35GoldenHoursD_bk_UA30",
-      "OVA35GoldenHoursD_ls_UA30",
-      "OVA35GoldenHoursD_rs_UA30",
-      "OVA35GoldenHoursD_ypn_UA30",
-      "OVA35GoldenHoursD_wp_UA30"
+      "OVA35GoldenHoursN_fr_UA30",
+      "OVA35GoldenHoursN_bk_UA30",
+      "OVA35GoldenHoursN_ls_UA30",
+      "OVA35GoldenHoursN_rs_UA30",
+      "OVA35GoldenHoursN_ypn_UA30",
+      "OVA35GoldenHoursN_wp_UA30"
+     ],
+     "sku_colour": "Bk"
+    },
+    {
+     "code": "Olv",
+     "name": "Olive",
+     "hex": "#3D4630",
+     "ink": "light",
+     "img": "/assets/p/golden-hours-bomber-jacket-Olv-model.jpg",
+     "img_alt": "/assets/p/golden-hours-bomber-jacket-Olv-pattern.jpg",
+     "way": "O",
+     "design_codes": [
+      "OVA35GoldenHoursO_fr_UA30",
+      "OVA35GoldenHoursO_bk_UA30",
+      "OVA35GoldenHoursO_ls_UA30",
+      "OVA35GoldenHoursO_rs_UA30",
+      "OVA35GoldenHoursO_ypn_UA30",
+      "OVA35GoldenHoursO_wp_UA30"
+     ],
+     "sku_colour": "Bk"
+    },
+    {
+     "code": "Rst",
+     "name": "Rust",
+     "hex": "#A94F2A",
+     "ink": "light",
+     "img": "/assets/p/golden-hours-bomber-jacket-Rst-model.jpg",
+     "img_alt": "/assets/p/golden-hours-bomber-jacket-Rst-pattern.jpg",
+     "way": "R",
+     "design_codes": [
+      "OVA35GoldenHoursR_fr_UA30",
+      "OVA35GoldenHoursR_bk_UA30",
+      "OVA35GoldenHoursR_ls_UA30",
+      "OVA35GoldenHoursR_rs_UA30",
+      "OVA35GoldenHoursR_ypn_UA30",
+      "OVA35GoldenHoursR_wp_UA30"
      ],
      "sku_colour": "Bk"
     }
@@ -8968,19 +9248,20 @@ var CATALOG = {
    ],
    "colours": [
     {
-     "code": "Oat",
-     "name": "Oat",
-     "hex": "#EAE3D6",
-     "ink": "dark",
-     "img": "/assets/p/peaks-bomber-jacket-Oat-model.jpg",
-     "img_alt": "/assets/p/peaks-bomber-jacket-Oat-pattern.jpg",
+     "code": "Rst",
+     "name": "Rust",
+     "hex": "#A94F2A",
+     "ink": "light",
+     "img": "/assets/p/peaks-bomber-jacket-Rst-model.jpg",
+     "img_alt": "/assets/p/peaks-bomber-jacket-Rst-pattern.jpg",
+     "way": "R",
      "design_codes": [
-      "OVA36PeaksD_fr_UA30",
-      "OVA36PeaksD_bk_UA30",
-      "OVA36PeaksD_ls_UA30",
-      "OVA36PeaksD_rs_UA30",
-      "OVA36PeaksD_ypn_UA30",
-      "OVA36PeaksD_wp_UA30"
+      "OVA36PeaksR_fr_UA30",
+      "OVA36PeaksR_bk_UA30",
+      "OVA36PeaksR_ls_UA30",
+      "OVA36PeaksR_rs_UA30",
+      "OVA36PeaksR_ypn_UA30",
+      "OVA36PeaksR_wp_UA30"
      ],
      "sku_colour": "Bk"
     },
@@ -8991,6 +9272,7 @@ var CATALOG = {
      "ink": "light",
      "img": "/assets/p/peaks-bomber-jacket-Ch-model.jpg",
      "img_alt": "/assets/p/peaks-bomber-jacket-Ch-pattern.jpg",
+     "way": "L",
      "design_codes": [
       "OVA36PeaksL_fr_UA30",
       "OVA36PeaksL_bk_UA30",
@@ -8998,6 +9280,60 @@ var CATALOG = {
       "OVA36PeaksL_rs_UA30",
       "OVA36PeaksL_ypn_UA30",
       "OVA36PeaksL_wp_UA30"
+     ],
+     "sku_colour": "Bk"
+    },
+    {
+     "code": "Nvy",
+     "name": "Midnight Navy",
+     "hex": "#1F2A44",
+     "ink": "light",
+     "img": "/assets/p/peaks-bomber-jacket-Nvy-model.jpg",
+     "img_alt": "/assets/p/peaks-bomber-jacket-Nvy-pattern.jpg",
+     "way": "N",
+     "design_codes": [
+      "OVA36PeaksN_fr_UA30",
+      "OVA36PeaksN_bk_UA30",
+      "OVA36PeaksN_ls_UA30",
+      "OVA36PeaksN_rs_UA30",
+      "OVA36PeaksN_ypn_UA30",
+      "OVA36PeaksN_wp_UA30"
+     ],
+     "sku_colour": "Bk"
+    },
+    {
+     "code": "Olv",
+     "name": "Olive",
+     "hex": "#3D4630",
+     "ink": "light",
+     "img": "/assets/p/peaks-bomber-jacket-Olv-model.jpg",
+     "img_alt": "/assets/p/peaks-bomber-jacket-Olv-pattern.jpg",
+     "way": "O",
+     "design_codes": [
+      "OVA36PeaksO_fr_UA30",
+      "OVA36PeaksO_bk_UA30",
+      "OVA36PeaksO_ls_UA30",
+      "OVA36PeaksO_rs_UA30",
+      "OVA36PeaksO_ypn_UA30",
+      "OVA36PeaksO_wp_UA30"
+     ],
+     "sku_colour": "Bk"
+    },
+    {
+     "code": "Oat",
+     "name": "Oat",
+     "hex": "#EAE3D6",
+     "ink": "dark",
+     "img": "/assets/p/peaks-bomber-jacket-Oat-model.jpg",
+     "img_alt": "/assets/p/peaks-bomber-jacket-Oat-pattern.jpg",
+     "way": "D",
+     "design_codes": [
+      "OVA36PeaksD_fr_UA30",
+      "OVA36PeaksD_bk_UA30",
+      "OVA36PeaksD_ls_UA30",
+      "OVA36PeaksD_rs_UA30",
+      "OVA36PeaksD_ypn_UA30",
+      "OVA36PeaksD_wp_UA30"
      ],
      "sku_colour": "Bk"
     }
@@ -9060,12 +9396,31 @@ var CATALOG = {
    ],
    "colours": [
     {
+     "code": "Nvy",
+     "name": "Midnight Navy",
+     "hex": "#1F2A44",
+     "ink": "light",
+     "img": "/assets/p/patang-sky-womens-bomber-jacket-Nvy-model.jpg",
+     "img_alt": "/assets/p/patang-sky-womens-bomber-jacket-Nvy-pattern.jpg",
+     "way": "N",
+     "design_codes": [
+      "OVA31PatangSkyN_fr_FA30",
+      "OVA31PatangSkyN_bk_FA30",
+      "OVA31PatangSkyN_ls_FA30",
+      "OVA31PatangSkyN_rs_FA30",
+      "OVA31PatangSkyN_ypn_FA30",
+      "OVA31PatangSkyN_wp_FA30"
+     ],
+     "sku_colour": "Wh"
+    },
+    {
      "code": "Oat",
      "name": "Oat",
      "hex": "#EAE3D6",
      "ink": "dark",
      "img": "/assets/p/patang-sky-womens-bomber-jacket-Oat-model.jpg",
      "img_alt": "/assets/p/patang-sky-womens-bomber-jacket-Oat-pattern.jpg",
+     "way": "D",
      "design_codes": [
       "OVA31PatangSkyD_fr_FA30",
       "OVA31PatangSkyD_bk_FA30",
@@ -9077,12 +9432,49 @@ var CATALOG = {
      "sku_colour": "Wh"
     },
     {
+     "code": "Rst",
+     "name": "Rust",
+     "hex": "#A94F2A",
+     "ink": "light",
+     "img": "/assets/p/patang-sky-womens-bomber-jacket-Rst-model.jpg",
+     "img_alt": "/assets/p/patang-sky-womens-bomber-jacket-Rst-pattern.jpg",
+     "way": "R",
+     "design_codes": [
+      "OVA31PatangSkyR_fr_FA30",
+      "OVA31PatangSkyR_bk_FA30",
+      "OVA31PatangSkyR_ls_FA30",
+      "OVA31PatangSkyR_rs_FA30",
+      "OVA31PatangSkyR_ypn_FA30",
+      "OVA31PatangSkyR_wp_FA30"
+     ],
+     "sku_colour": "Wh"
+    },
+    {
+     "code": "Olv",
+     "name": "Olive",
+     "hex": "#3D4630",
+     "ink": "light",
+     "img": "/assets/p/patang-sky-womens-bomber-jacket-Olv-model.jpg",
+     "img_alt": "/assets/p/patang-sky-womens-bomber-jacket-Olv-pattern.jpg",
+     "way": "O",
+     "design_codes": [
+      "OVA31PatangSkyO_fr_FA30",
+      "OVA31PatangSkyO_bk_FA30",
+      "OVA31PatangSkyO_ls_FA30",
+      "OVA31PatangSkyO_rs_FA30",
+      "OVA31PatangSkyO_ypn_FA30",
+      "OVA31PatangSkyO_wp_FA30"
+     ],
+     "sku_colour": "Wh"
+    },
+    {
      "code": "Ch",
      "name": "Charcoal",
      "hex": "#1E1E1C",
      "ink": "light",
      "img": "/assets/p/patang-sky-womens-bomber-jacket-Ch-model.jpg",
      "img_alt": "/assets/p/patang-sky-womens-bomber-jacket-Ch-pattern.jpg",
+     "way": "L",
      "design_codes": [
       "OVA31PatangSkyL_fr_FA30",
       "OVA31PatangSkyL_bk_FA30",
@@ -9152,12 +9544,31 @@ var CATALOG = {
    ],
    "colours": [
     {
+     "code": "Olv",
+     "name": "Olive",
+     "hex": "#3D4630",
+     "ink": "light",
+     "img": "/assets/p/bauhaus-grid-womens-bomber-jacket-Olv-model.jpg",
+     "img_alt": "/assets/p/bauhaus-grid-womens-bomber-jacket-Olv-pattern.jpg",
+     "way": "O",
+     "design_codes": [
+      "OVA32BauhausGridO_fr_FA30",
+      "OVA32BauhausGridO_bk_FA30",
+      "OVA32BauhausGridO_ls_FA30",
+      "OVA32BauhausGridO_rs_FA30",
+      "OVA32BauhausGridO_ypn_FA30",
+      "OVA32BauhausGridO_wp_FA30"
+     ],
+     "sku_colour": "Wh"
+    },
+    {
      "code": "Oat",
      "name": "Oat",
      "hex": "#EAE3D6",
      "ink": "dark",
      "img": "/assets/p/bauhaus-grid-womens-bomber-jacket-Oat-model.jpg",
      "img_alt": "/assets/p/bauhaus-grid-womens-bomber-jacket-Oat-pattern.jpg",
+     "way": "D",
      "design_codes": [
       "OVA32BauhausGridD_fr_FA30",
       "OVA32BauhausGridD_bk_FA30",
@@ -9169,12 +9580,49 @@ var CATALOG = {
      "sku_colour": "Wh"
     },
     {
+     "code": "Rst",
+     "name": "Rust",
+     "hex": "#A94F2A",
+     "ink": "light",
+     "img": "/assets/p/bauhaus-grid-womens-bomber-jacket-Rst-model.jpg",
+     "img_alt": "/assets/p/bauhaus-grid-womens-bomber-jacket-Rst-pattern.jpg",
+     "way": "R",
+     "design_codes": [
+      "OVA32BauhausGridR_fr_FA30",
+      "OVA32BauhausGridR_bk_FA30",
+      "OVA32BauhausGridR_ls_FA30",
+      "OVA32BauhausGridR_rs_FA30",
+      "OVA32BauhausGridR_ypn_FA30",
+      "OVA32BauhausGridR_wp_FA30"
+     ],
+     "sku_colour": "Wh"
+    },
+    {
+     "code": "Nvy",
+     "name": "Midnight Navy",
+     "hex": "#1F2A44",
+     "ink": "light",
+     "img": "/assets/p/bauhaus-grid-womens-bomber-jacket-Nvy-model.jpg",
+     "img_alt": "/assets/p/bauhaus-grid-womens-bomber-jacket-Nvy-pattern.jpg",
+     "way": "N",
+     "design_codes": [
+      "OVA32BauhausGridN_fr_FA30",
+      "OVA32BauhausGridN_bk_FA30",
+      "OVA32BauhausGridN_ls_FA30",
+      "OVA32BauhausGridN_rs_FA30",
+      "OVA32BauhausGridN_ypn_FA30",
+      "OVA32BauhausGridN_wp_FA30"
+     ],
+     "sku_colour": "Wh"
+    },
+    {
      "code": "Ch",
      "name": "Charcoal",
      "hex": "#1E1E1C",
      "ink": "light",
      "img": "/assets/p/bauhaus-grid-womens-bomber-jacket-Ch-model.jpg",
      "img_alt": "/assets/p/bauhaus-grid-womens-bomber-jacket-Ch-pattern.jpg",
+     "way": "L",
      "design_codes": [
       "OVA32BauhausGridL_fr_FA30",
       "OVA32BauhausGridL_bk_FA30",
@@ -9250,6 +9698,7 @@ var CATALOG = {
      "ink": "light",
      "img": "/assets/p/moon-phases-womens-bomber-jacket-Ch-model.jpg",
      "img_alt": "/assets/p/moon-phases-womens-bomber-jacket-Ch-pattern.jpg",
+     "way": "L",
      "design_codes": [
       "OVA33MoonPhasesL_fr_FA30",
       "OVA33MoonPhasesL_bk_FA30",
@@ -9267,6 +9716,7 @@ var CATALOG = {
      "ink": "dark",
      "img": "/assets/p/moon-phases-womens-bomber-jacket-Oat-model.jpg",
      "img_alt": "/assets/p/moon-phases-womens-bomber-jacket-Oat-pattern.jpg",
+     "way": "D",
      "design_codes": [
       "OVA33MoonPhasesD_fr_FA30",
       "OVA33MoonPhasesD_bk_FA30",
@@ -9274,6 +9724,60 @@ var CATALOG = {
       "OVA33MoonPhasesD_rs_FA30",
       "OVA33MoonPhasesD_ypn_FA30",
       "OVA33MoonPhasesD_wp_FA30"
+     ],
+     "sku_colour": "Wh"
+    },
+    {
+     "code": "Rst",
+     "name": "Rust",
+     "hex": "#A94F2A",
+     "ink": "light",
+     "img": "/assets/p/moon-phases-womens-bomber-jacket-Rst-model.jpg",
+     "img_alt": "/assets/p/moon-phases-womens-bomber-jacket-Rst-pattern.jpg",
+     "way": "R",
+     "design_codes": [
+      "OVA33MoonPhasesR_fr_FA30",
+      "OVA33MoonPhasesR_bk_FA30",
+      "OVA33MoonPhasesR_ls_FA30",
+      "OVA33MoonPhasesR_rs_FA30",
+      "OVA33MoonPhasesR_ypn_FA30",
+      "OVA33MoonPhasesR_wp_FA30"
+     ],
+     "sku_colour": "Wh"
+    },
+    {
+     "code": "Nvy",
+     "name": "Midnight Navy",
+     "hex": "#1F2A44",
+     "ink": "light",
+     "img": "/assets/p/moon-phases-womens-bomber-jacket-Nvy-model.jpg",
+     "img_alt": "/assets/p/moon-phases-womens-bomber-jacket-Nvy-pattern.jpg",
+     "way": "N",
+     "design_codes": [
+      "OVA33MoonPhasesN_fr_FA30",
+      "OVA33MoonPhasesN_bk_FA30",
+      "OVA33MoonPhasesN_ls_FA30",
+      "OVA33MoonPhasesN_rs_FA30",
+      "OVA33MoonPhasesN_ypn_FA30",
+      "OVA33MoonPhasesN_wp_FA30"
+     ],
+     "sku_colour": "Wh"
+    },
+    {
+     "code": "Olv",
+     "name": "Olive",
+     "hex": "#3D4630",
+     "ink": "light",
+     "img": "/assets/p/moon-phases-womens-bomber-jacket-Olv-model.jpg",
+     "img_alt": "/assets/p/moon-phases-womens-bomber-jacket-Olv-pattern.jpg",
+     "way": "O",
+     "design_codes": [
+      "OVA33MoonPhasesO_fr_FA30",
+      "OVA33MoonPhasesO_bk_FA30",
+      "OVA33MoonPhasesO_ls_FA30",
+      "OVA33MoonPhasesO_rs_FA30",
+      "OVA33MoonPhasesO_ypn_FA30",
+      "OVA33MoonPhasesO_wp_FA30"
      ],
      "sku_colour": "Wh"
     }
@@ -9342,6 +9846,7 @@ var CATALOG = {
      "ink": "dark",
      "img": "/assets/p/chai-break-womens-bomber-jacket-Oat-model.jpg",
      "img_alt": "/assets/p/chai-break-womens-bomber-jacket-Oat-pattern.jpg",
+     "way": "D",
      "design_codes": [
       "OVA34ChaiBreakD_fr_FA30",
       "OVA34ChaiBreakD_bk_FA30",
@@ -9353,12 +9858,67 @@ var CATALOG = {
      "sku_colour": "Wh"
     },
     {
+     "code": "Rst",
+     "name": "Rust",
+     "hex": "#A94F2A",
+     "ink": "light",
+     "img": "/assets/p/chai-break-womens-bomber-jacket-Rst-model.jpg",
+     "img_alt": "/assets/p/chai-break-womens-bomber-jacket-Rst-pattern.jpg",
+     "way": "R",
+     "design_codes": [
+      "OVA34ChaiBreakR_fr_FA30",
+      "OVA34ChaiBreakR_bk_FA30",
+      "OVA34ChaiBreakR_ls_FA30",
+      "OVA34ChaiBreakR_rs_FA30",
+      "OVA34ChaiBreakR_ypn_FA30",
+      "OVA34ChaiBreakR_wp_FA30"
+     ],
+     "sku_colour": "Wh"
+    },
+    {
+     "code": "Nvy",
+     "name": "Midnight Navy",
+     "hex": "#1F2A44",
+     "ink": "light",
+     "img": "/assets/p/chai-break-womens-bomber-jacket-Nvy-model.jpg",
+     "img_alt": "/assets/p/chai-break-womens-bomber-jacket-Nvy-pattern.jpg",
+     "way": "N",
+     "design_codes": [
+      "OVA34ChaiBreakN_fr_FA30",
+      "OVA34ChaiBreakN_bk_FA30",
+      "OVA34ChaiBreakN_ls_FA30",
+      "OVA34ChaiBreakN_rs_FA30",
+      "OVA34ChaiBreakN_ypn_FA30",
+      "OVA34ChaiBreakN_wp_FA30"
+     ],
+     "sku_colour": "Wh"
+    },
+    {
+     "code": "Olv",
+     "name": "Olive",
+     "hex": "#3D4630",
+     "ink": "light",
+     "img": "/assets/p/chai-break-womens-bomber-jacket-Olv-model.jpg",
+     "img_alt": "/assets/p/chai-break-womens-bomber-jacket-Olv-pattern.jpg",
+     "way": "O",
+     "design_codes": [
+      "OVA34ChaiBreakO_fr_FA30",
+      "OVA34ChaiBreakO_bk_FA30",
+      "OVA34ChaiBreakO_ls_FA30",
+      "OVA34ChaiBreakO_rs_FA30",
+      "OVA34ChaiBreakO_ypn_FA30",
+      "OVA34ChaiBreakO_wp_FA30"
+     ],
+     "sku_colour": "Wh"
+    },
+    {
      "code": "Ch",
      "name": "Charcoal",
      "hex": "#1E1E1C",
      "ink": "light",
      "img": "/assets/p/chai-break-womens-bomber-jacket-Ch-model.jpg",
      "img_alt": "/assets/p/chai-break-womens-bomber-jacket-Ch-pattern.jpg",
+     "way": "L",
      "design_codes": [
       "OVA34ChaiBreakL_fr_FA30",
       "OVA34ChaiBreakL_bk_FA30",
@@ -9428,12 +9988,31 @@ var CATALOG = {
    ],
    "colours": [
     {
+     "code": "Rst",
+     "name": "Rust",
+     "hex": "#A94F2A",
+     "ink": "light",
+     "img": "/assets/p/golden-hours-womens-bomber-jacket-Rst-model.jpg",
+     "img_alt": "/assets/p/golden-hours-womens-bomber-jacket-Rst-pattern.jpg",
+     "way": "R",
+     "design_codes": [
+      "OVA35GoldenHoursR_fr_FA30",
+      "OVA35GoldenHoursR_bk_FA30",
+      "OVA35GoldenHoursR_ls_FA30",
+      "OVA35GoldenHoursR_rs_FA30",
+      "OVA35GoldenHoursR_ypn_FA30",
+      "OVA35GoldenHoursR_wp_FA30"
+     ],
+     "sku_colour": "Wh"
+    },
+    {
      "code": "Oat",
      "name": "Oat",
      "hex": "#EAE3D6",
      "ink": "dark",
      "img": "/assets/p/golden-hours-womens-bomber-jacket-Oat-model.jpg",
      "img_alt": "/assets/p/golden-hours-womens-bomber-jacket-Oat-pattern.jpg",
+     "way": "D",
      "design_codes": [
       "OVA35GoldenHoursD_fr_FA30",
       "OVA35GoldenHoursD_bk_FA30",
@@ -9445,12 +10024,49 @@ var CATALOG = {
      "sku_colour": "Wh"
     },
     {
+     "code": "Nvy",
+     "name": "Midnight Navy",
+     "hex": "#1F2A44",
+     "ink": "light",
+     "img": "/assets/p/golden-hours-womens-bomber-jacket-Nvy-model.jpg",
+     "img_alt": "/assets/p/golden-hours-womens-bomber-jacket-Nvy-pattern.jpg",
+     "way": "N",
+     "design_codes": [
+      "OVA35GoldenHoursN_fr_FA30",
+      "OVA35GoldenHoursN_bk_FA30",
+      "OVA35GoldenHoursN_ls_FA30",
+      "OVA35GoldenHoursN_rs_FA30",
+      "OVA35GoldenHoursN_ypn_FA30",
+      "OVA35GoldenHoursN_wp_FA30"
+     ],
+     "sku_colour": "Wh"
+    },
+    {
+     "code": "Olv",
+     "name": "Olive",
+     "hex": "#3D4630",
+     "ink": "light",
+     "img": "/assets/p/golden-hours-womens-bomber-jacket-Olv-model.jpg",
+     "img_alt": "/assets/p/golden-hours-womens-bomber-jacket-Olv-pattern.jpg",
+     "way": "O",
+     "design_codes": [
+      "OVA35GoldenHoursO_fr_FA30",
+      "OVA35GoldenHoursO_bk_FA30",
+      "OVA35GoldenHoursO_ls_FA30",
+      "OVA35GoldenHoursO_rs_FA30",
+      "OVA35GoldenHoursO_ypn_FA30",
+      "OVA35GoldenHoursO_wp_FA30"
+     ],
+     "sku_colour": "Wh"
+    },
+    {
      "code": "Ch",
      "name": "Charcoal",
      "hex": "#1E1E1C",
      "ink": "light",
      "img": "/assets/p/golden-hours-womens-bomber-jacket-Ch-model.jpg",
      "img_alt": "/assets/p/golden-hours-womens-bomber-jacket-Ch-pattern.jpg",
+     "way": "L",
      "design_codes": [
       "OVA35GoldenHoursL_fr_FA30",
       "OVA35GoldenHoursL_bk_FA30",
@@ -9520,12 +10136,31 @@ var CATALOG = {
    ],
    "colours": [
     {
+     "code": "Nvy",
+     "name": "Midnight Navy",
+     "hex": "#1F2A44",
+     "ink": "light",
+     "img": "/assets/p/peaks-womens-bomber-jacket-Nvy-model.jpg",
+     "img_alt": "/assets/p/peaks-womens-bomber-jacket-Nvy-pattern.jpg",
+     "way": "N",
+     "design_codes": [
+      "OVA36PeaksN_fr_FA30",
+      "OVA36PeaksN_bk_FA30",
+      "OVA36PeaksN_ls_FA30",
+      "OVA36PeaksN_rs_FA30",
+      "OVA36PeaksN_ypn_FA30",
+      "OVA36PeaksN_wp_FA30"
+     ],
+     "sku_colour": "Wh"
+    },
+    {
      "code": "Oat",
      "name": "Oat",
      "hex": "#EAE3D6",
      "ink": "dark",
      "img": "/assets/p/peaks-womens-bomber-jacket-Oat-model.jpg",
      "img_alt": "/assets/p/peaks-womens-bomber-jacket-Oat-pattern.jpg",
+     "way": "D",
      "design_codes": [
       "OVA36PeaksD_fr_FA30",
       "OVA36PeaksD_bk_FA30",
@@ -9537,12 +10172,49 @@ var CATALOG = {
      "sku_colour": "Wh"
     },
     {
+     "code": "Rst",
+     "name": "Rust",
+     "hex": "#A94F2A",
+     "ink": "light",
+     "img": "/assets/p/peaks-womens-bomber-jacket-Rst-model.jpg",
+     "img_alt": "/assets/p/peaks-womens-bomber-jacket-Rst-pattern.jpg",
+     "way": "R",
+     "design_codes": [
+      "OVA36PeaksR_fr_FA30",
+      "OVA36PeaksR_bk_FA30",
+      "OVA36PeaksR_ls_FA30",
+      "OVA36PeaksR_rs_FA30",
+      "OVA36PeaksR_ypn_FA30",
+      "OVA36PeaksR_wp_FA30"
+     ],
+     "sku_colour": "Wh"
+    },
+    {
+     "code": "Olv",
+     "name": "Olive",
+     "hex": "#3D4630",
+     "ink": "light",
+     "img": "/assets/p/peaks-womens-bomber-jacket-Olv-model.jpg",
+     "img_alt": "/assets/p/peaks-womens-bomber-jacket-Olv-pattern.jpg",
+     "way": "O",
+     "design_codes": [
+      "OVA36PeaksO_fr_FA30",
+      "OVA36PeaksO_bk_FA30",
+      "OVA36PeaksO_ls_FA30",
+      "OVA36PeaksO_rs_FA30",
+      "OVA36PeaksO_ypn_FA30",
+      "OVA36PeaksO_wp_FA30"
+     ],
+     "sku_colour": "Wh"
+    },
+    {
      "code": "Ch",
      "name": "Charcoal",
      "hex": "#1E1E1C",
      "ink": "light",
      "img": "/assets/p/peaks-womens-bomber-jacket-Ch-model.jpg",
      "img_alt": "/assets/p/peaks-womens-bomber-jacket-Ch-pattern.jpg",
+     "way": "L",
      "design_codes": [
       "OVA36PeaksL_fr_FA30",
       "OVA36PeaksL_bk_FA30",

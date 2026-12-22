@@ -99,7 +99,7 @@ def pattern(code, tile_px, shape):
 
 def render_dtg(p, c, view):
     st = p["style"]
-    ink = "L" if c["ink"] == "light" else "D"
+    ink = c.get("way") or ("L" if c["ink"] == "light" else "D")
     if st == "UH62":
         img = load(f"{BL}/UH62-{c['code']}-{view}.png").copy()
         shade = shade_from(img, None)
@@ -119,7 +119,7 @@ def render_dtg(p, c, view):
 
 def render_aop(p, c):
     st = p["style"]
-    ink = "L" if c["ink"] == "light" else "D"
+    ink = c.get("way") or ("L" if c["ink"] == "light" else "D")
     pk = load(f"{BL}/{st}-model.png")
     t = pk[..., 0:1]                                  # how much of the print shows through the photo
     rgb = load(f"{BL}/{st}-model-rgb.png")
@@ -133,7 +133,7 @@ def render_aop(p, c):
     return img
 
 def render_pattern_card(p, c):
-    ink = "L" if c["ink"] == "light" else "D"
+    ink = c.get("way") or ("L" if c["ink"] == "light" else "D")
     tile_code = p["tile_stem"].replace("{ink}", ink)
     pat = pattern(tile_code, 420, (1006, 784, 3))
     return pat
