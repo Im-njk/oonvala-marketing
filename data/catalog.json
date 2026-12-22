@@ -245,8 +245,8 @@
     ]
    },
    "chart_note": "Approximate. Measurements can differ by about an inch.",
-   "fit": "Unisex regular fit, full-length zip, split kangaroo pocket",
-   "fabric": "Heavyweight brushed fleece, cotton rich"
+   "fit": "Unisex regular fit, full-length metal zip, split kangaroo pocket",
+   "fabric": "400 GSM brushed fleece, 90% cotton and 10% polyester"
   },
   "UH62": {
    "code": "UH62",
@@ -10716,6 +10716,414 @@
     }
    ],
    "tile_stem": "OVA36Peaks{ink}_tile"
+  },
+  {
+   "slug": "quiet-is-a-flex-zip-hoodie",
+   "no": "99",
+   "name": "Quiet Is a Flex Zip Hoodie",
+   "design": "Quiet Is a Flex",
+   "vale": "04",
+   "style": "UH38",
+   "category": "hoodies",
+   "short": "quiet is a flex.",
+   "long": "quiet is a flex. Two lines in a soft serif on the left chest, with a small rust dot.",
+   "price": 1849,
+   "price_3xl": 1949,
+   "area": "pocket",
+   "print_view": "front",
+   "print_desc": "Small on the left chest",
+   "print_type_id": "1",
+   "prints": [
+    {
+     "placement_sku": "lp",
+     "width_in": 4,
+     "height_in": 4,
+     "stem": "OV401QuietIsAFlex{ink}_1"
+    }
+   ],
+   "colours": [
+    {
+     "code": "Wh",
+     "name": "White",
+     "hex": "#F2F2F0",
+     "ink": "dark",
+     "img": "/assets/p/quiet-is-a-flex-zip-hoodie-Wh-front.jpg",
+     "img_alt": "/assets/p/quiet-is-a-flex-zip-hoodie-Wh-back.jpg",
+     "design_codes": [
+      "OV401QuietIsAFlexD_1"
+     ],
+     "img_detail": "/assets/p/quiet-is-a-flex-zip-hoodie-Wh-detail.jpg"
+    },
+    {
+     "code": "Bk",
+     "name": "Black",
+     "hex": "#1D1D1F",
+     "ink": "light",
+     "img": "/assets/p/quiet-is-a-flex-zip-hoodie-Bk-front.jpg",
+     "img_alt": "/assets/p/quiet-is-a-flex-zip-hoodie-Bk-back.jpg",
+     "design_codes": [
+      "OV401QuietIsAFlexL_1"
+     ],
+     "img_detail": "/assets/p/quiet-is-a-flex-zip-hoodie-Bk-detail.jpg"
+    }
+   ]
+  },
+  {
+   "slug": "soft-heart-zip-hoodie",
+   "no": "100",
+   "name": "Soft Heart Zip Hoodie",
+   "design": "Soft Heart",
+   "vale": "04",
+   "style": "UH38",
+   "category": "hoodies",
+   "short": "soft heart, strong spine.",
+   "long": "soft heart, strong spine. A half-filled heart and two lines, small on the left chest.",
+   "price": 1849,
+   "price_3xl": 1949,
+   "area": "pocket",
+   "print_view": "front",
+   "print_desc": "Small on the left chest",
+   "print_type_id": "1",
+   "prints": [
+    {
+     "placement_sku": "lp",
+     "width_in": 4,
+     "height_in": 4,
+     "stem": "OV402SoftHeart{ink}_1"
+    }
+   ],
+   "colours": [
+    {
+     "code": "Bk",
+     "name": "Black",
+     "hex": "#1D1D1F",
+     "ink": "light",
+     "img": "/assets/p/soft-heart-zip-hoodie-Bk-front.jpg",
+     "img_alt": "/assets/p/soft-heart-zip-hoodie-Bk-back.jpg",
+     "design_codes": [
+      "OV402SoftHeartL_1"
+     ],
+     "img_detail": "/assets/p/soft-heart-zip-hoodie-Bk-detail.jpg"
+    },
+    {
+     "code": "Wh",
+     "name": "White",
+     "hex": "#F2F2F0",
+     "ink": "dark",
+     "img": "/assets/p/soft-heart-zip-hoodie-Wh-front.jpg",
+     "img_alt": "/assets/p/soft-heart-zip-hoodie-Wh-back.jpg",
+     "design_codes": [
+      "OV402SoftHeartD_1"
+     ],
+     "img_detail": "/assets/p/soft-heart-zip-hoodie-Wh-detail.jpg"
+    }
+   ]
+  },
+  {
+   "slug": "rest-is-productive-zip-hoodie",
+   "no": "101",
+   "name": "Rest Is Productive Zip Hoodie",
+   "design": "Rest Is Productive",
+   "vale": "04",
+   "style": "UH38",
+   "category": "hoodies",
+   "short": "rest is productive.",
+   "long": "rest is productive. A rust crescent moon over two lines, small on the left chest.",
+   "price": 1849,
+   "price_3xl": 1949,
+   "area": "pocket",
+   "print_view": "front",
+   "print_desc": "Small on the left chest",
+   "print_type_id": "1",
+   "prints": [
+    {
+     "placement_sku": "lp",
+     "width_in": 4,
+     "height_in": 4,
+     "stem": "OV403RestIsProductive{ink}_1"
+    }
+   ],
+   "colours": [
+    {
+     "code": "Bk",
+     "name": "Black",
+     "hex": "#1D1D1F",
+     "ink": "light",
+     "img": "/assets/p/rest-is-productive-zip-hoodie-Bk-front.jpg",
+     "img_alt": "/assets/p/rest-is-productive-zip-hoodie-Bk-back.jpg",
+     "design_codes": [
+      "OV403RestIsProductiveL_1"
+     ],
+     "img_detail": "/assets/p/rest-is-productive-zip-hoodie-Bk-detail.jpg"
+    },
+    {
+     "code": "Wh",
+     "name": "White",
+     "hex": "#F2F2F0",
+     "ink": "dark",
+     "img": "/assets/p/rest-is-productive-zip-hoodie-Wh-front.jpg",
+     "img_alt": "/assets/p/rest-is-productive-zip-hoodie-Wh-back.jpg",
+     "design_codes": [
+      "OV403RestIsProductiveD_1"
+     ],
+     "img_detail": "/assets/p/rest-is-productive-zip-hoodie-Wh-detail.jpg"
+    }
+   ]
+  },
+  {
+   "slug": "own-home-zip-hoodie",
+   "no": "102",
+   "name": "Own Home Zip Hoodie",
+   "design": "Own Home",
+   "vale": "04",
+   "style": "UH38",
+   "category": "hoodies",
+   "short": "become your own home.",
+   "long": "become your own home. A little line-drawn house with a rust door, small on the left chest.",
+   "price": 1849,
+   "price_3xl": 1949,
+   "area": "pocket",
+   "print_view": "front",
+   "print_desc": "Small on the left chest",
+   "print_type_id": "1",
+   "prints": [
+    {
+     "placement_sku": "lp",
+     "width_in": 4,
+     "height_in": 4,
+     "stem": "OV404OwnHome{ink}_1"
+    }
+   ],
+   "colours": [
+    {
+     "code": "Bk",
+     "name": "Black",
+     "hex": "#1D1D1F",
+     "ink": "light",
+     "img": "/assets/p/own-home-zip-hoodie-Bk-front.jpg",
+     "img_alt": "/assets/p/own-home-zip-hoodie-Bk-back.jpg",
+     "design_codes": [
+      "OV404OwnHomeL_1"
+     ],
+     "img_detail": "/assets/p/own-home-zip-hoodie-Bk-detail.jpg"
+    },
+    {
+     "code": "Wh",
+     "name": "White",
+     "hex": "#F2F2F0",
+     "ink": "dark",
+     "img": "/assets/p/own-home-zip-hoodie-Wh-front.jpg",
+     "img_alt": "/assets/p/own-home-zip-hoodie-Wh-back.jpg",
+     "design_codes": [
+      "OV404OwnHomeD_1"
+     ],
+     "img_detail": "/assets/p/own-home-zip-hoodie-Wh-detail.jpg"
+    }
+   ]
+  },
+  {
+   "slug": "bloom-anyway-zip-hoodie",
+   "no": "103",
+   "name": "Bloom Anyway Zip Hoodie",
+   "design": "Bloom Anyway",
+   "vale": "04",
+   "style": "UH38",
+   "category": "hoodies",
+   "short": "bloom anyway.",
+   "long": "bloom anyway. A five-petal rust flower over two lines, small on the left chest.",
+   "price": 1849,
+   "price_3xl": 1949,
+   "area": "pocket",
+   "print_view": "front",
+   "print_desc": "Small on the left chest",
+   "print_type_id": "1",
+   "prints": [
+    {
+     "placement_sku": "lp",
+     "width_in": 4,
+     "height_in": 4,
+     "stem": "OV405BloomAnyway{ink}_1"
+    }
+   ],
+   "colours": [
+    {
+     "code": "Wh",
+     "name": "White",
+     "hex": "#F2F2F0",
+     "ink": "dark",
+     "img": "/assets/p/bloom-anyway-zip-hoodie-Wh-front.jpg",
+     "img_alt": "/assets/p/bloom-anyway-zip-hoodie-Wh-back.jpg",
+     "design_codes": [
+      "OV405BloomAnywayD_1"
+     ],
+     "img_detail": "/assets/p/bloom-anyway-zip-hoodie-Wh-detail.jpg"
+    },
+    {
+     "code": "Bk",
+     "name": "Black",
+     "hex": "#1D1D1F",
+     "ink": "light",
+     "img": "/assets/p/bloom-anyway-zip-hoodie-Bk-front.jpg",
+     "img_alt": "/assets/p/bloom-anyway-zip-hoodie-Bk-back.jpg",
+     "design_codes": [
+      "OV405BloomAnywayL_1"
+     ],
+     "img_detail": "/assets/p/bloom-anyway-zip-hoodie-Bk-detail.jpg"
+    }
+   ]
+  },
+  {
+   "slug": "dheere-dheere-zip-hoodie",
+   "no": "104",
+   "name": "Dheere Dheere Zip Hoodie",
+   "design": "Dheere Dheere",
+   "vale": "04",
+   "style": "UH38",
+   "category": "hoodies",
+   "short": "धीरे धीरे, सब होगा।",
+   "long": "धीरे धीरे, सब होगा। (slowly, it all works out). A rising sun over two Hindi lines, small on the left chest.",
+   "price": 1849,
+   "price_3xl": 1949,
+   "area": "pocket",
+   "print_view": "front",
+   "print_desc": "Small on the left chest",
+   "print_type_id": "1",
+   "prints": [
+    {
+     "placement_sku": "lp",
+     "width_in": 4,
+     "height_in": 4,
+     "stem": "OV406DheereDheere{ink}_1"
+    }
+   ],
+   "colours": [
+    {
+     "code": "Bk",
+     "name": "Black",
+     "hex": "#1D1D1F",
+     "ink": "light",
+     "img": "/assets/p/dheere-dheere-zip-hoodie-Bk-front.jpg",
+     "img_alt": "/assets/p/dheere-dheere-zip-hoodie-Bk-back.jpg",
+     "design_codes": [
+      "OV406DheereDheereL_1"
+     ],
+     "img_detail": "/assets/p/dheere-dheere-zip-hoodie-Bk-detail.jpg"
+    },
+    {
+     "code": "Wh",
+     "name": "White",
+     "hex": "#F2F2F0",
+     "ink": "dark",
+     "img": "/assets/p/dheere-dheere-zip-hoodie-Wh-front.jpg",
+     "img_alt": "/assets/p/dheere-dheere-zip-hoodie-Wh-back.jpg",
+     "design_codes": [
+      "OV406DheereDheereD_1"
+     ],
+     "img_detail": "/assets/p/dheere-dheere-zip-hoodie-Wh-detail.jpg"
+    }
+   ]
+  },
+  {
+   "slug": "warmer-things-zip-hoodie",
+   "no": "105",
+   "name": "Warmer Things Zip Hoodie",
+   "design": "Warmer Things",
+   "vale": "04",
+   "style": "UH38",
+   "category": "hoodies",
+   "short": "made of warmer things.",
+   "long": "made of warmer things. The OONVALE rings over two lines, small on the left chest.",
+   "price": 1849,
+   "price_3xl": 1949,
+   "area": "pocket",
+   "print_view": "front",
+   "print_desc": "Small on the left chest",
+   "print_type_id": "1",
+   "prints": [
+    {
+     "placement_sku": "lp",
+     "width_in": 4,
+     "height_in": 4,
+     "stem": "OV407WarmerThings{ink}_1"
+    }
+   ],
+   "colours": [
+    {
+     "code": "Bk",
+     "name": "Black",
+     "hex": "#1D1D1F",
+     "ink": "light",
+     "img": "/assets/p/warmer-things-zip-hoodie-Bk-front.jpg",
+     "img_alt": "/assets/p/warmer-things-zip-hoodie-Bk-back.jpg",
+     "design_codes": [
+      "OV407WarmerThingsL_1"
+     ],
+     "img_detail": "/assets/p/warmer-things-zip-hoodie-Bk-detail.jpg"
+    },
+    {
+     "code": "Wh",
+     "name": "White",
+     "hex": "#F2F2F0",
+     "ink": "dark",
+     "img": "/assets/p/warmer-things-zip-hoodie-Wh-front.jpg",
+     "img_alt": "/assets/p/warmer-things-zip-hoodie-Wh-back.jpg",
+     "design_codes": [
+      "OV407WarmerThingsD_1"
+     ],
+     "img_detail": "/assets/p/warmer-things-zip-hoodie-Wh-detail.jpg"
+    }
+   ]
+  },
+  {
+   "slug": "keep-your-light-on-zip-hoodie",
+   "no": "106",
+   "name": "Keep Your Light On Zip Hoodie",
+   "design": "Keep Your Light On",
+   "vale": "04",
+   "style": "UH38",
+   "category": "hoodies",
+   "short": "keep your light on.",
+   "long": "keep your light on. A four-point rust spark over two lines, small on the left chest.",
+   "price": 1849,
+   "price_3xl": 1949,
+   "area": "pocket",
+   "print_view": "front",
+   "print_desc": "Small on the left chest",
+   "print_type_id": "1",
+   "prints": [
+    {
+     "placement_sku": "lp",
+     "width_in": 4,
+     "height_in": 4,
+     "stem": "OV408KeepYourLightOn{ink}_1"
+    }
+   ],
+   "colours": [
+    {
+     "code": "Bk",
+     "name": "Black",
+     "hex": "#1D1D1F",
+     "ink": "light",
+     "img": "/assets/p/keep-your-light-on-zip-hoodie-Bk-front.jpg",
+     "img_alt": "/assets/p/keep-your-light-on-zip-hoodie-Bk-back.jpg",
+     "design_codes": [
+      "OV408KeepYourLightOnL_1"
+     ],
+     "img_detail": "/assets/p/keep-your-light-on-zip-hoodie-Bk-detail.jpg"
+    },
+    {
+     "code": "Wh",
+     "name": "White",
+     "hex": "#F2F2F0",
+     "ink": "dark",
+     "img": "/assets/p/keep-your-light-on-zip-hoodie-Wh-front.jpg",
+     "img_alt": "/assets/p/keep-your-light-on-zip-hoodie-Wh-back.jpg",
+     "design_codes": [
+      "OV408KeepYourLightOnD_1"
+     ],
+     "img_detail": "/assets/p/keep-your-light-on-zip-hoodie-Wh-detail.jpg"
+    }
+   ]
   }
  ]
 }

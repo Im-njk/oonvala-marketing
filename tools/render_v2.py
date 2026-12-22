@@ -51,6 +51,8 @@ def design(code, ppi):
     path = f"{PF}/{code}.png"
     if not os.path.exists(path):
         path = f"{PF}/../print-files-v3/{code}.png"
+    if not os.path.exists(path):
+        path = f"{PF}/../print-files-v4/{code}.png"
     im = Image.open(path).convert("RGBA")
     s = ppi / 300.0
     im = im.resize((max(1, round(im.width * s)), max(1, round(im.height * s))), Image.LANCZOS)
@@ -174,7 +176,7 @@ def main(only=None):
     n = 0
     for i, p in enumerate(cat["products"]):
         p["_bd"] = (i * 2 + len(p["slug"])) % len(BACKDROPS)
-        if p.get("vale") not in ("02", "03") or (only and not any(o in p["slug"] for o in only)):
+        if p.get("vale") not in ("02", "03", "04") or (only and not any(o in p["slug"] for o in only)):
             continue
         if p["print_type_id"] != "2" and p["style"] != "UH62" and not os.path.exists(f"{BL}/{p['style']}-front.png"):
             print("skip (no blank yet):", p["slug"]); continue

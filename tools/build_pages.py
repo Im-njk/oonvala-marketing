@@ -7,7 +7,7 @@ import json, os, html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CAT = json.load(open(f"{ROOT}/data/catalog.json", encoding="utf-8"))
-V = "22"  # cache-busting version for css/js
+V = "23"  # cache-busting version for css/js
 EMAIL = "kumawatneeraj2@gmail.com"
 IG = "https://www.instagram.com/oonvale.in/"
 SITE = "https://oonvale.in"
@@ -31,7 +31,8 @@ def kind(p):
     return STYLES[p["style"]]["name"].lower().replace("women's ", "")
 
 def label(p):
-    side = "All-over print" if p["print_view"] == "model" else ("Back print" if p["print_view"] == "back" else "Front print")
+    side = "All-over print" if p["print_view"] == "model" else ("Back print" if p["print_view"] == "back" else
+            ("Left chest" if p.get("area") == "pocket" else "Front print"))
     return f"{p['no']} · {STYLES[p['style']]['name'] if p.get('vale') != '01' else 'Oversized Hoodie'} · {side}"
 
 SPRITE = """<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -142,7 +143,7 @@ def build_shop():
     n = len(CAT["products"])
     body = f"""
   <section class="shop-head">
-    <p class="eyebrow">New: Vale 03 · {n} pieces</p>
+    <p class="eyebrow">New: pocket quotes on zip hoodies · {n} pieces</p>
     <h1 class="title">The shop.</h1>
     <p class="lede">Hoodies, sweatshirts and jackets, made to order in India. One idea per piece, nothing extra. Free shipping across {AREA}.</p>
     {chips("")}

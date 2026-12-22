@@ -61,8 +61,8 @@ STYLES = {
                  sizes=["S", "M", "L", "XL", "XXL", "3XL"],
                  chart={"S": (40, 26), "M": (42, 27), "L": (44, 28), "XL": (46, 29), "XXL": (48, 30), "3XL": (50, 31)},
                  chart_note="Approximate. Measurements can differ by about an inch.",
-                 fit="Unisex regular fit, full-length zip, split kangaroo pocket",
-                 fabric="Heavyweight brushed fleece, cotton rich", sleeve=True),
+                 fit="Unisex regular fit, full-length metal zip, split kangaroo pocket",
+                 fabric="400 GSM brushed fleece, 90% cotton and 10% polyester", sleeve=True),
     "UH62": dict(name="Acid Wash Hoodie", category="hoodies", sku="UAHD", cost=798,
                  sizes=["S", "M", "L", "XL", "XXL", "3XL"],
                  chart={"S": (40, 26), "M": (42, 27), "L": (44, 28), "XL": (46, 29), "XXL": (48, 30), "3XL": (50, 31)},
@@ -272,6 +272,28 @@ AOP3 = {
     "peaks": ("Peaks", "OVA36Peaks", "Mountain lines and suns, all over.",
               "One continuous mountain line in rows, each peak with a small rust sun and a dotted trail beneath."),
 }
+# ---------------------------------------------------------------- Vale 04: small quotes on the left chest of the zip hoodie
+# key: (name, stem, short, long). Print files: /home/claude/designs/render_v4.py
+DESIGNS4 = {
+    "quiet-is-a-flex": ("Quiet Is a Flex", "OV401QuietIsAFlex", "quiet is a flex.",
+                        "quiet is a flex. Two lines in a soft serif on the left chest, with a small rust dot."),
+    "soft-heart": ("Soft Heart", "OV402SoftHeart", "soft heart, strong spine.",
+                   "soft heart, strong spine. A half-filled heart and two lines, small on the left chest."),
+    "rest-is-productive": ("Rest Is Productive", "OV403RestIsProductive", "rest is productive.",
+                           "rest is productive. A rust crescent moon over two lines, small on the left chest."),
+    "own-home": ("Own Home", "OV404OwnHome", "become your own home.",
+                 "become your own home. A little line-drawn house with a rust door, small on the left chest."),
+    "bloom-anyway": ("Bloom Anyway", "OV405BloomAnyway", "bloom anyway.",
+                     "bloom anyway. A five-petal rust flower over two lines, small on the left chest."),
+    "dheere-dheere": ("Dheere Dheere", "OV406DheereDheere", "धीरे धीरे, सब होगा।",
+                      "धीरे धीरे, सब होगा। (slowly, it all works out). A rising sun over two Hindi lines, small on the left chest."),
+    "warmer-things": ("Warmer Things", "OV407WarmerThings", "made of warmer things.",
+                      "made of warmer things. The OONVALE rings over two lines, small on the left chest."),
+    "keep-your-light-on": ("Keep Your Light On", "OV408KeepYourLightOn", "keep your light on.",
+                           "keep your light on. A four-point rust spark over two lines, small on the left chest."),
+}
+VALE04_STYLES = {"UH38": (["Bk"], ["Wh"])}   # Qikink makes the zip hoodie in black and white only
+
 AOP3_STYLES = {"UA30": ["Ch", "Nvy", "Olv", "Rst", "Oat"], "FA30": ["Oat", "Rst", "Nvy", "Olv", "Ch"]}
 AOP3_WAY = {"Ch": "L", "Oat": "D", "Nvy": "N", "Olv": "O", "Rst": "R"}  # which tile colourway each ground uses
 
@@ -455,6 +477,29 @@ def build():
                 "area": "aop", "print_view": "model",
                 "print_desc": "All over, printed edge to edge, with OONVALE down the left sleeve",
                 "print_type_id": "2", "prints": prints, "colours": cols, "tile_stem": stem + "{ink}_tile",
+            })
+            n += 1
+
+    # Vale 04: small quotes on the left chest of the zip hoodie, nothing else
+    for style, (light, dark) in VALE04_STYLES.items():
+        s = STYLES[style]
+        fp, fw, fh, fc = AREAS["pocket"]
+        for key, (dname, stem, short, long) in DESIGNS4.items():
+            slug = f"{key}-{s['name'].lower().replace(' ', '-')}"
+            prints = [{"placement_sku": fp, "width_in": fw, "height_in": fh, "stem": stem + "{ink}_1"}]
+            price = price_for(style, "pocket", False)
+            cols = []
+            for code in light + dark:
+                ink = "L" if code in light else "D"
+                c = colour(code, ink, f"/assets/p/{slug}", {"img": "front", "img_alt": "back"})
+                c["design_codes"] = [pr["stem"].replace("{ink}", ink) for pr in prints]
+                cols.append(c)
+            products.append({
+                "slug": slug, "no": f"{n:02d}", "name": f"{dname} {s['name']}", "design": dname, "vale": "04",
+                "style": style, "category": s["category"], "short": short, "long": long,
+                "price": price, "price_3xl": price + 100 if "3XL" in s["sizes"] else price,
+                "area": "pocket", "print_view": "front", "print_desc": "Small on the left chest",
+                "print_type_id": "1", "prints": prints, "colours": cols,
             })
             n += 1
 
