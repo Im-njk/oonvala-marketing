@@ -253,6 +253,24 @@ VALE03_STYLES = {  # style -> (light-ink colours, dark-ink colours)
     "UH26": (["Bk", "Nb", "OG", "Mn"], ["Wh", "Lv"]),
 }
 
+# ---------------------------------------------------------------- Vale 03 all-over prints, on the bomber jackets
+# key: (name, tile stem, short, long). Ch = charcoal ground (light ink), Oat = oat ground (dark ink).
+AOP3 = {
+    "patang-sky": ("Patang Sky", "OVA31PatangSky", "Kites drifting all over.",
+                   "Little rust kites on dotted strings, scattered edge to edge like a Sankranti sky, with the wordmark down the left sleeve."),
+    "bauhaus-grid": ("Bauhaus Grid", "OVA32BauhausGrid", "Shapes in a quiet grid, all over.",
+                     "Circles, quarters, triangles and squares in a fine grid, in two tones, printed edge to edge."),
+    "moon-phases": ("Moon Phases", "OVA33MoonPhases", "Rows of moon phases, all over.",
+                    "The moon from new to full and back, in offset rows across the whole jacket, with a rust full moon in each row."),
+    "chai-break": ("Chai Break", "OVA34ChaiBreak", "Cutting chai, all over.",
+                   "Line-drawn cutting chai glasses with steam rising, scattered across the jacket. For every chai break."),
+    "golden-hours": ("Golden Hours", "OVA35GoldenHours", "Striped suns, all over.",
+                     "Rows of striped setting suns on a thin horizon line, printed edge to edge."),
+    "peaks": ("Peaks", "OVA36Peaks", "Mountain lines and suns, all over.",
+              "One continuous mountain line in rows, each peak with a small rust sun and a dotted trail beneath."),
+}
+AOP3_STYLES = {"UA30": ["Ch", "Oat"], "FA30": ["Oat", "Ch"]}
+
 def round_price(x):
     """Round up to the next 50, minus 1: 1561 -> 1599, 1541 -> 1549."""
     return int(math.ceil(x / 50.0) * 50 - 1)
@@ -407,6 +425,31 @@ def build():
                 "area": area3, "print_view": view,
                 "print_desc": ("Centre chest" if chest else "OONVALE rings small on the left chest") + (", plus a small mark down the left sleeve" if s["sleeve"] else ""),
                 "print_type_id": "1", "prints": prints, "colours": cols,
+            })
+            n += 1
+
+    # Vale 03 all-over prints on the bombers
+    for style, cols_order in AOP3_STYLES.items():
+        s = STYLES[style]
+        for key, (dname, stem, short, long) in AOP3.items():
+            slug = f"{key}-{s['name'].lower().replace(chr(39), '').replace(' ', '-')}"
+            prints = [{"placement_sku": pl, "width_in": w, "height_in": h, "stem": f"{stem}{{ink}}_{pl}_{style}"}
+                      for pl, (w, h) in s["panels"].items()]
+            views = {"img": "model", "img_alt": "pattern"}
+            cols = []
+            for code in cols_order:
+                ink = "L" if code == "Ch" else "D"
+                c = colour(code, ink, f"/assets/p/{slug}", views)
+                c["design_codes"] = [pr["stem"].replace("{ink}", ink) for pr in prints]
+                c["sku_colour"] = s["sku_colour"]
+                cols.append(c)
+            products.append({
+                "slug": slug, "no": f"{n:02d}", "name": f"{dname} {s['name']}", "design": dname, "vale": "03",
+                "style": style, "category": s["category"], "short": short, "long": long,
+                "price": price_for(style, "aop", True), "price_3xl": price_for(style, "aop", True),
+                "area": "aop", "print_view": "model",
+                "print_desc": "All over, printed edge to edge, with OONVALE down the left sleeve",
+                "print_type_id": "2", "prints": prints, "colours": cols, "tile_stem": stem + "{ink}_tile",
             })
             n += 1
 

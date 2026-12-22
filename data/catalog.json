@@ -8450,6 +8450,1110 @@
      ]
     }
    ]
+  },
+  {
+   "slug": "patang-sky-bomber-jacket",
+   "no": "87",
+   "name": "Patang Sky Bomber Jacket",
+   "design": "Patang Sky",
+   "vale": "03",
+   "style": "UA30",
+   "category": "jackets",
+   "short": "Kites drifting all over.",
+   "long": "Little rust kites on dotted strings, scattered edge to edge like a Sankranti sky, with the wordmark down the left sleeve.",
+   "price": 1649,
+   "price_3xl": 1649,
+   "area": "aop",
+   "print_view": "model",
+   "print_desc": "All over, printed edge to edge, with OONVALE down the left sleeve",
+   "print_type_id": "2",
+   "prints": [
+    {
+     "placement_sku": "fr",
+     "width_in": 24,
+     "height_in": 28,
+     "stem": "OVA31PatangSky{ink}_fr_UA30"
+    },
+    {
+     "placement_sku": "bk",
+     "width_in": 24,
+     "height_in": 28,
+     "stem": "OVA31PatangSky{ink}_bk_UA30"
+    },
+    {
+     "placement_sku": "ls",
+     "width_in": 16,
+     "height_in": 28,
+     "stem": "OVA31PatangSky{ink}_ls_UA30"
+    },
+    {
+     "placement_sku": "rs",
+     "width_in": 16,
+     "height_in": 28,
+     "stem": "OVA31PatangSky{ink}_rs_UA30"
+    },
+    {
+     "placement_sku": "ypn",
+     "width_in": 24,
+     "height_in": 8,
+     "stem": "OVA31PatangSky{ink}_ypn_UA30"
+    },
+    {
+     "placement_sku": "wp",
+     "width_in": 8,
+     "height_in": 8,
+     "stem": "OVA31PatangSky{ink}_wp_UA30"
+    }
+   ],
+   "colours": [
+    {
+     "code": "Ch",
+     "name": "Charcoal",
+     "hex": "#1E1E1C",
+     "ink": "light",
+     "img": "/assets/p/patang-sky-bomber-jacket-Ch-model.jpg",
+     "img_alt": "/assets/p/patang-sky-bomber-jacket-Ch-pattern.jpg",
+     "design_codes": [
+      "OVA31PatangSkyL_fr_UA30",
+      "OVA31PatangSkyL_bk_UA30",
+      "OVA31PatangSkyL_ls_UA30",
+      "OVA31PatangSkyL_rs_UA30",
+      "OVA31PatangSkyL_ypn_UA30",
+      "OVA31PatangSkyL_wp_UA30"
+     ],
+     "sku_colour": "Bk"
+    },
+    {
+     "code": "Oat",
+     "name": "Oat",
+     "hex": "#EAE3D6",
+     "ink": "dark",
+     "img": "/assets/p/patang-sky-bomber-jacket-Oat-model.jpg",
+     "img_alt": "/assets/p/patang-sky-bomber-jacket-Oat-pattern.jpg",
+     "design_codes": [
+      "OVA31PatangSkyD_fr_UA30",
+      "OVA31PatangSkyD_bk_UA30",
+      "OVA31PatangSkyD_ls_UA30",
+      "OVA31PatangSkyD_rs_UA30",
+      "OVA31PatangSkyD_ypn_UA30",
+      "OVA31PatangSkyD_wp_UA30"
+     ],
+     "sku_colour": "Bk"
+    }
+   ],
+   "tile_stem": "OVA31PatangSky{ink}_tile"
+  },
+  {
+   "slug": "bauhaus-grid-bomber-jacket",
+   "no": "88",
+   "name": "Bauhaus Grid Bomber Jacket",
+   "design": "Bauhaus Grid",
+   "vale": "03",
+   "style": "UA30",
+   "category": "jackets",
+   "short": "Shapes in a quiet grid, all over.",
+   "long": "Circles, quarters, triangles and squares in a fine grid, in two tones, printed edge to edge.",
+   "price": 1649,
+   "price_3xl": 1649,
+   "area": "aop",
+   "print_view": "model",
+   "print_desc": "All over, printed edge to edge, with OONVALE down the left sleeve",
+   "print_type_id": "2",
+   "prints": [
+    {
+     "placement_sku": "fr",
+     "width_in": 24,
+     "height_in": 28,
+     "stem": "OVA32BauhausGrid{ink}_fr_UA30"
+    },
+    {
+     "placement_sku": "bk",
+     "width_in": 24,
+     "height_in": 28,
+     "stem": "OVA32BauhausGrid{ink}_bk_UA30"
+    },
+    {
+     "placement_sku": "ls",
+     "width_in": 16,
+     "height_in": 28,
+     "stem": "OVA32BauhausGrid{ink}_ls_UA30"
+    },
+    {
+     "placement_sku": "rs",
+     "width_in": 16,
+     "height_in": 28,
+     "stem": "OVA32BauhausGrid{ink}_rs_UA30"
+    },
+    {
+     "placement_sku": "ypn",
+     "width_in": 24,
+     "height_in": 8,
+     "stem": "OVA32BauhausGrid{ink}_ypn_UA30"
+    },
+    {
+     "placement_sku": "wp",
+     "width_in": 8,
+     "height_in": 8,
+     "stem": "OVA32BauhausGrid{ink}_wp_UA30"
+    }
+   ],
+   "colours": [
+    {
+     "code": "Oat",
+     "name": "Oat",
+     "hex": "#EAE3D6",
+     "ink": "dark",
+     "img": "/assets/p/bauhaus-grid-bomber-jacket-Oat-model.jpg",
+     "img_alt": "/assets/p/bauhaus-grid-bomber-jacket-Oat-pattern.jpg",
+     "design_codes": [
+      "OVA32BauhausGridD_fr_UA30",
+      "OVA32BauhausGridD_bk_UA30",
+      "OVA32BauhausGridD_ls_UA30",
+      "OVA32BauhausGridD_rs_UA30",
+      "OVA32BauhausGridD_ypn_UA30",
+      "OVA32BauhausGridD_wp_UA30"
+     ],
+     "sku_colour": "Bk"
+    },
+    {
+     "code": "Ch",
+     "name": "Charcoal",
+     "hex": "#1E1E1C",
+     "ink": "light",
+     "img": "/assets/p/bauhaus-grid-bomber-jacket-Ch-model.jpg",
+     "img_alt": "/assets/p/bauhaus-grid-bomber-jacket-Ch-pattern.jpg",
+     "design_codes": [
+      "OVA32BauhausGridL_fr_UA30",
+      "OVA32BauhausGridL_bk_UA30",
+      "OVA32BauhausGridL_ls_UA30",
+      "OVA32BauhausGridL_rs_UA30",
+      "OVA32BauhausGridL_ypn_UA30",
+      "OVA32BauhausGridL_wp_UA30"
+     ],
+     "sku_colour": "Bk"
+    }
+   ],
+   "tile_stem": "OVA32BauhausGrid{ink}_tile"
+  },
+  {
+   "slug": "moon-phases-bomber-jacket",
+   "no": "89",
+   "name": "Moon Phases Bomber Jacket",
+   "design": "Moon Phases",
+   "vale": "03",
+   "style": "UA30",
+   "category": "jackets",
+   "short": "Rows of moon phases, all over.",
+   "long": "The moon from new to full and back, in offset rows across the whole jacket, with a rust full moon in each row.",
+   "price": 1649,
+   "price_3xl": 1649,
+   "area": "aop",
+   "print_view": "model",
+   "print_desc": "All over, printed edge to edge, with OONVALE down the left sleeve",
+   "print_type_id": "2",
+   "prints": [
+    {
+     "placement_sku": "fr",
+     "width_in": 24,
+     "height_in": 28,
+     "stem": "OVA33MoonPhases{ink}_fr_UA30"
+    },
+    {
+     "placement_sku": "bk",
+     "width_in": 24,
+     "height_in": 28,
+     "stem": "OVA33MoonPhases{ink}_bk_UA30"
+    },
+    {
+     "placement_sku": "ls",
+     "width_in": 16,
+     "height_in": 28,
+     "stem": "OVA33MoonPhases{ink}_ls_UA30"
+    },
+    {
+     "placement_sku": "rs",
+     "width_in": 16,
+     "height_in": 28,
+     "stem": "OVA33MoonPhases{ink}_rs_UA30"
+    },
+    {
+     "placement_sku": "ypn",
+     "width_in": 24,
+     "height_in": 8,
+     "stem": "OVA33MoonPhases{ink}_ypn_UA30"
+    },
+    {
+     "placement_sku": "wp",
+     "width_in": 8,
+     "height_in": 8,
+     "stem": "OVA33MoonPhases{ink}_wp_UA30"
+    }
+   ],
+   "colours": [
+    {
+     "code": "Ch",
+     "name": "Charcoal",
+     "hex": "#1E1E1C",
+     "ink": "light",
+     "img": "/assets/p/moon-phases-bomber-jacket-Ch-model.jpg",
+     "img_alt": "/assets/p/moon-phases-bomber-jacket-Ch-pattern.jpg",
+     "design_codes": [
+      "OVA33MoonPhasesL_fr_UA30",
+      "OVA33MoonPhasesL_bk_UA30",
+      "OVA33MoonPhasesL_ls_UA30",
+      "OVA33MoonPhasesL_rs_UA30",
+      "OVA33MoonPhasesL_ypn_UA30",
+      "OVA33MoonPhasesL_wp_UA30"
+     ],
+     "sku_colour": "Bk"
+    },
+    {
+     "code": "Oat",
+     "name": "Oat",
+     "hex": "#EAE3D6",
+     "ink": "dark",
+     "img": "/assets/p/moon-phases-bomber-jacket-Oat-model.jpg",
+     "img_alt": "/assets/p/moon-phases-bomber-jacket-Oat-pattern.jpg",
+     "design_codes": [
+      "OVA33MoonPhasesD_fr_UA30",
+      "OVA33MoonPhasesD_bk_UA30",
+      "OVA33MoonPhasesD_ls_UA30",
+      "OVA33MoonPhasesD_rs_UA30",
+      "OVA33MoonPhasesD_ypn_UA30",
+      "OVA33MoonPhasesD_wp_UA30"
+     ],
+     "sku_colour": "Bk"
+    }
+   ],
+   "tile_stem": "OVA33MoonPhases{ink}_tile"
+  },
+  {
+   "slug": "chai-break-bomber-jacket",
+   "no": "90",
+   "name": "Chai Break Bomber Jacket",
+   "design": "Chai Break",
+   "vale": "03",
+   "style": "UA30",
+   "category": "jackets",
+   "short": "Cutting chai, all over.",
+   "long": "Line-drawn cutting chai glasses with steam rising, scattered across the jacket. For every chai break.",
+   "price": 1649,
+   "price_3xl": 1649,
+   "area": "aop",
+   "print_view": "model",
+   "print_desc": "All over, printed edge to edge, with OONVALE down the left sleeve",
+   "print_type_id": "2",
+   "prints": [
+    {
+     "placement_sku": "fr",
+     "width_in": 24,
+     "height_in": 28,
+     "stem": "OVA34ChaiBreak{ink}_fr_UA30"
+    },
+    {
+     "placement_sku": "bk",
+     "width_in": 24,
+     "height_in": 28,
+     "stem": "OVA34ChaiBreak{ink}_bk_UA30"
+    },
+    {
+     "placement_sku": "ls",
+     "width_in": 16,
+     "height_in": 28,
+     "stem": "OVA34ChaiBreak{ink}_ls_UA30"
+    },
+    {
+     "placement_sku": "rs",
+     "width_in": 16,
+     "height_in": 28,
+     "stem": "OVA34ChaiBreak{ink}_rs_UA30"
+    },
+    {
+     "placement_sku": "ypn",
+     "width_in": 24,
+     "height_in": 8,
+     "stem": "OVA34ChaiBreak{ink}_ypn_UA30"
+    },
+    {
+     "placement_sku": "wp",
+     "width_in": 8,
+     "height_in": 8,
+     "stem": "OVA34ChaiBreak{ink}_wp_UA30"
+    }
+   ],
+   "colours": [
+    {
+     "code": "Ch",
+     "name": "Charcoal",
+     "hex": "#1E1E1C",
+     "ink": "light",
+     "img": "/assets/p/chai-break-bomber-jacket-Ch-model.jpg",
+     "img_alt": "/assets/p/chai-break-bomber-jacket-Ch-pattern.jpg",
+     "design_codes": [
+      "OVA34ChaiBreakL_fr_UA30",
+      "OVA34ChaiBreakL_bk_UA30",
+      "OVA34ChaiBreakL_ls_UA30",
+      "OVA34ChaiBreakL_rs_UA30",
+      "OVA34ChaiBreakL_ypn_UA30",
+      "OVA34ChaiBreakL_wp_UA30"
+     ],
+     "sku_colour": "Bk"
+    },
+    {
+     "code": "Oat",
+     "name": "Oat",
+     "hex": "#EAE3D6",
+     "ink": "dark",
+     "img": "/assets/p/chai-break-bomber-jacket-Oat-model.jpg",
+     "img_alt": "/assets/p/chai-break-bomber-jacket-Oat-pattern.jpg",
+     "design_codes": [
+      "OVA34ChaiBreakD_fr_UA30",
+      "OVA34ChaiBreakD_bk_UA30",
+      "OVA34ChaiBreakD_ls_UA30",
+      "OVA34ChaiBreakD_rs_UA30",
+      "OVA34ChaiBreakD_ypn_UA30",
+      "OVA34ChaiBreakD_wp_UA30"
+     ],
+     "sku_colour": "Bk"
+    }
+   ],
+   "tile_stem": "OVA34ChaiBreak{ink}_tile"
+  },
+  {
+   "slug": "golden-hours-bomber-jacket",
+   "no": "91",
+   "name": "Golden Hours Bomber Jacket",
+   "design": "Golden Hours",
+   "vale": "03",
+   "style": "UA30",
+   "category": "jackets",
+   "short": "Striped suns, all over.",
+   "long": "Rows of striped setting suns on a thin horizon line, printed edge to edge.",
+   "price": 1649,
+   "price_3xl": 1649,
+   "area": "aop",
+   "print_view": "model",
+   "print_desc": "All over, printed edge to edge, with OONVALE down the left sleeve",
+   "print_type_id": "2",
+   "prints": [
+    {
+     "placement_sku": "fr",
+     "width_in": 24,
+     "height_in": 28,
+     "stem": "OVA35GoldenHours{ink}_fr_UA30"
+    },
+    {
+     "placement_sku": "bk",
+     "width_in": 24,
+     "height_in": 28,
+     "stem": "OVA35GoldenHours{ink}_bk_UA30"
+    },
+    {
+     "placement_sku": "ls",
+     "width_in": 16,
+     "height_in": 28,
+     "stem": "OVA35GoldenHours{ink}_ls_UA30"
+    },
+    {
+     "placement_sku": "rs",
+     "width_in": 16,
+     "height_in": 28,
+     "stem": "OVA35GoldenHours{ink}_rs_UA30"
+    },
+    {
+     "placement_sku": "ypn",
+     "width_in": 24,
+     "height_in": 8,
+     "stem": "OVA35GoldenHours{ink}_ypn_UA30"
+    },
+    {
+     "placement_sku": "wp",
+     "width_in": 8,
+     "height_in": 8,
+     "stem": "OVA35GoldenHours{ink}_wp_UA30"
+    }
+   ],
+   "colours": [
+    {
+     "code": "Ch",
+     "name": "Charcoal",
+     "hex": "#1E1E1C",
+     "ink": "light",
+     "img": "/assets/p/golden-hours-bomber-jacket-Ch-model.jpg",
+     "img_alt": "/assets/p/golden-hours-bomber-jacket-Ch-pattern.jpg",
+     "design_codes": [
+      "OVA35GoldenHoursL_fr_UA30",
+      "OVA35GoldenHoursL_bk_UA30",
+      "OVA35GoldenHoursL_ls_UA30",
+      "OVA35GoldenHoursL_rs_UA30",
+      "OVA35GoldenHoursL_ypn_UA30",
+      "OVA35GoldenHoursL_wp_UA30"
+     ],
+     "sku_colour": "Bk"
+    },
+    {
+     "code": "Oat",
+     "name": "Oat",
+     "hex": "#EAE3D6",
+     "ink": "dark",
+     "img": "/assets/p/golden-hours-bomber-jacket-Oat-model.jpg",
+     "img_alt": "/assets/p/golden-hours-bomber-jacket-Oat-pattern.jpg",
+     "design_codes": [
+      "OVA35GoldenHoursD_fr_UA30",
+      "OVA35GoldenHoursD_bk_UA30",
+      "OVA35GoldenHoursD_ls_UA30",
+      "OVA35GoldenHoursD_rs_UA30",
+      "OVA35GoldenHoursD_ypn_UA30",
+      "OVA35GoldenHoursD_wp_UA30"
+     ],
+     "sku_colour": "Bk"
+    }
+   ],
+   "tile_stem": "OVA35GoldenHours{ink}_tile"
+  },
+  {
+   "slug": "peaks-bomber-jacket",
+   "no": "92",
+   "name": "Peaks Bomber Jacket",
+   "design": "Peaks",
+   "vale": "03",
+   "style": "UA30",
+   "category": "jackets",
+   "short": "Mountain lines and suns, all over.",
+   "long": "One continuous mountain line in rows, each peak with a small rust sun and a dotted trail beneath.",
+   "price": 1649,
+   "price_3xl": 1649,
+   "area": "aop",
+   "print_view": "model",
+   "print_desc": "All over, printed edge to edge, with OONVALE down the left sleeve",
+   "print_type_id": "2",
+   "prints": [
+    {
+     "placement_sku": "fr",
+     "width_in": 24,
+     "height_in": 28,
+     "stem": "OVA36Peaks{ink}_fr_UA30"
+    },
+    {
+     "placement_sku": "bk",
+     "width_in": 24,
+     "height_in": 28,
+     "stem": "OVA36Peaks{ink}_bk_UA30"
+    },
+    {
+     "placement_sku": "ls",
+     "width_in": 16,
+     "height_in": 28,
+     "stem": "OVA36Peaks{ink}_ls_UA30"
+    },
+    {
+     "placement_sku": "rs",
+     "width_in": 16,
+     "height_in": 28,
+     "stem": "OVA36Peaks{ink}_rs_UA30"
+    },
+    {
+     "placement_sku": "ypn",
+     "width_in": 24,
+     "height_in": 8,
+     "stem": "OVA36Peaks{ink}_ypn_UA30"
+    },
+    {
+     "placement_sku": "wp",
+     "width_in": 8,
+     "height_in": 8,
+     "stem": "OVA36Peaks{ink}_wp_UA30"
+    }
+   ],
+   "colours": [
+    {
+     "code": "Oat",
+     "name": "Oat",
+     "hex": "#EAE3D6",
+     "ink": "dark",
+     "img": "/assets/p/peaks-bomber-jacket-Oat-model.jpg",
+     "img_alt": "/assets/p/peaks-bomber-jacket-Oat-pattern.jpg",
+     "design_codes": [
+      "OVA36PeaksD_fr_UA30",
+      "OVA36PeaksD_bk_UA30",
+      "OVA36PeaksD_ls_UA30",
+      "OVA36PeaksD_rs_UA30",
+      "OVA36PeaksD_ypn_UA30",
+      "OVA36PeaksD_wp_UA30"
+     ],
+     "sku_colour": "Bk"
+    },
+    {
+     "code": "Ch",
+     "name": "Charcoal",
+     "hex": "#1E1E1C",
+     "ink": "light",
+     "img": "/assets/p/peaks-bomber-jacket-Ch-model.jpg",
+     "img_alt": "/assets/p/peaks-bomber-jacket-Ch-pattern.jpg",
+     "design_codes": [
+      "OVA36PeaksL_fr_UA30",
+      "OVA36PeaksL_bk_UA30",
+      "OVA36PeaksL_ls_UA30",
+      "OVA36PeaksL_rs_UA30",
+      "OVA36PeaksL_ypn_UA30",
+      "OVA36PeaksL_wp_UA30"
+     ],
+     "sku_colour": "Bk"
+    }
+   ],
+   "tile_stem": "OVA36Peaks{ink}_tile"
+  },
+  {
+   "slug": "patang-sky-womens-bomber-jacket",
+   "no": "93",
+   "name": "Patang Sky Women's Bomber Jacket",
+   "design": "Patang Sky",
+   "vale": "03",
+   "style": "FA30",
+   "category": "jackets",
+   "short": "Kites drifting all over.",
+   "long": "Little rust kites on dotted strings, scattered edge to edge like a Sankranti sky, with the wordmark down the left sleeve.",
+   "price": 1549,
+   "price_3xl": 1549,
+   "area": "aop",
+   "print_view": "model",
+   "print_desc": "All over, printed edge to edge, with OONVALE down the left sleeve",
+   "print_type_id": "2",
+   "prints": [
+    {
+     "placement_sku": "fr",
+     "width_in": 22,
+     "height_in": 24,
+     "stem": "OVA31PatangSky{ink}_fr_FA30"
+    },
+    {
+     "placement_sku": "bk",
+     "width_in": 22,
+     "height_in": 24,
+     "stem": "OVA31PatangSky{ink}_bk_FA30"
+    },
+    {
+     "placement_sku": "ls",
+     "width_in": 15,
+     "height_in": 26,
+     "stem": "OVA31PatangSky{ink}_ls_FA30"
+    },
+    {
+     "placement_sku": "rs",
+     "width_in": 15,
+     "height_in": 26,
+     "stem": "OVA31PatangSky{ink}_rs_FA30"
+    },
+    {
+     "placement_sku": "ypn",
+     "width_in": 22,
+     "height_in": 7,
+     "stem": "OVA31PatangSky{ink}_ypn_FA30"
+    },
+    {
+     "placement_sku": "wp",
+     "width_in": 7,
+     "height_in": 7,
+     "stem": "OVA31PatangSky{ink}_wp_FA30"
+    }
+   ],
+   "colours": [
+    {
+     "code": "Oat",
+     "name": "Oat",
+     "hex": "#EAE3D6",
+     "ink": "dark",
+     "img": "/assets/p/patang-sky-womens-bomber-jacket-Oat-model.jpg",
+     "img_alt": "/assets/p/patang-sky-womens-bomber-jacket-Oat-pattern.jpg",
+     "design_codes": [
+      "OVA31PatangSkyD_fr_FA30",
+      "OVA31PatangSkyD_bk_FA30",
+      "OVA31PatangSkyD_ls_FA30",
+      "OVA31PatangSkyD_rs_FA30",
+      "OVA31PatangSkyD_ypn_FA30",
+      "OVA31PatangSkyD_wp_FA30"
+     ],
+     "sku_colour": "Wh"
+    },
+    {
+     "code": "Ch",
+     "name": "Charcoal",
+     "hex": "#1E1E1C",
+     "ink": "light",
+     "img": "/assets/p/patang-sky-womens-bomber-jacket-Ch-model.jpg",
+     "img_alt": "/assets/p/patang-sky-womens-bomber-jacket-Ch-pattern.jpg",
+     "design_codes": [
+      "OVA31PatangSkyL_fr_FA30",
+      "OVA31PatangSkyL_bk_FA30",
+      "OVA31PatangSkyL_ls_FA30",
+      "OVA31PatangSkyL_rs_FA30",
+      "OVA31PatangSkyL_ypn_FA30",
+      "OVA31PatangSkyL_wp_FA30"
+     ],
+     "sku_colour": "Wh"
+    }
+   ],
+   "tile_stem": "OVA31PatangSky{ink}_tile"
+  },
+  {
+   "slug": "bauhaus-grid-womens-bomber-jacket",
+   "no": "94",
+   "name": "Bauhaus Grid Women's Bomber Jacket",
+   "design": "Bauhaus Grid",
+   "vale": "03",
+   "style": "FA30",
+   "category": "jackets",
+   "short": "Shapes in a quiet grid, all over.",
+   "long": "Circles, quarters, triangles and squares in a fine grid, in two tones, printed edge to edge.",
+   "price": 1549,
+   "price_3xl": 1549,
+   "area": "aop",
+   "print_view": "model",
+   "print_desc": "All over, printed edge to edge, with OONVALE down the left sleeve",
+   "print_type_id": "2",
+   "prints": [
+    {
+     "placement_sku": "fr",
+     "width_in": 22,
+     "height_in": 24,
+     "stem": "OVA32BauhausGrid{ink}_fr_FA30"
+    },
+    {
+     "placement_sku": "bk",
+     "width_in": 22,
+     "height_in": 24,
+     "stem": "OVA32BauhausGrid{ink}_bk_FA30"
+    },
+    {
+     "placement_sku": "ls",
+     "width_in": 15,
+     "height_in": 26,
+     "stem": "OVA32BauhausGrid{ink}_ls_FA30"
+    },
+    {
+     "placement_sku": "rs",
+     "width_in": 15,
+     "height_in": 26,
+     "stem": "OVA32BauhausGrid{ink}_rs_FA30"
+    },
+    {
+     "placement_sku": "ypn",
+     "width_in": 22,
+     "height_in": 7,
+     "stem": "OVA32BauhausGrid{ink}_ypn_FA30"
+    },
+    {
+     "placement_sku": "wp",
+     "width_in": 7,
+     "height_in": 7,
+     "stem": "OVA32BauhausGrid{ink}_wp_FA30"
+    }
+   ],
+   "colours": [
+    {
+     "code": "Oat",
+     "name": "Oat",
+     "hex": "#EAE3D6",
+     "ink": "dark",
+     "img": "/assets/p/bauhaus-grid-womens-bomber-jacket-Oat-model.jpg",
+     "img_alt": "/assets/p/bauhaus-grid-womens-bomber-jacket-Oat-pattern.jpg",
+     "design_codes": [
+      "OVA32BauhausGridD_fr_FA30",
+      "OVA32BauhausGridD_bk_FA30",
+      "OVA32BauhausGridD_ls_FA30",
+      "OVA32BauhausGridD_rs_FA30",
+      "OVA32BauhausGridD_ypn_FA30",
+      "OVA32BauhausGridD_wp_FA30"
+     ],
+     "sku_colour": "Wh"
+    },
+    {
+     "code": "Ch",
+     "name": "Charcoal",
+     "hex": "#1E1E1C",
+     "ink": "light",
+     "img": "/assets/p/bauhaus-grid-womens-bomber-jacket-Ch-model.jpg",
+     "img_alt": "/assets/p/bauhaus-grid-womens-bomber-jacket-Ch-pattern.jpg",
+     "design_codes": [
+      "OVA32BauhausGridL_fr_FA30",
+      "OVA32BauhausGridL_bk_FA30",
+      "OVA32BauhausGridL_ls_FA30",
+      "OVA32BauhausGridL_rs_FA30",
+      "OVA32BauhausGridL_ypn_FA30",
+      "OVA32BauhausGridL_wp_FA30"
+     ],
+     "sku_colour": "Wh"
+    }
+   ],
+   "tile_stem": "OVA32BauhausGrid{ink}_tile"
+  },
+  {
+   "slug": "moon-phases-womens-bomber-jacket",
+   "no": "95",
+   "name": "Moon Phases Women's Bomber Jacket",
+   "design": "Moon Phases",
+   "vale": "03",
+   "style": "FA30",
+   "category": "jackets",
+   "short": "Rows of moon phases, all over.",
+   "long": "The moon from new to full and back, in offset rows across the whole jacket, with a rust full moon in each row.",
+   "price": 1549,
+   "price_3xl": 1549,
+   "area": "aop",
+   "print_view": "model",
+   "print_desc": "All over, printed edge to edge, with OONVALE down the left sleeve",
+   "print_type_id": "2",
+   "prints": [
+    {
+     "placement_sku": "fr",
+     "width_in": 22,
+     "height_in": 24,
+     "stem": "OVA33MoonPhases{ink}_fr_FA30"
+    },
+    {
+     "placement_sku": "bk",
+     "width_in": 22,
+     "height_in": 24,
+     "stem": "OVA33MoonPhases{ink}_bk_FA30"
+    },
+    {
+     "placement_sku": "ls",
+     "width_in": 15,
+     "height_in": 26,
+     "stem": "OVA33MoonPhases{ink}_ls_FA30"
+    },
+    {
+     "placement_sku": "rs",
+     "width_in": 15,
+     "height_in": 26,
+     "stem": "OVA33MoonPhases{ink}_rs_FA30"
+    },
+    {
+     "placement_sku": "ypn",
+     "width_in": 22,
+     "height_in": 7,
+     "stem": "OVA33MoonPhases{ink}_ypn_FA30"
+    },
+    {
+     "placement_sku": "wp",
+     "width_in": 7,
+     "height_in": 7,
+     "stem": "OVA33MoonPhases{ink}_wp_FA30"
+    }
+   ],
+   "colours": [
+    {
+     "code": "Ch",
+     "name": "Charcoal",
+     "hex": "#1E1E1C",
+     "ink": "light",
+     "img": "/assets/p/moon-phases-womens-bomber-jacket-Ch-model.jpg",
+     "img_alt": "/assets/p/moon-phases-womens-bomber-jacket-Ch-pattern.jpg",
+     "design_codes": [
+      "OVA33MoonPhasesL_fr_FA30",
+      "OVA33MoonPhasesL_bk_FA30",
+      "OVA33MoonPhasesL_ls_FA30",
+      "OVA33MoonPhasesL_rs_FA30",
+      "OVA33MoonPhasesL_ypn_FA30",
+      "OVA33MoonPhasesL_wp_FA30"
+     ],
+     "sku_colour": "Wh"
+    },
+    {
+     "code": "Oat",
+     "name": "Oat",
+     "hex": "#EAE3D6",
+     "ink": "dark",
+     "img": "/assets/p/moon-phases-womens-bomber-jacket-Oat-model.jpg",
+     "img_alt": "/assets/p/moon-phases-womens-bomber-jacket-Oat-pattern.jpg",
+     "design_codes": [
+      "OVA33MoonPhasesD_fr_FA30",
+      "OVA33MoonPhasesD_bk_FA30",
+      "OVA33MoonPhasesD_ls_FA30",
+      "OVA33MoonPhasesD_rs_FA30",
+      "OVA33MoonPhasesD_ypn_FA30",
+      "OVA33MoonPhasesD_wp_FA30"
+     ],
+     "sku_colour": "Wh"
+    }
+   ],
+   "tile_stem": "OVA33MoonPhases{ink}_tile"
+  },
+  {
+   "slug": "chai-break-womens-bomber-jacket",
+   "no": "96",
+   "name": "Chai Break Women's Bomber Jacket",
+   "design": "Chai Break",
+   "vale": "03",
+   "style": "FA30",
+   "category": "jackets",
+   "short": "Cutting chai, all over.",
+   "long": "Line-drawn cutting chai glasses with steam rising, scattered across the jacket. For every chai break.",
+   "price": 1549,
+   "price_3xl": 1549,
+   "area": "aop",
+   "print_view": "model",
+   "print_desc": "All over, printed edge to edge, with OONVALE down the left sleeve",
+   "print_type_id": "2",
+   "prints": [
+    {
+     "placement_sku": "fr",
+     "width_in": 22,
+     "height_in": 24,
+     "stem": "OVA34ChaiBreak{ink}_fr_FA30"
+    },
+    {
+     "placement_sku": "bk",
+     "width_in": 22,
+     "height_in": 24,
+     "stem": "OVA34ChaiBreak{ink}_bk_FA30"
+    },
+    {
+     "placement_sku": "ls",
+     "width_in": 15,
+     "height_in": 26,
+     "stem": "OVA34ChaiBreak{ink}_ls_FA30"
+    },
+    {
+     "placement_sku": "rs",
+     "width_in": 15,
+     "height_in": 26,
+     "stem": "OVA34ChaiBreak{ink}_rs_FA30"
+    },
+    {
+     "placement_sku": "ypn",
+     "width_in": 22,
+     "height_in": 7,
+     "stem": "OVA34ChaiBreak{ink}_ypn_FA30"
+    },
+    {
+     "placement_sku": "wp",
+     "width_in": 7,
+     "height_in": 7,
+     "stem": "OVA34ChaiBreak{ink}_wp_FA30"
+    }
+   ],
+   "colours": [
+    {
+     "code": "Oat",
+     "name": "Oat",
+     "hex": "#EAE3D6",
+     "ink": "dark",
+     "img": "/assets/p/chai-break-womens-bomber-jacket-Oat-model.jpg",
+     "img_alt": "/assets/p/chai-break-womens-bomber-jacket-Oat-pattern.jpg",
+     "design_codes": [
+      "OVA34ChaiBreakD_fr_FA30",
+      "OVA34ChaiBreakD_bk_FA30",
+      "OVA34ChaiBreakD_ls_FA30",
+      "OVA34ChaiBreakD_rs_FA30",
+      "OVA34ChaiBreakD_ypn_FA30",
+      "OVA34ChaiBreakD_wp_FA30"
+     ],
+     "sku_colour": "Wh"
+    },
+    {
+     "code": "Ch",
+     "name": "Charcoal",
+     "hex": "#1E1E1C",
+     "ink": "light",
+     "img": "/assets/p/chai-break-womens-bomber-jacket-Ch-model.jpg",
+     "img_alt": "/assets/p/chai-break-womens-bomber-jacket-Ch-pattern.jpg",
+     "design_codes": [
+      "OVA34ChaiBreakL_fr_FA30",
+      "OVA34ChaiBreakL_bk_FA30",
+      "OVA34ChaiBreakL_ls_FA30",
+      "OVA34ChaiBreakL_rs_FA30",
+      "OVA34ChaiBreakL_ypn_FA30",
+      "OVA34ChaiBreakL_wp_FA30"
+     ],
+     "sku_colour": "Wh"
+    }
+   ],
+   "tile_stem": "OVA34ChaiBreak{ink}_tile"
+  },
+  {
+   "slug": "golden-hours-womens-bomber-jacket",
+   "no": "97",
+   "name": "Golden Hours Women's Bomber Jacket",
+   "design": "Golden Hours",
+   "vale": "03",
+   "style": "FA30",
+   "category": "jackets",
+   "short": "Striped suns, all over.",
+   "long": "Rows of striped setting suns on a thin horizon line, printed edge to edge.",
+   "price": 1549,
+   "price_3xl": 1549,
+   "area": "aop",
+   "print_view": "model",
+   "print_desc": "All over, printed edge to edge, with OONVALE down the left sleeve",
+   "print_type_id": "2",
+   "prints": [
+    {
+     "placement_sku": "fr",
+     "width_in": 22,
+     "height_in": 24,
+     "stem": "OVA35GoldenHours{ink}_fr_FA30"
+    },
+    {
+     "placement_sku": "bk",
+     "width_in": 22,
+     "height_in": 24,
+     "stem": "OVA35GoldenHours{ink}_bk_FA30"
+    },
+    {
+     "placement_sku": "ls",
+     "width_in": 15,
+     "height_in": 26,
+     "stem": "OVA35GoldenHours{ink}_ls_FA30"
+    },
+    {
+     "placement_sku": "rs",
+     "width_in": 15,
+     "height_in": 26,
+     "stem": "OVA35GoldenHours{ink}_rs_FA30"
+    },
+    {
+     "placement_sku": "ypn",
+     "width_in": 22,
+     "height_in": 7,
+     "stem": "OVA35GoldenHours{ink}_ypn_FA30"
+    },
+    {
+     "placement_sku": "wp",
+     "width_in": 7,
+     "height_in": 7,
+     "stem": "OVA35GoldenHours{ink}_wp_FA30"
+    }
+   ],
+   "colours": [
+    {
+     "code": "Oat",
+     "name": "Oat",
+     "hex": "#EAE3D6",
+     "ink": "dark",
+     "img": "/assets/p/golden-hours-womens-bomber-jacket-Oat-model.jpg",
+     "img_alt": "/assets/p/golden-hours-womens-bomber-jacket-Oat-pattern.jpg",
+     "design_codes": [
+      "OVA35GoldenHoursD_fr_FA30",
+      "OVA35GoldenHoursD_bk_FA30",
+      "OVA35GoldenHoursD_ls_FA30",
+      "OVA35GoldenHoursD_rs_FA30",
+      "OVA35GoldenHoursD_ypn_FA30",
+      "OVA35GoldenHoursD_wp_FA30"
+     ],
+     "sku_colour": "Wh"
+    },
+    {
+     "code": "Ch",
+     "name": "Charcoal",
+     "hex": "#1E1E1C",
+     "ink": "light",
+     "img": "/assets/p/golden-hours-womens-bomber-jacket-Ch-model.jpg",
+     "img_alt": "/assets/p/golden-hours-womens-bomber-jacket-Ch-pattern.jpg",
+     "design_codes": [
+      "OVA35GoldenHoursL_fr_FA30",
+      "OVA35GoldenHoursL_bk_FA30",
+      "OVA35GoldenHoursL_ls_FA30",
+      "OVA35GoldenHoursL_rs_FA30",
+      "OVA35GoldenHoursL_ypn_FA30",
+      "OVA35GoldenHoursL_wp_FA30"
+     ],
+     "sku_colour": "Wh"
+    }
+   ],
+   "tile_stem": "OVA35GoldenHours{ink}_tile"
+  },
+  {
+   "slug": "peaks-womens-bomber-jacket",
+   "no": "98",
+   "name": "Peaks Women's Bomber Jacket",
+   "design": "Peaks",
+   "vale": "03",
+   "style": "FA30",
+   "category": "jackets",
+   "short": "Mountain lines and suns, all over.",
+   "long": "One continuous mountain line in rows, each peak with a small rust sun and a dotted trail beneath.",
+   "price": 1549,
+   "price_3xl": 1549,
+   "area": "aop",
+   "print_view": "model",
+   "print_desc": "All over, printed edge to edge, with OONVALE down the left sleeve",
+   "print_type_id": "2",
+   "prints": [
+    {
+     "placement_sku": "fr",
+     "width_in": 22,
+     "height_in": 24,
+     "stem": "OVA36Peaks{ink}_fr_FA30"
+    },
+    {
+     "placement_sku": "bk",
+     "width_in": 22,
+     "height_in": 24,
+     "stem": "OVA36Peaks{ink}_bk_FA30"
+    },
+    {
+     "placement_sku": "ls",
+     "width_in": 15,
+     "height_in": 26,
+     "stem": "OVA36Peaks{ink}_ls_FA30"
+    },
+    {
+     "placement_sku": "rs",
+     "width_in": 15,
+     "height_in": 26,
+     "stem": "OVA36Peaks{ink}_rs_FA30"
+    },
+    {
+     "placement_sku": "ypn",
+     "width_in": 22,
+     "height_in": 7,
+     "stem": "OVA36Peaks{ink}_ypn_FA30"
+    },
+    {
+     "placement_sku": "wp",
+     "width_in": 7,
+     "height_in": 7,
+     "stem": "OVA36Peaks{ink}_wp_FA30"
+    }
+   ],
+   "colours": [
+    {
+     "code": "Oat",
+     "name": "Oat",
+     "hex": "#EAE3D6",
+     "ink": "dark",
+     "img": "/assets/p/peaks-womens-bomber-jacket-Oat-model.jpg",
+     "img_alt": "/assets/p/peaks-womens-bomber-jacket-Oat-pattern.jpg",
+     "design_codes": [
+      "OVA36PeaksD_fr_FA30",
+      "OVA36PeaksD_bk_FA30",
+      "OVA36PeaksD_ls_FA30",
+      "OVA36PeaksD_rs_FA30",
+      "OVA36PeaksD_ypn_FA30",
+      "OVA36PeaksD_wp_FA30"
+     ],
+     "sku_colour": "Wh"
+    },
+    {
+     "code": "Ch",
+     "name": "Charcoal",
+     "hex": "#1E1E1C",
+     "ink": "light",
+     "img": "/assets/p/peaks-womens-bomber-jacket-Ch-model.jpg",
+     "img_alt": "/assets/p/peaks-womens-bomber-jacket-Ch-pattern.jpg",
+     "design_codes": [
+      "OVA36PeaksL_fr_FA30",
+      "OVA36PeaksL_bk_FA30",
+      "OVA36PeaksL_ls_FA30",
+      "OVA36PeaksL_rs_FA30",
+      "OVA36PeaksL_ypn_FA30",
+      "OVA36PeaksL_wp_FA30"
+     ],
+     "sku_colour": "Wh"
+    }
+   ],
+   "tile_stem": "OVA36Peaks{ink}_tile"
   }
  ]
 }
