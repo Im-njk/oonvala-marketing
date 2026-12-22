@@ -311,11 +311,62 @@ function settlePayment_(no, payId) {
     } catch (err) { console.error(err); pushed = "Qikink push failed. Push it by hand from the sheet menu."; }
   }
 
+  try { metaPurchase_(no, a, lines, total); } catch (err) { console.error("meta capi", err); }
   try { paidOwner_(no, a, lines, total, payId, pushed); } catch (err) { console.error(err); }
   var pdf = null;
   try { pdf = invoicePdf_(ensureInvoice_(no)); } catch (err) { console.error("invoice", err); }
   try { paidCustomer_(no, a, lines, total, pdf); } catch (err) { console.error(err); }
   return true;
+}
+
+// ---------------------------------------------------------------- Meta Conversions API
+// Sends the Purchase to Meta from the server as well, so ads see sales the browser pixel misses.
+// Script properties: META_CAPI_TOKEN (Events Manager > dataset > Settings > Conversions API > Generate access token),
+// optional META_PIXEL_ID and META_GRAPH_VERSION. No token = nothing is sent. Live backend only, unless META_CAPI_TEST is "on".
+// The event id is the order number, the same one the browser pixel uses, so Meta counts the sale once.
+var META_PIXEL_ID = "1611267244368233";
+
+function sha256_(v) {
+  v = String(v || "").trim().toLowerCase();
+  if (!v) return null;
+  return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, v, Utilities.Charset.UTF_8)
+    .map(function (b) { return ("0" + (b & 255).toString(16)).slice(-2); }).join("");
+}
+
+function metaPurchase_(no, a, lines, total) {
+  var token = prop_("META_CAPI_TOKEN");
+  if (!token) return false;
+  if ((prop_("QIKINK_ENV") || "sandbox") !== "live" && prop_("META_CAPI_TEST") !== "on") return false;
+  var phone = String(a.phone || "").replace(/\D/g, "").slice(-10);
+  var first = String(a.name || "").trim().split(/\s+/)[0], last = String(a.name || "").trim().split(/\s+/).slice(1).join(" ");
+  var body = {
+    data: [{
+      event_name: "Purchase",
+      event_time: Math.floor(Date.now() / 1000),
+      event_id: no,
+      action_source: "website",
+      event_source_url: SITE + "/bag/",
+      user_data: {
+        em: [sha256_(a.email)], ph: phone ? [sha256_("91" + phone)] : [],
+        fn: [sha256_(first)], ln: last ? [sha256_(last)] : [], ct: [sha256_(String(a.city || "").replace(/\s+/g, ""))],
+        st: [sha256_(String(a.state || "").replace(/\s+/g, ""))], zp: [sha256_(a.pin)], country: [sha256_("in")],
+        external_id: [sha256_(a.email)]
+      },
+      custom_data: {
+        currency: "INR", value: Number(total) || 0, order_id: no, content_type: "product",
+        content_ids: lines.map(function (l) { return l.slug + "-" + l.colour; }),
+        num_items: lines.reduce(function (n, l) { return n + (Number(l.qty) || 0); }, 0)
+      }
+    }]
+  };
+  if (prop_("META_TEST_EVENT_CODE")) body.test_event_code = prop_("META_TEST_EVENT_CODE");
+  var url = "https://graph.facebook.com/" + (prop_("META_GRAPH_VERSION") || "v23.0") + "/" +
+    (prop_("META_PIXEL_ID") || META_PIXEL_ID) + "/events?access_token=" + encodeURIComponent(token);
+  var res = UrlFetchApp.fetch(url, { method: "post", contentType: "application/json", payload: JSON.stringify(body), muteHttpExceptions: true });
+  var ok = res.getResponseCode() === 200;
+  try { note_(findOrder_(no), "Meta purchase event " + (ok ? "sent" : "failed " + res.getResponseCode()) + " " + stamp_()); } catch (e) { /* note only */ }
+  if (!ok) console.error("meta capi", res.getResponseCode(), res.getContentText().slice(0, 300));
+  return ok;
 }
 
 // Backup for customers who paid but closed the page before we heard back.

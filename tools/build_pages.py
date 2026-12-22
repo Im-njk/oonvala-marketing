@@ -7,7 +7,7 @@ import json, os, html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CAT = json.load(open(f"{ROOT}/data/catalog.json", encoding="utf-8"))
-V = "20"  # cache-busting version for css/js
+V = "21"  # cache-busting version for css/js
 EMAIL = "kumawatneeraj2@gmail.com"
 IG = "https://www.instagram.com/oonvale.in/"
 SITE = "https://oonvale.in"
@@ -94,7 +94,7 @@ FOOT = f"""
     </nav>
   </footer>
 </main>
-<script src="/env.js?v=3"></script>
+<script src="/env.js?v=4"></script>
 <script src="/shop.js?v={V}"></script>
 </body>
 </html>

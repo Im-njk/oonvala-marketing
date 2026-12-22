@@ -10,6 +10,21 @@
   var h = location.hostname;
   var name = (h === "oonvale.in" || h === "www.oonvale.in" || h === "dashboard.oonvale.in") ? "prod" : "test";
   window.OONVALE_ENV = { name: name, api: BACKENDS[name] };
+
+  // Meta pixel. Live site only, so test-site clicks never reach the ads data. On test, add ?pixel=1 to try it.
+  var PIXEL_ID = "1611267244368233";
+  var pixelOn = name === "prod" || /[?&]pixel=1/.test(location.search);
+  window.oonvalePixel = function (event, params, eventId) {
+    if (!pixelOn || !window.fbq) return;
+    try { window.fbq("track", event, params || {}, eventId ? { eventID: eventId } : undefined); } catch (e) { /* never break the page */ }
+  };
+  if (pixelOn && !/^\/dashboard\//.test(location.pathname)) {
+    !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+      if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v;
+      s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+    window.fbq("init", PIXEL_ID);
+    window.fbq("track", "PageView");
+  }
   if (name === "test" && !/^\/dashboard\//.test(location.pathname)) {
     document.addEventListener("DOMContentLoaded", function () {
       var b = document.createElement("div");

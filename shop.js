@@ -74,6 +74,10 @@ function visitorId() {
     return v;
   } catch (e) { return "anon" + Math.random().toString(36).slice(2, 12); }
 }
+function pixel(event, params, eventId) {
+  if (window.oonvalePixel) window.oonvalePixel(event, params, eventId);
+}
+
 function trackEvent(event, data) {
   if (/^(localhost|127\.)/.test(location.hostname)) return;
   const body = JSON.stringify({ action: "event", event, visitor: visitorId(), ...data });
@@ -94,6 +98,8 @@ async function initProduct(root) {
     const k = "oonvale-viewed-" + slug;
     if (!sessionStorage.getItem(k)) { sessionStorage.setItem(k, "1"); trackEvent("view", { slug }); }
   } catch (e) { trackEvent("view", { slug }); }
+  pixel("ViewContent", { content_ids: [slug + "-" + colour], content_type: "product", content_name: p.name,
+    value: offerPrice(unitPrice(p, "M"), offerPct(cat, 1)), currency: "INR" });
 
   const mainImg = $("#main-img"), thumbs = $$(".thumb"), err = $("#add-error"), added = $("#added");
 
@@ -133,6 +139,8 @@ async function initProduct(root) {
     if (!size) { err.textContent = "Please choose a size."; err.hidden = false; return; }
     addToBag({ slug: p.slug, colour, size, qty });
     trackEvent("add", { slug: p.slug, colour, size });
+    pixel("AddToCart", { content_ids: [p.slug + "-" + colour], content_type: "product", content_name: p.name, num_items: qty,
+      value: offerPrice(unitPrice(p, size), offerPct(cat, 1)) * qty, currency: "INR" });
     added.hidden = false;
     qty = 1; render();
   });
@@ -226,6 +234,9 @@ async function initBag() {
                       city: f.city.trim(), state: f.state, pin: f.pin.trim() };
     try { localStorage.setItem("oonvale-address", JSON.stringify(address)); } catch { /* ignore */ }
 
+    const bagNow = readBag();
+    pixel("InitiateCheckout", { content_ids: bagNow.map(i => i.slug + "-" + i.colour), content_type: "product",
+      num_items: bagNow.reduce((n, i) => n + i.qty, 0), currency: "INR" });
     btn.disabled = true; btn.textContent = "Placing order…";
     try {
       // text/plain body so the browser skips the CORS preflight
@@ -234,7 +245,8 @@ async function initBag() {
       const json = await res.json();
       if (!json.ok) throw new Error(json.error || "Something went wrong.");
       if (!json.pay) { showPlaced(json.order, address.email, false); return; } // payment by link
-      pending = { order: json.order, pay: json.pay, email: address.email, phone: address.phone };
+      pending = { order: json.order, pay: json.pay, email: address.email, phone: address.phone, total: json.total,
+                  ids: bagNow.map(i => i.slug + "-" + i.colour), pieces: bagNow.reduce((n, i) => n + i.qty, 0) };
       await openCheckout();
     } catch (ex) {
       showError(ex.message && ex.message !== "Failed to fetch" ? ex.message : "Couldn't place the order right now. Please try again in a moment.");
@@ -282,6 +294,9 @@ async function initBag() {
         json = await res.json();
       } catch { await new Promise(r => setTimeout(r, 1500)); }
     }
+    // Purchase, with the order number as event id so Meta counts it once with the server copy (Conversions API)
+    pixel("Purchase", { content_ids: pending.ids, content_type: "product", num_items: pending.pieces,
+      value: Number(pending.total) || 0, currency: "INR" }, pending.order);
     if (json && json.ok) { showPlaced(pending.order, pending.email, true, null, pending.phone); pending = null; return; }
     // paid but not confirmed yet: the backend re-checks Razorpay every 10 minutes
     showPlaced(pending.order, pending.email, true, json && json.error);
