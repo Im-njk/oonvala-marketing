@@ -94,7 +94,7 @@ FOOT = f"""
     </nav>
   </footer>
 </main>
-<script src="/env.js?v=4"></script>
+<script src="/env.js?v=5"></script>
 <script src="/shop.js?v={V}"></script>
 </body>
 </html>
@@ -497,8 +497,15 @@ POLICIES = {
   <li><strong>When you order:</strong> your name, email, mobile number, delivery address and what you ordered.</li>
   <li><strong>When you join our mailing list:</strong> your name and email or WhatsApp number.</li>
   <li><strong>Your bag:</strong> the items in your bag are stored only in your own browser, so they're still there when you come back.</li>
+  <li><strong>How you use the site:</strong> pages you visit, products you view or add to your bag, and anonymous recordings of how the page is used (what's typed into forms and personal details on order pages are hidden). This helps us fix problems and improve the shop.</li>
 </ul>
-<p>We don't use advertising or tracking cookies.</p>
+<h2>Cookies and analytics</h2>
+<p>We use two analytics tools that set cookies or similar browser storage:</p>
+<ul>
+  <li><strong>PostHog</strong>, to understand how the site is used and fix problems. It doesn't build a profile with your name or contact details.</li>
+  <li><strong>Meta Pixel</strong>, to measure our Facebook and Instagram ads. When you place an order, Meta also receives a scrambled (hashed) copy of your contact details so it can match the sale to an ad.</li>
+</ul>
+<p>You can block or clear these cookies in your browser settings; the shop still works without them.</p>
 <h2>How we use it</h2>
 <ul>
   <li>To make, ship and support your order, and to send you order and payment emails.</li>
@@ -509,6 +516,7 @@ POLICIES = {
   <li>Our print and fulfilment partner, Qikink, and the courier delivering your order, only what they need to deliver it.</li>
   <li>Our payment provider, Razorpay, when you pay. Card and bank details go straight to Razorpay; we never see or store them.</li>
   <li>Google, which stores our order records (Google Sheets and Gmail).</li>
+  <li>PostHog and Meta, for the analytics described above.</li>
 </ul>
 <p>We never sell your information.</p>
 <h2>How long we keep it</h2>

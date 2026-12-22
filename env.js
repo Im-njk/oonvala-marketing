@@ -25,6 +25,31 @@
     window.fbq("init", PIXEL_ID);
     window.fbq("track", "PageView");
   }
+  // PostHog product analytics + session replay. Live site only; on test add ?ph=1 to try it.
+  // The project token below is a public key (it is meant to be in page code). Never the owner dashboard.
+  var PH_KEY = "phc_obx20gcujSUZzF6HCbeCAdEVoDwpJkbcF6g60pp1QZE";
+  var phOn = (name === "prod" || /[?&]ph=1/.test(location.search)) && !/^\/dashboard\//.test(location.pathname) &&
+             !/^dashboard\./.test(h);
+  window.oonvaleTrack = function (event, props) {
+    if (!phOn || !window.posthog || !window.posthog.capture) return;
+    try { window.posthog.capture(event, props || {}); } catch (e) { /* never break the page */ }
+  };
+  if (phOn) {
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister identify alias reset opt_out_capturing opt_in_capturing has_opted_out_capturing get_distinct_id getFeatureFlag isFeatureEnabled onFeatureFlags reloadFeatureFlags startSessionRecording stopSessionRecording".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+    // Pages that show a customer's own name, address or order details are replayed with all text masked.
+    var privatePage = /^\/(track|claim|bag)\//.test(location.pathname);
+    window.posthog.init(PH_KEY, {
+      api_host: "https://us.i.posthog.com",
+      person_profiles: "identified_only",   // no personal profiles; we never identify people
+      capture_pageview: "history_change",
+      session_recording: {
+        maskAllInputs: true,
+        maskTextSelector: privatePage ? "*" : "[data-private]"
+      }
+    });
+    window.posthog.register({ site: name });
+  }
+
   if (name === "test" && !/^\/dashboard\//.test(location.pathname)) {
     document.addEventListener("DOMContentLoaded", function () {
       var b = document.createElement("div");

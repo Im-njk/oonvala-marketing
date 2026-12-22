@@ -77,6 +77,9 @@ function visitorId() {
 function pixel(event, params, eventId) {
   if (window.oonvalePixel) window.oonvalePixel(event, params, eventId);
 }
+function ph(event, props) {
+  if (window.oonvaleTrack) window.oonvaleTrack(event, props);
+}
 
 function trackEvent(event, data) {
   if (/^(localhost|127\.)/.test(location.hostname)) return;
@@ -100,6 +103,8 @@ async function initProduct(root) {
   } catch (e) { trackEvent("view", { slug }); }
   pixel("ViewContent", { content_ids: [slug + "-" + colour], content_type: "product", content_name: p.name,
     value: offerPrice(unitPrice(p, "M"), offerPct(cat, 1)), currency: "INR" });
+  ph("product_viewed", { product: slug, name: p.name, colour, category: p.category, vale: p.vale,
+    price: offerPrice(unitPrice(p, "M"), offerPct(cat, 1)) });
 
   const mainImg = $("#main-img"), thumbs = $$(".thumb"), err = $("#add-error"), added = $("#added");
 
@@ -141,6 +146,8 @@ async function initProduct(root) {
     trackEvent("add", { slug: p.slug, colour, size });
     pixel("AddToCart", { content_ids: [p.slug + "-" + colour], content_type: "product", content_name: p.name, num_items: qty,
       value: offerPrice(unitPrice(p, size), offerPct(cat, 1)) * qty, currency: "INR" });
+    ph("product_added_to_cart", { product: p.slug, name: p.name, colour, size, qty, category: p.category, vale: p.vale,
+      value: offerPrice(unitPrice(p, size), offerPct(cat, 1)) * qty });
     added.hidden = false;
     qty = 1; render();
   });
@@ -226,6 +233,7 @@ async function initBag() {
     if (problems.length) { err.textContent = "Please add " + problems.join(", ") + "."; err.hidden = false; return; }
     // For now we deliver only inside Rajasthan (pincodes 30xxxx to 34xxxx). Keep in step with SHIP_ONLY in backend/Code.gs.
     if (f.state !== "Rajasthan" || !/^3[0-4]\d{4}$/.test(f.pin.trim())) {
+      ph("checkout_blocked_outside_rajasthan", { state: f.state });
       err.textContent = "For now we deliver only within Rajasthan. Please use a Rajasthan address and pincode. All-India delivery is coming soon.";
       err.hidden = false; return;
     }
@@ -237,6 +245,7 @@ async function initBag() {
     const bagNow = readBag();
     pixel("InitiateCheckout", { content_ids: bagNow.map(i => i.slug + "-" + i.colour), content_type: "product",
       num_items: bagNow.reduce((n, i) => n + i.qty, 0), currency: "INR" });
+    ph("checkout_started", { products: bagNow.map(i => i.slug + "-" + i.colour), items: bagNow.reduce((n, i) => n + i.qty, 0) });
     btn.disabled = true; btn.textContent = "Placing order…";
     try {
       // text/plain body so the browser skips the CORS preflight
@@ -297,6 +306,8 @@ async function initBag() {
     // Purchase, with the order number as event id so Meta counts it once with the server copy (Conversions API)
     pixel("Purchase", { content_ids: pending.ids, content_type: "product", num_items: pending.pieces,
       value: Number(pending.total) || 0, currency: "INR" }, pending.order);
+    ph("order_completed", { order: pending.order, revenue: Number(pending.total) || 0, items: pending.pieces,
+      products: pending.ids, confirmed: !!(json && json.ok) });
     if (json && json.ok) { showPlaced(pending.order, pending.email, true, null, pending.phone); pending = null; return; }
     // paid but not confirmed yet: the backend re-checks Razorpay every 10 minutes
     showPlaced(pending.order, pending.email, true, json && json.error);
