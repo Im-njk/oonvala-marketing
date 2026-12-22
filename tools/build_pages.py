@@ -7,7 +7,7 @@ import json, os, html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CAT = json.load(open(f"{ROOT}/data/catalog.json", encoding="utf-8"))
-V = "13"  # cache-busting version for css/js
+V = "14"  # cache-busting version for css/js
 EMAIL = "kumawatneeraj2@gmail.com"
 IG = "https://www.instagram.com/oonvale.in/"
 SITE = "https://oonvale.in"
@@ -30,7 +30,7 @@ def kind(p):
 
 def label(p):
     side = "All-over print" if p["print_view"] == "model" else ("Back print" if p["print_view"] == "back" else "Front print")
-    return f"{p['no']} · {STYLES[p['style']]['name'] if p.get('vale') == '02' else 'Oversized Hoodie'} · {side}"
+    return f"{p['no']} · {STYLES[p['style']]['name'] if p.get('vale') != '01' else 'Oversized Hoodie'} · {side}"
 
 SPRITE = """<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="mono" viewBox="0 0 120 80"><circle cx="44" cy="40" r="28" fill="none" stroke="currentColor" stroke-width="7"/><circle cx="76" cy="40" r="28" fill="none" stroke="currentColor" stroke-width="7"/></symbol>
@@ -191,12 +191,12 @@ def build_products():
         hint = FIT_HINT.get(p["style"], "Regular fit. Take your usual size.") + (" 3XL is ₹100 more." if has3 else "")
         where = p.get("print_desc") or {"pocket": "Small, on the left chest", "a4": "Centre chest, about 8 × 11 in", "a3": "Across the upper back, about 13 × 18 in"}[p["area"]]
         method = "printed edge to edge (sublimation)" if p["print_type_id"] == "2" else "direct-to-garment"
-        fit = st["fit"] if p.get("vale") == "02" else "Unisex oversized, dropped shoulders, kangaroo pocket"
-        fabric = st["fabric"] if p.get("vale") == "02" else "Heavyweight brushed fleece, 90% cotton and 10% polyester"
+        fit = st["fit"] if p.get("vale") != "01" else "Unisex oversized, dropped shoulders, kangaroo pocket"
+        fabric = st["fabric"] if p.get("vale") != "01" else "Heavyweight brushed fleece, 90% cotton and 10% polyester"
         same = [q for q in CAT["products"] if q["slug"] != p["slug"] and q["category"] == p["category"]]
         others = same + [q for q in CAT["products"] if q["slug"] != p["slug"] and q["category"] != p["category"]]
         catname = next(c["name"] for c in CATS if c["slug"] == p["category"])
-        real = REAL.get(p["style"], []) if p.get("vale") == "02" else []
+        real = REAL.get(p["style"], []) if p.get("vale") != "01" else []
         if real:
             thumbs += "".join(f'<button type="button" class="thumb real" data-src="{r["src"]}" aria-pressed="false"><img src="{r["src"]}" alt="Plain {esc(st["name"].lower())}: {esc(r["caption"].lower())}" width="784" height="980" loading="lazy"></button>' for r in real)
         swatches = "".join(
@@ -267,7 +267,7 @@ def build_products():
     </ul>
   </section>
 """
-        write(f"/shop/{p['slug']}/", head(f"{p['name']}{'' if p.get('vale') == '02' else ' hoodie'} — Oonvale", f"{p['short']} {st['name'] if p.get('vale') == '02' else 'Oversized heavyweight hoodie'}, {inr(p['price'])}. Free shipping across India.",
+        write(f"/shop/{p['slug']}/", head(f"{p['name']}{'' if p.get('vale') != '01' else ' hoodie'} — Oonvale", f"{p['short']} {st['name'] if p.get('vale') != '01' else 'Oversized heavyweight hoodie'}, {inr(p['price'])}. Free shipping across India.",
                                          f"/shop/{p['slug']}/", c0["img"]) + body + FOOT)
 
 # ---------------------------------------------------------------- bag + checkout

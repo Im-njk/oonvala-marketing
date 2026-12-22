@@ -1237,7 +1237,7 @@ function designsFor_(p, c) {
   return prints.map(function (pr) {
     var code = pr.stem ? pr.stem.replace("{ink}", ink) : c.design_code;
     if (!pr.stem && !code) code = c.design_code;
-    if (p.vale !== "02" && c.design_code) code = c.design_code; // Vale 01 codes are already in Qikink → My Designs
+    if (p.vale === "01" && c.design_code) code = c.design_code; // Vale 01 codes are already in Qikink → My Designs
     return {
       design_code: code,
       width_inches: String(pr.width_in),

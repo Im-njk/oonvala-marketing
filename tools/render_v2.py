@@ -32,8 +32,9 @@ SPOTS = {
              "sleeve": {"ls": (352, 360, 30)}},
     "UH62": {"front": {"fr": (392, 300, PPI)}, "back": {"bk": (392, 350, PPI)}},
     "FC32": {"front": {"fr": (369, 300, 28), "lp": (452, 312, 26)}, "back": {"bk": (369, 390, 28)}},
-    "UH26": {"front": {"fr": (392, 240, 26)}, "back": {"bk": (392, 220, 26)}, "sleeve": {"ls": (398, 330, 30)}},
-    "UH35": {"front": {"fr": (392, 232, 26)}, "back": {"bk": (392, 212, 26)}},
+    "UH26": {"front": {"fr": (392, 240, 26), "lp": (468, 262, 24)}, "back": {"bk": (392, 220, 26)}, "sleeve": {"ls": (398, 330, 30)}},
+    "UH35": {"front": {"fr": (392, 232, 26), "lp": (470, 255, 24)}, "back": {"bk": (392, 212, 26)}},
+    "UH32": {"front": {"fr": (392, 330, PPI), "lp": (462, 335, PPI)}, "back": {"bk": (392, 300, PPI)}},
     "UJ31": {"front": {"lp": (497, 292, PPI)}, "back": {"bk": (392, 232, PPI)}},
 }
 AOP_TILE_PX = {"UA26": 300, "UA30": 300, "FA30": 280}  # size of one 10-inch pattern tile on the photo
@@ -47,7 +48,10 @@ def load(path, mode="RGB"):
 
 def design(code, ppi):
     """Print file scaled to the photo: the file is 300 DPI."""
-    im = Image.open(f"{PF}/{code}.png").convert("RGBA")
+    path = f"{PF}/{code}.png"
+    if not os.path.exists(path):
+        path = f"{PF}/../print-files-v3/{code}.png"
+    im = Image.open(path).convert("RGBA")
     s = ppi / 300.0
     im = im.resize((max(1, round(im.width * s)), max(1, round(im.height * s))), Image.LANCZOS)
     return np.asarray(im).astype(np.float32) / 255
@@ -137,8 +141,10 @@ def render_pattern_card(p, c):
 def main(only=None):
     n = 0
     for p in cat["products"]:
-        if p.get("vale") != "02" or (only and not any(o in p["slug"] for o in only)):
+        if p.get("vale") not in ("02", "03") or (only and not any(o in p["slug"] for o in only)):
             continue
+        if p["print_type_id"] != "2" and p["style"] != "UH62" and not os.path.exists(f"{BL}/{p['style']}-front.png"):
+            print("skip (no blank yet):", p["slug"]); continue
         for c in p["colours"]:
             if p["print_type_id"] == "2":
                 save(render_aop(p, c), f"{OUT}/{p['slug']}-{c['code']}-model.jpg")

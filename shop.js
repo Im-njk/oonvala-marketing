@@ -10,7 +10,7 @@ const inr = n => "₹" + Number(n).toLocaleString("en-IN");
 
 let catalogPromise;
 function catalog() {
-  catalogPromise = catalogPromise || fetch("/data/catalog.json?v=5").then(r => r.json());
+  catalogPromise = catalogPromise || fetch("/data/catalog.json?v=6").then(r => r.json());
   return catalogPromise;
 }
 const product = (cat, slug) => cat.products.find(p => p.slug === slug);
@@ -40,7 +40,7 @@ async function initOffer() {
   if (pct) $$("[data-price]").forEach(el => { el.innerHTML = priceHtml(Number(el.dataset.price), pct); });
 }
 const sizesOf = (cat, p) => (p && cat.styles && cat.styles[p.style] ? cat.styles[p.style].sizes : cat.sizes);
-const styleName = (cat, p) => (p && p.vale === "02" && cat.styles ? cat.styles[p.style].name : "Hoodie");
+const styleName = (cat, p) => (p && p.vale && p.vale !== "01" && cat.styles ? cat.styles[p.style].name : "Hoodie");
 
 /* ---------------- bag (localStorage, with a fallback if storage is blocked) ---------------- */
 let memoryBag = [];
@@ -169,7 +169,7 @@ async function initBag() {
         </div>
         <div class="bag-right"><span class="line">${pct ? `<s class="was">${inr(base * i.qty)}</s> ` : ""}${inr(line)}</span><button type="button" class="link remove">Remove</button></div>`;
       $(".name", li).textContent = p.name;
-      $(".meta", li).textContent = `${p.vale === "02" ? styleName(cat, p) + " · " : ""}${c.name} · ${i.size}`;
+      $(".meta", li).textContent = `${p.vale && p.vale !== "01" ? styleName(cat, p) + " · " : ""}${c.name} · ${i.size}`;
       $$("[data-d]", li).forEach(b => b.addEventListener("click", () => {
         const items = readBag(); const it = items[idx];
         it.qty = Math.max(1, Math.min(MAX_QTY, it.qty + Number(b.dataset.d)));
