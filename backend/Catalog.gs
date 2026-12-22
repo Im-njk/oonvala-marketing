@@ -3565,7 +3565,7 @@ var CATALOG = {
    "style": "UH32",
    "category": "oversized-hoodies",
    "short": "Just the rings, on the chest.",
-   "long": "The two OONVALE rings, small on the left chest. Nothing on the back, nothing else to say.",
+   "long": "The two OONVALE rings, small on the left chest. Nothing else to say.",
    "price": 1699,
    "price_3xl": 1799,
    "area": "pocket",
@@ -3657,25 +3657,19 @@ var CATALOG = {
    "vale": "03",
    "style": "UH32",
    "category": "oversized-hoodies",
-   "short": "A half sun over soft lines, on the back.",
-   "long": "A rising half sun over three soft lines, with SLOW MORNINGS beneath. The rings sit small on the chest.",
-   "price": 2199,
-   "price_3xl": 2299,
-   "area": "a3",
-   "print_view": "back",
-   "print_desc": "OONVALE rings small on the left chest, design across the upper back",
+   "short": "A half sun over soft lines.",
+   "long": "A rising half sun over three soft lines, with SLOW MORNINGS beneath.",
+   "price": 1799,
+   "price_3xl": 1899,
+   "area": "a4",
+   "print_view": "front",
+   "print_desc": "Centre chest",
    "print_type_id": "1",
    "prints": [
     {
-     "placement_sku": "lp",
-     "width_in": 4,
-     "height_in": 4,
-     "stem": "OV301TheMark{ink}_1"
-    },
-    {
-     "placement_sku": "bk",
-     "width_in": 12.76,
-     "height_in": 18,
+     "placement_sku": "fr",
+     "width_in": 7.8,
+     "height_in": 11,
      "stem": "OV302SlowMornings{ink}_1"
     }
    ],
@@ -3685,10 +3679,9 @@ var CATALOG = {
      "name": "Black",
      "hex": "#1D1D1F",
      "ink": "light",
-     "img": "/assets/p/slow-mornings-oversized-hoodie-Bk-back.jpg",
-     "img_alt": "/assets/p/slow-mornings-oversized-hoodie-Bk-front.jpg",
+     "img": "/assets/p/slow-mornings-oversized-hoodie-Bk-front.jpg",
+     "img_alt": "/assets/p/slow-mornings-oversized-hoodie-Bk-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV302SlowMorningsL_1"
      ]
     },
@@ -3697,10 +3690,9 @@ var CATALOG = {
      "name": "Navy Blue",
      "hex": "#1F2A44",
      "ink": "light",
-     "img": "/assets/p/slow-mornings-oversized-hoodie-Nb-back.jpg",
-     "img_alt": "/assets/p/slow-mornings-oversized-hoodie-Nb-front.jpg",
+     "img": "/assets/p/slow-mornings-oversized-hoodie-Nb-front.jpg",
+     "img_alt": "/assets/p/slow-mornings-oversized-hoodie-Nb-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV302SlowMorningsL_1"
      ]
     },
@@ -3709,10 +3701,9 @@ var CATALOG = {
      "name": "Bottle Green",
      "hex": "#1F4D3A",
      "ink": "light",
-     "img": "/assets/p/slow-mornings-oversized-hoodie-Gn-back.jpg",
-     "img_alt": "/assets/p/slow-mornings-oversized-hoodie-Gn-front.jpg",
+     "img": "/assets/p/slow-mornings-oversized-hoodie-Gn-front.jpg",
+     "img_alt": "/assets/p/slow-mornings-oversized-hoodie-Gn-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV302SlowMorningsL_1"
      ]
     },
@@ -3721,10 +3712,9 @@ var CATALOG = {
      "name": "Maroon",
      "hex": "#6B1F2A",
      "ink": "light",
-     "img": "/assets/p/slow-mornings-oversized-hoodie-Mn-back.jpg",
-     "img_alt": "/assets/p/slow-mornings-oversized-hoodie-Mn-front.jpg",
+     "img": "/assets/p/slow-mornings-oversized-hoodie-Mn-front.jpg",
+     "img_alt": "/assets/p/slow-mornings-oversized-hoodie-Mn-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV302SlowMorningsL_1"
      ]
     },
@@ -3733,10 +3723,9 @@ var CATALOG = {
      "name": "White",
      "hex": "#F2F2F0",
      "ink": "dark",
-     "img": "/assets/p/slow-mornings-oversized-hoodie-Wh-back.jpg",
-     "img_alt": "/assets/p/slow-mornings-oversized-hoodie-Wh-front.jpg",
+     "img": "/assets/p/slow-mornings-oversized-hoodie-Wh-front.jpg",
+     "img_alt": "/assets/p/slow-mornings-oversized-hoodie-Wh-back.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV302SlowMorningsD_1"
      ]
     },
@@ -3745,10 +3734,9 @@ var CATALOG = {
      "name": "Lavender",
      "hex": "#C9BFE3",
      "ink": "dark",
-     "img": "/assets/p/slow-mornings-oversized-hoodie-Lv-back.jpg",
-     "img_alt": "/assets/p/slow-mornings-oversized-hoodie-Lv-front.jpg",
+     "img": "/assets/p/slow-mornings-oversized-hoodie-Lv-front.jpg",
+     "img_alt": "/assets/p/slow-mornings-oversized-hoodie-Lv-back.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV302SlowMorningsD_1"
      ]
     }
@@ -3763,24 +3751,18 @@ var CATALOG = {
    "style": "UH32",
    "category": "oversized-hoodies",
    "short": "stay soft. the world is hard enough.",
-   "long": "Two lines in a quiet italic serif across the upper back: stay soft, the world is hard enough. Rings on the chest.",
-   "price": 2199,
-   "price_3xl": 2299,
-   "area": "a3",
-   "print_view": "back",
-   "print_desc": "OONVALE rings small on the left chest, design across the upper back",
+   "long": "Two lines in a quiet italic serif across the chest: stay soft, the world is hard enough.",
+   "price": 1799,
+   "price_3xl": 1899,
+   "area": "a4",
+   "print_view": "front",
+   "print_desc": "Centre chest",
    "print_type_id": "1",
    "prints": [
     {
-     "placement_sku": "lp",
-     "width_in": 4,
-     "height_in": 4,
-     "stem": "OV301TheMark{ink}_1"
-    },
-    {
-     "placement_sku": "bk",
-     "width_in": 12.76,
-     "height_in": 18,
+     "placement_sku": "fr",
+     "width_in": 7.8,
+     "height_in": 11,
      "stem": "OV303StaySoft{ink}_1"
     }
    ],
@@ -3790,10 +3772,9 @@ var CATALOG = {
      "name": "Black",
      "hex": "#1D1D1F",
      "ink": "light",
-     "img": "/assets/p/stay-soft-oversized-hoodie-Bk-back.jpg",
-     "img_alt": "/assets/p/stay-soft-oversized-hoodie-Bk-front.jpg",
+     "img": "/assets/p/stay-soft-oversized-hoodie-Bk-front.jpg",
+     "img_alt": "/assets/p/stay-soft-oversized-hoodie-Bk-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV303StaySoftL_1"
      ]
     },
@@ -3802,10 +3783,9 @@ var CATALOG = {
      "name": "Navy Blue",
      "hex": "#1F2A44",
      "ink": "light",
-     "img": "/assets/p/stay-soft-oversized-hoodie-Nb-back.jpg",
-     "img_alt": "/assets/p/stay-soft-oversized-hoodie-Nb-front.jpg",
+     "img": "/assets/p/stay-soft-oversized-hoodie-Nb-front.jpg",
+     "img_alt": "/assets/p/stay-soft-oversized-hoodie-Nb-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV303StaySoftL_1"
      ]
     },
@@ -3814,10 +3794,9 @@ var CATALOG = {
      "name": "Bottle Green",
      "hex": "#1F4D3A",
      "ink": "light",
-     "img": "/assets/p/stay-soft-oversized-hoodie-Gn-back.jpg",
-     "img_alt": "/assets/p/stay-soft-oversized-hoodie-Gn-front.jpg",
+     "img": "/assets/p/stay-soft-oversized-hoodie-Gn-front.jpg",
+     "img_alt": "/assets/p/stay-soft-oversized-hoodie-Gn-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV303StaySoftL_1"
      ]
     },
@@ -3826,10 +3805,9 @@ var CATALOG = {
      "name": "Maroon",
      "hex": "#6B1F2A",
      "ink": "light",
-     "img": "/assets/p/stay-soft-oversized-hoodie-Mn-back.jpg",
-     "img_alt": "/assets/p/stay-soft-oversized-hoodie-Mn-front.jpg",
+     "img": "/assets/p/stay-soft-oversized-hoodie-Mn-front.jpg",
+     "img_alt": "/assets/p/stay-soft-oversized-hoodie-Mn-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV303StaySoftL_1"
      ]
     },
@@ -3838,10 +3816,9 @@ var CATALOG = {
      "name": "White",
      "hex": "#F2F2F0",
      "ink": "dark",
-     "img": "/assets/p/stay-soft-oversized-hoodie-Wh-back.jpg",
-     "img_alt": "/assets/p/stay-soft-oversized-hoodie-Wh-front.jpg",
+     "img": "/assets/p/stay-soft-oversized-hoodie-Wh-front.jpg",
+     "img_alt": "/assets/p/stay-soft-oversized-hoodie-Wh-back.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV303StaySoftD_1"
      ]
     },
@@ -3850,10 +3827,9 @@ var CATALOG = {
      "name": "Lavender",
      "hex": "#C9BFE3",
      "ink": "dark",
-     "img": "/assets/p/stay-soft-oversized-hoodie-Lv-back.jpg",
-     "img_alt": "/assets/p/stay-soft-oversized-hoodie-Lv-front.jpg",
+     "img": "/assets/p/stay-soft-oversized-hoodie-Lv-front.jpg",
+     "img_alt": "/assets/p/stay-soft-oversized-hoodie-Lv-back.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV303StaySoftD_1"
      ]
     }
@@ -3867,25 +3843,19 @@ var CATALOG = {
    "vale": "03",
    "style": "UH32",
    "category": "oversized-hoodies",
-   "short": "A kite and उड़ते रहो, on the back.",
-   "long": "A single kite on a long dotted string, with उड़ते रहो (keep flying) beneath it. Rings on the chest.",
-   "price": 2199,
-   "price_3xl": 2299,
-   "area": "a3",
-   "print_view": "back",
-   "print_desc": "OONVALE rings small on the left chest, design across the upper back",
+   "short": "A kite and उड़ते रहो.",
+   "long": "A single kite on a long dotted string, with उड़ते रहो (keep flying) beneath it.",
+   "price": 1799,
+   "price_3xl": 1899,
+   "area": "a4",
+   "print_view": "front",
+   "print_desc": "Centre chest",
    "print_type_id": "1",
    "prints": [
     {
-     "placement_sku": "lp",
-     "width_in": 4,
-     "height_in": 4,
-     "stem": "OV301TheMark{ink}_1"
-    },
-    {
-     "placement_sku": "bk",
-     "width_in": 12.76,
-     "height_in": 18,
+     "placement_sku": "fr",
+     "width_in": 7.8,
+     "height_in": 11,
      "stem": "OV304Patang{ink}_1"
     }
    ],
@@ -3895,10 +3865,9 @@ var CATALOG = {
      "name": "Black",
      "hex": "#1D1D1F",
      "ink": "light",
-     "img": "/assets/p/patang-oversized-hoodie-Bk-back.jpg",
-     "img_alt": "/assets/p/patang-oversized-hoodie-Bk-front.jpg",
+     "img": "/assets/p/patang-oversized-hoodie-Bk-front.jpg",
+     "img_alt": "/assets/p/patang-oversized-hoodie-Bk-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV304PatangL_1"
      ]
     },
@@ -3907,10 +3876,9 @@ var CATALOG = {
      "name": "Navy Blue",
      "hex": "#1F2A44",
      "ink": "light",
-     "img": "/assets/p/patang-oversized-hoodie-Nb-back.jpg",
-     "img_alt": "/assets/p/patang-oversized-hoodie-Nb-front.jpg",
+     "img": "/assets/p/patang-oversized-hoodie-Nb-front.jpg",
+     "img_alt": "/assets/p/patang-oversized-hoodie-Nb-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV304PatangL_1"
      ]
     },
@@ -3919,10 +3887,9 @@ var CATALOG = {
      "name": "Bottle Green",
      "hex": "#1F4D3A",
      "ink": "light",
-     "img": "/assets/p/patang-oversized-hoodie-Gn-back.jpg",
-     "img_alt": "/assets/p/patang-oversized-hoodie-Gn-front.jpg",
+     "img": "/assets/p/patang-oversized-hoodie-Gn-front.jpg",
+     "img_alt": "/assets/p/patang-oversized-hoodie-Gn-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV304PatangL_1"
      ]
     },
@@ -3931,10 +3898,9 @@ var CATALOG = {
      "name": "Maroon",
      "hex": "#6B1F2A",
      "ink": "light",
-     "img": "/assets/p/patang-oversized-hoodie-Mn-back.jpg",
-     "img_alt": "/assets/p/patang-oversized-hoodie-Mn-front.jpg",
+     "img": "/assets/p/patang-oversized-hoodie-Mn-front.jpg",
+     "img_alt": "/assets/p/patang-oversized-hoodie-Mn-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV304PatangL_1"
      ]
     },
@@ -3943,10 +3909,9 @@ var CATALOG = {
      "name": "White",
      "hex": "#F2F2F0",
      "ink": "dark",
-     "img": "/assets/p/patang-oversized-hoodie-Wh-back.jpg",
-     "img_alt": "/assets/p/patang-oversized-hoodie-Wh-front.jpg",
+     "img": "/assets/p/patang-oversized-hoodie-Wh-front.jpg",
+     "img_alt": "/assets/p/patang-oversized-hoodie-Wh-back.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV304PatangD_1"
      ]
     },
@@ -3955,10 +3920,9 @@ var CATALOG = {
      "name": "Lavender",
      "hex": "#C9BFE3",
      "ink": "dark",
-     "img": "/assets/p/patang-oversized-hoodie-Lv-back.jpg",
-     "img_alt": "/assets/p/patang-oversized-hoodie-Lv-front.jpg",
+     "img": "/assets/p/patang-oversized-hoodie-Lv-front.jpg",
+     "img_alt": "/assets/p/patang-oversized-hoodie-Lv-back.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV304PatangD_1"
      ]
     }
@@ -3973,24 +3937,18 @@ var CATALOG = {
    "style": "UH32",
    "category": "oversized-hoodies",
    "short": "A cutting chai, drawn simple.",
-   "long": "A line-drawn cutting chai glass with steam rising, and chai hours. beneath. All day, every day. Rings on the chest.",
-   "price": 2199,
-   "price_3xl": 2299,
-   "area": "a3",
-   "print_view": "back",
-   "print_desc": "OONVALE rings small on the left chest, design across the upper back",
+   "long": "A line-drawn cutting chai glass with steam rising, and chai hours. beneath. All day, every day.",
+   "price": 1799,
+   "price_3xl": 1899,
+   "area": "a4",
+   "print_view": "front",
+   "print_desc": "Centre chest",
    "print_type_id": "1",
    "prints": [
     {
-     "placement_sku": "lp",
-     "width_in": 4,
-     "height_in": 4,
-     "stem": "OV301TheMark{ink}_1"
-    },
-    {
-     "placement_sku": "bk",
-     "width_in": 12.76,
-     "height_in": 18,
+     "placement_sku": "fr",
+     "width_in": 7.8,
+     "height_in": 11,
      "stem": "OV305ChaiHours{ink}_1"
     }
    ],
@@ -4000,10 +3958,9 @@ var CATALOG = {
      "name": "Black",
      "hex": "#1D1D1F",
      "ink": "light",
-     "img": "/assets/p/chai-hours-oversized-hoodie-Bk-back.jpg",
-     "img_alt": "/assets/p/chai-hours-oversized-hoodie-Bk-front.jpg",
+     "img": "/assets/p/chai-hours-oversized-hoodie-Bk-front.jpg",
+     "img_alt": "/assets/p/chai-hours-oversized-hoodie-Bk-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV305ChaiHoursL_1"
      ]
     },
@@ -4012,10 +3969,9 @@ var CATALOG = {
      "name": "Navy Blue",
      "hex": "#1F2A44",
      "ink": "light",
-     "img": "/assets/p/chai-hours-oversized-hoodie-Nb-back.jpg",
-     "img_alt": "/assets/p/chai-hours-oversized-hoodie-Nb-front.jpg",
+     "img": "/assets/p/chai-hours-oversized-hoodie-Nb-front.jpg",
+     "img_alt": "/assets/p/chai-hours-oversized-hoodie-Nb-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV305ChaiHoursL_1"
      ]
     },
@@ -4024,10 +3980,9 @@ var CATALOG = {
      "name": "Bottle Green",
      "hex": "#1F4D3A",
      "ink": "light",
-     "img": "/assets/p/chai-hours-oversized-hoodie-Gn-back.jpg",
-     "img_alt": "/assets/p/chai-hours-oversized-hoodie-Gn-front.jpg",
+     "img": "/assets/p/chai-hours-oversized-hoodie-Gn-front.jpg",
+     "img_alt": "/assets/p/chai-hours-oversized-hoodie-Gn-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV305ChaiHoursL_1"
      ]
     },
@@ -4036,10 +3991,9 @@ var CATALOG = {
      "name": "Maroon",
      "hex": "#6B1F2A",
      "ink": "light",
-     "img": "/assets/p/chai-hours-oversized-hoodie-Mn-back.jpg",
-     "img_alt": "/assets/p/chai-hours-oversized-hoodie-Mn-front.jpg",
+     "img": "/assets/p/chai-hours-oversized-hoodie-Mn-front.jpg",
+     "img_alt": "/assets/p/chai-hours-oversized-hoodie-Mn-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV305ChaiHoursL_1"
      ]
     },
@@ -4048,10 +4002,9 @@ var CATALOG = {
      "name": "White",
      "hex": "#F2F2F0",
      "ink": "dark",
-     "img": "/assets/p/chai-hours-oversized-hoodie-Wh-back.jpg",
-     "img_alt": "/assets/p/chai-hours-oversized-hoodie-Wh-front.jpg",
+     "img": "/assets/p/chai-hours-oversized-hoodie-Wh-front.jpg",
+     "img_alt": "/assets/p/chai-hours-oversized-hoodie-Wh-back.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV305ChaiHoursD_1"
      ]
     },
@@ -4060,10 +4013,9 @@ var CATALOG = {
      "name": "Lavender",
      "hex": "#C9BFE3",
      "ink": "dark",
-     "img": "/assets/p/chai-hours-oversized-hoodie-Lv-back.jpg",
-     "img_alt": "/assets/p/chai-hours-oversized-hoodie-Lv-front.jpg",
+     "img": "/assets/p/chai-hours-oversized-hoodie-Lv-front.jpg",
+     "img_alt": "/assets/p/chai-hours-oversized-hoodie-Lv-back.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV305ChaiHoursD_1"
      ]
     }
@@ -4078,24 +4030,18 @@ var CATALOG = {
    "style": "UH32",
    "category": "oversized-hoodies",
    "short": "Seven moon phases in a row.",
-   "long": "The moon from new to full in one clean row, with every phase counts. beneath. Rings on the chest.",
-   "price": 2199,
-   "price_3xl": 2299,
-   "area": "a3",
-   "print_view": "back",
-   "print_desc": "OONVALE rings small on the left chest, design across the upper back",
+   "long": "The moon from new to full in one clean row, with every phase counts. beneath.",
+   "price": 1799,
+   "price_3xl": 1899,
+   "area": "a4",
+   "print_view": "front",
+   "print_desc": "Centre chest",
    "print_type_id": "1",
    "prints": [
     {
-     "placement_sku": "lp",
-     "width_in": 4,
-     "height_in": 4,
-     "stem": "OV301TheMark{ink}_1"
-    },
-    {
-     "placement_sku": "bk",
-     "width_in": 12.76,
-     "height_in": 18,
+     "placement_sku": "fr",
+     "width_in": 7.8,
+     "height_in": 11,
      "stem": "OV306EveryPhase{ink}_1"
     }
    ],
@@ -4105,10 +4051,9 @@ var CATALOG = {
      "name": "Black",
      "hex": "#1D1D1F",
      "ink": "light",
-     "img": "/assets/p/every-phase-oversized-hoodie-Bk-back.jpg",
-     "img_alt": "/assets/p/every-phase-oversized-hoodie-Bk-front.jpg",
+     "img": "/assets/p/every-phase-oversized-hoodie-Bk-front.jpg",
+     "img_alt": "/assets/p/every-phase-oversized-hoodie-Bk-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV306EveryPhaseL_1"
      ]
     },
@@ -4117,10 +4062,9 @@ var CATALOG = {
      "name": "Navy Blue",
      "hex": "#1F2A44",
      "ink": "light",
-     "img": "/assets/p/every-phase-oversized-hoodie-Nb-back.jpg",
-     "img_alt": "/assets/p/every-phase-oversized-hoodie-Nb-front.jpg",
+     "img": "/assets/p/every-phase-oversized-hoodie-Nb-front.jpg",
+     "img_alt": "/assets/p/every-phase-oversized-hoodie-Nb-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV306EveryPhaseL_1"
      ]
     },
@@ -4129,10 +4073,9 @@ var CATALOG = {
      "name": "Bottle Green",
      "hex": "#1F4D3A",
      "ink": "light",
-     "img": "/assets/p/every-phase-oversized-hoodie-Gn-back.jpg",
-     "img_alt": "/assets/p/every-phase-oversized-hoodie-Gn-front.jpg",
+     "img": "/assets/p/every-phase-oversized-hoodie-Gn-front.jpg",
+     "img_alt": "/assets/p/every-phase-oversized-hoodie-Gn-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV306EveryPhaseL_1"
      ]
     },
@@ -4141,10 +4084,9 @@ var CATALOG = {
      "name": "Maroon",
      "hex": "#6B1F2A",
      "ink": "light",
-     "img": "/assets/p/every-phase-oversized-hoodie-Mn-back.jpg",
-     "img_alt": "/assets/p/every-phase-oversized-hoodie-Mn-front.jpg",
+     "img": "/assets/p/every-phase-oversized-hoodie-Mn-front.jpg",
+     "img_alt": "/assets/p/every-phase-oversized-hoodie-Mn-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV306EveryPhaseL_1"
      ]
     },
@@ -4153,10 +4095,9 @@ var CATALOG = {
      "name": "White",
      "hex": "#F2F2F0",
      "ink": "dark",
-     "img": "/assets/p/every-phase-oversized-hoodie-Wh-back.jpg",
-     "img_alt": "/assets/p/every-phase-oversized-hoodie-Wh-front.jpg",
+     "img": "/assets/p/every-phase-oversized-hoodie-Wh-front.jpg",
+     "img_alt": "/assets/p/every-phase-oversized-hoodie-Wh-back.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV306EveryPhaseD_1"
      ]
     },
@@ -4165,10 +4106,9 @@ var CATALOG = {
      "name": "Lavender",
      "hex": "#C9BFE3",
      "ink": "dark",
-     "img": "/assets/p/every-phase-oversized-hoodie-Lv-back.jpg",
-     "img_alt": "/assets/p/every-phase-oversized-hoodie-Lv-front.jpg",
+     "img": "/assets/p/every-phase-oversized-hoodie-Lv-front.jpg",
+     "img_alt": "/assets/p/every-phase-oversized-hoodie-Lv-back.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV306EveryPhaseD_1"
      ]
     }
@@ -4183,24 +4123,18 @@ var CATALOG = {
    "style": "UH32",
    "category": "oversized-hoodies",
    "short": "Nine shapes in a grid.",
-   "long": "Circles, quarters and triangles in a three-by-three grid, in two tones. Form follows feeling. Rings on the chest.",
-   "price": 2199,
-   "price_3xl": 2299,
-   "area": "a3",
-   "print_view": "back",
-   "print_desc": "OONVALE rings small on the left chest, design across the upper back",
+   "long": "Circles, quarters and triangles in a three-by-three grid, in two tones. Form follows feeling.",
+   "price": 1799,
+   "price_3xl": 1899,
+   "area": "a4",
+   "print_view": "front",
+   "print_desc": "Centre chest",
    "print_type_id": "1",
    "prints": [
     {
-     "placement_sku": "lp",
-     "width_in": 4,
-     "height_in": 4,
-     "stem": "OV301TheMark{ink}_1"
-    },
-    {
-     "placement_sku": "bk",
-     "width_in": 12.76,
-     "height_in": 18,
+     "placement_sku": "fr",
+     "width_in": 7.8,
+     "height_in": 11,
      "stem": "OV307Bauhaus{ink}_1"
     }
    ],
@@ -4210,10 +4144,9 @@ var CATALOG = {
      "name": "Black",
      "hex": "#1D1D1F",
      "ink": "light",
-     "img": "/assets/p/bauhaus-oversized-hoodie-Bk-back.jpg",
-     "img_alt": "/assets/p/bauhaus-oversized-hoodie-Bk-front.jpg",
+     "img": "/assets/p/bauhaus-oversized-hoodie-Bk-front.jpg",
+     "img_alt": "/assets/p/bauhaus-oversized-hoodie-Bk-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV307BauhausL_1"
      ]
     },
@@ -4222,10 +4155,9 @@ var CATALOG = {
      "name": "Navy Blue",
      "hex": "#1F2A44",
      "ink": "light",
-     "img": "/assets/p/bauhaus-oversized-hoodie-Nb-back.jpg",
-     "img_alt": "/assets/p/bauhaus-oversized-hoodie-Nb-front.jpg",
+     "img": "/assets/p/bauhaus-oversized-hoodie-Nb-front.jpg",
+     "img_alt": "/assets/p/bauhaus-oversized-hoodie-Nb-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV307BauhausL_1"
      ]
     },
@@ -4234,10 +4166,9 @@ var CATALOG = {
      "name": "Bottle Green",
      "hex": "#1F4D3A",
      "ink": "light",
-     "img": "/assets/p/bauhaus-oversized-hoodie-Gn-back.jpg",
-     "img_alt": "/assets/p/bauhaus-oversized-hoodie-Gn-front.jpg",
+     "img": "/assets/p/bauhaus-oversized-hoodie-Gn-front.jpg",
+     "img_alt": "/assets/p/bauhaus-oversized-hoodie-Gn-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV307BauhausL_1"
      ]
     },
@@ -4246,10 +4177,9 @@ var CATALOG = {
      "name": "Maroon",
      "hex": "#6B1F2A",
      "ink": "light",
-     "img": "/assets/p/bauhaus-oversized-hoodie-Mn-back.jpg",
-     "img_alt": "/assets/p/bauhaus-oversized-hoodie-Mn-front.jpg",
+     "img": "/assets/p/bauhaus-oversized-hoodie-Mn-front.jpg",
+     "img_alt": "/assets/p/bauhaus-oversized-hoodie-Mn-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV307BauhausL_1"
      ]
     },
@@ -4258,10 +4188,9 @@ var CATALOG = {
      "name": "White",
      "hex": "#F2F2F0",
      "ink": "dark",
-     "img": "/assets/p/bauhaus-oversized-hoodie-Wh-back.jpg",
-     "img_alt": "/assets/p/bauhaus-oversized-hoodie-Wh-front.jpg",
+     "img": "/assets/p/bauhaus-oversized-hoodie-Wh-front.jpg",
+     "img_alt": "/assets/p/bauhaus-oversized-hoodie-Wh-back.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV307BauhausD_1"
      ]
     },
@@ -4270,10 +4199,9 @@ var CATALOG = {
      "name": "Lavender",
      "hex": "#C9BFE3",
      "ink": "dark",
-     "img": "/assets/p/bauhaus-oversized-hoodie-Lv-back.jpg",
-     "img_alt": "/assets/p/bauhaus-oversized-hoodie-Lv-front.jpg",
+     "img": "/assets/p/bauhaus-oversized-hoodie-Lv-front.jpg",
+     "img_alt": "/assets/p/bauhaus-oversized-hoodie-Lv-back.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV307BauhausD_1"
      ]
     }
@@ -4288,24 +4216,18 @@ var CATALOG = {
    "style": "UH32",
    "category": "oversized-hoodies",
    "short": "A striped setting sun.",
-   "long": "A sunset drawn in stripes that thin out towards the horizon, with golden hour in italic beneath. Rings on the chest.",
-   "price": 2199,
-   "price_3xl": 2299,
-   "area": "a3",
-   "print_view": "back",
-   "print_desc": "OONVALE rings small on the left chest, design across the upper back",
+   "long": "A sunset drawn in stripes that thin out towards the horizon, with golden hour in italic beneath.",
+   "price": 1799,
+   "price_3xl": 1899,
+   "area": "a4",
+   "print_view": "front",
+   "print_desc": "Centre chest",
    "print_type_id": "1",
    "prints": [
     {
-     "placement_sku": "lp",
-     "width_in": 4,
-     "height_in": 4,
-     "stem": "OV301TheMark{ink}_1"
-    },
-    {
-     "placement_sku": "bk",
-     "width_in": 12.76,
-     "height_in": 18,
+     "placement_sku": "fr",
+     "width_in": 7.8,
+     "height_in": 11,
      "stem": "OV308GoldenHour{ink}_1"
     }
    ],
@@ -4315,10 +4237,9 @@ var CATALOG = {
      "name": "Black",
      "hex": "#1D1D1F",
      "ink": "light",
-     "img": "/assets/p/golden-hour-oversized-hoodie-Bk-back.jpg",
-     "img_alt": "/assets/p/golden-hour-oversized-hoodie-Bk-front.jpg",
+     "img": "/assets/p/golden-hour-oversized-hoodie-Bk-front.jpg",
+     "img_alt": "/assets/p/golden-hour-oversized-hoodie-Bk-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV308GoldenHourL_1"
      ]
     },
@@ -4327,10 +4248,9 @@ var CATALOG = {
      "name": "Navy Blue",
      "hex": "#1F2A44",
      "ink": "light",
-     "img": "/assets/p/golden-hour-oversized-hoodie-Nb-back.jpg",
-     "img_alt": "/assets/p/golden-hour-oversized-hoodie-Nb-front.jpg",
+     "img": "/assets/p/golden-hour-oversized-hoodie-Nb-front.jpg",
+     "img_alt": "/assets/p/golden-hour-oversized-hoodie-Nb-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV308GoldenHourL_1"
      ]
     },
@@ -4339,10 +4259,9 @@ var CATALOG = {
      "name": "Bottle Green",
      "hex": "#1F4D3A",
      "ink": "light",
-     "img": "/assets/p/golden-hour-oversized-hoodie-Gn-back.jpg",
-     "img_alt": "/assets/p/golden-hour-oversized-hoodie-Gn-front.jpg",
+     "img": "/assets/p/golden-hour-oversized-hoodie-Gn-front.jpg",
+     "img_alt": "/assets/p/golden-hour-oversized-hoodie-Gn-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV308GoldenHourL_1"
      ]
     },
@@ -4351,10 +4270,9 @@ var CATALOG = {
      "name": "Maroon",
      "hex": "#6B1F2A",
      "ink": "light",
-     "img": "/assets/p/golden-hour-oversized-hoodie-Mn-back.jpg",
-     "img_alt": "/assets/p/golden-hour-oversized-hoodie-Mn-front.jpg",
+     "img": "/assets/p/golden-hour-oversized-hoodie-Mn-front.jpg",
+     "img_alt": "/assets/p/golden-hour-oversized-hoodie-Mn-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV308GoldenHourL_1"
      ]
     },
@@ -4363,10 +4281,9 @@ var CATALOG = {
      "name": "White",
      "hex": "#F2F2F0",
      "ink": "dark",
-     "img": "/assets/p/golden-hour-oversized-hoodie-Wh-back.jpg",
-     "img_alt": "/assets/p/golden-hour-oversized-hoodie-Wh-front.jpg",
+     "img": "/assets/p/golden-hour-oversized-hoodie-Wh-front.jpg",
+     "img_alt": "/assets/p/golden-hour-oversized-hoodie-Wh-back.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV308GoldenHourD_1"
      ]
     },
@@ -4375,10 +4292,9 @@ var CATALOG = {
      "name": "Lavender",
      "hex": "#C9BFE3",
      "ink": "dark",
-     "img": "/assets/p/golden-hour-oversized-hoodie-Lv-back.jpg",
-     "img_alt": "/assets/p/golden-hour-oversized-hoodie-Lv-front.jpg",
+     "img": "/assets/p/golden-hour-oversized-hoodie-Lv-front.jpg",
+     "img_alt": "/assets/p/golden-hour-oversized-hoodie-Lv-back.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV308GoldenHourD_1"
      ]
     }
@@ -4393,24 +4309,18 @@ var CATALOG = {
    "style": "UH32",
    "category": "oversized-hoodies",
    "short": "not in a hurry.",
-   "long": "Three words set large on the back, with a slow dotted line that ends in a single dot. Rings on the chest.",
-   "price": 2199,
-   "price_3xl": 2299,
-   "area": "a3",
-   "print_view": "back",
-   "print_desc": "OONVALE rings small on the left chest, design across the upper back",
+   "long": "Three words set across the chest, with a slow dotted line that ends in a single dot.",
+   "price": 1799,
+   "price_3xl": 1899,
+   "area": "a4",
+   "print_view": "front",
+   "print_desc": "Centre chest",
    "print_type_id": "1",
    "prints": [
     {
-     "placement_sku": "lp",
-     "width_in": 4,
-     "height_in": 4,
-     "stem": "OV301TheMark{ink}_1"
-    },
-    {
-     "placement_sku": "bk",
-     "width_in": 12.76,
-     "height_in": 18,
+     "placement_sku": "fr",
+     "width_in": 7.8,
+     "height_in": 11,
      "stem": "OV309NotInAHurry{ink}_1"
     }
    ],
@@ -4420,10 +4330,9 @@ var CATALOG = {
      "name": "Black",
      "hex": "#1D1D1F",
      "ink": "light",
-     "img": "/assets/p/not-in-a-hurry-oversized-hoodie-Bk-back.jpg",
-     "img_alt": "/assets/p/not-in-a-hurry-oversized-hoodie-Bk-front.jpg",
+     "img": "/assets/p/not-in-a-hurry-oversized-hoodie-Bk-front.jpg",
+     "img_alt": "/assets/p/not-in-a-hurry-oversized-hoodie-Bk-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV309NotInAHurryL_1"
      ]
     },
@@ -4432,10 +4341,9 @@ var CATALOG = {
      "name": "Navy Blue",
      "hex": "#1F2A44",
      "ink": "light",
-     "img": "/assets/p/not-in-a-hurry-oversized-hoodie-Nb-back.jpg",
-     "img_alt": "/assets/p/not-in-a-hurry-oversized-hoodie-Nb-front.jpg",
+     "img": "/assets/p/not-in-a-hurry-oversized-hoodie-Nb-front.jpg",
+     "img_alt": "/assets/p/not-in-a-hurry-oversized-hoodie-Nb-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV309NotInAHurryL_1"
      ]
     },
@@ -4444,10 +4352,9 @@ var CATALOG = {
      "name": "Bottle Green",
      "hex": "#1F4D3A",
      "ink": "light",
-     "img": "/assets/p/not-in-a-hurry-oversized-hoodie-Gn-back.jpg",
-     "img_alt": "/assets/p/not-in-a-hurry-oversized-hoodie-Gn-front.jpg",
+     "img": "/assets/p/not-in-a-hurry-oversized-hoodie-Gn-front.jpg",
+     "img_alt": "/assets/p/not-in-a-hurry-oversized-hoodie-Gn-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV309NotInAHurryL_1"
      ]
     },
@@ -4456,10 +4363,9 @@ var CATALOG = {
      "name": "Maroon",
      "hex": "#6B1F2A",
      "ink": "light",
-     "img": "/assets/p/not-in-a-hurry-oversized-hoodie-Mn-back.jpg",
-     "img_alt": "/assets/p/not-in-a-hurry-oversized-hoodie-Mn-front.jpg",
+     "img": "/assets/p/not-in-a-hurry-oversized-hoodie-Mn-front.jpg",
+     "img_alt": "/assets/p/not-in-a-hurry-oversized-hoodie-Mn-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV309NotInAHurryL_1"
      ]
     },
@@ -4468,10 +4374,9 @@ var CATALOG = {
      "name": "White",
      "hex": "#F2F2F0",
      "ink": "dark",
-     "img": "/assets/p/not-in-a-hurry-oversized-hoodie-Wh-back.jpg",
-     "img_alt": "/assets/p/not-in-a-hurry-oversized-hoodie-Wh-front.jpg",
+     "img": "/assets/p/not-in-a-hurry-oversized-hoodie-Wh-front.jpg",
+     "img_alt": "/assets/p/not-in-a-hurry-oversized-hoodie-Wh-back.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV309NotInAHurryD_1"
      ]
     },
@@ -4480,10 +4385,9 @@ var CATALOG = {
      "name": "Lavender",
      "hex": "#C9BFE3",
      "ink": "dark",
-     "img": "/assets/p/not-in-a-hurry-oversized-hoodie-Lv-back.jpg",
-     "img_alt": "/assets/p/not-in-a-hurry-oversized-hoodie-Lv-front.jpg",
+     "img": "/assets/p/not-in-a-hurry-oversized-hoodie-Lv-front.jpg",
+     "img_alt": "/assets/p/not-in-a-hurry-oversized-hoodie-Lv-back.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV309NotInAHurryD_1"
      ]
     }
@@ -4498,24 +4402,18 @@ var CATALOG = {
    "style": "UH32",
    "category": "oversized-hoodies",
    "short": "stay in your orbit.",
-   "long": "A small solar system of thin rings and planets around a warm sun, with stay in your orbit. beneath. Rings on the chest.",
-   "price": 2199,
-   "price_3xl": 2299,
-   "area": "a3",
-   "print_view": "back",
-   "print_desc": "OONVALE rings small on the left chest, design across the upper back",
+   "long": "A small solar system of thin rings and planets around a warm sun, with stay in your orbit. beneath.",
+   "price": 1799,
+   "price_3xl": 1899,
+   "area": "a4",
+   "print_view": "front",
+   "print_desc": "Centre chest",
    "print_type_id": "1",
    "prints": [
     {
-     "placement_sku": "lp",
-     "width_in": 4,
-     "height_in": 4,
-     "stem": "OV301TheMark{ink}_1"
-    },
-    {
-     "placement_sku": "bk",
-     "width_in": 12.76,
-     "height_in": 18,
+     "placement_sku": "fr",
+     "width_in": 7.8,
+     "height_in": 11,
      "stem": "OV310Orbit{ink}_1"
     }
    ],
@@ -4525,10 +4423,9 @@ var CATALOG = {
      "name": "Black",
      "hex": "#1D1D1F",
      "ink": "light",
-     "img": "/assets/p/orbit-oversized-hoodie-Bk-back.jpg",
-     "img_alt": "/assets/p/orbit-oversized-hoodie-Bk-front.jpg",
+     "img": "/assets/p/orbit-oversized-hoodie-Bk-front.jpg",
+     "img_alt": "/assets/p/orbit-oversized-hoodie-Bk-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV310OrbitL_1"
      ]
     },
@@ -4537,10 +4434,9 @@ var CATALOG = {
      "name": "Navy Blue",
      "hex": "#1F2A44",
      "ink": "light",
-     "img": "/assets/p/orbit-oversized-hoodie-Nb-back.jpg",
-     "img_alt": "/assets/p/orbit-oversized-hoodie-Nb-front.jpg",
+     "img": "/assets/p/orbit-oversized-hoodie-Nb-front.jpg",
+     "img_alt": "/assets/p/orbit-oversized-hoodie-Nb-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV310OrbitL_1"
      ]
     },
@@ -4549,10 +4445,9 @@ var CATALOG = {
      "name": "Bottle Green",
      "hex": "#1F4D3A",
      "ink": "light",
-     "img": "/assets/p/orbit-oversized-hoodie-Gn-back.jpg",
-     "img_alt": "/assets/p/orbit-oversized-hoodie-Gn-front.jpg",
+     "img": "/assets/p/orbit-oversized-hoodie-Gn-front.jpg",
+     "img_alt": "/assets/p/orbit-oversized-hoodie-Gn-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV310OrbitL_1"
      ]
     },
@@ -4561,10 +4456,9 @@ var CATALOG = {
      "name": "Maroon",
      "hex": "#6B1F2A",
      "ink": "light",
-     "img": "/assets/p/orbit-oversized-hoodie-Mn-back.jpg",
-     "img_alt": "/assets/p/orbit-oversized-hoodie-Mn-front.jpg",
+     "img": "/assets/p/orbit-oversized-hoodie-Mn-front.jpg",
+     "img_alt": "/assets/p/orbit-oversized-hoodie-Mn-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV310OrbitL_1"
      ]
     },
@@ -4573,10 +4467,9 @@ var CATALOG = {
      "name": "White",
      "hex": "#F2F2F0",
      "ink": "dark",
-     "img": "/assets/p/orbit-oversized-hoodie-Wh-back.jpg",
-     "img_alt": "/assets/p/orbit-oversized-hoodie-Wh-front.jpg",
+     "img": "/assets/p/orbit-oversized-hoodie-Wh-front.jpg",
+     "img_alt": "/assets/p/orbit-oversized-hoodie-Wh-back.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV310OrbitD_1"
      ]
     },
@@ -4585,10 +4478,9 @@ var CATALOG = {
      "name": "Lavender",
      "hex": "#C9BFE3",
      "ink": "dark",
-     "img": "/assets/p/orbit-oversized-hoodie-Lv-back.jpg",
-     "img_alt": "/assets/p/orbit-oversized-hoodie-Lv-front.jpg",
+     "img": "/assets/p/orbit-oversized-hoodie-Lv-front.jpg",
+     "img_alt": "/assets/p/orbit-oversized-hoodie-Lv-back.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV310OrbitD_1"
      ]
     }
@@ -4603,24 +4495,18 @@ var CATALOG = {
    "style": "UH32",
    "category": "oversized-hoodies",
    "short": "A mountain line and a sun.",
-   "long": "One continuous mountain line with a winding trail and a small sun, and THE LONG WAY UP beneath. Rings on the chest.",
-   "price": 2199,
-   "price_3xl": 2299,
-   "area": "a3",
-   "print_view": "back",
-   "print_desc": "OONVALE rings small on the left chest, design across the upper back",
+   "long": "One continuous mountain line with a winding trail and a small sun, and THE LONG WAY UP beneath.",
+   "price": 1799,
+   "price_3xl": 1899,
+   "area": "a4",
+   "print_view": "front",
+   "print_desc": "Centre chest",
    "print_type_id": "1",
    "prints": [
     {
-     "placement_sku": "lp",
-     "width_in": 4,
-     "height_in": 4,
-     "stem": "OV301TheMark{ink}_1"
-    },
-    {
-     "placement_sku": "bk",
-     "width_in": 12.76,
-     "height_in": 18,
+     "placement_sku": "fr",
+     "width_in": 7.8,
+     "height_in": 11,
      "stem": "OV311TheLongWay{ink}_1"
     }
    ],
@@ -4630,10 +4516,9 @@ var CATALOG = {
      "name": "Black",
      "hex": "#1D1D1F",
      "ink": "light",
-     "img": "/assets/p/the-long-way-oversized-hoodie-Bk-back.jpg",
-     "img_alt": "/assets/p/the-long-way-oversized-hoodie-Bk-front.jpg",
+     "img": "/assets/p/the-long-way-oversized-hoodie-Bk-front.jpg",
+     "img_alt": "/assets/p/the-long-way-oversized-hoodie-Bk-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV311TheLongWayL_1"
      ]
     },
@@ -4642,10 +4527,9 @@ var CATALOG = {
      "name": "Navy Blue",
      "hex": "#1F2A44",
      "ink": "light",
-     "img": "/assets/p/the-long-way-oversized-hoodie-Nb-back.jpg",
-     "img_alt": "/assets/p/the-long-way-oversized-hoodie-Nb-front.jpg",
+     "img": "/assets/p/the-long-way-oversized-hoodie-Nb-front.jpg",
+     "img_alt": "/assets/p/the-long-way-oversized-hoodie-Nb-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV311TheLongWayL_1"
      ]
     },
@@ -4654,10 +4538,9 @@ var CATALOG = {
      "name": "Bottle Green",
      "hex": "#1F4D3A",
      "ink": "light",
-     "img": "/assets/p/the-long-way-oversized-hoodie-Gn-back.jpg",
-     "img_alt": "/assets/p/the-long-way-oversized-hoodie-Gn-front.jpg",
+     "img": "/assets/p/the-long-way-oversized-hoodie-Gn-front.jpg",
+     "img_alt": "/assets/p/the-long-way-oversized-hoodie-Gn-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV311TheLongWayL_1"
      ]
     },
@@ -4666,10 +4549,9 @@ var CATALOG = {
      "name": "Maroon",
      "hex": "#6B1F2A",
      "ink": "light",
-     "img": "/assets/p/the-long-way-oversized-hoodie-Mn-back.jpg",
-     "img_alt": "/assets/p/the-long-way-oversized-hoodie-Mn-front.jpg",
+     "img": "/assets/p/the-long-way-oversized-hoodie-Mn-front.jpg",
+     "img_alt": "/assets/p/the-long-way-oversized-hoodie-Mn-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV311TheLongWayL_1"
      ]
     },
@@ -4678,10 +4560,9 @@ var CATALOG = {
      "name": "White",
      "hex": "#F2F2F0",
      "ink": "dark",
-     "img": "/assets/p/the-long-way-oversized-hoodie-Wh-back.jpg",
-     "img_alt": "/assets/p/the-long-way-oversized-hoodie-Wh-front.jpg",
+     "img": "/assets/p/the-long-way-oversized-hoodie-Wh-front.jpg",
+     "img_alt": "/assets/p/the-long-way-oversized-hoodie-Wh-back.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV311TheLongWayD_1"
      ]
     },
@@ -4690,10 +4571,9 @@ var CATALOG = {
      "name": "Lavender",
      "hex": "#C9BFE3",
      "ink": "dark",
-     "img": "/assets/p/the-long-way-oversized-hoodie-Lv-back.jpg",
-     "img_alt": "/assets/p/the-long-way-oversized-hoodie-Lv-front.jpg",
+     "img": "/assets/p/the-long-way-oversized-hoodie-Lv-front.jpg",
+     "img_alt": "/assets/p/the-long-way-oversized-hoodie-Lv-back.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV311TheLongWayD_1"
      ]
     }
@@ -4708,24 +4588,18 @@ var CATALOG = {
    "style": "UH32",
    "category": "oversized-hoodies",
    "short": "A flame, and warm inside.",
-   "long": "A simple two-tone flame with warm inside. beneath it. For the coldest days. Rings on the chest.",
-   "price": 2199,
-   "price_3xl": 2299,
-   "area": "a3",
-   "print_view": "back",
-   "print_desc": "OONVALE rings small on the left chest, design across the upper back",
+   "long": "A simple two-tone flame with warm inside. beneath it. For the coldest days.",
+   "price": 1799,
+   "price_3xl": 1899,
+   "area": "a4",
+   "print_view": "front",
+   "print_desc": "Centre chest",
    "print_type_id": "1",
    "prints": [
     {
-     "placement_sku": "lp",
-     "width_in": 4,
-     "height_in": 4,
-     "stem": "OV301TheMark{ink}_1"
-    },
-    {
-     "placement_sku": "bk",
-     "width_in": 12.76,
-     "height_in": 18,
+     "placement_sku": "fr",
+     "width_in": 7.8,
+     "height_in": 11,
      "stem": "OV312WarmInside{ink}_1"
     }
    ],
@@ -4735,10 +4609,9 @@ var CATALOG = {
      "name": "Black",
      "hex": "#1D1D1F",
      "ink": "light",
-     "img": "/assets/p/warm-inside-oversized-hoodie-Bk-back.jpg",
-     "img_alt": "/assets/p/warm-inside-oversized-hoodie-Bk-front.jpg",
+     "img": "/assets/p/warm-inside-oversized-hoodie-Bk-front.jpg",
+     "img_alt": "/assets/p/warm-inside-oversized-hoodie-Bk-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV312WarmInsideL_1"
      ]
     },
@@ -4747,10 +4620,9 @@ var CATALOG = {
      "name": "Navy Blue",
      "hex": "#1F2A44",
      "ink": "light",
-     "img": "/assets/p/warm-inside-oversized-hoodie-Nb-back.jpg",
-     "img_alt": "/assets/p/warm-inside-oversized-hoodie-Nb-front.jpg",
+     "img": "/assets/p/warm-inside-oversized-hoodie-Nb-front.jpg",
+     "img_alt": "/assets/p/warm-inside-oversized-hoodie-Nb-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV312WarmInsideL_1"
      ]
     },
@@ -4759,10 +4631,9 @@ var CATALOG = {
      "name": "Bottle Green",
      "hex": "#1F4D3A",
      "ink": "light",
-     "img": "/assets/p/warm-inside-oversized-hoodie-Gn-back.jpg",
-     "img_alt": "/assets/p/warm-inside-oversized-hoodie-Gn-front.jpg",
+     "img": "/assets/p/warm-inside-oversized-hoodie-Gn-front.jpg",
+     "img_alt": "/assets/p/warm-inside-oversized-hoodie-Gn-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV312WarmInsideL_1"
      ]
     },
@@ -4771,10 +4642,9 @@ var CATALOG = {
      "name": "Maroon",
      "hex": "#6B1F2A",
      "ink": "light",
-     "img": "/assets/p/warm-inside-oversized-hoodie-Mn-back.jpg",
-     "img_alt": "/assets/p/warm-inside-oversized-hoodie-Mn-front.jpg",
+     "img": "/assets/p/warm-inside-oversized-hoodie-Mn-front.jpg",
+     "img_alt": "/assets/p/warm-inside-oversized-hoodie-Mn-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV312WarmInsideL_1"
      ]
     },
@@ -4783,10 +4653,9 @@ var CATALOG = {
      "name": "White",
      "hex": "#F2F2F0",
      "ink": "dark",
-     "img": "/assets/p/warm-inside-oversized-hoodie-Wh-back.jpg",
-     "img_alt": "/assets/p/warm-inside-oversized-hoodie-Wh-front.jpg",
+     "img": "/assets/p/warm-inside-oversized-hoodie-Wh-front.jpg",
+     "img_alt": "/assets/p/warm-inside-oversized-hoodie-Wh-back.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV312WarmInsideD_1"
      ]
     },
@@ -4795,10 +4664,9 @@ var CATALOG = {
      "name": "Lavender",
      "hex": "#C9BFE3",
      "ink": "dark",
-     "img": "/assets/p/warm-inside-oversized-hoodie-Lv-back.jpg",
-     "img_alt": "/assets/p/warm-inside-oversized-hoodie-Lv-front.jpg",
+     "img": "/assets/p/warm-inside-oversized-hoodie-Lv-front.jpg",
+     "img_alt": "/assets/p/warm-inside-oversized-hoodie-Lv-back.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV312WarmInsideD_1"
      ]
     }
@@ -4813,7 +4681,7 @@ var CATALOG = {
    "style": "UH35",
    "category": "sweatshirts",
    "short": "Just the rings, on the chest.",
-   "long": "The two OONVALE rings, small on the left chest. Nothing on the back, nothing else to say.",
+   "long": "The two OONVALE rings, small on the left chest. Nothing else to say.",
    "price": 1549,
    "price_3xl": 1649,
    "area": "pocket",
@@ -4905,25 +4773,19 @@ var CATALOG = {
    "vale": "03",
    "style": "UH35",
    "category": "sweatshirts",
-   "short": "A half sun over soft lines, on the back.",
-   "long": "A rising half sun over three soft lines, with SLOW MORNINGS beneath. The rings sit small on the chest.",
-   "price": 2049,
-   "price_3xl": 2149,
-   "area": "a3",
-   "print_view": "back",
-   "print_desc": "OONVALE rings small on the left chest, design across the upper back",
+   "short": "A half sun over soft lines.",
+   "long": "A rising half sun over three soft lines, with SLOW MORNINGS beneath.",
+   "price": 1649,
+   "price_3xl": 1749,
+   "area": "a4",
+   "print_view": "front",
+   "print_desc": "Centre chest",
    "print_type_id": "1",
    "prints": [
     {
-     "placement_sku": "lp",
-     "width_in": 4,
-     "height_in": 4,
-     "stem": "OV301TheMark{ink}_1"
-    },
-    {
-     "placement_sku": "bk",
-     "width_in": 12.76,
-     "height_in": 18,
+     "placement_sku": "fr",
+     "width_in": 7.8,
+     "height_in": 11,
      "stem": "OV302SlowMornings{ink}_1"
     }
    ],
@@ -4933,10 +4795,9 @@ var CATALOG = {
      "name": "Black",
      "hex": "#1D1D1F",
      "ink": "light",
-     "img": "/assets/p/slow-mornings-oversized-sweatshirt-Bk-back.jpg",
-     "img_alt": "/assets/p/slow-mornings-oversized-sweatshirt-Bk-front.jpg",
+     "img": "/assets/p/slow-mornings-oversized-sweatshirt-Bk-front.jpg",
+     "img_alt": "/assets/p/slow-mornings-oversized-sweatshirt-Bk-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV302SlowMorningsL_1"
      ]
     },
@@ -4945,10 +4806,9 @@ var CATALOG = {
      "name": "Navy Blue",
      "hex": "#1F2A44",
      "ink": "light",
-     "img": "/assets/p/slow-mornings-oversized-sweatshirt-Nb-back.jpg",
-     "img_alt": "/assets/p/slow-mornings-oversized-sweatshirt-Nb-front.jpg",
+     "img": "/assets/p/slow-mornings-oversized-sweatshirt-Nb-front.jpg",
+     "img_alt": "/assets/p/slow-mornings-oversized-sweatshirt-Nb-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV302SlowMorningsL_1"
      ]
     },
@@ -4957,10 +4817,9 @@ var CATALOG = {
      "name": "Bottle Green",
      "hex": "#1F4D3A",
      "ink": "light",
-     "img": "/assets/p/slow-mornings-oversized-sweatshirt-Gn-back.jpg",
-     "img_alt": "/assets/p/slow-mornings-oversized-sweatshirt-Gn-front.jpg",
+     "img": "/assets/p/slow-mornings-oversized-sweatshirt-Gn-front.jpg",
+     "img_alt": "/assets/p/slow-mornings-oversized-sweatshirt-Gn-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV302SlowMorningsL_1"
      ]
     },
@@ -4969,10 +4828,9 @@ var CATALOG = {
      "name": "Maroon",
      "hex": "#6B1F2A",
      "ink": "light",
-     "img": "/assets/p/slow-mornings-oversized-sweatshirt-Mn-back.jpg",
-     "img_alt": "/assets/p/slow-mornings-oversized-sweatshirt-Mn-front.jpg",
+     "img": "/assets/p/slow-mornings-oversized-sweatshirt-Mn-front.jpg",
+     "img_alt": "/assets/p/slow-mornings-oversized-sweatshirt-Mn-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV302SlowMorningsL_1"
      ]
     },
@@ -4981,10 +4839,9 @@ var CATALOG = {
      "name": "White",
      "hex": "#F2F2F0",
      "ink": "dark",
-     "img": "/assets/p/slow-mornings-oversized-sweatshirt-Wh-back.jpg",
-     "img_alt": "/assets/p/slow-mornings-oversized-sweatshirt-Wh-front.jpg",
+     "img": "/assets/p/slow-mornings-oversized-sweatshirt-Wh-front.jpg",
+     "img_alt": "/assets/p/slow-mornings-oversized-sweatshirt-Wh-back.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV302SlowMorningsD_1"
      ]
     },
@@ -4993,10 +4850,9 @@ var CATALOG = {
      "name": "Lavender",
      "hex": "#C9BFE3",
      "ink": "dark",
-     "img": "/assets/p/slow-mornings-oversized-sweatshirt-Lv-back.jpg",
-     "img_alt": "/assets/p/slow-mornings-oversized-sweatshirt-Lv-front.jpg",
+     "img": "/assets/p/slow-mornings-oversized-sweatshirt-Lv-front.jpg",
+     "img_alt": "/assets/p/slow-mornings-oversized-sweatshirt-Lv-back.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV302SlowMorningsD_1"
      ]
     }
@@ -5011,24 +4867,18 @@ var CATALOG = {
    "style": "UH35",
    "category": "sweatshirts",
    "short": "stay soft. the world is hard enough.",
-   "long": "Two lines in a quiet italic serif across the upper back: stay soft, the world is hard enough. Rings on the chest.",
-   "price": 2049,
-   "price_3xl": 2149,
-   "area": "a3",
-   "print_view": "back",
-   "print_desc": "OONVALE rings small on the left chest, design across the upper back",
+   "long": "Two lines in a quiet italic serif across the chest: stay soft, the world is hard enough.",
+   "price": 1649,
+   "price_3xl": 1749,
+   "area": "a4",
+   "print_view": "front",
+   "print_desc": "Centre chest",
    "print_type_id": "1",
    "prints": [
     {
-     "placement_sku": "lp",
-     "width_in": 4,
-     "height_in": 4,
-     "stem": "OV301TheMark{ink}_1"
-    },
-    {
-     "placement_sku": "bk",
-     "width_in": 12.76,
-     "height_in": 18,
+     "placement_sku": "fr",
+     "width_in": 7.8,
+     "height_in": 11,
      "stem": "OV303StaySoft{ink}_1"
     }
    ],
@@ -5038,10 +4888,9 @@ var CATALOG = {
      "name": "Black",
      "hex": "#1D1D1F",
      "ink": "light",
-     "img": "/assets/p/stay-soft-oversized-sweatshirt-Bk-back.jpg",
-     "img_alt": "/assets/p/stay-soft-oversized-sweatshirt-Bk-front.jpg",
+     "img": "/assets/p/stay-soft-oversized-sweatshirt-Bk-front.jpg",
+     "img_alt": "/assets/p/stay-soft-oversized-sweatshirt-Bk-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV303StaySoftL_1"
      ]
     },
@@ -5050,10 +4899,9 @@ var CATALOG = {
      "name": "Navy Blue",
      "hex": "#1F2A44",
      "ink": "light",
-     "img": "/assets/p/stay-soft-oversized-sweatshirt-Nb-back.jpg",
-     "img_alt": "/assets/p/stay-soft-oversized-sweatshirt-Nb-front.jpg",
+     "img": "/assets/p/stay-soft-oversized-sweatshirt-Nb-front.jpg",
+     "img_alt": "/assets/p/stay-soft-oversized-sweatshirt-Nb-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV303StaySoftL_1"
      ]
     },
@@ -5062,10 +4910,9 @@ var CATALOG = {
      "name": "Bottle Green",
      "hex": "#1F4D3A",
      "ink": "light",
-     "img": "/assets/p/stay-soft-oversized-sweatshirt-Gn-back.jpg",
-     "img_alt": "/assets/p/stay-soft-oversized-sweatshirt-Gn-front.jpg",
+     "img": "/assets/p/stay-soft-oversized-sweatshirt-Gn-front.jpg",
+     "img_alt": "/assets/p/stay-soft-oversized-sweatshirt-Gn-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV303StaySoftL_1"
      ]
     },
@@ -5074,10 +4921,9 @@ var CATALOG = {
      "name": "Maroon",
      "hex": "#6B1F2A",
      "ink": "light",
-     "img": "/assets/p/stay-soft-oversized-sweatshirt-Mn-back.jpg",
-     "img_alt": "/assets/p/stay-soft-oversized-sweatshirt-Mn-front.jpg",
+     "img": "/assets/p/stay-soft-oversized-sweatshirt-Mn-front.jpg",
+     "img_alt": "/assets/p/stay-soft-oversized-sweatshirt-Mn-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV303StaySoftL_1"
      ]
     },
@@ -5086,10 +4932,9 @@ var CATALOG = {
      "name": "White",
      "hex": "#F2F2F0",
      "ink": "dark",
-     "img": "/assets/p/stay-soft-oversized-sweatshirt-Wh-back.jpg",
-     "img_alt": "/assets/p/stay-soft-oversized-sweatshirt-Wh-front.jpg",
+     "img": "/assets/p/stay-soft-oversized-sweatshirt-Wh-front.jpg",
+     "img_alt": "/assets/p/stay-soft-oversized-sweatshirt-Wh-back.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV303StaySoftD_1"
      ]
     },
@@ -5098,10 +4943,9 @@ var CATALOG = {
      "name": "Lavender",
      "hex": "#C9BFE3",
      "ink": "dark",
-     "img": "/assets/p/stay-soft-oversized-sweatshirt-Lv-back.jpg",
-     "img_alt": "/assets/p/stay-soft-oversized-sweatshirt-Lv-front.jpg",
+     "img": "/assets/p/stay-soft-oversized-sweatshirt-Lv-front.jpg",
+     "img_alt": "/assets/p/stay-soft-oversized-sweatshirt-Lv-back.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV303StaySoftD_1"
      ]
     }
@@ -5115,25 +4959,19 @@ var CATALOG = {
    "vale": "03",
    "style": "UH35",
    "category": "sweatshirts",
-   "short": "A kite and उड़ते रहो, on the back.",
-   "long": "A single kite on a long dotted string, with उड़ते रहो (keep flying) beneath it. Rings on the chest.",
-   "price": 2049,
-   "price_3xl": 2149,
-   "area": "a3",
-   "print_view": "back",
-   "print_desc": "OONVALE rings small on the left chest, design across the upper back",
+   "short": "A kite and उड़ते रहो.",
+   "long": "A single kite on a long dotted string, with उड़ते रहो (keep flying) beneath it.",
+   "price": 1649,
+   "price_3xl": 1749,
+   "area": "a4",
+   "print_view": "front",
+   "print_desc": "Centre chest",
    "print_type_id": "1",
    "prints": [
     {
-     "placement_sku": "lp",
-     "width_in": 4,
-     "height_in": 4,
-     "stem": "OV301TheMark{ink}_1"
-    },
-    {
-     "placement_sku": "bk",
-     "width_in": 12.76,
-     "height_in": 18,
+     "placement_sku": "fr",
+     "width_in": 7.8,
+     "height_in": 11,
      "stem": "OV304Patang{ink}_1"
     }
    ],
@@ -5143,10 +4981,9 @@ var CATALOG = {
      "name": "Black",
      "hex": "#1D1D1F",
      "ink": "light",
-     "img": "/assets/p/patang-oversized-sweatshirt-Bk-back.jpg",
-     "img_alt": "/assets/p/patang-oversized-sweatshirt-Bk-front.jpg",
+     "img": "/assets/p/patang-oversized-sweatshirt-Bk-front.jpg",
+     "img_alt": "/assets/p/patang-oversized-sweatshirt-Bk-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV304PatangL_1"
      ]
     },
@@ -5155,10 +4992,9 @@ var CATALOG = {
      "name": "Navy Blue",
      "hex": "#1F2A44",
      "ink": "light",
-     "img": "/assets/p/patang-oversized-sweatshirt-Nb-back.jpg",
-     "img_alt": "/assets/p/patang-oversized-sweatshirt-Nb-front.jpg",
+     "img": "/assets/p/patang-oversized-sweatshirt-Nb-front.jpg",
+     "img_alt": "/assets/p/patang-oversized-sweatshirt-Nb-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV304PatangL_1"
      ]
     },
@@ -5167,10 +5003,9 @@ var CATALOG = {
      "name": "Bottle Green",
      "hex": "#1F4D3A",
      "ink": "light",
-     "img": "/assets/p/patang-oversized-sweatshirt-Gn-back.jpg",
-     "img_alt": "/assets/p/patang-oversized-sweatshirt-Gn-front.jpg",
+     "img": "/assets/p/patang-oversized-sweatshirt-Gn-front.jpg",
+     "img_alt": "/assets/p/patang-oversized-sweatshirt-Gn-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV304PatangL_1"
      ]
     },
@@ -5179,10 +5014,9 @@ var CATALOG = {
      "name": "Maroon",
      "hex": "#6B1F2A",
      "ink": "light",
-     "img": "/assets/p/patang-oversized-sweatshirt-Mn-back.jpg",
-     "img_alt": "/assets/p/patang-oversized-sweatshirt-Mn-front.jpg",
+     "img": "/assets/p/patang-oversized-sweatshirt-Mn-front.jpg",
+     "img_alt": "/assets/p/patang-oversized-sweatshirt-Mn-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV304PatangL_1"
      ]
     },
@@ -5191,10 +5025,9 @@ var CATALOG = {
      "name": "White",
      "hex": "#F2F2F0",
      "ink": "dark",
-     "img": "/assets/p/patang-oversized-sweatshirt-Wh-back.jpg",
-     "img_alt": "/assets/p/patang-oversized-sweatshirt-Wh-front.jpg",
+     "img": "/assets/p/patang-oversized-sweatshirt-Wh-front.jpg",
+     "img_alt": "/assets/p/patang-oversized-sweatshirt-Wh-back.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV304PatangD_1"
      ]
     },
@@ -5203,10 +5036,9 @@ var CATALOG = {
      "name": "Lavender",
      "hex": "#C9BFE3",
      "ink": "dark",
-     "img": "/assets/p/patang-oversized-sweatshirt-Lv-back.jpg",
-     "img_alt": "/assets/p/patang-oversized-sweatshirt-Lv-front.jpg",
+     "img": "/assets/p/patang-oversized-sweatshirt-Lv-front.jpg",
+     "img_alt": "/assets/p/patang-oversized-sweatshirt-Lv-back.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV304PatangD_1"
      ]
     }
@@ -5221,24 +5053,18 @@ var CATALOG = {
    "style": "UH35",
    "category": "sweatshirts",
    "short": "A cutting chai, drawn simple.",
-   "long": "A line-drawn cutting chai glass with steam rising, and chai hours. beneath. All day, every day. Rings on the chest.",
-   "price": 2049,
-   "price_3xl": 2149,
-   "area": "a3",
-   "print_view": "back",
-   "print_desc": "OONVALE rings small on the left chest, design across the upper back",
+   "long": "A line-drawn cutting chai glass with steam rising, and chai hours. beneath. All day, every day.",
+   "price": 1649,
+   "price_3xl": 1749,
+   "area": "a4",
+   "print_view": "front",
+   "print_desc": "Centre chest",
    "print_type_id": "1",
    "prints": [
     {
-     "placement_sku": "lp",
-     "width_in": 4,
-     "height_in": 4,
-     "stem": "OV301TheMark{ink}_1"
-    },
-    {
-     "placement_sku": "bk",
-     "width_in": 12.76,
-     "height_in": 18,
+     "placement_sku": "fr",
+     "width_in": 7.8,
+     "height_in": 11,
      "stem": "OV305ChaiHours{ink}_1"
     }
    ],
@@ -5248,10 +5074,9 @@ var CATALOG = {
      "name": "Black",
      "hex": "#1D1D1F",
      "ink": "light",
-     "img": "/assets/p/chai-hours-oversized-sweatshirt-Bk-back.jpg",
-     "img_alt": "/assets/p/chai-hours-oversized-sweatshirt-Bk-front.jpg",
+     "img": "/assets/p/chai-hours-oversized-sweatshirt-Bk-front.jpg",
+     "img_alt": "/assets/p/chai-hours-oversized-sweatshirt-Bk-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV305ChaiHoursL_1"
      ]
     },
@@ -5260,10 +5085,9 @@ var CATALOG = {
      "name": "Navy Blue",
      "hex": "#1F2A44",
      "ink": "light",
-     "img": "/assets/p/chai-hours-oversized-sweatshirt-Nb-back.jpg",
-     "img_alt": "/assets/p/chai-hours-oversized-sweatshirt-Nb-front.jpg",
+     "img": "/assets/p/chai-hours-oversized-sweatshirt-Nb-front.jpg",
+     "img_alt": "/assets/p/chai-hours-oversized-sweatshirt-Nb-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV305ChaiHoursL_1"
      ]
     },
@@ -5272,10 +5096,9 @@ var CATALOG = {
      "name": "Bottle Green",
      "hex": "#1F4D3A",
      "ink": "light",
-     "img": "/assets/p/chai-hours-oversized-sweatshirt-Gn-back.jpg",
-     "img_alt": "/assets/p/chai-hours-oversized-sweatshirt-Gn-front.jpg",
+     "img": "/assets/p/chai-hours-oversized-sweatshirt-Gn-front.jpg",
+     "img_alt": "/assets/p/chai-hours-oversized-sweatshirt-Gn-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV305ChaiHoursL_1"
      ]
     },
@@ -5284,10 +5107,9 @@ var CATALOG = {
      "name": "Maroon",
      "hex": "#6B1F2A",
      "ink": "light",
-     "img": "/assets/p/chai-hours-oversized-sweatshirt-Mn-back.jpg",
-     "img_alt": "/assets/p/chai-hours-oversized-sweatshirt-Mn-front.jpg",
+     "img": "/assets/p/chai-hours-oversized-sweatshirt-Mn-front.jpg",
+     "img_alt": "/assets/p/chai-hours-oversized-sweatshirt-Mn-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV305ChaiHoursL_1"
      ]
     },
@@ -5296,10 +5118,9 @@ var CATALOG = {
      "name": "White",
      "hex": "#F2F2F0",
      "ink": "dark",
-     "img": "/assets/p/chai-hours-oversized-sweatshirt-Wh-back.jpg",
-     "img_alt": "/assets/p/chai-hours-oversized-sweatshirt-Wh-front.jpg",
+     "img": "/assets/p/chai-hours-oversized-sweatshirt-Wh-front.jpg",
+     "img_alt": "/assets/p/chai-hours-oversized-sweatshirt-Wh-back.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV305ChaiHoursD_1"
      ]
     },
@@ -5308,10 +5129,9 @@ var CATALOG = {
      "name": "Lavender",
      "hex": "#C9BFE3",
      "ink": "dark",
-     "img": "/assets/p/chai-hours-oversized-sweatshirt-Lv-back.jpg",
-     "img_alt": "/assets/p/chai-hours-oversized-sweatshirt-Lv-front.jpg",
+     "img": "/assets/p/chai-hours-oversized-sweatshirt-Lv-front.jpg",
+     "img_alt": "/assets/p/chai-hours-oversized-sweatshirt-Lv-back.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV305ChaiHoursD_1"
      ]
     }
@@ -5326,24 +5146,18 @@ var CATALOG = {
    "style": "UH35",
    "category": "sweatshirts",
    "short": "Seven moon phases in a row.",
-   "long": "The moon from new to full in one clean row, with every phase counts. beneath. Rings on the chest.",
-   "price": 2049,
-   "price_3xl": 2149,
-   "area": "a3",
-   "print_view": "back",
-   "print_desc": "OONVALE rings small on the left chest, design across the upper back",
+   "long": "The moon from new to full in one clean row, with every phase counts. beneath.",
+   "price": 1649,
+   "price_3xl": 1749,
+   "area": "a4",
+   "print_view": "front",
+   "print_desc": "Centre chest",
    "print_type_id": "1",
    "prints": [
     {
-     "placement_sku": "lp",
-     "width_in": 4,
-     "height_in": 4,
-     "stem": "OV301TheMark{ink}_1"
-    },
-    {
-     "placement_sku": "bk",
-     "width_in": 12.76,
-     "height_in": 18,
+     "placement_sku": "fr",
+     "width_in": 7.8,
+     "height_in": 11,
      "stem": "OV306EveryPhase{ink}_1"
     }
    ],
@@ -5353,10 +5167,9 @@ var CATALOG = {
      "name": "Black",
      "hex": "#1D1D1F",
      "ink": "light",
-     "img": "/assets/p/every-phase-oversized-sweatshirt-Bk-back.jpg",
-     "img_alt": "/assets/p/every-phase-oversized-sweatshirt-Bk-front.jpg",
+     "img": "/assets/p/every-phase-oversized-sweatshirt-Bk-front.jpg",
+     "img_alt": "/assets/p/every-phase-oversized-sweatshirt-Bk-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV306EveryPhaseL_1"
      ]
     },
@@ -5365,10 +5178,9 @@ var CATALOG = {
      "name": "Navy Blue",
      "hex": "#1F2A44",
      "ink": "light",
-     "img": "/assets/p/every-phase-oversized-sweatshirt-Nb-back.jpg",
-     "img_alt": "/assets/p/every-phase-oversized-sweatshirt-Nb-front.jpg",
+     "img": "/assets/p/every-phase-oversized-sweatshirt-Nb-front.jpg",
+     "img_alt": "/assets/p/every-phase-oversized-sweatshirt-Nb-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV306EveryPhaseL_1"
      ]
     },
@@ -5377,10 +5189,9 @@ var CATALOG = {
      "name": "Bottle Green",
      "hex": "#1F4D3A",
      "ink": "light",
-     "img": "/assets/p/every-phase-oversized-sweatshirt-Gn-back.jpg",
-     "img_alt": "/assets/p/every-phase-oversized-sweatshirt-Gn-front.jpg",
+     "img": "/assets/p/every-phase-oversized-sweatshirt-Gn-front.jpg",
+     "img_alt": "/assets/p/every-phase-oversized-sweatshirt-Gn-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV306EveryPhaseL_1"
      ]
     },
@@ -5389,10 +5200,9 @@ var CATALOG = {
      "name": "Maroon",
      "hex": "#6B1F2A",
      "ink": "light",
-     "img": "/assets/p/every-phase-oversized-sweatshirt-Mn-back.jpg",
-     "img_alt": "/assets/p/every-phase-oversized-sweatshirt-Mn-front.jpg",
+     "img": "/assets/p/every-phase-oversized-sweatshirt-Mn-front.jpg",
+     "img_alt": "/assets/p/every-phase-oversized-sweatshirt-Mn-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV306EveryPhaseL_1"
      ]
     },
@@ -5401,10 +5211,9 @@ var CATALOG = {
      "name": "White",
      "hex": "#F2F2F0",
      "ink": "dark",
-     "img": "/assets/p/every-phase-oversized-sweatshirt-Wh-back.jpg",
-     "img_alt": "/assets/p/every-phase-oversized-sweatshirt-Wh-front.jpg",
+     "img": "/assets/p/every-phase-oversized-sweatshirt-Wh-front.jpg",
+     "img_alt": "/assets/p/every-phase-oversized-sweatshirt-Wh-back.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV306EveryPhaseD_1"
      ]
     },
@@ -5413,10 +5222,9 @@ var CATALOG = {
      "name": "Lavender",
      "hex": "#C9BFE3",
      "ink": "dark",
-     "img": "/assets/p/every-phase-oversized-sweatshirt-Lv-back.jpg",
-     "img_alt": "/assets/p/every-phase-oversized-sweatshirt-Lv-front.jpg",
+     "img": "/assets/p/every-phase-oversized-sweatshirt-Lv-front.jpg",
+     "img_alt": "/assets/p/every-phase-oversized-sweatshirt-Lv-back.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV306EveryPhaseD_1"
      ]
     }
@@ -5431,24 +5239,18 @@ var CATALOG = {
    "style": "UH35",
    "category": "sweatshirts",
    "short": "Nine shapes in a grid.",
-   "long": "Circles, quarters and triangles in a three-by-three grid, in two tones. Form follows feeling. Rings on the chest.",
-   "price": 2049,
-   "price_3xl": 2149,
-   "area": "a3",
-   "print_view": "back",
-   "print_desc": "OONVALE rings small on the left chest, design across the upper back",
+   "long": "Circles, quarters and triangles in a three-by-three grid, in two tones. Form follows feeling.",
+   "price": 1649,
+   "price_3xl": 1749,
+   "area": "a4",
+   "print_view": "front",
+   "print_desc": "Centre chest",
    "print_type_id": "1",
    "prints": [
     {
-     "placement_sku": "lp",
-     "width_in": 4,
-     "height_in": 4,
-     "stem": "OV301TheMark{ink}_1"
-    },
-    {
-     "placement_sku": "bk",
-     "width_in": 12.76,
-     "height_in": 18,
+     "placement_sku": "fr",
+     "width_in": 7.8,
+     "height_in": 11,
      "stem": "OV307Bauhaus{ink}_1"
     }
    ],
@@ -5458,10 +5260,9 @@ var CATALOG = {
      "name": "Black",
      "hex": "#1D1D1F",
      "ink": "light",
-     "img": "/assets/p/bauhaus-oversized-sweatshirt-Bk-back.jpg",
-     "img_alt": "/assets/p/bauhaus-oversized-sweatshirt-Bk-front.jpg",
+     "img": "/assets/p/bauhaus-oversized-sweatshirt-Bk-front.jpg",
+     "img_alt": "/assets/p/bauhaus-oversized-sweatshirt-Bk-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV307BauhausL_1"
      ]
     },
@@ -5470,10 +5271,9 @@ var CATALOG = {
      "name": "Navy Blue",
      "hex": "#1F2A44",
      "ink": "light",
-     "img": "/assets/p/bauhaus-oversized-sweatshirt-Nb-back.jpg",
-     "img_alt": "/assets/p/bauhaus-oversized-sweatshirt-Nb-front.jpg",
+     "img": "/assets/p/bauhaus-oversized-sweatshirt-Nb-front.jpg",
+     "img_alt": "/assets/p/bauhaus-oversized-sweatshirt-Nb-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV307BauhausL_1"
      ]
     },
@@ -5482,10 +5282,9 @@ var CATALOG = {
      "name": "Bottle Green",
      "hex": "#1F4D3A",
      "ink": "light",
-     "img": "/assets/p/bauhaus-oversized-sweatshirt-Gn-back.jpg",
-     "img_alt": "/assets/p/bauhaus-oversized-sweatshirt-Gn-front.jpg",
+     "img": "/assets/p/bauhaus-oversized-sweatshirt-Gn-front.jpg",
+     "img_alt": "/assets/p/bauhaus-oversized-sweatshirt-Gn-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV307BauhausL_1"
      ]
     },
@@ -5494,10 +5293,9 @@ var CATALOG = {
      "name": "Maroon",
      "hex": "#6B1F2A",
      "ink": "light",
-     "img": "/assets/p/bauhaus-oversized-sweatshirt-Mn-back.jpg",
-     "img_alt": "/assets/p/bauhaus-oversized-sweatshirt-Mn-front.jpg",
+     "img": "/assets/p/bauhaus-oversized-sweatshirt-Mn-front.jpg",
+     "img_alt": "/assets/p/bauhaus-oversized-sweatshirt-Mn-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV307BauhausL_1"
      ]
     },
@@ -5506,10 +5304,9 @@ var CATALOG = {
      "name": "White",
      "hex": "#F2F2F0",
      "ink": "dark",
-     "img": "/assets/p/bauhaus-oversized-sweatshirt-Wh-back.jpg",
-     "img_alt": "/assets/p/bauhaus-oversized-sweatshirt-Wh-front.jpg",
+     "img": "/assets/p/bauhaus-oversized-sweatshirt-Wh-front.jpg",
+     "img_alt": "/assets/p/bauhaus-oversized-sweatshirt-Wh-back.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV307BauhausD_1"
      ]
     },
@@ -5518,10 +5315,9 @@ var CATALOG = {
      "name": "Lavender",
      "hex": "#C9BFE3",
      "ink": "dark",
-     "img": "/assets/p/bauhaus-oversized-sweatshirt-Lv-back.jpg",
-     "img_alt": "/assets/p/bauhaus-oversized-sweatshirt-Lv-front.jpg",
+     "img": "/assets/p/bauhaus-oversized-sweatshirt-Lv-front.jpg",
+     "img_alt": "/assets/p/bauhaus-oversized-sweatshirt-Lv-back.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV307BauhausD_1"
      ]
     }
@@ -5536,24 +5332,18 @@ var CATALOG = {
    "style": "UH35",
    "category": "sweatshirts",
    "short": "A striped setting sun.",
-   "long": "A sunset drawn in stripes that thin out towards the horizon, with golden hour in italic beneath. Rings on the chest.",
-   "price": 2049,
-   "price_3xl": 2149,
-   "area": "a3",
-   "print_view": "back",
-   "print_desc": "OONVALE rings small on the left chest, design across the upper back",
+   "long": "A sunset drawn in stripes that thin out towards the horizon, with golden hour in italic beneath.",
+   "price": 1649,
+   "price_3xl": 1749,
+   "area": "a4",
+   "print_view": "front",
+   "print_desc": "Centre chest",
    "print_type_id": "1",
    "prints": [
     {
-     "placement_sku": "lp",
-     "width_in": 4,
-     "height_in": 4,
-     "stem": "OV301TheMark{ink}_1"
-    },
-    {
-     "placement_sku": "bk",
-     "width_in": 12.76,
-     "height_in": 18,
+     "placement_sku": "fr",
+     "width_in": 7.8,
+     "height_in": 11,
      "stem": "OV308GoldenHour{ink}_1"
     }
    ],
@@ -5563,10 +5353,9 @@ var CATALOG = {
      "name": "Black",
      "hex": "#1D1D1F",
      "ink": "light",
-     "img": "/assets/p/golden-hour-oversized-sweatshirt-Bk-back.jpg",
-     "img_alt": "/assets/p/golden-hour-oversized-sweatshirt-Bk-front.jpg",
+     "img": "/assets/p/golden-hour-oversized-sweatshirt-Bk-front.jpg",
+     "img_alt": "/assets/p/golden-hour-oversized-sweatshirt-Bk-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV308GoldenHourL_1"
      ]
     },
@@ -5575,10 +5364,9 @@ var CATALOG = {
      "name": "Navy Blue",
      "hex": "#1F2A44",
      "ink": "light",
-     "img": "/assets/p/golden-hour-oversized-sweatshirt-Nb-back.jpg",
-     "img_alt": "/assets/p/golden-hour-oversized-sweatshirt-Nb-front.jpg",
+     "img": "/assets/p/golden-hour-oversized-sweatshirt-Nb-front.jpg",
+     "img_alt": "/assets/p/golden-hour-oversized-sweatshirt-Nb-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV308GoldenHourL_1"
      ]
     },
@@ -5587,10 +5375,9 @@ var CATALOG = {
      "name": "Bottle Green",
      "hex": "#1F4D3A",
      "ink": "light",
-     "img": "/assets/p/golden-hour-oversized-sweatshirt-Gn-back.jpg",
-     "img_alt": "/assets/p/golden-hour-oversized-sweatshirt-Gn-front.jpg",
+     "img": "/assets/p/golden-hour-oversized-sweatshirt-Gn-front.jpg",
+     "img_alt": "/assets/p/golden-hour-oversized-sweatshirt-Gn-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV308GoldenHourL_1"
      ]
     },
@@ -5599,10 +5386,9 @@ var CATALOG = {
      "name": "Maroon",
      "hex": "#6B1F2A",
      "ink": "light",
-     "img": "/assets/p/golden-hour-oversized-sweatshirt-Mn-back.jpg",
-     "img_alt": "/assets/p/golden-hour-oversized-sweatshirt-Mn-front.jpg",
+     "img": "/assets/p/golden-hour-oversized-sweatshirt-Mn-front.jpg",
+     "img_alt": "/assets/p/golden-hour-oversized-sweatshirt-Mn-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV308GoldenHourL_1"
      ]
     },
@@ -5611,10 +5397,9 @@ var CATALOG = {
      "name": "White",
      "hex": "#F2F2F0",
      "ink": "dark",
-     "img": "/assets/p/golden-hour-oversized-sweatshirt-Wh-back.jpg",
-     "img_alt": "/assets/p/golden-hour-oversized-sweatshirt-Wh-front.jpg",
+     "img": "/assets/p/golden-hour-oversized-sweatshirt-Wh-front.jpg",
+     "img_alt": "/assets/p/golden-hour-oversized-sweatshirt-Wh-back.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV308GoldenHourD_1"
      ]
     },
@@ -5623,10 +5408,9 @@ var CATALOG = {
      "name": "Lavender",
      "hex": "#C9BFE3",
      "ink": "dark",
-     "img": "/assets/p/golden-hour-oversized-sweatshirt-Lv-back.jpg",
-     "img_alt": "/assets/p/golden-hour-oversized-sweatshirt-Lv-front.jpg",
+     "img": "/assets/p/golden-hour-oversized-sweatshirt-Lv-front.jpg",
+     "img_alt": "/assets/p/golden-hour-oversized-sweatshirt-Lv-back.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV308GoldenHourD_1"
      ]
     }
@@ -5641,24 +5425,18 @@ var CATALOG = {
    "style": "UH35",
    "category": "sweatshirts",
    "short": "not in a hurry.",
-   "long": "Three words set large on the back, with a slow dotted line that ends in a single dot. Rings on the chest.",
-   "price": 2049,
-   "price_3xl": 2149,
-   "area": "a3",
-   "print_view": "back",
-   "print_desc": "OONVALE rings small on the left chest, design across the upper back",
+   "long": "Three words set across the chest, with a slow dotted line that ends in a single dot.",
+   "price": 1649,
+   "price_3xl": 1749,
+   "area": "a4",
+   "print_view": "front",
+   "print_desc": "Centre chest",
    "print_type_id": "1",
    "prints": [
     {
-     "placement_sku": "lp",
-     "width_in": 4,
-     "height_in": 4,
-     "stem": "OV301TheMark{ink}_1"
-    },
-    {
-     "placement_sku": "bk",
-     "width_in": 12.76,
-     "height_in": 18,
+     "placement_sku": "fr",
+     "width_in": 7.8,
+     "height_in": 11,
      "stem": "OV309NotInAHurry{ink}_1"
     }
    ],
@@ -5668,10 +5446,9 @@ var CATALOG = {
      "name": "Black",
      "hex": "#1D1D1F",
      "ink": "light",
-     "img": "/assets/p/not-in-a-hurry-oversized-sweatshirt-Bk-back.jpg",
-     "img_alt": "/assets/p/not-in-a-hurry-oversized-sweatshirt-Bk-front.jpg",
+     "img": "/assets/p/not-in-a-hurry-oversized-sweatshirt-Bk-front.jpg",
+     "img_alt": "/assets/p/not-in-a-hurry-oversized-sweatshirt-Bk-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV309NotInAHurryL_1"
      ]
     },
@@ -5680,10 +5457,9 @@ var CATALOG = {
      "name": "Navy Blue",
      "hex": "#1F2A44",
      "ink": "light",
-     "img": "/assets/p/not-in-a-hurry-oversized-sweatshirt-Nb-back.jpg",
-     "img_alt": "/assets/p/not-in-a-hurry-oversized-sweatshirt-Nb-front.jpg",
+     "img": "/assets/p/not-in-a-hurry-oversized-sweatshirt-Nb-front.jpg",
+     "img_alt": "/assets/p/not-in-a-hurry-oversized-sweatshirt-Nb-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV309NotInAHurryL_1"
      ]
     },
@@ -5692,10 +5468,9 @@ var CATALOG = {
      "name": "Bottle Green",
      "hex": "#1F4D3A",
      "ink": "light",
-     "img": "/assets/p/not-in-a-hurry-oversized-sweatshirt-Gn-back.jpg",
-     "img_alt": "/assets/p/not-in-a-hurry-oversized-sweatshirt-Gn-front.jpg",
+     "img": "/assets/p/not-in-a-hurry-oversized-sweatshirt-Gn-front.jpg",
+     "img_alt": "/assets/p/not-in-a-hurry-oversized-sweatshirt-Gn-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV309NotInAHurryL_1"
      ]
     },
@@ -5704,10 +5479,9 @@ var CATALOG = {
      "name": "Maroon",
      "hex": "#6B1F2A",
      "ink": "light",
-     "img": "/assets/p/not-in-a-hurry-oversized-sweatshirt-Mn-back.jpg",
-     "img_alt": "/assets/p/not-in-a-hurry-oversized-sweatshirt-Mn-front.jpg",
+     "img": "/assets/p/not-in-a-hurry-oversized-sweatshirt-Mn-front.jpg",
+     "img_alt": "/assets/p/not-in-a-hurry-oversized-sweatshirt-Mn-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV309NotInAHurryL_1"
      ]
     },
@@ -5716,10 +5490,9 @@ var CATALOG = {
      "name": "White",
      "hex": "#F2F2F0",
      "ink": "dark",
-     "img": "/assets/p/not-in-a-hurry-oversized-sweatshirt-Wh-back.jpg",
-     "img_alt": "/assets/p/not-in-a-hurry-oversized-sweatshirt-Wh-front.jpg",
+     "img": "/assets/p/not-in-a-hurry-oversized-sweatshirt-Wh-front.jpg",
+     "img_alt": "/assets/p/not-in-a-hurry-oversized-sweatshirt-Wh-back.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV309NotInAHurryD_1"
      ]
     },
@@ -5728,10 +5501,9 @@ var CATALOG = {
      "name": "Lavender",
      "hex": "#C9BFE3",
      "ink": "dark",
-     "img": "/assets/p/not-in-a-hurry-oversized-sweatshirt-Lv-back.jpg",
-     "img_alt": "/assets/p/not-in-a-hurry-oversized-sweatshirt-Lv-front.jpg",
+     "img": "/assets/p/not-in-a-hurry-oversized-sweatshirt-Lv-front.jpg",
+     "img_alt": "/assets/p/not-in-a-hurry-oversized-sweatshirt-Lv-back.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV309NotInAHurryD_1"
      ]
     }
@@ -5746,24 +5518,18 @@ var CATALOG = {
    "style": "UH35",
    "category": "sweatshirts",
    "short": "stay in your orbit.",
-   "long": "A small solar system of thin rings and planets around a warm sun, with stay in your orbit. beneath. Rings on the chest.",
-   "price": 2049,
-   "price_3xl": 2149,
-   "area": "a3",
-   "print_view": "back",
-   "print_desc": "OONVALE rings small on the left chest, design across the upper back",
+   "long": "A small solar system of thin rings and planets around a warm sun, with stay in your orbit. beneath.",
+   "price": 1649,
+   "price_3xl": 1749,
+   "area": "a4",
+   "print_view": "front",
+   "print_desc": "Centre chest",
    "print_type_id": "1",
    "prints": [
     {
-     "placement_sku": "lp",
-     "width_in": 4,
-     "height_in": 4,
-     "stem": "OV301TheMark{ink}_1"
-    },
-    {
-     "placement_sku": "bk",
-     "width_in": 12.76,
-     "height_in": 18,
+     "placement_sku": "fr",
+     "width_in": 7.8,
+     "height_in": 11,
      "stem": "OV310Orbit{ink}_1"
     }
    ],
@@ -5773,10 +5539,9 @@ var CATALOG = {
      "name": "Black",
      "hex": "#1D1D1F",
      "ink": "light",
-     "img": "/assets/p/orbit-oversized-sweatshirt-Bk-back.jpg",
-     "img_alt": "/assets/p/orbit-oversized-sweatshirt-Bk-front.jpg",
+     "img": "/assets/p/orbit-oversized-sweatshirt-Bk-front.jpg",
+     "img_alt": "/assets/p/orbit-oversized-sweatshirt-Bk-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV310OrbitL_1"
      ]
     },
@@ -5785,10 +5550,9 @@ var CATALOG = {
      "name": "Navy Blue",
      "hex": "#1F2A44",
      "ink": "light",
-     "img": "/assets/p/orbit-oversized-sweatshirt-Nb-back.jpg",
-     "img_alt": "/assets/p/orbit-oversized-sweatshirt-Nb-front.jpg",
+     "img": "/assets/p/orbit-oversized-sweatshirt-Nb-front.jpg",
+     "img_alt": "/assets/p/orbit-oversized-sweatshirt-Nb-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV310OrbitL_1"
      ]
     },
@@ -5797,10 +5561,9 @@ var CATALOG = {
      "name": "Bottle Green",
      "hex": "#1F4D3A",
      "ink": "light",
-     "img": "/assets/p/orbit-oversized-sweatshirt-Gn-back.jpg",
-     "img_alt": "/assets/p/orbit-oversized-sweatshirt-Gn-front.jpg",
+     "img": "/assets/p/orbit-oversized-sweatshirt-Gn-front.jpg",
+     "img_alt": "/assets/p/orbit-oversized-sweatshirt-Gn-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV310OrbitL_1"
      ]
     },
@@ -5809,10 +5572,9 @@ var CATALOG = {
      "name": "Maroon",
      "hex": "#6B1F2A",
      "ink": "light",
-     "img": "/assets/p/orbit-oversized-sweatshirt-Mn-back.jpg",
-     "img_alt": "/assets/p/orbit-oversized-sweatshirt-Mn-front.jpg",
+     "img": "/assets/p/orbit-oversized-sweatshirt-Mn-front.jpg",
+     "img_alt": "/assets/p/orbit-oversized-sweatshirt-Mn-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV310OrbitL_1"
      ]
     },
@@ -5821,10 +5583,9 @@ var CATALOG = {
      "name": "White",
      "hex": "#F2F2F0",
      "ink": "dark",
-     "img": "/assets/p/orbit-oversized-sweatshirt-Wh-back.jpg",
-     "img_alt": "/assets/p/orbit-oversized-sweatshirt-Wh-front.jpg",
+     "img": "/assets/p/orbit-oversized-sweatshirt-Wh-front.jpg",
+     "img_alt": "/assets/p/orbit-oversized-sweatshirt-Wh-back.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV310OrbitD_1"
      ]
     },
@@ -5833,10 +5594,9 @@ var CATALOG = {
      "name": "Lavender",
      "hex": "#C9BFE3",
      "ink": "dark",
-     "img": "/assets/p/orbit-oversized-sweatshirt-Lv-back.jpg",
-     "img_alt": "/assets/p/orbit-oversized-sweatshirt-Lv-front.jpg",
+     "img": "/assets/p/orbit-oversized-sweatshirt-Lv-front.jpg",
+     "img_alt": "/assets/p/orbit-oversized-sweatshirt-Lv-back.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV310OrbitD_1"
      ]
     }
@@ -5851,24 +5611,18 @@ var CATALOG = {
    "style": "UH35",
    "category": "sweatshirts",
    "short": "A mountain line and a sun.",
-   "long": "One continuous mountain line with a winding trail and a small sun, and THE LONG WAY UP beneath. Rings on the chest.",
-   "price": 2049,
-   "price_3xl": 2149,
-   "area": "a3",
-   "print_view": "back",
-   "print_desc": "OONVALE rings small on the left chest, design across the upper back",
+   "long": "One continuous mountain line with a winding trail and a small sun, and THE LONG WAY UP beneath.",
+   "price": 1649,
+   "price_3xl": 1749,
+   "area": "a4",
+   "print_view": "front",
+   "print_desc": "Centre chest",
    "print_type_id": "1",
    "prints": [
     {
-     "placement_sku": "lp",
-     "width_in": 4,
-     "height_in": 4,
-     "stem": "OV301TheMark{ink}_1"
-    },
-    {
-     "placement_sku": "bk",
-     "width_in": 12.76,
-     "height_in": 18,
+     "placement_sku": "fr",
+     "width_in": 7.8,
+     "height_in": 11,
      "stem": "OV311TheLongWay{ink}_1"
     }
    ],
@@ -5878,10 +5632,9 @@ var CATALOG = {
      "name": "Black",
      "hex": "#1D1D1F",
      "ink": "light",
-     "img": "/assets/p/the-long-way-oversized-sweatshirt-Bk-back.jpg",
-     "img_alt": "/assets/p/the-long-way-oversized-sweatshirt-Bk-front.jpg",
+     "img": "/assets/p/the-long-way-oversized-sweatshirt-Bk-front.jpg",
+     "img_alt": "/assets/p/the-long-way-oversized-sweatshirt-Bk-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV311TheLongWayL_1"
      ]
     },
@@ -5890,10 +5643,9 @@ var CATALOG = {
      "name": "Navy Blue",
      "hex": "#1F2A44",
      "ink": "light",
-     "img": "/assets/p/the-long-way-oversized-sweatshirt-Nb-back.jpg",
-     "img_alt": "/assets/p/the-long-way-oversized-sweatshirt-Nb-front.jpg",
+     "img": "/assets/p/the-long-way-oversized-sweatshirt-Nb-front.jpg",
+     "img_alt": "/assets/p/the-long-way-oversized-sweatshirt-Nb-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV311TheLongWayL_1"
      ]
     },
@@ -5902,10 +5654,9 @@ var CATALOG = {
      "name": "Bottle Green",
      "hex": "#1F4D3A",
      "ink": "light",
-     "img": "/assets/p/the-long-way-oversized-sweatshirt-Gn-back.jpg",
-     "img_alt": "/assets/p/the-long-way-oversized-sweatshirt-Gn-front.jpg",
+     "img": "/assets/p/the-long-way-oversized-sweatshirt-Gn-front.jpg",
+     "img_alt": "/assets/p/the-long-way-oversized-sweatshirt-Gn-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV311TheLongWayL_1"
      ]
     },
@@ -5914,10 +5665,9 @@ var CATALOG = {
      "name": "Maroon",
      "hex": "#6B1F2A",
      "ink": "light",
-     "img": "/assets/p/the-long-way-oversized-sweatshirt-Mn-back.jpg",
-     "img_alt": "/assets/p/the-long-way-oversized-sweatshirt-Mn-front.jpg",
+     "img": "/assets/p/the-long-way-oversized-sweatshirt-Mn-front.jpg",
+     "img_alt": "/assets/p/the-long-way-oversized-sweatshirt-Mn-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV311TheLongWayL_1"
      ]
     },
@@ -5926,10 +5676,9 @@ var CATALOG = {
      "name": "White",
      "hex": "#F2F2F0",
      "ink": "dark",
-     "img": "/assets/p/the-long-way-oversized-sweatshirt-Wh-back.jpg",
-     "img_alt": "/assets/p/the-long-way-oversized-sweatshirt-Wh-front.jpg",
+     "img": "/assets/p/the-long-way-oversized-sweatshirt-Wh-front.jpg",
+     "img_alt": "/assets/p/the-long-way-oversized-sweatshirt-Wh-back.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV311TheLongWayD_1"
      ]
     },
@@ -5938,10 +5687,9 @@ var CATALOG = {
      "name": "Lavender",
      "hex": "#C9BFE3",
      "ink": "dark",
-     "img": "/assets/p/the-long-way-oversized-sweatshirt-Lv-back.jpg",
-     "img_alt": "/assets/p/the-long-way-oversized-sweatshirt-Lv-front.jpg",
+     "img": "/assets/p/the-long-way-oversized-sweatshirt-Lv-front.jpg",
+     "img_alt": "/assets/p/the-long-way-oversized-sweatshirt-Lv-back.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV311TheLongWayD_1"
      ]
     }
@@ -5956,24 +5704,18 @@ var CATALOG = {
    "style": "UH35",
    "category": "sweatshirts",
    "short": "A flame, and warm inside.",
-   "long": "A simple two-tone flame with warm inside. beneath it. For the coldest days. Rings on the chest.",
-   "price": 2049,
-   "price_3xl": 2149,
-   "area": "a3",
-   "print_view": "back",
-   "print_desc": "OONVALE rings small on the left chest, design across the upper back",
+   "long": "A simple two-tone flame with warm inside. beneath it. For the coldest days.",
+   "price": 1649,
+   "price_3xl": 1749,
+   "area": "a4",
+   "print_view": "front",
+   "print_desc": "Centre chest",
    "print_type_id": "1",
    "prints": [
     {
-     "placement_sku": "lp",
-     "width_in": 4,
-     "height_in": 4,
-     "stem": "OV301TheMark{ink}_1"
-    },
-    {
-     "placement_sku": "bk",
-     "width_in": 12.76,
-     "height_in": 18,
+     "placement_sku": "fr",
+     "width_in": 7.8,
+     "height_in": 11,
      "stem": "OV312WarmInside{ink}_1"
     }
    ],
@@ -5983,10 +5725,9 @@ var CATALOG = {
      "name": "Black",
      "hex": "#1D1D1F",
      "ink": "light",
-     "img": "/assets/p/warm-inside-oversized-sweatshirt-Bk-back.jpg",
-     "img_alt": "/assets/p/warm-inside-oversized-sweatshirt-Bk-front.jpg",
+     "img": "/assets/p/warm-inside-oversized-sweatshirt-Bk-front.jpg",
+     "img_alt": "/assets/p/warm-inside-oversized-sweatshirt-Bk-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV312WarmInsideL_1"
      ]
     },
@@ -5995,10 +5736,9 @@ var CATALOG = {
      "name": "Navy Blue",
      "hex": "#1F2A44",
      "ink": "light",
-     "img": "/assets/p/warm-inside-oversized-sweatshirt-Nb-back.jpg",
-     "img_alt": "/assets/p/warm-inside-oversized-sweatshirt-Nb-front.jpg",
+     "img": "/assets/p/warm-inside-oversized-sweatshirt-Nb-front.jpg",
+     "img_alt": "/assets/p/warm-inside-oversized-sweatshirt-Nb-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV312WarmInsideL_1"
      ]
     },
@@ -6007,10 +5747,9 @@ var CATALOG = {
      "name": "Bottle Green",
      "hex": "#1F4D3A",
      "ink": "light",
-     "img": "/assets/p/warm-inside-oversized-sweatshirt-Gn-back.jpg",
-     "img_alt": "/assets/p/warm-inside-oversized-sweatshirt-Gn-front.jpg",
+     "img": "/assets/p/warm-inside-oversized-sweatshirt-Gn-front.jpg",
+     "img_alt": "/assets/p/warm-inside-oversized-sweatshirt-Gn-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV312WarmInsideL_1"
      ]
     },
@@ -6019,10 +5758,9 @@ var CATALOG = {
      "name": "Maroon",
      "hex": "#6B1F2A",
      "ink": "light",
-     "img": "/assets/p/warm-inside-oversized-sweatshirt-Mn-back.jpg",
-     "img_alt": "/assets/p/warm-inside-oversized-sweatshirt-Mn-front.jpg",
+     "img": "/assets/p/warm-inside-oversized-sweatshirt-Mn-front.jpg",
+     "img_alt": "/assets/p/warm-inside-oversized-sweatshirt-Mn-back.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV312WarmInsideL_1"
      ]
     },
@@ -6031,10 +5769,9 @@ var CATALOG = {
      "name": "White",
      "hex": "#F2F2F0",
      "ink": "dark",
-     "img": "/assets/p/warm-inside-oversized-sweatshirt-Wh-back.jpg",
-     "img_alt": "/assets/p/warm-inside-oversized-sweatshirt-Wh-front.jpg",
+     "img": "/assets/p/warm-inside-oversized-sweatshirt-Wh-front.jpg",
+     "img_alt": "/assets/p/warm-inside-oversized-sweatshirt-Wh-back.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV312WarmInsideD_1"
      ]
     },
@@ -6043,10 +5780,9 @@ var CATALOG = {
      "name": "Lavender",
      "hex": "#C9BFE3",
      "ink": "dark",
-     "img": "/assets/p/warm-inside-oversized-sweatshirt-Lv-back.jpg",
-     "img_alt": "/assets/p/warm-inside-oversized-sweatshirt-Lv-front.jpg",
+     "img": "/assets/p/warm-inside-oversized-sweatshirt-Lv-front.jpg",
+     "img_alt": "/assets/p/warm-inside-oversized-sweatshirt-Lv-back.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV312WarmInsideD_1"
      ]
     }
@@ -6061,12 +5797,12 @@ var CATALOG = {
    "style": "UH24",
    "category": "hoodies",
    "short": "Just the rings, on the chest.",
-   "long": "The two OONVALE rings, small on the left chest. Nothing on the back, nothing else to say.",
+   "long": "The two OONVALE rings, small on the left chest. Nothing else to say.",
    "price": 1499,
    "price_3xl": 1599,
    "area": "pocket",
    "print_view": "front",
-   "print_desc": "OONVALE rings small on the left chest, a small mark down the left sleeve",
+   "print_desc": "OONVALE rings small on the left chest, plus a small mark down the left sleeve",
    "print_type_id": "1",
    "prints": [
     {
@@ -6171,25 +5907,19 @@ var CATALOG = {
    "vale": "03",
    "style": "UH24",
    "category": "hoodies",
-   "short": "A half sun over soft lines, on the back.",
-   "long": "A rising half sun over three soft lines, with SLOW MORNINGS beneath. The rings sit small on the chest.",
-   "price": 1999,
-   "price_3xl": 2099,
-   "area": "a3",
-   "print_view": "back",
-   "print_desc": "OONVALE rings small on the left chest, design across the upper back, a small mark down the left sleeve",
+   "short": "A half sun over soft lines.",
+   "long": "A rising half sun over three soft lines, with SLOW MORNINGS beneath.",
+   "price": 1599,
+   "price_3xl": 1699,
+   "area": "a4",
+   "print_view": "front",
+   "print_desc": "Centre chest, plus a small mark down the left sleeve",
    "print_type_id": "1",
    "prints": [
     {
-     "placement_sku": "lp",
-     "width_in": 4,
-     "height_in": 4,
-     "stem": "OV301TheMark{ink}_1"
-    },
-    {
-     "placement_sku": "bk",
-     "width_in": 12.76,
-     "height_in": 18,
+     "placement_sku": "fr",
+     "width_in": 7.8,
+     "height_in": 11,
      "stem": "OV302SlowMornings{ink}_1"
     },
     {
@@ -6205,11 +5935,10 @@ var CATALOG = {
      "name": "Black",
      "hex": "#1D1D1F",
      "ink": "light",
-     "img": "/assets/p/slow-mornings-hoodie-Bk-back.jpg",
-     "img_alt": "/assets/p/slow-mornings-hoodie-Bk-front.jpg",
+     "img": "/assets/p/slow-mornings-hoodie-Bk-front.jpg",
+     "img_alt": "/assets/p/slow-mornings-hoodie-Bk-back.jpg",
      "img_sleeve": "/assets/p/slow-mornings-hoodie-Bk-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV302SlowMorningsL_1",
       "OV302SlowMorningsSleeveL_1"
      ]
@@ -6219,11 +5948,10 @@ var CATALOG = {
      "name": "Navy Blue",
      "hex": "#1F2A44",
      "ink": "light",
-     "img": "/assets/p/slow-mornings-hoodie-Nb-back.jpg",
-     "img_alt": "/assets/p/slow-mornings-hoodie-Nb-front.jpg",
+     "img": "/assets/p/slow-mornings-hoodie-Nb-front.jpg",
+     "img_alt": "/assets/p/slow-mornings-hoodie-Nb-back.jpg",
      "img_sleeve": "/assets/p/slow-mornings-hoodie-Nb-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV302SlowMorningsL_1",
       "OV302SlowMorningsSleeveL_1"
      ]
@@ -6233,11 +5961,10 @@ var CATALOG = {
      "name": "Bottle Green",
      "hex": "#1F4D3A",
      "ink": "light",
-     "img": "/assets/p/slow-mornings-hoodie-Gn-back.jpg",
-     "img_alt": "/assets/p/slow-mornings-hoodie-Gn-front.jpg",
+     "img": "/assets/p/slow-mornings-hoodie-Gn-front.jpg",
+     "img_alt": "/assets/p/slow-mornings-hoodie-Gn-back.jpg",
      "img_sleeve": "/assets/p/slow-mornings-hoodie-Gn-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV302SlowMorningsL_1",
       "OV302SlowMorningsSleeveL_1"
      ]
@@ -6247,11 +5974,10 @@ var CATALOG = {
      "name": "Maroon",
      "hex": "#6B1F2A",
      "ink": "light",
-     "img": "/assets/p/slow-mornings-hoodie-Mn-back.jpg",
-     "img_alt": "/assets/p/slow-mornings-hoodie-Mn-front.jpg",
+     "img": "/assets/p/slow-mornings-hoodie-Mn-front.jpg",
+     "img_alt": "/assets/p/slow-mornings-hoodie-Mn-back.jpg",
      "img_sleeve": "/assets/p/slow-mornings-hoodie-Mn-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV302SlowMorningsL_1",
       "OV302SlowMorningsSleeveL_1"
      ]
@@ -6261,11 +5987,10 @@ var CATALOG = {
      "name": "White",
      "hex": "#F2F2F0",
      "ink": "dark",
-     "img": "/assets/p/slow-mornings-hoodie-Wh-back.jpg",
-     "img_alt": "/assets/p/slow-mornings-hoodie-Wh-front.jpg",
+     "img": "/assets/p/slow-mornings-hoodie-Wh-front.jpg",
+     "img_alt": "/assets/p/slow-mornings-hoodie-Wh-back.jpg",
      "img_sleeve": "/assets/p/slow-mornings-hoodie-Wh-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV302SlowMorningsD_1",
       "OV302SlowMorningsSleeveD_1"
      ]
@@ -6275,11 +6000,10 @@ var CATALOG = {
      "name": "Lavender",
      "hex": "#C9BFE3",
      "ink": "dark",
-     "img": "/assets/p/slow-mornings-hoodie-Lv-back.jpg",
-     "img_alt": "/assets/p/slow-mornings-hoodie-Lv-front.jpg",
+     "img": "/assets/p/slow-mornings-hoodie-Lv-front.jpg",
+     "img_alt": "/assets/p/slow-mornings-hoodie-Lv-back.jpg",
      "img_sleeve": "/assets/p/slow-mornings-hoodie-Lv-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV302SlowMorningsD_1",
       "OV302SlowMorningsSleeveD_1"
      ]
@@ -6295,24 +6019,18 @@ var CATALOG = {
    "style": "UH24",
    "category": "hoodies",
    "short": "stay soft. the world is hard enough.",
-   "long": "Two lines in a quiet italic serif across the upper back: stay soft, the world is hard enough. Rings on the chest.",
-   "price": 1999,
-   "price_3xl": 2099,
-   "area": "a3",
-   "print_view": "back",
-   "print_desc": "OONVALE rings small on the left chest, design across the upper back, a small mark down the left sleeve",
+   "long": "Two lines in a quiet italic serif across the chest: stay soft, the world is hard enough.",
+   "price": 1599,
+   "price_3xl": 1699,
+   "area": "a4",
+   "print_view": "front",
+   "print_desc": "Centre chest, plus a small mark down the left sleeve",
    "print_type_id": "1",
    "prints": [
     {
-     "placement_sku": "lp",
-     "width_in": 4,
-     "height_in": 4,
-     "stem": "OV301TheMark{ink}_1"
-    },
-    {
-     "placement_sku": "bk",
-     "width_in": 12.76,
-     "height_in": 18,
+     "placement_sku": "fr",
+     "width_in": 7.8,
+     "height_in": 11,
      "stem": "OV303StaySoft{ink}_1"
     },
     {
@@ -6328,11 +6046,10 @@ var CATALOG = {
      "name": "Black",
      "hex": "#1D1D1F",
      "ink": "light",
-     "img": "/assets/p/stay-soft-hoodie-Bk-back.jpg",
-     "img_alt": "/assets/p/stay-soft-hoodie-Bk-front.jpg",
+     "img": "/assets/p/stay-soft-hoodie-Bk-front.jpg",
+     "img_alt": "/assets/p/stay-soft-hoodie-Bk-back.jpg",
      "img_sleeve": "/assets/p/stay-soft-hoodie-Bk-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV303StaySoftL_1",
       "OV303StaySoftSleeveL_1"
      ]
@@ -6342,11 +6059,10 @@ var CATALOG = {
      "name": "Navy Blue",
      "hex": "#1F2A44",
      "ink": "light",
-     "img": "/assets/p/stay-soft-hoodie-Nb-back.jpg",
-     "img_alt": "/assets/p/stay-soft-hoodie-Nb-front.jpg",
+     "img": "/assets/p/stay-soft-hoodie-Nb-front.jpg",
+     "img_alt": "/assets/p/stay-soft-hoodie-Nb-back.jpg",
      "img_sleeve": "/assets/p/stay-soft-hoodie-Nb-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV303StaySoftL_1",
       "OV303StaySoftSleeveL_1"
      ]
@@ -6356,11 +6072,10 @@ var CATALOG = {
      "name": "Bottle Green",
      "hex": "#1F4D3A",
      "ink": "light",
-     "img": "/assets/p/stay-soft-hoodie-Gn-back.jpg",
-     "img_alt": "/assets/p/stay-soft-hoodie-Gn-front.jpg",
+     "img": "/assets/p/stay-soft-hoodie-Gn-front.jpg",
+     "img_alt": "/assets/p/stay-soft-hoodie-Gn-back.jpg",
      "img_sleeve": "/assets/p/stay-soft-hoodie-Gn-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV303StaySoftL_1",
       "OV303StaySoftSleeveL_1"
      ]
@@ -6370,11 +6085,10 @@ var CATALOG = {
      "name": "Maroon",
      "hex": "#6B1F2A",
      "ink": "light",
-     "img": "/assets/p/stay-soft-hoodie-Mn-back.jpg",
-     "img_alt": "/assets/p/stay-soft-hoodie-Mn-front.jpg",
+     "img": "/assets/p/stay-soft-hoodie-Mn-front.jpg",
+     "img_alt": "/assets/p/stay-soft-hoodie-Mn-back.jpg",
      "img_sleeve": "/assets/p/stay-soft-hoodie-Mn-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV303StaySoftL_1",
       "OV303StaySoftSleeveL_1"
      ]
@@ -6384,11 +6098,10 @@ var CATALOG = {
      "name": "White",
      "hex": "#F2F2F0",
      "ink": "dark",
-     "img": "/assets/p/stay-soft-hoodie-Wh-back.jpg",
-     "img_alt": "/assets/p/stay-soft-hoodie-Wh-front.jpg",
+     "img": "/assets/p/stay-soft-hoodie-Wh-front.jpg",
+     "img_alt": "/assets/p/stay-soft-hoodie-Wh-back.jpg",
      "img_sleeve": "/assets/p/stay-soft-hoodie-Wh-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV303StaySoftD_1",
       "OV303StaySoftSleeveD_1"
      ]
@@ -6398,11 +6111,10 @@ var CATALOG = {
      "name": "Lavender",
      "hex": "#C9BFE3",
      "ink": "dark",
-     "img": "/assets/p/stay-soft-hoodie-Lv-back.jpg",
-     "img_alt": "/assets/p/stay-soft-hoodie-Lv-front.jpg",
+     "img": "/assets/p/stay-soft-hoodie-Lv-front.jpg",
+     "img_alt": "/assets/p/stay-soft-hoodie-Lv-back.jpg",
      "img_sleeve": "/assets/p/stay-soft-hoodie-Lv-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV303StaySoftD_1",
       "OV303StaySoftSleeveD_1"
      ]
@@ -6417,25 +6129,19 @@ var CATALOG = {
    "vale": "03",
    "style": "UH24",
    "category": "hoodies",
-   "short": "A kite and उड़ते रहो, on the back.",
-   "long": "A single kite on a long dotted string, with उड़ते रहो (keep flying) beneath it. Rings on the chest.",
-   "price": 1999,
-   "price_3xl": 2099,
-   "area": "a3",
-   "print_view": "back",
-   "print_desc": "OONVALE rings small on the left chest, design across the upper back, a small mark down the left sleeve",
+   "short": "A kite and उड़ते रहो.",
+   "long": "A single kite on a long dotted string, with उड़ते रहो (keep flying) beneath it.",
+   "price": 1599,
+   "price_3xl": 1699,
+   "area": "a4",
+   "print_view": "front",
+   "print_desc": "Centre chest, plus a small mark down the left sleeve",
    "print_type_id": "1",
    "prints": [
     {
-     "placement_sku": "lp",
-     "width_in": 4,
-     "height_in": 4,
-     "stem": "OV301TheMark{ink}_1"
-    },
-    {
-     "placement_sku": "bk",
-     "width_in": 12.76,
-     "height_in": 18,
+     "placement_sku": "fr",
+     "width_in": 7.8,
+     "height_in": 11,
      "stem": "OV304Patang{ink}_1"
     },
     {
@@ -6451,11 +6157,10 @@ var CATALOG = {
      "name": "Black",
      "hex": "#1D1D1F",
      "ink": "light",
-     "img": "/assets/p/patang-hoodie-Bk-back.jpg",
-     "img_alt": "/assets/p/patang-hoodie-Bk-front.jpg",
+     "img": "/assets/p/patang-hoodie-Bk-front.jpg",
+     "img_alt": "/assets/p/patang-hoodie-Bk-back.jpg",
      "img_sleeve": "/assets/p/patang-hoodie-Bk-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV304PatangL_1",
       "OV304PatangSleeveL_1"
      ]
@@ -6465,11 +6170,10 @@ var CATALOG = {
      "name": "Navy Blue",
      "hex": "#1F2A44",
      "ink": "light",
-     "img": "/assets/p/patang-hoodie-Nb-back.jpg",
-     "img_alt": "/assets/p/patang-hoodie-Nb-front.jpg",
+     "img": "/assets/p/patang-hoodie-Nb-front.jpg",
+     "img_alt": "/assets/p/patang-hoodie-Nb-back.jpg",
      "img_sleeve": "/assets/p/patang-hoodie-Nb-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV304PatangL_1",
       "OV304PatangSleeveL_1"
      ]
@@ -6479,11 +6183,10 @@ var CATALOG = {
      "name": "Bottle Green",
      "hex": "#1F4D3A",
      "ink": "light",
-     "img": "/assets/p/patang-hoodie-Gn-back.jpg",
-     "img_alt": "/assets/p/patang-hoodie-Gn-front.jpg",
+     "img": "/assets/p/patang-hoodie-Gn-front.jpg",
+     "img_alt": "/assets/p/patang-hoodie-Gn-back.jpg",
      "img_sleeve": "/assets/p/patang-hoodie-Gn-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV304PatangL_1",
       "OV304PatangSleeveL_1"
      ]
@@ -6493,11 +6196,10 @@ var CATALOG = {
      "name": "Maroon",
      "hex": "#6B1F2A",
      "ink": "light",
-     "img": "/assets/p/patang-hoodie-Mn-back.jpg",
-     "img_alt": "/assets/p/patang-hoodie-Mn-front.jpg",
+     "img": "/assets/p/patang-hoodie-Mn-front.jpg",
+     "img_alt": "/assets/p/patang-hoodie-Mn-back.jpg",
      "img_sleeve": "/assets/p/patang-hoodie-Mn-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV304PatangL_1",
       "OV304PatangSleeveL_1"
      ]
@@ -6507,11 +6209,10 @@ var CATALOG = {
      "name": "White",
      "hex": "#F2F2F0",
      "ink": "dark",
-     "img": "/assets/p/patang-hoodie-Wh-back.jpg",
-     "img_alt": "/assets/p/patang-hoodie-Wh-front.jpg",
+     "img": "/assets/p/patang-hoodie-Wh-front.jpg",
+     "img_alt": "/assets/p/patang-hoodie-Wh-back.jpg",
      "img_sleeve": "/assets/p/patang-hoodie-Wh-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV304PatangD_1",
       "OV304PatangSleeveD_1"
      ]
@@ -6521,11 +6222,10 @@ var CATALOG = {
      "name": "Lavender",
      "hex": "#C9BFE3",
      "ink": "dark",
-     "img": "/assets/p/patang-hoodie-Lv-back.jpg",
-     "img_alt": "/assets/p/patang-hoodie-Lv-front.jpg",
+     "img": "/assets/p/patang-hoodie-Lv-front.jpg",
+     "img_alt": "/assets/p/patang-hoodie-Lv-back.jpg",
      "img_sleeve": "/assets/p/patang-hoodie-Lv-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV304PatangD_1",
       "OV304PatangSleeveD_1"
      ]
@@ -6541,24 +6241,18 @@ var CATALOG = {
    "style": "UH24",
    "category": "hoodies",
    "short": "A cutting chai, drawn simple.",
-   "long": "A line-drawn cutting chai glass with steam rising, and chai hours. beneath. All day, every day. Rings on the chest.",
-   "price": 1999,
-   "price_3xl": 2099,
-   "area": "a3",
-   "print_view": "back",
-   "print_desc": "OONVALE rings small on the left chest, design across the upper back, a small mark down the left sleeve",
+   "long": "A line-drawn cutting chai glass with steam rising, and chai hours. beneath. All day, every day.",
+   "price": 1599,
+   "price_3xl": 1699,
+   "area": "a4",
+   "print_view": "front",
+   "print_desc": "Centre chest, plus a small mark down the left sleeve",
    "print_type_id": "1",
    "prints": [
     {
-     "placement_sku": "lp",
-     "width_in": 4,
-     "height_in": 4,
-     "stem": "OV301TheMark{ink}_1"
-    },
-    {
-     "placement_sku": "bk",
-     "width_in": 12.76,
-     "height_in": 18,
+     "placement_sku": "fr",
+     "width_in": 7.8,
+     "height_in": 11,
      "stem": "OV305ChaiHours{ink}_1"
     },
     {
@@ -6574,11 +6268,10 @@ var CATALOG = {
      "name": "Black",
      "hex": "#1D1D1F",
      "ink": "light",
-     "img": "/assets/p/chai-hours-hoodie-Bk-back.jpg",
-     "img_alt": "/assets/p/chai-hours-hoodie-Bk-front.jpg",
+     "img": "/assets/p/chai-hours-hoodie-Bk-front.jpg",
+     "img_alt": "/assets/p/chai-hours-hoodie-Bk-back.jpg",
      "img_sleeve": "/assets/p/chai-hours-hoodie-Bk-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV305ChaiHoursL_1",
       "OV305ChaiHoursSleeveL_1"
      ]
@@ -6588,11 +6281,10 @@ var CATALOG = {
      "name": "Navy Blue",
      "hex": "#1F2A44",
      "ink": "light",
-     "img": "/assets/p/chai-hours-hoodie-Nb-back.jpg",
-     "img_alt": "/assets/p/chai-hours-hoodie-Nb-front.jpg",
+     "img": "/assets/p/chai-hours-hoodie-Nb-front.jpg",
+     "img_alt": "/assets/p/chai-hours-hoodie-Nb-back.jpg",
      "img_sleeve": "/assets/p/chai-hours-hoodie-Nb-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV305ChaiHoursL_1",
       "OV305ChaiHoursSleeveL_1"
      ]
@@ -6602,11 +6294,10 @@ var CATALOG = {
      "name": "Bottle Green",
      "hex": "#1F4D3A",
      "ink": "light",
-     "img": "/assets/p/chai-hours-hoodie-Gn-back.jpg",
-     "img_alt": "/assets/p/chai-hours-hoodie-Gn-front.jpg",
+     "img": "/assets/p/chai-hours-hoodie-Gn-front.jpg",
+     "img_alt": "/assets/p/chai-hours-hoodie-Gn-back.jpg",
      "img_sleeve": "/assets/p/chai-hours-hoodie-Gn-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV305ChaiHoursL_1",
       "OV305ChaiHoursSleeveL_1"
      ]
@@ -6616,11 +6307,10 @@ var CATALOG = {
      "name": "Maroon",
      "hex": "#6B1F2A",
      "ink": "light",
-     "img": "/assets/p/chai-hours-hoodie-Mn-back.jpg",
-     "img_alt": "/assets/p/chai-hours-hoodie-Mn-front.jpg",
+     "img": "/assets/p/chai-hours-hoodie-Mn-front.jpg",
+     "img_alt": "/assets/p/chai-hours-hoodie-Mn-back.jpg",
      "img_sleeve": "/assets/p/chai-hours-hoodie-Mn-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV305ChaiHoursL_1",
       "OV305ChaiHoursSleeveL_1"
      ]
@@ -6630,11 +6320,10 @@ var CATALOG = {
      "name": "White",
      "hex": "#F2F2F0",
      "ink": "dark",
-     "img": "/assets/p/chai-hours-hoodie-Wh-back.jpg",
-     "img_alt": "/assets/p/chai-hours-hoodie-Wh-front.jpg",
+     "img": "/assets/p/chai-hours-hoodie-Wh-front.jpg",
+     "img_alt": "/assets/p/chai-hours-hoodie-Wh-back.jpg",
      "img_sleeve": "/assets/p/chai-hours-hoodie-Wh-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV305ChaiHoursD_1",
       "OV305ChaiHoursSleeveD_1"
      ]
@@ -6644,11 +6333,10 @@ var CATALOG = {
      "name": "Lavender",
      "hex": "#C9BFE3",
      "ink": "dark",
-     "img": "/assets/p/chai-hours-hoodie-Lv-back.jpg",
-     "img_alt": "/assets/p/chai-hours-hoodie-Lv-front.jpg",
+     "img": "/assets/p/chai-hours-hoodie-Lv-front.jpg",
+     "img_alt": "/assets/p/chai-hours-hoodie-Lv-back.jpg",
      "img_sleeve": "/assets/p/chai-hours-hoodie-Lv-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV305ChaiHoursD_1",
       "OV305ChaiHoursSleeveD_1"
      ]
@@ -6664,24 +6352,18 @@ var CATALOG = {
    "style": "UH24",
    "category": "hoodies",
    "short": "Seven moon phases in a row.",
-   "long": "The moon from new to full in one clean row, with every phase counts. beneath. Rings on the chest.",
-   "price": 1999,
-   "price_3xl": 2099,
-   "area": "a3",
-   "print_view": "back",
-   "print_desc": "OONVALE rings small on the left chest, design across the upper back, a small mark down the left sleeve",
+   "long": "The moon from new to full in one clean row, with every phase counts. beneath.",
+   "price": 1599,
+   "price_3xl": 1699,
+   "area": "a4",
+   "print_view": "front",
+   "print_desc": "Centre chest, plus a small mark down the left sleeve",
    "print_type_id": "1",
    "prints": [
     {
-     "placement_sku": "lp",
-     "width_in": 4,
-     "height_in": 4,
-     "stem": "OV301TheMark{ink}_1"
-    },
-    {
-     "placement_sku": "bk",
-     "width_in": 12.76,
-     "height_in": 18,
+     "placement_sku": "fr",
+     "width_in": 7.8,
+     "height_in": 11,
      "stem": "OV306EveryPhase{ink}_1"
     },
     {
@@ -6697,11 +6379,10 @@ var CATALOG = {
      "name": "Black",
      "hex": "#1D1D1F",
      "ink": "light",
-     "img": "/assets/p/every-phase-hoodie-Bk-back.jpg",
-     "img_alt": "/assets/p/every-phase-hoodie-Bk-front.jpg",
+     "img": "/assets/p/every-phase-hoodie-Bk-front.jpg",
+     "img_alt": "/assets/p/every-phase-hoodie-Bk-back.jpg",
      "img_sleeve": "/assets/p/every-phase-hoodie-Bk-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV306EveryPhaseL_1",
       "OV306EveryPhaseSleeveL_1"
      ]
@@ -6711,11 +6392,10 @@ var CATALOG = {
      "name": "Navy Blue",
      "hex": "#1F2A44",
      "ink": "light",
-     "img": "/assets/p/every-phase-hoodie-Nb-back.jpg",
-     "img_alt": "/assets/p/every-phase-hoodie-Nb-front.jpg",
+     "img": "/assets/p/every-phase-hoodie-Nb-front.jpg",
+     "img_alt": "/assets/p/every-phase-hoodie-Nb-back.jpg",
      "img_sleeve": "/assets/p/every-phase-hoodie-Nb-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV306EveryPhaseL_1",
       "OV306EveryPhaseSleeveL_1"
      ]
@@ -6725,11 +6405,10 @@ var CATALOG = {
      "name": "Bottle Green",
      "hex": "#1F4D3A",
      "ink": "light",
-     "img": "/assets/p/every-phase-hoodie-Gn-back.jpg",
-     "img_alt": "/assets/p/every-phase-hoodie-Gn-front.jpg",
+     "img": "/assets/p/every-phase-hoodie-Gn-front.jpg",
+     "img_alt": "/assets/p/every-phase-hoodie-Gn-back.jpg",
      "img_sleeve": "/assets/p/every-phase-hoodie-Gn-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV306EveryPhaseL_1",
       "OV306EveryPhaseSleeveL_1"
      ]
@@ -6739,11 +6418,10 @@ var CATALOG = {
      "name": "Maroon",
      "hex": "#6B1F2A",
      "ink": "light",
-     "img": "/assets/p/every-phase-hoodie-Mn-back.jpg",
-     "img_alt": "/assets/p/every-phase-hoodie-Mn-front.jpg",
+     "img": "/assets/p/every-phase-hoodie-Mn-front.jpg",
+     "img_alt": "/assets/p/every-phase-hoodie-Mn-back.jpg",
      "img_sleeve": "/assets/p/every-phase-hoodie-Mn-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV306EveryPhaseL_1",
       "OV306EveryPhaseSleeveL_1"
      ]
@@ -6753,11 +6431,10 @@ var CATALOG = {
      "name": "White",
      "hex": "#F2F2F0",
      "ink": "dark",
-     "img": "/assets/p/every-phase-hoodie-Wh-back.jpg",
-     "img_alt": "/assets/p/every-phase-hoodie-Wh-front.jpg",
+     "img": "/assets/p/every-phase-hoodie-Wh-front.jpg",
+     "img_alt": "/assets/p/every-phase-hoodie-Wh-back.jpg",
      "img_sleeve": "/assets/p/every-phase-hoodie-Wh-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV306EveryPhaseD_1",
       "OV306EveryPhaseSleeveD_1"
      ]
@@ -6767,11 +6444,10 @@ var CATALOG = {
      "name": "Lavender",
      "hex": "#C9BFE3",
      "ink": "dark",
-     "img": "/assets/p/every-phase-hoodie-Lv-back.jpg",
-     "img_alt": "/assets/p/every-phase-hoodie-Lv-front.jpg",
+     "img": "/assets/p/every-phase-hoodie-Lv-front.jpg",
+     "img_alt": "/assets/p/every-phase-hoodie-Lv-back.jpg",
      "img_sleeve": "/assets/p/every-phase-hoodie-Lv-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV306EveryPhaseD_1",
       "OV306EveryPhaseSleeveD_1"
      ]
@@ -6787,24 +6463,18 @@ var CATALOG = {
    "style": "UH24",
    "category": "hoodies",
    "short": "Nine shapes in a grid.",
-   "long": "Circles, quarters and triangles in a three-by-three grid, in two tones. Form follows feeling. Rings on the chest.",
-   "price": 1999,
-   "price_3xl": 2099,
-   "area": "a3",
-   "print_view": "back",
-   "print_desc": "OONVALE rings small on the left chest, design across the upper back, a small mark down the left sleeve",
+   "long": "Circles, quarters and triangles in a three-by-three grid, in two tones. Form follows feeling.",
+   "price": 1599,
+   "price_3xl": 1699,
+   "area": "a4",
+   "print_view": "front",
+   "print_desc": "Centre chest, plus a small mark down the left sleeve",
    "print_type_id": "1",
    "prints": [
     {
-     "placement_sku": "lp",
-     "width_in": 4,
-     "height_in": 4,
-     "stem": "OV301TheMark{ink}_1"
-    },
-    {
-     "placement_sku": "bk",
-     "width_in": 12.76,
-     "height_in": 18,
+     "placement_sku": "fr",
+     "width_in": 7.8,
+     "height_in": 11,
      "stem": "OV307Bauhaus{ink}_1"
     },
     {
@@ -6820,11 +6490,10 @@ var CATALOG = {
      "name": "Black",
      "hex": "#1D1D1F",
      "ink": "light",
-     "img": "/assets/p/bauhaus-hoodie-Bk-back.jpg",
-     "img_alt": "/assets/p/bauhaus-hoodie-Bk-front.jpg",
+     "img": "/assets/p/bauhaus-hoodie-Bk-front.jpg",
+     "img_alt": "/assets/p/bauhaus-hoodie-Bk-back.jpg",
      "img_sleeve": "/assets/p/bauhaus-hoodie-Bk-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV307BauhausL_1",
       "OV307BauhausSleeveL_1"
      ]
@@ -6834,11 +6503,10 @@ var CATALOG = {
      "name": "Navy Blue",
      "hex": "#1F2A44",
      "ink": "light",
-     "img": "/assets/p/bauhaus-hoodie-Nb-back.jpg",
-     "img_alt": "/assets/p/bauhaus-hoodie-Nb-front.jpg",
+     "img": "/assets/p/bauhaus-hoodie-Nb-front.jpg",
+     "img_alt": "/assets/p/bauhaus-hoodie-Nb-back.jpg",
      "img_sleeve": "/assets/p/bauhaus-hoodie-Nb-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV307BauhausL_1",
       "OV307BauhausSleeveL_1"
      ]
@@ -6848,11 +6516,10 @@ var CATALOG = {
      "name": "Bottle Green",
      "hex": "#1F4D3A",
      "ink": "light",
-     "img": "/assets/p/bauhaus-hoodie-Gn-back.jpg",
-     "img_alt": "/assets/p/bauhaus-hoodie-Gn-front.jpg",
+     "img": "/assets/p/bauhaus-hoodie-Gn-front.jpg",
+     "img_alt": "/assets/p/bauhaus-hoodie-Gn-back.jpg",
      "img_sleeve": "/assets/p/bauhaus-hoodie-Gn-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV307BauhausL_1",
       "OV307BauhausSleeveL_1"
      ]
@@ -6862,11 +6529,10 @@ var CATALOG = {
      "name": "Maroon",
      "hex": "#6B1F2A",
      "ink": "light",
-     "img": "/assets/p/bauhaus-hoodie-Mn-back.jpg",
-     "img_alt": "/assets/p/bauhaus-hoodie-Mn-front.jpg",
+     "img": "/assets/p/bauhaus-hoodie-Mn-front.jpg",
+     "img_alt": "/assets/p/bauhaus-hoodie-Mn-back.jpg",
      "img_sleeve": "/assets/p/bauhaus-hoodie-Mn-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV307BauhausL_1",
       "OV307BauhausSleeveL_1"
      ]
@@ -6876,11 +6542,10 @@ var CATALOG = {
      "name": "White",
      "hex": "#F2F2F0",
      "ink": "dark",
-     "img": "/assets/p/bauhaus-hoodie-Wh-back.jpg",
-     "img_alt": "/assets/p/bauhaus-hoodie-Wh-front.jpg",
+     "img": "/assets/p/bauhaus-hoodie-Wh-front.jpg",
+     "img_alt": "/assets/p/bauhaus-hoodie-Wh-back.jpg",
      "img_sleeve": "/assets/p/bauhaus-hoodie-Wh-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV307BauhausD_1",
       "OV307BauhausSleeveD_1"
      ]
@@ -6890,11 +6555,10 @@ var CATALOG = {
      "name": "Lavender",
      "hex": "#C9BFE3",
      "ink": "dark",
-     "img": "/assets/p/bauhaus-hoodie-Lv-back.jpg",
-     "img_alt": "/assets/p/bauhaus-hoodie-Lv-front.jpg",
+     "img": "/assets/p/bauhaus-hoodie-Lv-front.jpg",
+     "img_alt": "/assets/p/bauhaus-hoodie-Lv-back.jpg",
      "img_sleeve": "/assets/p/bauhaus-hoodie-Lv-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV307BauhausD_1",
       "OV307BauhausSleeveD_1"
      ]
@@ -6910,24 +6574,18 @@ var CATALOG = {
    "style": "UH24",
    "category": "hoodies",
    "short": "A striped setting sun.",
-   "long": "A sunset drawn in stripes that thin out towards the horizon, with golden hour in italic beneath. Rings on the chest.",
-   "price": 1999,
-   "price_3xl": 2099,
-   "area": "a3",
-   "print_view": "back",
-   "print_desc": "OONVALE rings small on the left chest, design across the upper back, a small mark down the left sleeve",
+   "long": "A sunset drawn in stripes that thin out towards the horizon, with golden hour in italic beneath.",
+   "price": 1599,
+   "price_3xl": 1699,
+   "area": "a4",
+   "print_view": "front",
+   "print_desc": "Centre chest, plus a small mark down the left sleeve",
    "print_type_id": "1",
    "prints": [
     {
-     "placement_sku": "lp",
-     "width_in": 4,
-     "height_in": 4,
-     "stem": "OV301TheMark{ink}_1"
-    },
-    {
-     "placement_sku": "bk",
-     "width_in": 12.76,
-     "height_in": 18,
+     "placement_sku": "fr",
+     "width_in": 7.8,
+     "height_in": 11,
      "stem": "OV308GoldenHour{ink}_1"
     },
     {
@@ -6943,11 +6601,10 @@ var CATALOG = {
      "name": "Black",
      "hex": "#1D1D1F",
      "ink": "light",
-     "img": "/assets/p/golden-hour-hoodie-Bk-back.jpg",
-     "img_alt": "/assets/p/golden-hour-hoodie-Bk-front.jpg",
+     "img": "/assets/p/golden-hour-hoodie-Bk-front.jpg",
+     "img_alt": "/assets/p/golden-hour-hoodie-Bk-back.jpg",
      "img_sleeve": "/assets/p/golden-hour-hoodie-Bk-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV308GoldenHourL_1",
       "OV308GoldenHourSleeveL_1"
      ]
@@ -6957,11 +6614,10 @@ var CATALOG = {
      "name": "Navy Blue",
      "hex": "#1F2A44",
      "ink": "light",
-     "img": "/assets/p/golden-hour-hoodie-Nb-back.jpg",
-     "img_alt": "/assets/p/golden-hour-hoodie-Nb-front.jpg",
+     "img": "/assets/p/golden-hour-hoodie-Nb-front.jpg",
+     "img_alt": "/assets/p/golden-hour-hoodie-Nb-back.jpg",
      "img_sleeve": "/assets/p/golden-hour-hoodie-Nb-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV308GoldenHourL_1",
       "OV308GoldenHourSleeveL_1"
      ]
@@ -6971,11 +6627,10 @@ var CATALOG = {
      "name": "Bottle Green",
      "hex": "#1F4D3A",
      "ink": "light",
-     "img": "/assets/p/golden-hour-hoodie-Gn-back.jpg",
-     "img_alt": "/assets/p/golden-hour-hoodie-Gn-front.jpg",
+     "img": "/assets/p/golden-hour-hoodie-Gn-front.jpg",
+     "img_alt": "/assets/p/golden-hour-hoodie-Gn-back.jpg",
      "img_sleeve": "/assets/p/golden-hour-hoodie-Gn-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV308GoldenHourL_1",
       "OV308GoldenHourSleeveL_1"
      ]
@@ -6985,11 +6640,10 @@ var CATALOG = {
      "name": "Maroon",
      "hex": "#6B1F2A",
      "ink": "light",
-     "img": "/assets/p/golden-hour-hoodie-Mn-back.jpg",
-     "img_alt": "/assets/p/golden-hour-hoodie-Mn-front.jpg",
+     "img": "/assets/p/golden-hour-hoodie-Mn-front.jpg",
+     "img_alt": "/assets/p/golden-hour-hoodie-Mn-back.jpg",
      "img_sleeve": "/assets/p/golden-hour-hoodie-Mn-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV308GoldenHourL_1",
       "OV308GoldenHourSleeveL_1"
      ]
@@ -6999,11 +6653,10 @@ var CATALOG = {
      "name": "White",
      "hex": "#F2F2F0",
      "ink": "dark",
-     "img": "/assets/p/golden-hour-hoodie-Wh-back.jpg",
-     "img_alt": "/assets/p/golden-hour-hoodie-Wh-front.jpg",
+     "img": "/assets/p/golden-hour-hoodie-Wh-front.jpg",
+     "img_alt": "/assets/p/golden-hour-hoodie-Wh-back.jpg",
      "img_sleeve": "/assets/p/golden-hour-hoodie-Wh-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV308GoldenHourD_1",
       "OV308GoldenHourSleeveD_1"
      ]
@@ -7013,11 +6666,10 @@ var CATALOG = {
      "name": "Lavender",
      "hex": "#C9BFE3",
      "ink": "dark",
-     "img": "/assets/p/golden-hour-hoodie-Lv-back.jpg",
-     "img_alt": "/assets/p/golden-hour-hoodie-Lv-front.jpg",
+     "img": "/assets/p/golden-hour-hoodie-Lv-front.jpg",
+     "img_alt": "/assets/p/golden-hour-hoodie-Lv-back.jpg",
      "img_sleeve": "/assets/p/golden-hour-hoodie-Lv-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV308GoldenHourD_1",
       "OV308GoldenHourSleeveD_1"
      ]
@@ -7033,24 +6685,18 @@ var CATALOG = {
    "style": "UH24",
    "category": "hoodies",
    "short": "not in a hurry.",
-   "long": "Three words set large on the back, with a slow dotted line that ends in a single dot. Rings on the chest.",
-   "price": 1999,
-   "price_3xl": 2099,
-   "area": "a3",
-   "print_view": "back",
-   "print_desc": "OONVALE rings small on the left chest, design across the upper back, a small mark down the left sleeve",
+   "long": "Three words set across the chest, with a slow dotted line that ends in a single dot.",
+   "price": 1599,
+   "price_3xl": 1699,
+   "area": "a4",
+   "print_view": "front",
+   "print_desc": "Centre chest, plus a small mark down the left sleeve",
    "print_type_id": "1",
    "prints": [
     {
-     "placement_sku": "lp",
-     "width_in": 4,
-     "height_in": 4,
-     "stem": "OV301TheMark{ink}_1"
-    },
-    {
-     "placement_sku": "bk",
-     "width_in": 12.76,
-     "height_in": 18,
+     "placement_sku": "fr",
+     "width_in": 7.8,
+     "height_in": 11,
      "stem": "OV309NotInAHurry{ink}_1"
     },
     {
@@ -7066,11 +6712,10 @@ var CATALOG = {
      "name": "Black",
      "hex": "#1D1D1F",
      "ink": "light",
-     "img": "/assets/p/not-in-a-hurry-hoodie-Bk-back.jpg",
-     "img_alt": "/assets/p/not-in-a-hurry-hoodie-Bk-front.jpg",
+     "img": "/assets/p/not-in-a-hurry-hoodie-Bk-front.jpg",
+     "img_alt": "/assets/p/not-in-a-hurry-hoodie-Bk-back.jpg",
      "img_sleeve": "/assets/p/not-in-a-hurry-hoodie-Bk-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV309NotInAHurryL_1",
       "OV309NotInAHurrySleeveL_1"
      ]
@@ -7080,11 +6725,10 @@ var CATALOG = {
      "name": "Navy Blue",
      "hex": "#1F2A44",
      "ink": "light",
-     "img": "/assets/p/not-in-a-hurry-hoodie-Nb-back.jpg",
-     "img_alt": "/assets/p/not-in-a-hurry-hoodie-Nb-front.jpg",
+     "img": "/assets/p/not-in-a-hurry-hoodie-Nb-front.jpg",
+     "img_alt": "/assets/p/not-in-a-hurry-hoodie-Nb-back.jpg",
      "img_sleeve": "/assets/p/not-in-a-hurry-hoodie-Nb-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV309NotInAHurryL_1",
       "OV309NotInAHurrySleeveL_1"
      ]
@@ -7094,11 +6738,10 @@ var CATALOG = {
      "name": "Bottle Green",
      "hex": "#1F4D3A",
      "ink": "light",
-     "img": "/assets/p/not-in-a-hurry-hoodie-Gn-back.jpg",
-     "img_alt": "/assets/p/not-in-a-hurry-hoodie-Gn-front.jpg",
+     "img": "/assets/p/not-in-a-hurry-hoodie-Gn-front.jpg",
+     "img_alt": "/assets/p/not-in-a-hurry-hoodie-Gn-back.jpg",
      "img_sleeve": "/assets/p/not-in-a-hurry-hoodie-Gn-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV309NotInAHurryL_1",
       "OV309NotInAHurrySleeveL_1"
      ]
@@ -7108,11 +6751,10 @@ var CATALOG = {
      "name": "Maroon",
      "hex": "#6B1F2A",
      "ink": "light",
-     "img": "/assets/p/not-in-a-hurry-hoodie-Mn-back.jpg",
-     "img_alt": "/assets/p/not-in-a-hurry-hoodie-Mn-front.jpg",
+     "img": "/assets/p/not-in-a-hurry-hoodie-Mn-front.jpg",
+     "img_alt": "/assets/p/not-in-a-hurry-hoodie-Mn-back.jpg",
      "img_sleeve": "/assets/p/not-in-a-hurry-hoodie-Mn-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV309NotInAHurryL_1",
       "OV309NotInAHurrySleeveL_1"
      ]
@@ -7122,11 +6764,10 @@ var CATALOG = {
      "name": "White",
      "hex": "#F2F2F0",
      "ink": "dark",
-     "img": "/assets/p/not-in-a-hurry-hoodie-Wh-back.jpg",
-     "img_alt": "/assets/p/not-in-a-hurry-hoodie-Wh-front.jpg",
+     "img": "/assets/p/not-in-a-hurry-hoodie-Wh-front.jpg",
+     "img_alt": "/assets/p/not-in-a-hurry-hoodie-Wh-back.jpg",
      "img_sleeve": "/assets/p/not-in-a-hurry-hoodie-Wh-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV309NotInAHurryD_1",
       "OV309NotInAHurrySleeveD_1"
      ]
@@ -7136,11 +6777,10 @@ var CATALOG = {
      "name": "Lavender",
      "hex": "#C9BFE3",
      "ink": "dark",
-     "img": "/assets/p/not-in-a-hurry-hoodie-Lv-back.jpg",
-     "img_alt": "/assets/p/not-in-a-hurry-hoodie-Lv-front.jpg",
+     "img": "/assets/p/not-in-a-hurry-hoodie-Lv-front.jpg",
+     "img_alt": "/assets/p/not-in-a-hurry-hoodie-Lv-back.jpg",
      "img_sleeve": "/assets/p/not-in-a-hurry-hoodie-Lv-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV309NotInAHurryD_1",
       "OV309NotInAHurrySleeveD_1"
      ]
@@ -7156,24 +6796,18 @@ var CATALOG = {
    "style": "UH24",
    "category": "hoodies",
    "short": "stay in your orbit.",
-   "long": "A small solar system of thin rings and planets around a warm sun, with stay in your orbit. beneath. Rings on the chest.",
-   "price": 1999,
-   "price_3xl": 2099,
-   "area": "a3",
-   "print_view": "back",
-   "print_desc": "OONVALE rings small on the left chest, design across the upper back, a small mark down the left sleeve",
+   "long": "A small solar system of thin rings and planets around a warm sun, with stay in your orbit. beneath.",
+   "price": 1599,
+   "price_3xl": 1699,
+   "area": "a4",
+   "print_view": "front",
+   "print_desc": "Centre chest, plus a small mark down the left sleeve",
    "print_type_id": "1",
    "prints": [
     {
-     "placement_sku": "lp",
-     "width_in": 4,
-     "height_in": 4,
-     "stem": "OV301TheMark{ink}_1"
-    },
-    {
-     "placement_sku": "bk",
-     "width_in": 12.76,
-     "height_in": 18,
+     "placement_sku": "fr",
+     "width_in": 7.8,
+     "height_in": 11,
      "stem": "OV310Orbit{ink}_1"
     },
     {
@@ -7189,11 +6823,10 @@ var CATALOG = {
      "name": "Black",
      "hex": "#1D1D1F",
      "ink": "light",
-     "img": "/assets/p/orbit-hoodie-Bk-back.jpg",
-     "img_alt": "/assets/p/orbit-hoodie-Bk-front.jpg",
+     "img": "/assets/p/orbit-hoodie-Bk-front.jpg",
+     "img_alt": "/assets/p/orbit-hoodie-Bk-back.jpg",
      "img_sleeve": "/assets/p/orbit-hoodie-Bk-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV310OrbitL_1",
       "OV310OrbitSleeveL_1"
      ]
@@ -7203,11 +6836,10 @@ var CATALOG = {
      "name": "Navy Blue",
      "hex": "#1F2A44",
      "ink": "light",
-     "img": "/assets/p/orbit-hoodie-Nb-back.jpg",
-     "img_alt": "/assets/p/orbit-hoodie-Nb-front.jpg",
+     "img": "/assets/p/orbit-hoodie-Nb-front.jpg",
+     "img_alt": "/assets/p/orbit-hoodie-Nb-back.jpg",
      "img_sleeve": "/assets/p/orbit-hoodie-Nb-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV310OrbitL_1",
       "OV310OrbitSleeveL_1"
      ]
@@ -7217,11 +6849,10 @@ var CATALOG = {
      "name": "Bottle Green",
      "hex": "#1F4D3A",
      "ink": "light",
-     "img": "/assets/p/orbit-hoodie-Gn-back.jpg",
-     "img_alt": "/assets/p/orbit-hoodie-Gn-front.jpg",
+     "img": "/assets/p/orbit-hoodie-Gn-front.jpg",
+     "img_alt": "/assets/p/orbit-hoodie-Gn-back.jpg",
      "img_sleeve": "/assets/p/orbit-hoodie-Gn-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV310OrbitL_1",
       "OV310OrbitSleeveL_1"
      ]
@@ -7231,11 +6862,10 @@ var CATALOG = {
      "name": "Maroon",
      "hex": "#6B1F2A",
      "ink": "light",
-     "img": "/assets/p/orbit-hoodie-Mn-back.jpg",
-     "img_alt": "/assets/p/orbit-hoodie-Mn-front.jpg",
+     "img": "/assets/p/orbit-hoodie-Mn-front.jpg",
+     "img_alt": "/assets/p/orbit-hoodie-Mn-back.jpg",
      "img_sleeve": "/assets/p/orbit-hoodie-Mn-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV310OrbitL_1",
       "OV310OrbitSleeveL_1"
      ]
@@ -7245,11 +6875,10 @@ var CATALOG = {
      "name": "White",
      "hex": "#F2F2F0",
      "ink": "dark",
-     "img": "/assets/p/orbit-hoodie-Wh-back.jpg",
-     "img_alt": "/assets/p/orbit-hoodie-Wh-front.jpg",
+     "img": "/assets/p/orbit-hoodie-Wh-front.jpg",
+     "img_alt": "/assets/p/orbit-hoodie-Wh-back.jpg",
      "img_sleeve": "/assets/p/orbit-hoodie-Wh-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV310OrbitD_1",
       "OV310OrbitSleeveD_1"
      ]
@@ -7259,11 +6888,10 @@ var CATALOG = {
      "name": "Lavender",
      "hex": "#C9BFE3",
      "ink": "dark",
-     "img": "/assets/p/orbit-hoodie-Lv-back.jpg",
-     "img_alt": "/assets/p/orbit-hoodie-Lv-front.jpg",
+     "img": "/assets/p/orbit-hoodie-Lv-front.jpg",
+     "img_alt": "/assets/p/orbit-hoodie-Lv-back.jpg",
      "img_sleeve": "/assets/p/orbit-hoodie-Lv-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV310OrbitD_1",
       "OV310OrbitSleeveD_1"
      ]
@@ -7279,24 +6907,18 @@ var CATALOG = {
    "style": "UH24",
    "category": "hoodies",
    "short": "A mountain line and a sun.",
-   "long": "One continuous mountain line with a winding trail and a small sun, and THE LONG WAY UP beneath. Rings on the chest.",
-   "price": 1999,
-   "price_3xl": 2099,
-   "area": "a3",
-   "print_view": "back",
-   "print_desc": "OONVALE rings small on the left chest, design across the upper back, a small mark down the left sleeve",
+   "long": "One continuous mountain line with a winding trail and a small sun, and THE LONG WAY UP beneath.",
+   "price": 1599,
+   "price_3xl": 1699,
+   "area": "a4",
+   "print_view": "front",
+   "print_desc": "Centre chest, plus a small mark down the left sleeve",
    "print_type_id": "1",
    "prints": [
     {
-     "placement_sku": "lp",
-     "width_in": 4,
-     "height_in": 4,
-     "stem": "OV301TheMark{ink}_1"
-    },
-    {
-     "placement_sku": "bk",
-     "width_in": 12.76,
-     "height_in": 18,
+     "placement_sku": "fr",
+     "width_in": 7.8,
+     "height_in": 11,
      "stem": "OV311TheLongWay{ink}_1"
     },
     {
@@ -7312,11 +6934,10 @@ var CATALOG = {
      "name": "Black",
      "hex": "#1D1D1F",
      "ink": "light",
-     "img": "/assets/p/the-long-way-hoodie-Bk-back.jpg",
-     "img_alt": "/assets/p/the-long-way-hoodie-Bk-front.jpg",
+     "img": "/assets/p/the-long-way-hoodie-Bk-front.jpg",
+     "img_alt": "/assets/p/the-long-way-hoodie-Bk-back.jpg",
      "img_sleeve": "/assets/p/the-long-way-hoodie-Bk-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV311TheLongWayL_1",
       "OV311TheLongWaySleeveL_1"
      ]
@@ -7326,11 +6947,10 @@ var CATALOG = {
      "name": "Navy Blue",
      "hex": "#1F2A44",
      "ink": "light",
-     "img": "/assets/p/the-long-way-hoodie-Nb-back.jpg",
-     "img_alt": "/assets/p/the-long-way-hoodie-Nb-front.jpg",
+     "img": "/assets/p/the-long-way-hoodie-Nb-front.jpg",
+     "img_alt": "/assets/p/the-long-way-hoodie-Nb-back.jpg",
      "img_sleeve": "/assets/p/the-long-way-hoodie-Nb-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV311TheLongWayL_1",
       "OV311TheLongWaySleeveL_1"
      ]
@@ -7340,11 +6960,10 @@ var CATALOG = {
      "name": "Bottle Green",
      "hex": "#1F4D3A",
      "ink": "light",
-     "img": "/assets/p/the-long-way-hoodie-Gn-back.jpg",
-     "img_alt": "/assets/p/the-long-way-hoodie-Gn-front.jpg",
+     "img": "/assets/p/the-long-way-hoodie-Gn-front.jpg",
+     "img_alt": "/assets/p/the-long-way-hoodie-Gn-back.jpg",
      "img_sleeve": "/assets/p/the-long-way-hoodie-Gn-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV311TheLongWayL_1",
       "OV311TheLongWaySleeveL_1"
      ]
@@ -7354,11 +6973,10 @@ var CATALOG = {
      "name": "Maroon",
      "hex": "#6B1F2A",
      "ink": "light",
-     "img": "/assets/p/the-long-way-hoodie-Mn-back.jpg",
-     "img_alt": "/assets/p/the-long-way-hoodie-Mn-front.jpg",
+     "img": "/assets/p/the-long-way-hoodie-Mn-front.jpg",
+     "img_alt": "/assets/p/the-long-way-hoodie-Mn-back.jpg",
      "img_sleeve": "/assets/p/the-long-way-hoodie-Mn-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV311TheLongWayL_1",
       "OV311TheLongWaySleeveL_1"
      ]
@@ -7368,11 +6986,10 @@ var CATALOG = {
      "name": "White",
      "hex": "#F2F2F0",
      "ink": "dark",
-     "img": "/assets/p/the-long-way-hoodie-Wh-back.jpg",
-     "img_alt": "/assets/p/the-long-way-hoodie-Wh-front.jpg",
+     "img": "/assets/p/the-long-way-hoodie-Wh-front.jpg",
+     "img_alt": "/assets/p/the-long-way-hoodie-Wh-back.jpg",
      "img_sleeve": "/assets/p/the-long-way-hoodie-Wh-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV311TheLongWayD_1",
       "OV311TheLongWaySleeveD_1"
      ]
@@ -7382,11 +6999,10 @@ var CATALOG = {
      "name": "Lavender",
      "hex": "#C9BFE3",
      "ink": "dark",
-     "img": "/assets/p/the-long-way-hoodie-Lv-back.jpg",
-     "img_alt": "/assets/p/the-long-way-hoodie-Lv-front.jpg",
+     "img": "/assets/p/the-long-way-hoodie-Lv-front.jpg",
+     "img_alt": "/assets/p/the-long-way-hoodie-Lv-back.jpg",
      "img_sleeve": "/assets/p/the-long-way-hoodie-Lv-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV311TheLongWayD_1",
       "OV311TheLongWaySleeveD_1"
      ]
@@ -7402,24 +7018,18 @@ var CATALOG = {
    "style": "UH24",
    "category": "hoodies",
    "short": "A flame, and warm inside.",
-   "long": "A simple two-tone flame with warm inside. beneath it. For the coldest days. Rings on the chest.",
-   "price": 1999,
-   "price_3xl": 2099,
-   "area": "a3",
-   "print_view": "back",
-   "print_desc": "OONVALE rings small on the left chest, design across the upper back, a small mark down the left sleeve",
+   "long": "A simple two-tone flame with warm inside. beneath it. For the coldest days.",
+   "price": 1599,
+   "price_3xl": 1699,
+   "area": "a4",
+   "print_view": "front",
+   "print_desc": "Centre chest, plus a small mark down the left sleeve",
    "print_type_id": "1",
    "prints": [
     {
-     "placement_sku": "lp",
-     "width_in": 4,
-     "height_in": 4,
-     "stem": "OV301TheMark{ink}_1"
-    },
-    {
-     "placement_sku": "bk",
-     "width_in": 12.76,
-     "height_in": 18,
+     "placement_sku": "fr",
+     "width_in": 7.8,
+     "height_in": 11,
      "stem": "OV312WarmInside{ink}_1"
     },
     {
@@ -7435,11 +7045,10 @@ var CATALOG = {
      "name": "Black",
      "hex": "#1D1D1F",
      "ink": "light",
-     "img": "/assets/p/warm-inside-hoodie-Bk-back.jpg",
-     "img_alt": "/assets/p/warm-inside-hoodie-Bk-front.jpg",
+     "img": "/assets/p/warm-inside-hoodie-Bk-front.jpg",
+     "img_alt": "/assets/p/warm-inside-hoodie-Bk-back.jpg",
      "img_sleeve": "/assets/p/warm-inside-hoodie-Bk-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV312WarmInsideL_1",
       "OV312WarmInsideSleeveL_1"
      ]
@@ -7449,11 +7058,10 @@ var CATALOG = {
      "name": "Navy Blue",
      "hex": "#1F2A44",
      "ink": "light",
-     "img": "/assets/p/warm-inside-hoodie-Nb-back.jpg",
-     "img_alt": "/assets/p/warm-inside-hoodie-Nb-front.jpg",
+     "img": "/assets/p/warm-inside-hoodie-Nb-front.jpg",
+     "img_alt": "/assets/p/warm-inside-hoodie-Nb-back.jpg",
      "img_sleeve": "/assets/p/warm-inside-hoodie-Nb-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV312WarmInsideL_1",
       "OV312WarmInsideSleeveL_1"
      ]
@@ -7463,11 +7071,10 @@ var CATALOG = {
      "name": "Bottle Green",
      "hex": "#1F4D3A",
      "ink": "light",
-     "img": "/assets/p/warm-inside-hoodie-Gn-back.jpg",
-     "img_alt": "/assets/p/warm-inside-hoodie-Gn-front.jpg",
+     "img": "/assets/p/warm-inside-hoodie-Gn-front.jpg",
+     "img_alt": "/assets/p/warm-inside-hoodie-Gn-back.jpg",
      "img_sleeve": "/assets/p/warm-inside-hoodie-Gn-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV312WarmInsideL_1",
       "OV312WarmInsideSleeveL_1"
      ]
@@ -7477,11 +7084,10 @@ var CATALOG = {
      "name": "Maroon",
      "hex": "#6B1F2A",
      "ink": "light",
-     "img": "/assets/p/warm-inside-hoodie-Mn-back.jpg",
-     "img_alt": "/assets/p/warm-inside-hoodie-Mn-front.jpg",
+     "img": "/assets/p/warm-inside-hoodie-Mn-front.jpg",
+     "img_alt": "/assets/p/warm-inside-hoodie-Mn-back.jpg",
      "img_sleeve": "/assets/p/warm-inside-hoodie-Mn-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV312WarmInsideL_1",
       "OV312WarmInsideSleeveL_1"
      ]
@@ -7491,11 +7097,10 @@ var CATALOG = {
      "name": "White",
      "hex": "#F2F2F0",
      "ink": "dark",
-     "img": "/assets/p/warm-inside-hoodie-Wh-back.jpg",
-     "img_alt": "/assets/p/warm-inside-hoodie-Wh-front.jpg",
+     "img": "/assets/p/warm-inside-hoodie-Wh-front.jpg",
+     "img_alt": "/assets/p/warm-inside-hoodie-Wh-back.jpg",
      "img_sleeve": "/assets/p/warm-inside-hoodie-Wh-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV312WarmInsideD_1",
       "OV312WarmInsideSleeveD_1"
      ]
@@ -7505,11 +7110,10 @@ var CATALOG = {
      "name": "Lavender",
      "hex": "#C9BFE3",
      "ink": "dark",
-     "img": "/assets/p/warm-inside-hoodie-Lv-back.jpg",
-     "img_alt": "/assets/p/warm-inside-hoodie-Lv-front.jpg",
+     "img": "/assets/p/warm-inside-hoodie-Lv-front.jpg",
+     "img_alt": "/assets/p/warm-inside-hoodie-Lv-back.jpg",
      "img_sleeve": "/assets/p/warm-inside-hoodie-Lv-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV312WarmInsideD_1",
       "OV312WarmInsideSleeveD_1"
      ]
@@ -7525,12 +7129,12 @@ var CATALOG = {
    "style": "UH26",
    "category": "sweatshirts",
    "short": "Just the rings, on the chest.",
-   "long": "The two OONVALE rings, small on the left chest. Nothing on the back, nothing else to say.",
+   "long": "The two OONVALE rings, small on the left chest. Nothing else to say.",
    "price": 1299,
    "price_3xl": 1399,
    "area": "pocket",
    "print_view": "front",
-   "print_desc": "OONVALE rings small on the left chest, a small mark down the left sleeve",
+   "print_desc": "OONVALE rings small on the left chest, plus a small mark down the left sleeve",
    "print_type_id": "1",
    "prints": [
     {
@@ -7635,25 +7239,19 @@ var CATALOG = {
    "vale": "03",
    "style": "UH26",
    "category": "sweatshirts",
-   "short": "A half sun over soft lines, on the back.",
-   "long": "A rising half sun over three soft lines, with SLOW MORNINGS beneath. The rings sit small on the chest.",
-   "price": 1799,
-   "price_3xl": 1899,
-   "area": "a3",
-   "print_view": "back",
-   "print_desc": "OONVALE rings small on the left chest, design across the upper back, a small mark down the left sleeve",
+   "short": "A half sun over soft lines.",
+   "long": "A rising half sun over three soft lines, with SLOW MORNINGS beneath.",
+   "price": 1399,
+   "price_3xl": 1499,
+   "area": "a4",
+   "print_view": "front",
+   "print_desc": "Centre chest, plus a small mark down the left sleeve",
    "print_type_id": "1",
    "prints": [
     {
-     "placement_sku": "lp",
-     "width_in": 4,
-     "height_in": 4,
-     "stem": "OV301TheMark{ink}_1"
-    },
-    {
-     "placement_sku": "bk",
-     "width_in": 12.76,
-     "height_in": 18,
+     "placement_sku": "fr",
+     "width_in": 7.8,
+     "height_in": 11,
      "stem": "OV302SlowMornings{ink}_1"
     },
     {
@@ -7669,11 +7267,10 @@ var CATALOG = {
      "name": "Black",
      "hex": "#1D1D1F",
      "ink": "light",
-     "img": "/assets/p/slow-mornings-sweatshirt-Bk-back.jpg",
-     "img_alt": "/assets/p/slow-mornings-sweatshirt-Bk-front.jpg",
+     "img": "/assets/p/slow-mornings-sweatshirt-Bk-front.jpg",
+     "img_alt": "/assets/p/slow-mornings-sweatshirt-Bk-back.jpg",
      "img_sleeve": "/assets/p/slow-mornings-sweatshirt-Bk-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV302SlowMorningsL_1",
       "OV302SlowMorningsSleeveL_1"
      ]
@@ -7683,11 +7280,10 @@ var CATALOG = {
      "name": "Navy Blue",
      "hex": "#1F2A44",
      "ink": "light",
-     "img": "/assets/p/slow-mornings-sweatshirt-Nb-back.jpg",
-     "img_alt": "/assets/p/slow-mornings-sweatshirt-Nb-front.jpg",
+     "img": "/assets/p/slow-mornings-sweatshirt-Nb-front.jpg",
+     "img_alt": "/assets/p/slow-mornings-sweatshirt-Nb-back.jpg",
      "img_sleeve": "/assets/p/slow-mornings-sweatshirt-Nb-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV302SlowMorningsL_1",
       "OV302SlowMorningsSleeveL_1"
      ]
@@ -7697,11 +7293,10 @@ var CATALOG = {
      "name": "Olive Green",
      "hex": "#4E5433",
      "ink": "light",
-     "img": "/assets/p/slow-mornings-sweatshirt-OG-back.jpg",
-     "img_alt": "/assets/p/slow-mornings-sweatshirt-OG-front.jpg",
+     "img": "/assets/p/slow-mornings-sweatshirt-OG-front.jpg",
+     "img_alt": "/assets/p/slow-mornings-sweatshirt-OG-back.jpg",
      "img_sleeve": "/assets/p/slow-mornings-sweatshirt-OG-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV302SlowMorningsL_1",
       "OV302SlowMorningsSleeveL_1"
      ]
@@ -7711,11 +7306,10 @@ var CATALOG = {
      "name": "Maroon",
      "hex": "#6B1F2A",
      "ink": "light",
-     "img": "/assets/p/slow-mornings-sweatshirt-Mn-back.jpg",
-     "img_alt": "/assets/p/slow-mornings-sweatshirt-Mn-front.jpg",
+     "img": "/assets/p/slow-mornings-sweatshirt-Mn-front.jpg",
+     "img_alt": "/assets/p/slow-mornings-sweatshirt-Mn-back.jpg",
      "img_sleeve": "/assets/p/slow-mornings-sweatshirt-Mn-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV302SlowMorningsL_1",
       "OV302SlowMorningsSleeveL_1"
      ]
@@ -7725,11 +7319,10 @@ var CATALOG = {
      "name": "White",
      "hex": "#F2F2F0",
      "ink": "dark",
-     "img": "/assets/p/slow-mornings-sweatshirt-Wh-back.jpg",
-     "img_alt": "/assets/p/slow-mornings-sweatshirt-Wh-front.jpg",
+     "img": "/assets/p/slow-mornings-sweatshirt-Wh-front.jpg",
+     "img_alt": "/assets/p/slow-mornings-sweatshirt-Wh-back.jpg",
      "img_sleeve": "/assets/p/slow-mornings-sweatshirt-Wh-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV302SlowMorningsD_1",
       "OV302SlowMorningsSleeveD_1"
      ]
@@ -7739,11 +7332,10 @@ var CATALOG = {
      "name": "Lavender",
      "hex": "#C9BFE3",
      "ink": "dark",
-     "img": "/assets/p/slow-mornings-sweatshirt-Lv-back.jpg",
-     "img_alt": "/assets/p/slow-mornings-sweatshirt-Lv-front.jpg",
+     "img": "/assets/p/slow-mornings-sweatshirt-Lv-front.jpg",
+     "img_alt": "/assets/p/slow-mornings-sweatshirt-Lv-back.jpg",
      "img_sleeve": "/assets/p/slow-mornings-sweatshirt-Lv-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV302SlowMorningsD_1",
       "OV302SlowMorningsSleeveD_1"
      ]
@@ -7759,24 +7351,18 @@ var CATALOG = {
    "style": "UH26",
    "category": "sweatshirts",
    "short": "stay soft. the world is hard enough.",
-   "long": "Two lines in a quiet italic serif across the upper back: stay soft, the world is hard enough. Rings on the chest.",
-   "price": 1799,
-   "price_3xl": 1899,
-   "area": "a3",
-   "print_view": "back",
-   "print_desc": "OONVALE rings small on the left chest, design across the upper back, a small mark down the left sleeve",
+   "long": "Two lines in a quiet italic serif across the chest: stay soft, the world is hard enough.",
+   "price": 1399,
+   "price_3xl": 1499,
+   "area": "a4",
+   "print_view": "front",
+   "print_desc": "Centre chest, plus a small mark down the left sleeve",
    "print_type_id": "1",
    "prints": [
     {
-     "placement_sku": "lp",
-     "width_in": 4,
-     "height_in": 4,
-     "stem": "OV301TheMark{ink}_1"
-    },
-    {
-     "placement_sku": "bk",
-     "width_in": 12.76,
-     "height_in": 18,
+     "placement_sku": "fr",
+     "width_in": 7.8,
+     "height_in": 11,
      "stem": "OV303StaySoft{ink}_1"
     },
     {
@@ -7792,11 +7378,10 @@ var CATALOG = {
      "name": "Black",
      "hex": "#1D1D1F",
      "ink": "light",
-     "img": "/assets/p/stay-soft-sweatshirt-Bk-back.jpg",
-     "img_alt": "/assets/p/stay-soft-sweatshirt-Bk-front.jpg",
+     "img": "/assets/p/stay-soft-sweatshirt-Bk-front.jpg",
+     "img_alt": "/assets/p/stay-soft-sweatshirt-Bk-back.jpg",
      "img_sleeve": "/assets/p/stay-soft-sweatshirt-Bk-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV303StaySoftL_1",
       "OV303StaySoftSleeveL_1"
      ]
@@ -7806,11 +7391,10 @@ var CATALOG = {
      "name": "Navy Blue",
      "hex": "#1F2A44",
      "ink": "light",
-     "img": "/assets/p/stay-soft-sweatshirt-Nb-back.jpg",
-     "img_alt": "/assets/p/stay-soft-sweatshirt-Nb-front.jpg",
+     "img": "/assets/p/stay-soft-sweatshirt-Nb-front.jpg",
+     "img_alt": "/assets/p/stay-soft-sweatshirt-Nb-back.jpg",
      "img_sleeve": "/assets/p/stay-soft-sweatshirt-Nb-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV303StaySoftL_1",
       "OV303StaySoftSleeveL_1"
      ]
@@ -7820,11 +7404,10 @@ var CATALOG = {
      "name": "Olive Green",
      "hex": "#4E5433",
      "ink": "light",
-     "img": "/assets/p/stay-soft-sweatshirt-OG-back.jpg",
-     "img_alt": "/assets/p/stay-soft-sweatshirt-OG-front.jpg",
+     "img": "/assets/p/stay-soft-sweatshirt-OG-front.jpg",
+     "img_alt": "/assets/p/stay-soft-sweatshirt-OG-back.jpg",
      "img_sleeve": "/assets/p/stay-soft-sweatshirt-OG-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV303StaySoftL_1",
       "OV303StaySoftSleeveL_1"
      ]
@@ -7834,11 +7417,10 @@ var CATALOG = {
      "name": "Maroon",
      "hex": "#6B1F2A",
      "ink": "light",
-     "img": "/assets/p/stay-soft-sweatshirt-Mn-back.jpg",
-     "img_alt": "/assets/p/stay-soft-sweatshirt-Mn-front.jpg",
+     "img": "/assets/p/stay-soft-sweatshirt-Mn-front.jpg",
+     "img_alt": "/assets/p/stay-soft-sweatshirt-Mn-back.jpg",
      "img_sleeve": "/assets/p/stay-soft-sweatshirt-Mn-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV303StaySoftL_1",
       "OV303StaySoftSleeveL_1"
      ]
@@ -7848,11 +7430,10 @@ var CATALOG = {
      "name": "White",
      "hex": "#F2F2F0",
      "ink": "dark",
-     "img": "/assets/p/stay-soft-sweatshirt-Wh-back.jpg",
-     "img_alt": "/assets/p/stay-soft-sweatshirt-Wh-front.jpg",
+     "img": "/assets/p/stay-soft-sweatshirt-Wh-front.jpg",
+     "img_alt": "/assets/p/stay-soft-sweatshirt-Wh-back.jpg",
      "img_sleeve": "/assets/p/stay-soft-sweatshirt-Wh-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV303StaySoftD_1",
       "OV303StaySoftSleeveD_1"
      ]
@@ -7862,11 +7443,10 @@ var CATALOG = {
      "name": "Lavender",
      "hex": "#C9BFE3",
      "ink": "dark",
-     "img": "/assets/p/stay-soft-sweatshirt-Lv-back.jpg",
-     "img_alt": "/assets/p/stay-soft-sweatshirt-Lv-front.jpg",
+     "img": "/assets/p/stay-soft-sweatshirt-Lv-front.jpg",
+     "img_alt": "/assets/p/stay-soft-sweatshirt-Lv-back.jpg",
      "img_sleeve": "/assets/p/stay-soft-sweatshirt-Lv-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV303StaySoftD_1",
       "OV303StaySoftSleeveD_1"
      ]
@@ -7881,25 +7461,19 @@ var CATALOG = {
    "vale": "03",
    "style": "UH26",
    "category": "sweatshirts",
-   "short": "A kite and उड़ते रहो, on the back.",
-   "long": "A single kite on a long dotted string, with उड़ते रहो (keep flying) beneath it. Rings on the chest.",
-   "price": 1799,
-   "price_3xl": 1899,
-   "area": "a3",
-   "print_view": "back",
-   "print_desc": "OONVALE rings small on the left chest, design across the upper back, a small mark down the left sleeve",
+   "short": "A kite and उड़ते रहो.",
+   "long": "A single kite on a long dotted string, with उड़ते रहो (keep flying) beneath it.",
+   "price": 1399,
+   "price_3xl": 1499,
+   "area": "a4",
+   "print_view": "front",
+   "print_desc": "Centre chest, plus a small mark down the left sleeve",
    "print_type_id": "1",
    "prints": [
     {
-     "placement_sku": "lp",
-     "width_in": 4,
-     "height_in": 4,
-     "stem": "OV301TheMark{ink}_1"
-    },
-    {
-     "placement_sku": "bk",
-     "width_in": 12.76,
-     "height_in": 18,
+     "placement_sku": "fr",
+     "width_in": 7.8,
+     "height_in": 11,
      "stem": "OV304Patang{ink}_1"
     },
     {
@@ -7915,11 +7489,10 @@ var CATALOG = {
      "name": "Black",
      "hex": "#1D1D1F",
      "ink": "light",
-     "img": "/assets/p/patang-sweatshirt-Bk-back.jpg",
-     "img_alt": "/assets/p/patang-sweatshirt-Bk-front.jpg",
+     "img": "/assets/p/patang-sweatshirt-Bk-front.jpg",
+     "img_alt": "/assets/p/patang-sweatshirt-Bk-back.jpg",
      "img_sleeve": "/assets/p/patang-sweatshirt-Bk-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV304PatangL_1",
       "OV304PatangSleeveL_1"
      ]
@@ -7929,11 +7502,10 @@ var CATALOG = {
      "name": "Navy Blue",
      "hex": "#1F2A44",
      "ink": "light",
-     "img": "/assets/p/patang-sweatshirt-Nb-back.jpg",
-     "img_alt": "/assets/p/patang-sweatshirt-Nb-front.jpg",
+     "img": "/assets/p/patang-sweatshirt-Nb-front.jpg",
+     "img_alt": "/assets/p/patang-sweatshirt-Nb-back.jpg",
      "img_sleeve": "/assets/p/patang-sweatshirt-Nb-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV304PatangL_1",
       "OV304PatangSleeveL_1"
      ]
@@ -7943,11 +7515,10 @@ var CATALOG = {
      "name": "Olive Green",
      "hex": "#4E5433",
      "ink": "light",
-     "img": "/assets/p/patang-sweatshirt-OG-back.jpg",
-     "img_alt": "/assets/p/patang-sweatshirt-OG-front.jpg",
+     "img": "/assets/p/patang-sweatshirt-OG-front.jpg",
+     "img_alt": "/assets/p/patang-sweatshirt-OG-back.jpg",
      "img_sleeve": "/assets/p/patang-sweatshirt-OG-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV304PatangL_1",
       "OV304PatangSleeveL_1"
      ]
@@ -7957,11 +7528,10 @@ var CATALOG = {
      "name": "Maroon",
      "hex": "#6B1F2A",
      "ink": "light",
-     "img": "/assets/p/patang-sweatshirt-Mn-back.jpg",
-     "img_alt": "/assets/p/patang-sweatshirt-Mn-front.jpg",
+     "img": "/assets/p/patang-sweatshirt-Mn-front.jpg",
+     "img_alt": "/assets/p/patang-sweatshirt-Mn-back.jpg",
      "img_sleeve": "/assets/p/patang-sweatshirt-Mn-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV304PatangL_1",
       "OV304PatangSleeveL_1"
      ]
@@ -7971,11 +7541,10 @@ var CATALOG = {
      "name": "White",
      "hex": "#F2F2F0",
      "ink": "dark",
-     "img": "/assets/p/patang-sweatshirt-Wh-back.jpg",
-     "img_alt": "/assets/p/patang-sweatshirt-Wh-front.jpg",
+     "img": "/assets/p/patang-sweatshirt-Wh-front.jpg",
+     "img_alt": "/assets/p/patang-sweatshirt-Wh-back.jpg",
      "img_sleeve": "/assets/p/patang-sweatshirt-Wh-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV304PatangD_1",
       "OV304PatangSleeveD_1"
      ]
@@ -7985,11 +7554,10 @@ var CATALOG = {
      "name": "Lavender",
      "hex": "#C9BFE3",
      "ink": "dark",
-     "img": "/assets/p/patang-sweatshirt-Lv-back.jpg",
-     "img_alt": "/assets/p/patang-sweatshirt-Lv-front.jpg",
+     "img": "/assets/p/patang-sweatshirt-Lv-front.jpg",
+     "img_alt": "/assets/p/patang-sweatshirt-Lv-back.jpg",
      "img_sleeve": "/assets/p/patang-sweatshirt-Lv-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV304PatangD_1",
       "OV304PatangSleeveD_1"
      ]
@@ -8005,24 +7573,18 @@ var CATALOG = {
    "style": "UH26",
    "category": "sweatshirts",
    "short": "A cutting chai, drawn simple.",
-   "long": "A line-drawn cutting chai glass with steam rising, and chai hours. beneath. All day, every day. Rings on the chest.",
-   "price": 1799,
-   "price_3xl": 1899,
-   "area": "a3",
-   "print_view": "back",
-   "print_desc": "OONVALE rings small on the left chest, design across the upper back, a small mark down the left sleeve",
+   "long": "A line-drawn cutting chai glass with steam rising, and chai hours. beneath. All day, every day.",
+   "price": 1399,
+   "price_3xl": 1499,
+   "area": "a4",
+   "print_view": "front",
+   "print_desc": "Centre chest, plus a small mark down the left sleeve",
    "print_type_id": "1",
    "prints": [
     {
-     "placement_sku": "lp",
-     "width_in": 4,
-     "height_in": 4,
-     "stem": "OV301TheMark{ink}_1"
-    },
-    {
-     "placement_sku": "bk",
-     "width_in": 12.76,
-     "height_in": 18,
+     "placement_sku": "fr",
+     "width_in": 7.8,
+     "height_in": 11,
      "stem": "OV305ChaiHours{ink}_1"
     },
     {
@@ -8038,11 +7600,10 @@ var CATALOG = {
      "name": "Black",
      "hex": "#1D1D1F",
      "ink": "light",
-     "img": "/assets/p/chai-hours-sweatshirt-Bk-back.jpg",
-     "img_alt": "/assets/p/chai-hours-sweatshirt-Bk-front.jpg",
+     "img": "/assets/p/chai-hours-sweatshirt-Bk-front.jpg",
+     "img_alt": "/assets/p/chai-hours-sweatshirt-Bk-back.jpg",
      "img_sleeve": "/assets/p/chai-hours-sweatshirt-Bk-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV305ChaiHoursL_1",
       "OV305ChaiHoursSleeveL_1"
      ]
@@ -8052,11 +7613,10 @@ var CATALOG = {
      "name": "Navy Blue",
      "hex": "#1F2A44",
      "ink": "light",
-     "img": "/assets/p/chai-hours-sweatshirt-Nb-back.jpg",
-     "img_alt": "/assets/p/chai-hours-sweatshirt-Nb-front.jpg",
+     "img": "/assets/p/chai-hours-sweatshirt-Nb-front.jpg",
+     "img_alt": "/assets/p/chai-hours-sweatshirt-Nb-back.jpg",
      "img_sleeve": "/assets/p/chai-hours-sweatshirt-Nb-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV305ChaiHoursL_1",
       "OV305ChaiHoursSleeveL_1"
      ]
@@ -8066,11 +7626,10 @@ var CATALOG = {
      "name": "Olive Green",
      "hex": "#4E5433",
      "ink": "light",
-     "img": "/assets/p/chai-hours-sweatshirt-OG-back.jpg",
-     "img_alt": "/assets/p/chai-hours-sweatshirt-OG-front.jpg",
+     "img": "/assets/p/chai-hours-sweatshirt-OG-front.jpg",
+     "img_alt": "/assets/p/chai-hours-sweatshirt-OG-back.jpg",
      "img_sleeve": "/assets/p/chai-hours-sweatshirt-OG-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV305ChaiHoursL_1",
       "OV305ChaiHoursSleeveL_1"
      ]
@@ -8080,11 +7639,10 @@ var CATALOG = {
      "name": "Maroon",
      "hex": "#6B1F2A",
      "ink": "light",
-     "img": "/assets/p/chai-hours-sweatshirt-Mn-back.jpg",
-     "img_alt": "/assets/p/chai-hours-sweatshirt-Mn-front.jpg",
+     "img": "/assets/p/chai-hours-sweatshirt-Mn-front.jpg",
+     "img_alt": "/assets/p/chai-hours-sweatshirt-Mn-back.jpg",
      "img_sleeve": "/assets/p/chai-hours-sweatshirt-Mn-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV305ChaiHoursL_1",
       "OV305ChaiHoursSleeveL_1"
      ]
@@ -8094,11 +7652,10 @@ var CATALOG = {
      "name": "White",
      "hex": "#F2F2F0",
      "ink": "dark",
-     "img": "/assets/p/chai-hours-sweatshirt-Wh-back.jpg",
-     "img_alt": "/assets/p/chai-hours-sweatshirt-Wh-front.jpg",
+     "img": "/assets/p/chai-hours-sweatshirt-Wh-front.jpg",
+     "img_alt": "/assets/p/chai-hours-sweatshirt-Wh-back.jpg",
      "img_sleeve": "/assets/p/chai-hours-sweatshirt-Wh-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV305ChaiHoursD_1",
       "OV305ChaiHoursSleeveD_1"
      ]
@@ -8108,11 +7665,10 @@ var CATALOG = {
      "name": "Lavender",
      "hex": "#C9BFE3",
      "ink": "dark",
-     "img": "/assets/p/chai-hours-sweatshirt-Lv-back.jpg",
-     "img_alt": "/assets/p/chai-hours-sweatshirt-Lv-front.jpg",
+     "img": "/assets/p/chai-hours-sweatshirt-Lv-front.jpg",
+     "img_alt": "/assets/p/chai-hours-sweatshirt-Lv-back.jpg",
      "img_sleeve": "/assets/p/chai-hours-sweatshirt-Lv-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV305ChaiHoursD_1",
       "OV305ChaiHoursSleeveD_1"
      ]
@@ -8128,24 +7684,18 @@ var CATALOG = {
    "style": "UH26",
    "category": "sweatshirts",
    "short": "Seven moon phases in a row.",
-   "long": "The moon from new to full in one clean row, with every phase counts. beneath. Rings on the chest.",
-   "price": 1799,
-   "price_3xl": 1899,
-   "area": "a3",
-   "print_view": "back",
-   "print_desc": "OONVALE rings small on the left chest, design across the upper back, a small mark down the left sleeve",
+   "long": "The moon from new to full in one clean row, with every phase counts. beneath.",
+   "price": 1399,
+   "price_3xl": 1499,
+   "area": "a4",
+   "print_view": "front",
+   "print_desc": "Centre chest, plus a small mark down the left sleeve",
    "print_type_id": "1",
    "prints": [
     {
-     "placement_sku": "lp",
-     "width_in": 4,
-     "height_in": 4,
-     "stem": "OV301TheMark{ink}_1"
-    },
-    {
-     "placement_sku": "bk",
-     "width_in": 12.76,
-     "height_in": 18,
+     "placement_sku": "fr",
+     "width_in": 7.8,
+     "height_in": 11,
      "stem": "OV306EveryPhase{ink}_1"
     },
     {
@@ -8161,11 +7711,10 @@ var CATALOG = {
      "name": "Black",
      "hex": "#1D1D1F",
      "ink": "light",
-     "img": "/assets/p/every-phase-sweatshirt-Bk-back.jpg",
-     "img_alt": "/assets/p/every-phase-sweatshirt-Bk-front.jpg",
+     "img": "/assets/p/every-phase-sweatshirt-Bk-front.jpg",
+     "img_alt": "/assets/p/every-phase-sweatshirt-Bk-back.jpg",
      "img_sleeve": "/assets/p/every-phase-sweatshirt-Bk-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV306EveryPhaseL_1",
       "OV306EveryPhaseSleeveL_1"
      ]
@@ -8175,11 +7724,10 @@ var CATALOG = {
      "name": "Navy Blue",
      "hex": "#1F2A44",
      "ink": "light",
-     "img": "/assets/p/every-phase-sweatshirt-Nb-back.jpg",
-     "img_alt": "/assets/p/every-phase-sweatshirt-Nb-front.jpg",
+     "img": "/assets/p/every-phase-sweatshirt-Nb-front.jpg",
+     "img_alt": "/assets/p/every-phase-sweatshirt-Nb-back.jpg",
      "img_sleeve": "/assets/p/every-phase-sweatshirt-Nb-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV306EveryPhaseL_1",
       "OV306EveryPhaseSleeveL_1"
      ]
@@ -8189,11 +7737,10 @@ var CATALOG = {
      "name": "Olive Green",
      "hex": "#4E5433",
      "ink": "light",
-     "img": "/assets/p/every-phase-sweatshirt-OG-back.jpg",
-     "img_alt": "/assets/p/every-phase-sweatshirt-OG-front.jpg",
+     "img": "/assets/p/every-phase-sweatshirt-OG-front.jpg",
+     "img_alt": "/assets/p/every-phase-sweatshirt-OG-back.jpg",
      "img_sleeve": "/assets/p/every-phase-sweatshirt-OG-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV306EveryPhaseL_1",
       "OV306EveryPhaseSleeveL_1"
      ]
@@ -8203,11 +7750,10 @@ var CATALOG = {
      "name": "Maroon",
      "hex": "#6B1F2A",
      "ink": "light",
-     "img": "/assets/p/every-phase-sweatshirt-Mn-back.jpg",
-     "img_alt": "/assets/p/every-phase-sweatshirt-Mn-front.jpg",
+     "img": "/assets/p/every-phase-sweatshirt-Mn-front.jpg",
+     "img_alt": "/assets/p/every-phase-sweatshirt-Mn-back.jpg",
      "img_sleeve": "/assets/p/every-phase-sweatshirt-Mn-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV306EveryPhaseL_1",
       "OV306EveryPhaseSleeveL_1"
      ]
@@ -8217,11 +7763,10 @@ var CATALOG = {
      "name": "White",
      "hex": "#F2F2F0",
      "ink": "dark",
-     "img": "/assets/p/every-phase-sweatshirt-Wh-back.jpg",
-     "img_alt": "/assets/p/every-phase-sweatshirt-Wh-front.jpg",
+     "img": "/assets/p/every-phase-sweatshirt-Wh-front.jpg",
+     "img_alt": "/assets/p/every-phase-sweatshirt-Wh-back.jpg",
      "img_sleeve": "/assets/p/every-phase-sweatshirt-Wh-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV306EveryPhaseD_1",
       "OV306EveryPhaseSleeveD_1"
      ]
@@ -8231,11 +7776,10 @@ var CATALOG = {
      "name": "Lavender",
      "hex": "#C9BFE3",
      "ink": "dark",
-     "img": "/assets/p/every-phase-sweatshirt-Lv-back.jpg",
-     "img_alt": "/assets/p/every-phase-sweatshirt-Lv-front.jpg",
+     "img": "/assets/p/every-phase-sweatshirt-Lv-front.jpg",
+     "img_alt": "/assets/p/every-phase-sweatshirt-Lv-back.jpg",
      "img_sleeve": "/assets/p/every-phase-sweatshirt-Lv-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV306EveryPhaseD_1",
       "OV306EveryPhaseSleeveD_1"
      ]
@@ -8251,24 +7795,18 @@ var CATALOG = {
    "style": "UH26",
    "category": "sweatshirts",
    "short": "Nine shapes in a grid.",
-   "long": "Circles, quarters and triangles in a three-by-three grid, in two tones. Form follows feeling. Rings on the chest.",
-   "price": 1799,
-   "price_3xl": 1899,
-   "area": "a3",
-   "print_view": "back",
-   "print_desc": "OONVALE rings small on the left chest, design across the upper back, a small mark down the left sleeve",
+   "long": "Circles, quarters and triangles in a three-by-three grid, in two tones. Form follows feeling.",
+   "price": 1399,
+   "price_3xl": 1499,
+   "area": "a4",
+   "print_view": "front",
+   "print_desc": "Centre chest, plus a small mark down the left sleeve",
    "print_type_id": "1",
    "prints": [
     {
-     "placement_sku": "lp",
-     "width_in": 4,
-     "height_in": 4,
-     "stem": "OV301TheMark{ink}_1"
-    },
-    {
-     "placement_sku": "bk",
-     "width_in": 12.76,
-     "height_in": 18,
+     "placement_sku": "fr",
+     "width_in": 7.8,
+     "height_in": 11,
      "stem": "OV307Bauhaus{ink}_1"
     },
     {
@@ -8284,11 +7822,10 @@ var CATALOG = {
      "name": "Black",
      "hex": "#1D1D1F",
      "ink": "light",
-     "img": "/assets/p/bauhaus-sweatshirt-Bk-back.jpg",
-     "img_alt": "/assets/p/bauhaus-sweatshirt-Bk-front.jpg",
+     "img": "/assets/p/bauhaus-sweatshirt-Bk-front.jpg",
+     "img_alt": "/assets/p/bauhaus-sweatshirt-Bk-back.jpg",
      "img_sleeve": "/assets/p/bauhaus-sweatshirt-Bk-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV307BauhausL_1",
       "OV307BauhausSleeveL_1"
      ]
@@ -8298,11 +7835,10 @@ var CATALOG = {
      "name": "Navy Blue",
      "hex": "#1F2A44",
      "ink": "light",
-     "img": "/assets/p/bauhaus-sweatshirt-Nb-back.jpg",
-     "img_alt": "/assets/p/bauhaus-sweatshirt-Nb-front.jpg",
+     "img": "/assets/p/bauhaus-sweatshirt-Nb-front.jpg",
+     "img_alt": "/assets/p/bauhaus-sweatshirt-Nb-back.jpg",
      "img_sleeve": "/assets/p/bauhaus-sweatshirt-Nb-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV307BauhausL_1",
       "OV307BauhausSleeveL_1"
      ]
@@ -8312,11 +7848,10 @@ var CATALOG = {
      "name": "Olive Green",
      "hex": "#4E5433",
      "ink": "light",
-     "img": "/assets/p/bauhaus-sweatshirt-OG-back.jpg",
-     "img_alt": "/assets/p/bauhaus-sweatshirt-OG-front.jpg",
+     "img": "/assets/p/bauhaus-sweatshirt-OG-front.jpg",
+     "img_alt": "/assets/p/bauhaus-sweatshirt-OG-back.jpg",
      "img_sleeve": "/assets/p/bauhaus-sweatshirt-OG-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV307BauhausL_1",
       "OV307BauhausSleeveL_1"
      ]
@@ -8326,11 +7861,10 @@ var CATALOG = {
      "name": "Maroon",
      "hex": "#6B1F2A",
      "ink": "light",
-     "img": "/assets/p/bauhaus-sweatshirt-Mn-back.jpg",
-     "img_alt": "/assets/p/bauhaus-sweatshirt-Mn-front.jpg",
+     "img": "/assets/p/bauhaus-sweatshirt-Mn-front.jpg",
+     "img_alt": "/assets/p/bauhaus-sweatshirt-Mn-back.jpg",
      "img_sleeve": "/assets/p/bauhaus-sweatshirt-Mn-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV307BauhausL_1",
       "OV307BauhausSleeveL_1"
      ]
@@ -8340,11 +7874,10 @@ var CATALOG = {
      "name": "White",
      "hex": "#F2F2F0",
      "ink": "dark",
-     "img": "/assets/p/bauhaus-sweatshirt-Wh-back.jpg",
-     "img_alt": "/assets/p/bauhaus-sweatshirt-Wh-front.jpg",
+     "img": "/assets/p/bauhaus-sweatshirt-Wh-front.jpg",
+     "img_alt": "/assets/p/bauhaus-sweatshirt-Wh-back.jpg",
      "img_sleeve": "/assets/p/bauhaus-sweatshirt-Wh-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV307BauhausD_1",
       "OV307BauhausSleeveD_1"
      ]
@@ -8354,11 +7887,10 @@ var CATALOG = {
      "name": "Lavender",
      "hex": "#C9BFE3",
      "ink": "dark",
-     "img": "/assets/p/bauhaus-sweatshirt-Lv-back.jpg",
-     "img_alt": "/assets/p/bauhaus-sweatshirt-Lv-front.jpg",
+     "img": "/assets/p/bauhaus-sweatshirt-Lv-front.jpg",
+     "img_alt": "/assets/p/bauhaus-sweatshirt-Lv-back.jpg",
      "img_sleeve": "/assets/p/bauhaus-sweatshirt-Lv-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV307BauhausD_1",
       "OV307BauhausSleeveD_1"
      ]
@@ -8374,24 +7906,18 @@ var CATALOG = {
    "style": "UH26",
    "category": "sweatshirts",
    "short": "A striped setting sun.",
-   "long": "A sunset drawn in stripes that thin out towards the horizon, with golden hour in italic beneath. Rings on the chest.",
-   "price": 1799,
-   "price_3xl": 1899,
-   "area": "a3",
-   "print_view": "back",
-   "print_desc": "OONVALE rings small on the left chest, design across the upper back, a small mark down the left sleeve",
+   "long": "A sunset drawn in stripes that thin out towards the horizon, with golden hour in italic beneath.",
+   "price": 1399,
+   "price_3xl": 1499,
+   "area": "a4",
+   "print_view": "front",
+   "print_desc": "Centre chest, plus a small mark down the left sleeve",
    "print_type_id": "1",
    "prints": [
     {
-     "placement_sku": "lp",
-     "width_in": 4,
-     "height_in": 4,
-     "stem": "OV301TheMark{ink}_1"
-    },
-    {
-     "placement_sku": "bk",
-     "width_in": 12.76,
-     "height_in": 18,
+     "placement_sku": "fr",
+     "width_in": 7.8,
+     "height_in": 11,
      "stem": "OV308GoldenHour{ink}_1"
     },
     {
@@ -8407,11 +7933,10 @@ var CATALOG = {
      "name": "Black",
      "hex": "#1D1D1F",
      "ink": "light",
-     "img": "/assets/p/golden-hour-sweatshirt-Bk-back.jpg",
-     "img_alt": "/assets/p/golden-hour-sweatshirt-Bk-front.jpg",
+     "img": "/assets/p/golden-hour-sweatshirt-Bk-front.jpg",
+     "img_alt": "/assets/p/golden-hour-sweatshirt-Bk-back.jpg",
      "img_sleeve": "/assets/p/golden-hour-sweatshirt-Bk-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV308GoldenHourL_1",
       "OV308GoldenHourSleeveL_1"
      ]
@@ -8421,11 +7946,10 @@ var CATALOG = {
      "name": "Navy Blue",
      "hex": "#1F2A44",
      "ink": "light",
-     "img": "/assets/p/golden-hour-sweatshirt-Nb-back.jpg",
-     "img_alt": "/assets/p/golden-hour-sweatshirt-Nb-front.jpg",
+     "img": "/assets/p/golden-hour-sweatshirt-Nb-front.jpg",
+     "img_alt": "/assets/p/golden-hour-sweatshirt-Nb-back.jpg",
      "img_sleeve": "/assets/p/golden-hour-sweatshirt-Nb-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV308GoldenHourL_1",
       "OV308GoldenHourSleeveL_1"
      ]
@@ -8435,11 +7959,10 @@ var CATALOG = {
      "name": "Olive Green",
      "hex": "#4E5433",
      "ink": "light",
-     "img": "/assets/p/golden-hour-sweatshirt-OG-back.jpg",
-     "img_alt": "/assets/p/golden-hour-sweatshirt-OG-front.jpg",
+     "img": "/assets/p/golden-hour-sweatshirt-OG-front.jpg",
+     "img_alt": "/assets/p/golden-hour-sweatshirt-OG-back.jpg",
      "img_sleeve": "/assets/p/golden-hour-sweatshirt-OG-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV308GoldenHourL_1",
       "OV308GoldenHourSleeveL_1"
      ]
@@ -8449,11 +7972,10 @@ var CATALOG = {
      "name": "Maroon",
      "hex": "#6B1F2A",
      "ink": "light",
-     "img": "/assets/p/golden-hour-sweatshirt-Mn-back.jpg",
-     "img_alt": "/assets/p/golden-hour-sweatshirt-Mn-front.jpg",
+     "img": "/assets/p/golden-hour-sweatshirt-Mn-front.jpg",
+     "img_alt": "/assets/p/golden-hour-sweatshirt-Mn-back.jpg",
      "img_sleeve": "/assets/p/golden-hour-sweatshirt-Mn-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV308GoldenHourL_1",
       "OV308GoldenHourSleeveL_1"
      ]
@@ -8463,11 +7985,10 @@ var CATALOG = {
      "name": "White",
      "hex": "#F2F2F0",
      "ink": "dark",
-     "img": "/assets/p/golden-hour-sweatshirt-Wh-back.jpg",
-     "img_alt": "/assets/p/golden-hour-sweatshirt-Wh-front.jpg",
+     "img": "/assets/p/golden-hour-sweatshirt-Wh-front.jpg",
+     "img_alt": "/assets/p/golden-hour-sweatshirt-Wh-back.jpg",
      "img_sleeve": "/assets/p/golden-hour-sweatshirt-Wh-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV308GoldenHourD_1",
       "OV308GoldenHourSleeveD_1"
      ]
@@ -8477,11 +7998,10 @@ var CATALOG = {
      "name": "Lavender",
      "hex": "#C9BFE3",
      "ink": "dark",
-     "img": "/assets/p/golden-hour-sweatshirt-Lv-back.jpg",
-     "img_alt": "/assets/p/golden-hour-sweatshirt-Lv-front.jpg",
+     "img": "/assets/p/golden-hour-sweatshirt-Lv-front.jpg",
+     "img_alt": "/assets/p/golden-hour-sweatshirt-Lv-back.jpg",
      "img_sleeve": "/assets/p/golden-hour-sweatshirt-Lv-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV308GoldenHourD_1",
       "OV308GoldenHourSleeveD_1"
      ]
@@ -8497,24 +8017,18 @@ var CATALOG = {
    "style": "UH26",
    "category": "sweatshirts",
    "short": "not in a hurry.",
-   "long": "Three words set large on the back, with a slow dotted line that ends in a single dot. Rings on the chest.",
-   "price": 1799,
-   "price_3xl": 1899,
-   "area": "a3",
-   "print_view": "back",
-   "print_desc": "OONVALE rings small on the left chest, design across the upper back, a small mark down the left sleeve",
+   "long": "Three words set across the chest, with a slow dotted line that ends in a single dot.",
+   "price": 1399,
+   "price_3xl": 1499,
+   "area": "a4",
+   "print_view": "front",
+   "print_desc": "Centre chest, plus a small mark down the left sleeve",
    "print_type_id": "1",
    "prints": [
     {
-     "placement_sku": "lp",
-     "width_in": 4,
-     "height_in": 4,
-     "stem": "OV301TheMark{ink}_1"
-    },
-    {
-     "placement_sku": "bk",
-     "width_in": 12.76,
-     "height_in": 18,
+     "placement_sku": "fr",
+     "width_in": 7.8,
+     "height_in": 11,
      "stem": "OV309NotInAHurry{ink}_1"
     },
     {
@@ -8530,11 +8044,10 @@ var CATALOG = {
      "name": "Black",
      "hex": "#1D1D1F",
      "ink": "light",
-     "img": "/assets/p/not-in-a-hurry-sweatshirt-Bk-back.jpg",
-     "img_alt": "/assets/p/not-in-a-hurry-sweatshirt-Bk-front.jpg",
+     "img": "/assets/p/not-in-a-hurry-sweatshirt-Bk-front.jpg",
+     "img_alt": "/assets/p/not-in-a-hurry-sweatshirt-Bk-back.jpg",
      "img_sleeve": "/assets/p/not-in-a-hurry-sweatshirt-Bk-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV309NotInAHurryL_1",
       "OV309NotInAHurrySleeveL_1"
      ]
@@ -8544,11 +8057,10 @@ var CATALOG = {
      "name": "Navy Blue",
      "hex": "#1F2A44",
      "ink": "light",
-     "img": "/assets/p/not-in-a-hurry-sweatshirt-Nb-back.jpg",
-     "img_alt": "/assets/p/not-in-a-hurry-sweatshirt-Nb-front.jpg",
+     "img": "/assets/p/not-in-a-hurry-sweatshirt-Nb-front.jpg",
+     "img_alt": "/assets/p/not-in-a-hurry-sweatshirt-Nb-back.jpg",
      "img_sleeve": "/assets/p/not-in-a-hurry-sweatshirt-Nb-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV309NotInAHurryL_1",
       "OV309NotInAHurrySleeveL_1"
      ]
@@ -8558,11 +8070,10 @@ var CATALOG = {
      "name": "Olive Green",
      "hex": "#4E5433",
      "ink": "light",
-     "img": "/assets/p/not-in-a-hurry-sweatshirt-OG-back.jpg",
-     "img_alt": "/assets/p/not-in-a-hurry-sweatshirt-OG-front.jpg",
+     "img": "/assets/p/not-in-a-hurry-sweatshirt-OG-front.jpg",
+     "img_alt": "/assets/p/not-in-a-hurry-sweatshirt-OG-back.jpg",
      "img_sleeve": "/assets/p/not-in-a-hurry-sweatshirt-OG-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV309NotInAHurryL_1",
       "OV309NotInAHurrySleeveL_1"
      ]
@@ -8572,11 +8083,10 @@ var CATALOG = {
      "name": "Maroon",
      "hex": "#6B1F2A",
      "ink": "light",
-     "img": "/assets/p/not-in-a-hurry-sweatshirt-Mn-back.jpg",
-     "img_alt": "/assets/p/not-in-a-hurry-sweatshirt-Mn-front.jpg",
+     "img": "/assets/p/not-in-a-hurry-sweatshirt-Mn-front.jpg",
+     "img_alt": "/assets/p/not-in-a-hurry-sweatshirt-Mn-back.jpg",
      "img_sleeve": "/assets/p/not-in-a-hurry-sweatshirt-Mn-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV309NotInAHurryL_1",
       "OV309NotInAHurrySleeveL_1"
      ]
@@ -8586,11 +8096,10 @@ var CATALOG = {
      "name": "White",
      "hex": "#F2F2F0",
      "ink": "dark",
-     "img": "/assets/p/not-in-a-hurry-sweatshirt-Wh-back.jpg",
-     "img_alt": "/assets/p/not-in-a-hurry-sweatshirt-Wh-front.jpg",
+     "img": "/assets/p/not-in-a-hurry-sweatshirt-Wh-front.jpg",
+     "img_alt": "/assets/p/not-in-a-hurry-sweatshirt-Wh-back.jpg",
      "img_sleeve": "/assets/p/not-in-a-hurry-sweatshirt-Wh-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV309NotInAHurryD_1",
       "OV309NotInAHurrySleeveD_1"
      ]
@@ -8600,11 +8109,10 @@ var CATALOG = {
      "name": "Lavender",
      "hex": "#C9BFE3",
      "ink": "dark",
-     "img": "/assets/p/not-in-a-hurry-sweatshirt-Lv-back.jpg",
-     "img_alt": "/assets/p/not-in-a-hurry-sweatshirt-Lv-front.jpg",
+     "img": "/assets/p/not-in-a-hurry-sweatshirt-Lv-front.jpg",
+     "img_alt": "/assets/p/not-in-a-hurry-sweatshirt-Lv-back.jpg",
      "img_sleeve": "/assets/p/not-in-a-hurry-sweatshirt-Lv-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV309NotInAHurryD_1",
       "OV309NotInAHurrySleeveD_1"
      ]
@@ -8620,24 +8128,18 @@ var CATALOG = {
    "style": "UH26",
    "category": "sweatshirts",
    "short": "stay in your orbit.",
-   "long": "A small solar system of thin rings and planets around a warm sun, with stay in your orbit. beneath. Rings on the chest.",
-   "price": 1799,
-   "price_3xl": 1899,
-   "area": "a3",
-   "print_view": "back",
-   "print_desc": "OONVALE rings small on the left chest, design across the upper back, a small mark down the left sleeve",
+   "long": "A small solar system of thin rings and planets around a warm sun, with stay in your orbit. beneath.",
+   "price": 1399,
+   "price_3xl": 1499,
+   "area": "a4",
+   "print_view": "front",
+   "print_desc": "Centre chest, plus a small mark down the left sleeve",
    "print_type_id": "1",
    "prints": [
     {
-     "placement_sku": "lp",
-     "width_in": 4,
-     "height_in": 4,
-     "stem": "OV301TheMark{ink}_1"
-    },
-    {
-     "placement_sku": "bk",
-     "width_in": 12.76,
-     "height_in": 18,
+     "placement_sku": "fr",
+     "width_in": 7.8,
+     "height_in": 11,
      "stem": "OV310Orbit{ink}_1"
     },
     {
@@ -8653,11 +8155,10 @@ var CATALOG = {
      "name": "Black",
      "hex": "#1D1D1F",
      "ink": "light",
-     "img": "/assets/p/orbit-sweatshirt-Bk-back.jpg",
-     "img_alt": "/assets/p/orbit-sweatshirt-Bk-front.jpg",
+     "img": "/assets/p/orbit-sweatshirt-Bk-front.jpg",
+     "img_alt": "/assets/p/orbit-sweatshirt-Bk-back.jpg",
      "img_sleeve": "/assets/p/orbit-sweatshirt-Bk-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV310OrbitL_1",
       "OV310OrbitSleeveL_1"
      ]
@@ -8667,11 +8168,10 @@ var CATALOG = {
      "name": "Navy Blue",
      "hex": "#1F2A44",
      "ink": "light",
-     "img": "/assets/p/orbit-sweatshirt-Nb-back.jpg",
-     "img_alt": "/assets/p/orbit-sweatshirt-Nb-front.jpg",
+     "img": "/assets/p/orbit-sweatshirt-Nb-front.jpg",
+     "img_alt": "/assets/p/orbit-sweatshirt-Nb-back.jpg",
      "img_sleeve": "/assets/p/orbit-sweatshirt-Nb-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV310OrbitL_1",
       "OV310OrbitSleeveL_1"
      ]
@@ -8681,11 +8181,10 @@ var CATALOG = {
      "name": "Olive Green",
      "hex": "#4E5433",
      "ink": "light",
-     "img": "/assets/p/orbit-sweatshirt-OG-back.jpg",
-     "img_alt": "/assets/p/orbit-sweatshirt-OG-front.jpg",
+     "img": "/assets/p/orbit-sweatshirt-OG-front.jpg",
+     "img_alt": "/assets/p/orbit-sweatshirt-OG-back.jpg",
      "img_sleeve": "/assets/p/orbit-sweatshirt-OG-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV310OrbitL_1",
       "OV310OrbitSleeveL_1"
      ]
@@ -8695,11 +8194,10 @@ var CATALOG = {
      "name": "Maroon",
      "hex": "#6B1F2A",
      "ink": "light",
-     "img": "/assets/p/orbit-sweatshirt-Mn-back.jpg",
-     "img_alt": "/assets/p/orbit-sweatshirt-Mn-front.jpg",
+     "img": "/assets/p/orbit-sweatshirt-Mn-front.jpg",
+     "img_alt": "/assets/p/orbit-sweatshirt-Mn-back.jpg",
      "img_sleeve": "/assets/p/orbit-sweatshirt-Mn-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV310OrbitL_1",
       "OV310OrbitSleeveL_1"
      ]
@@ -8709,11 +8207,10 @@ var CATALOG = {
      "name": "White",
      "hex": "#F2F2F0",
      "ink": "dark",
-     "img": "/assets/p/orbit-sweatshirt-Wh-back.jpg",
-     "img_alt": "/assets/p/orbit-sweatshirt-Wh-front.jpg",
+     "img": "/assets/p/orbit-sweatshirt-Wh-front.jpg",
+     "img_alt": "/assets/p/orbit-sweatshirt-Wh-back.jpg",
      "img_sleeve": "/assets/p/orbit-sweatshirt-Wh-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV310OrbitD_1",
       "OV310OrbitSleeveD_1"
      ]
@@ -8723,11 +8220,10 @@ var CATALOG = {
      "name": "Lavender",
      "hex": "#C9BFE3",
      "ink": "dark",
-     "img": "/assets/p/orbit-sweatshirt-Lv-back.jpg",
-     "img_alt": "/assets/p/orbit-sweatshirt-Lv-front.jpg",
+     "img": "/assets/p/orbit-sweatshirt-Lv-front.jpg",
+     "img_alt": "/assets/p/orbit-sweatshirt-Lv-back.jpg",
      "img_sleeve": "/assets/p/orbit-sweatshirt-Lv-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV310OrbitD_1",
       "OV310OrbitSleeveD_1"
      ]
@@ -8743,24 +8239,18 @@ var CATALOG = {
    "style": "UH26",
    "category": "sweatshirts",
    "short": "A mountain line and a sun.",
-   "long": "One continuous mountain line with a winding trail and a small sun, and THE LONG WAY UP beneath. Rings on the chest.",
-   "price": 1799,
-   "price_3xl": 1899,
-   "area": "a3",
-   "print_view": "back",
-   "print_desc": "OONVALE rings small on the left chest, design across the upper back, a small mark down the left sleeve",
+   "long": "One continuous mountain line with a winding trail and a small sun, and THE LONG WAY UP beneath.",
+   "price": 1399,
+   "price_3xl": 1499,
+   "area": "a4",
+   "print_view": "front",
+   "print_desc": "Centre chest, plus a small mark down the left sleeve",
    "print_type_id": "1",
    "prints": [
     {
-     "placement_sku": "lp",
-     "width_in": 4,
-     "height_in": 4,
-     "stem": "OV301TheMark{ink}_1"
-    },
-    {
-     "placement_sku": "bk",
-     "width_in": 12.76,
-     "height_in": 18,
+     "placement_sku": "fr",
+     "width_in": 7.8,
+     "height_in": 11,
      "stem": "OV311TheLongWay{ink}_1"
     },
     {
@@ -8776,11 +8266,10 @@ var CATALOG = {
      "name": "Black",
      "hex": "#1D1D1F",
      "ink": "light",
-     "img": "/assets/p/the-long-way-sweatshirt-Bk-back.jpg",
-     "img_alt": "/assets/p/the-long-way-sweatshirt-Bk-front.jpg",
+     "img": "/assets/p/the-long-way-sweatshirt-Bk-front.jpg",
+     "img_alt": "/assets/p/the-long-way-sweatshirt-Bk-back.jpg",
      "img_sleeve": "/assets/p/the-long-way-sweatshirt-Bk-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV311TheLongWayL_1",
       "OV311TheLongWaySleeveL_1"
      ]
@@ -8790,11 +8279,10 @@ var CATALOG = {
      "name": "Navy Blue",
      "hex": "#1F2A44",
      "ink": "light",
-     "img": "/assets/p/the-long-way-sweatshirt-Nb-back.jpg",
-     "img_alt": "/assets/p/the-long-way-sweatshirt-Nb-front.jpg",
+     "img": "/assets/p/the-long-way-sweatshirt-Nb-front.jpg",
+     "img_alt": "/assets/p/the-long-way-sweatshirt-Nb-back.jpg",
      "img_sleeve": "/assets/p/the-long-way-sweatshirt-Nb-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV311TheLongWayL_1",
       "OV311TheLongWaySleeveL_1"
      ]
@@ -8804,11 +8292,10 @@ var CATALOG = {
      "name": "Olive Green",
      "hex": "#4E5433",
      "ink": "light",
-     "img": "/assets/p/the-long-way-sweatshirt-OG-back.jpg",
-     "img_alt": "/assets/p/the-long-way-sweatshirt-OG-front.jpg",
+     "img": "/assets/p/the-long-way-sweatshirt-OG-front.jpg",
+     "img_alt": "/assets/p/the-long-way-sweatshirt-OG-back.jpg",
      "img_sleeve": "/assets/p/the-long-way-sweatshirt-OG-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV311TheLongWayL_1",
       "OV311TheLongWaySleeveL_1"
      ]
@@ -8818,11 +8305,10 @@ var CATALOG = {
      "name": "Maroon",
      "hex": "#6B1F2A",
      "ink": "light",
-     "img": "/assets/p/the-long-way-sweatshirt-Mn-back.jpg",
-     "img_alt": "/assets/p/the-long-way-sweatshirt-Mn-front.jpg",
+     "img": "/assets/p/the-long-way-sweatshirt-Mn-front.jpg",
+     "img_alt": "/assets/p/the-long-way-sweatshirt-Mn-back.jpg",
      "img_sleeve": "/assets/p/the-long-way-sweatshirt-Mn-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV311TheLongWayL_1",
       "OV311TheLongWaySleeveL_1"
      ]
@@ -8832,11 +8318,10 @@ var CATALOG = {
      "name": "White",
      "hex": "#F2F2F0",
      "ink": "dark",
-     "img": "/assets/p/the-long-way-sweatshirt-Wh-back.jpg",
-     "img_alt": "/assets/p/the-long-way-sweatshirt-Wh-front.jpg",
+     "img": "/assets/p/the-long-way-sweatshirt-Wh-front.jpg",
+     "img_alt": "/assets/p/the-long-way-sweatshirt-Wh-back.jpg",
      "img_sleeve": "/assets/p/the-long-way-sweatshirt-Wh-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV311TheLongWayD_1",
       "OV311TheLongWaySleeveD_1"
      ]
@@ -8846,11 +8331,10 @@ var CATALOG = {
      "name": "Lavender",
      "hex": "#C9BFE3",
      "ink": "dark",
-     "img": "/assets/p/the-long-way-sweatshirt-Lv-back.jpg",
-     "img_alt": "/assets/p/the-long-way-sweatshirt-Lv-front.jpg",
+     "img": "/assets/p/the-long-way-sweatshirt-Lv-front.jpg",
+     "img_alt": "/assets/p/the-long-way-sweatshirt-Lv-back.jpg",
      "img_sleeve": "/assets/p/the-long-way-sweatshirt-Lv-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV311TheLongWayD_1",
       "OV311TheLongWaySleeveD_1"
      ]
@@ -8866,24 +8350,18 @@ var CATALOG = {
    "style": "UH26",
    "category": "sweatshirts",
    "short": "A flame, and warm inside.",
-   "long": "A simple two-tone flame with warm inside. beneath it. For the coldest days. Rings on the chest.",
-   "price": 1799,
-   "price_3xl": 1899,
-   "area": "a3",
-   "print_view": "back",
-   "print_desc": "OONVALE rings small on the left chest, design across the upper back, a small mark down the left sleeve",
+   "long": "A simple two-tone flame with warm inside. beneath it. For the coldest days.",
+   "price": 1399,
+   "price_3xl": 1499,
+   "area": "a4",
+   "print_view": "front",
+   "print_desc": "Centre chest, plus a small mark down the left sleeve",
    "print_type_id": "1",
    "prints": [
     {
-     "placement_sku": "lp",
-     "width_in": 4,
-     "height_in": 4,
-     "stem": "OV301TheMark{ink}_1"
-    },
-    {
-     "placement_sku": "bk",
-     "width_in": 12.76,
-     "height_in": 18,
+     "placement_sku": "fr",
+     "width_in": 7.8,
+     "height_in": 11,
      "stem": "OV312WarmInside{ink}_1"
     },
     {
@@ -8899,11 +8377,10 @@ var CATALOG = {
      "name": "Black",
      "hex": "#1D1D1F",
      "ink": "light",
-     "img": "/assets/p/warm-inside-sweatshirt-Bk-back.jpg",
-     "img_alt": "/assets/p/warm-inside-sweatshirt-Bk-front.jpg",
+     "img": "/assets/p/warm-inside-sweatshirt-Bk-front.jpg",
+     "img_alt": "/assets/p/warm-inside-sweatshirt-Bk-back.jpg",
      "img_sleeve": "/assets/p/warm-inside-sweatshirt-Bk-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV312WarmInsideL_1",
       "OV312WarmInsideSleeveL_1"
      ]
@@ -8913,11 +8390,10 @@ var CATALOG = {
      "name": "Navy Blue",
      "hex": "#1F2A44",
      "ink": "light",
-     "img": "/assets/p/warm-inside-sweatshirt-Nb-back.jpg",
-     "img_alt": "/assets/p/warm-inside-sweatshirt-Nb-front.jpg",
+     "img": "/assets/p/warm-inside-sweatshirt-Nb-front.jpg",
+     "img_alt": "/assets/p/warm-inside-sweatshirt-Nb-back.jpg",
      "img_sleeve": "/assets/p/warm-inside-sweatshirt-Nb-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV312WarmInsideL_1",
       "OV312WarmInsideSleeveL_1"
      ]
@@ -8927,11 +8403,10 @@ var CATALOG = {
      "name": "Olive Green",
      "hex": "#4E5433",
      "ink": "light",
-     "img": "/assets/p/warm-inside-sweatshirt-OG-back.jpg",
-     "img_alt": "/assets/p/warm-inside-sweatshirt-OG-front.jpg",
+     "img": "/assets/p/warm-inside-sweatshirt-OG-front.jpg",
+     "img_alt": "/assets/p/warm-inside-sweatshirt-OG-back.jpg",
      "img_sleeve": "/assets/p/warm-inside-sweatshirt-OG-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV312WarmInsideL_1",
       "OV312WarmInsideSleeveL_1"
      ]
@@ -8941,11 +8416,10 @@ var CATALOG = {
      "name": "Maroon",
      "hex": "#6B1F2A",
      "ink": "light",
-     "img": "/assets/p/warm-inside-sweatshirt-Mn-back.jpg",
-     "img_alt": "/assets/p/warm-inside-sweatshirt-Mn-front.jpg",
+     "img": "/assets/p/warm-inside-sweatshirt-Mn-front.jpg",
+     "img_alt": "/assets/p/warm-inside-sweatshirt-Mn-back.jpg",
      "img_sleeve": "/assets/p/warm-inside-sweatshirt-Mn-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
       "OV312WarmInsideL_1",
       "OV312WarmInsideSleeveL_1"
      ]
@@ -8955,11 +8429,10 @@ var CATALOG = {
      "name": "White",
      "hex": "#F2F2F0",
      "ink": "dark",
-     "img": "/assets/p/warm-inside-sweatshirt-Wh-back.jpg",
-     "img_alt": "/assets/p/warm-inside-sweatshirt-Wh-front.jpg",
+     "img": "/assets/p/warm-inside-sweatshirt-Wh-front.jpg",
+     "img_alt": "/assets/p/warm-inside-sweatshirt-Wh-back.jpg",
      "img_sleeve": "/assets/p/warm-inside-sweatshirt-Wh-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV312WarmInsideD_1",
       "OV312WarmInsideSleeveD_1"
      ]
@@ -8969,11 +8442,10 @@ var CATALOG = {
      "name": "Lavender",
      "hex": "#C9BFE3",
      "ink": "dark",
-     "img": "/assets/p/warm-inside-sweatshirt-Lv-back.jpg",
-     "img_alt": "/assets/p/warm-inside-sweatshirt-Lv-front.jpg",
+     "img": "/assets/p/warm-inside-sweatshirt-Lv-front.jpg",
+     "img_alt": "/assets/p/warm-inside-sweatshirt-Lv-back.jpg",
      "img_sleeve": "/assets/p/warm-inside-sweatshirt-Lv-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
       "OV312WarmInsideD_1",
       "OV312WarmInsideSleeveD_1"
      ]

@@ -218,33 +218,33 @@ for st in ("UA26", "UA30", "FA30"):
     LINEUP[st] = [(d, a, [c for c in l + dk if c == "Ch"], [c for c in l + dk if c == "Oat"]) for d, a, l, dk in LINEUP[st]]
 
 
-# ---------------------------------------------------------------- Vale 03: rings on the chest pocket, a minimal back print
-# key: (name, stem, has back print, short, long)
+# ---------------------------------------------------------------- Vale 03: one minimal print on the chest, a small sleeve mark
+# key: (name, stem, chest print (else pocket rings only), short, long)
 DESIGNS3 = {
     "the-mark": ("The Mark", "OV301TheMark", False, "Just the rings, on the chest.",
-                 "The two OONVALE rings, small on the left chest. Nothing on the back, nothing else to say."),
-    "slow-mornings": ("Slow Mornings", "OV302SlowMornings", True, "A half sun over soft lines, on the back.",
-                      "A rising half sun over three soft lines, with SLOW MORNINGS beneath. The rings sit small on the chest."),
+                 "The two OONVALE rings, small on the left chest. Nothing else to say."),
+    "slow-mornings": ("Slow Mornings", "OV302SlowMornings", True, "A half sun over soft lines.",
+                      "A rising half sun over three soft lines, with SLOW MORNINGS beneath."),
     "stay-soft": ("Stay Soft", "OV303StaySoft", True, "stay soft. the world is hard enough.",
-                  "Two lines in a quiet italic serif across the upper back: stay soft, the world is hard enough. Rings on the chest."),
-    "patang": ("Patang", "OV304Patang", True, "A kite and उड़ते रहो, on the back.",
-               "A single kite on a long dotted string, with उड़ते रहो (keep flying) beneath it. Rings on the chest."),
+                  "Two lines in a quiet italic serif across the chest: stay soft, the world is hard enough."),
+    "patang": ("Patang", "OV304Patang", True, "A kite and उड़ते रहो.",
+               "A single kite on a long dotted string, with उड़ते रहो (keep flying) beneath it."),
     "chai-hours": ("Chai Hours", "OV305ChaiHours", True, "A cutting chai, drawn simple.",
-                   "A line-drawn cutting chai glass with steam rising, and chai hours. beneath. All day, every day. Rings on the chest."),
+                   "A line-drawn cutting chai glass with steam rising, and chai hours. beneath. All day, every day."),
     "every-phase": ("Every Phase", "OV306EveryPhase", True, "Seven moon phases in a row.",
-                    "The moon from new to full in one clean row, with every phase counts. beneath. Rings on the chest."),
+                    "The moon from new to full in one clean row, with every phase counts. beneath."),
     "bauhaus": ("Bauhaus", "OV307Bauhaus", True, "Nine shapes in a grid.",
-                "Circles, quarters and triangles in a three-by-three grid, in two tones. Form follows feeling. Rings on the chest."),
+                "Circles, quarters and triangles in a three-by-three grid, in two tones. Form follows feeling."),
     "golden-hour": ("Golden Hour", "OV308GoldenHour", True, "A striped setting sun.",
-                    "A sunset drawn in stripes that thin out towards the horizon, with golden hour in italic beneath. Rings on the chest."),
+                    "A sunset drawn in stripes that thin out towards the horizon, with golden hour in italic beneath."),
     "not-in-a-hurry": ("Not in a Hurry", "OV309NotInAHurry", True, "not in a hurry.",
-                       "Three words set large on the back, with a slow dotted line that ends in a single dot. Rings on the chest."),
+                       "Three words set across the chest, with a slow dotted line that ends in a single dot."),
     "orbit": ("Orbit", "OV310Orbit", True, "stay in your orbit.",
-              "A small solar system of thin rings and planets around a warm sun, with stay in your orbit. beneath. Rings on the chest."),
+              "A small solar system of thin rings and planets around a warm sun, with stay in your orbit. beneath."),
     "the-long-way": ("The Long Way", "OV311TheLongWay", True, "A mountain line and a sun.",
-                     "One continuous mountain line with a winding trail and a small sun, and THE LONG WAY UP beneath. Rings on the chest."),
+                     "One continuous mountain line with a winding trail and a small sun, and THE LONG WAY UP beneath."),
     "warm-inside": ("Warm Inside", "OV312WarmInside", True, "A flame, and warm inside.",
-                    "A simple two-tone flame with warm inside. beneath it. For the coldest days. Rings on the chest."),
+                    "A simple two-tone flame with warm inside. beneath it. For the coldest days."),
 }
 VALE03_STYLES = {  # style -> (light-ink colours, dark-ink colours)
     "UH32": (["Bk", "Nb", "Gn", "Mn"], ["Wh", "Lv"]),
@@ -357,25 +357,22 @@ def build():
                 products[-1]["tile_stem"] = stem + "{ink}_tile"
             n += 1
 
-    # Vale 03: pocket rings + back print, on four styles
+    # Vale 03: one minimal print across the chest (The Mark: just the rings on the pocket), sleeve mark where Qikink offers it
     for style, (light, dark) in VALE03_STYLES.items():
         s = STYLES[style]
-        for key, (dname, stem, back, short, long) in DESIGNS3.items():
+        for key, (dname, stem, chest, short, long) in DESIGNS3.items():
             slug = f"{key}-{s['name'].lower().replace(' ', '-')}"
-            pp, pw, ph, pc = AREAS["pocket"]
-            prints = [{"placement_sku": pp, "width_in": pw, "height_in": ph, "stem": "OV301TheMark{ink}_1"}]
-            cost = s["cost"] + pc + SHIP
-            if back:
-                bp, bw, bh, bc = AREAS["a3"]
-                prints.append({"placement_sku": bp, "width_in": bw, "height_in": bh, "stem": stem + "{ink}_1"})
-                cost += bc
+            area3 = "a4" if chest else "pocket"
+            fp, fw, fh, fc = AREAS[area3]
+            prints = [{"placement_sku": fp, "width_in": fw, "height_in": fh, "stem": stem + "{ink}_1"}]
+            cost = s["cost"] + fc + SHIP
             if s["sleeve"]:
                 prints.append({"placement_sku": SLEEVE[0], "width_in": SLEEVE[1], "height_in": SLEEVE[2],
                                "stem": stem + "Sleeve{ink}_1"})
                 cost += SLEEVE[3]
             price = round_price(cost * 1.8)
-            view = "back" if back else "front"
-            views = {"img": view, "img_alt": "front" if back else "back"}
+            view = "front"
+            views = {"img": "front", "img_alt": "back"}
             if s["sleeve"]:
                 views["img_sleeve"] = "sleeve"
             cols = []
@@ -388,8 +385,8 @@ def build():
                 "slug": slug, "no": f"{n:02d}", "name": f"{dname} {s['name']}", "design": dname, "vale": "03",
                 "style": style, "category": s["category"], "short": short, "long": long,
                 "price": price, "price_3xl": price + 100 if "3XL" in s["sizes"] else price,
-                "area": "a3" if back else "pocket", "print_view": view,
-                "print_desc": ("OONVALE rings small on the left chest, design across the upper back" if back else "OONVALE rings small on the left chest") + (", a small mark down the left sleeve" if s["sleeve"] else ""),
+                "area": area3, "print_view": view,
+                "print_desc": ("Centre chest" if chest else "OONVALE rings small on the left chest") + (", plus a small mark down the left sleeve" if s["sleeve"] else ""),
                 "print_type_id": "1", "prints": prints, "colours": cols,
             })
             n += 1
