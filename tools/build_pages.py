@@ -23,6 +23,8 @@ def inr(n):
 STYLES = CAT["styles"]
 REAL = json.load(open(os.path.join(ROOT, "data", "real_photos.json"), encoding="utf-8")) if os.path.exists(os.path.join(ROOT, "data", "real_photos.json")) else {}
 CATS = CAT["categories"]
+# newest designs first (Vale 03, then 02, then 01); original order kept inside each vale
+PRODUCTS = sorted(CAT["products"], key=lambda p: -int(p.get("vale", "01")))
 
 def kind(p):
     """What the garment is, in lower case: hoodie, sweatshirt, varsity jacket..."""
@@ -127,7 +129,7 @@ def chips(active):
 def build_shop():
     sections = []
     for c in CATS:
-        ps = [p for p in CAT["products"] if p["category"] == c["slug"]]
+        ps = [p for p in PRODUCTS if p["category"] == c["slug"]]
         cards = "\n".join(card(p) for p in ps)
         sections.append(f"""
   <section class="cat" id="{c['slug']}">
@@ -140,7 +142,7 @@ def build_shop():
     n = len(CAT["products"])
     body = f"""
   <section class="shop-head">
-    <p class="eyebrow">Vale 01 + Vale 02 · {n} pieces</p>
+    <p class="eyebrow">New: Vale 03 · {n} pieces</p>
     <h1 class="title">The shop.</h1>
     <p class="lede">Hoodies, sweatshirts and jackets, made to order in India. One idea per piece, nothing extra. Free shipping across India.</p>
     {chips("")}
@@ -148,9 +150,9 @@ def build_shop():
 {"".join(sections)}
 """
     write("/shop/", head("Shop — Oonvale", f"{n} hoodies, sweatshirts and jackets, made to order in India. Free shipping.", "/shop/",
-                         CAT["products"][0]["colours"][0]["img"]) + body + FOOT)
+                         PRODUCTS[0]["colours"][0]["img"]) + body + FOOT)
     for c in CATS:
-        ps = [p for p in CAT["products"] if p["category"] == c["slug"]]
+        ps = [p for p in PRODUCTS if p["category"] == c["slug"]]
         cards = "\n".join(card(p) for p in ps)
         body = f"""
   <section class="shop-head">
@@ -193,8 +195,8 @@ def build_products():
         method = "printed edge to edge (sublimation)" if p["print_type_id"] == "2" else "direct-to-garment"
         fit = st["fit"] if p.get("vale") != "01" else "Unisex oversized, dropped shoulders, kangaroo pocket"
         fabric = st["fabric"] if p.get("vale") != "01" else "Heavyweight brushed fleece, 90% cotton and 10% polyester"
-        same = [q for q in CAT["products"] if q["slug"] != p["slug"] and q["category"] == p["category"]]
-        others = same + [q for q in CAT["products"] if q["slug"] != p["slug"] and q["category"] != p["category"]]
+        same = [q for q in PRODUCTS if q["slug"] != p["slug"] and q["category"] == p["category"]]
+        others = same + [q for q in PRODUCTS if q["slug"] != p["slug"] and q["category"] != p["category"]]
         catname = next(c["name"] for c in CATS if c["slug"] == p["category"])
         real = REAL.get(p["style"], []) if p.get("vale") != "01" else []
         if real:
