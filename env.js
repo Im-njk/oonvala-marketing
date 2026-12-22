@@ -27,7 +27,7 @@
   }
   // PostHog product analytics + session replay. Live site only; on test add ?ph=1 to try it.
   // The project token below is a public key (it is meant to be in page code). Never the owner dashboard.
-  var PH_KEY = "phc_obx20gcujSUZzF6HCbeCAdEVoDwpJkbcF6g60pp1QZE";
+  var PH_KEY = "phc_ACm7g5Vjb58yHU7bPQkEVnvEQp792RZoYL4637KAzDhx";
   var phOn = (name === "prod" || /[?&]ph=1/.test(location.search)) && !/^\/dashboard\//.test(location.pathname) &&
              !/^dashboard\./.test(h);
   window.oonvaleTrack = function (event, props) {
