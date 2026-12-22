@@ -10,7 +10,7 @@ const inr = n => "₹" + Number(n).toLocaleString("en-IN");
 
 let catalogPromise;
 function catalog() {
-  catalogPromise = catalogPromise || fetch("/data/catalog.json?v=12").then(r => r.json());
+  catalogPromise = catalogPromise || fetch("/data/catalog.json?v=13").then(r => r.json());
   return catalogPromise;
 }
 const product = (cat, slug) => cat.products.find(p => p.slug === slug);
@@ -24,9 +24,10 @@ function offerPct(cat, pieces) {
 }
 const offerPrice = (unit, pct) => pct ? Math.round(unit * (100 - pct) / 100 / 10) * 10 - 1 : unit;
 const priceHtml = (unit, pct) => pct ? `<s class="was">${inr(unit)}</s> <span class="now">${inr(offerPrice(unit, pct))}</span> <span class="off">${pct}% off</span>` : inr(unit);
+const offerOn = cat => !!(cat.offer && cat.offer.tiers && cat.offer.tiers.length && Date.now() <= new Date(cat.offer.ends).getTime());
 function offerBar(cat) {
-  const o = cat.offer, pct = offerPct(cat, 1);
-  if (!pct || $("#offer-bar")) return;
+  const o = cat.offer;
+  if (!offerOn(cat) || $("#offer-bar")) return;
   const days = Math.max(0, Math.ceil((new Date(o.ends) - Date.now()) / 86400000));
   const tiers = o.tiers.map(([n, p]) => n === 1 ? `${p}% off everything` : `${p}% off on ${n}${n === o.tiers[o.tiers.length - 1][0] ? "+" : ""} pieces`).join(" · ");
   const bar = document.createElement("div");
@@ -123,7 +124,11 @@ async function initProduct(root) {
     const pct1 = offerPct(cat, 1);
     $("#price").innerHTML = priceHtml(unitPrice(p, size || "M"), pct1);
     const tip = $("#offer-tip");
-    if (tip) { tip.hidden = !pct1; if (pct1) tip.textContent = "Buy 2 for " + offerPct(cat, 2) + "% off each, 3 or more for " + offerPct(cat, 99) + "% off. Mix any designs."; }
+    if (tip) {
+      const more = offerOn(cat) ? cat.offer.tiers.filter(([n]) => n > 1) : [];
+      tip.hidden = !more.length;
+      if (more.length) tip.textContent = more.map(([n, q], i) => `${i ? "" : "Buy "}${n}${i === more.length - 1 ? " or more" : ""} for ${q}% off each`).join(", ") + ". Mix any designs.";
+    }
   }
 
   $$(".swatch").forEach(b => b.addEventListener("click", () => {
@@ -203,7 +208,7 @@ async function initBag() {
     const nudge = $("#offer-nudge"), next = cat.offer && cat.offer.tiers.find(([n]) => n > pieces);
     if (nudge) {
       const np = next ? offerPct(cat, next[0]) : 0;
-      nudge.hidden = !(pct && next && np > pct);
+      nudge.hidden = !(pieces && next && np > pct);
       if (!nudge.hidden) nudge.textContent = `Add ${next[0] - pieces} more piece${next[0] - pieces > 1 ? "s" : ""} and get ${np}% off everything in your bag.`;
     }
     saveBag(bag);

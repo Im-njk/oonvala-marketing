@@ -36,7 +36,7 @@ DARK_INK_ON = {"Wh", "LBp", "Lv", "OFw", "MYl", "Oat"}  # light garments get dar
 CATEGORIES = [
     ("oversized-hoodies", "Oversized hoodies", "Heavy 400 GSM, cut loose. Our first drop."),
     ("hoodies", "Hoodies", "Regular, pullover, zip, acid wash and cropped."),
-    ("sweatshirts", "Sweatshirts", "Crew necks for every day, with a mark on the sleeve."),
+    ("sweatshirts", "Sweatshirts", "Crew necks for every day, regular and oversized."),
     ("jackets", "Jackets", "A varsity jacket and printed bombers."),
 ]
 
@@ -119,6 +119,9 @@ AREAS = {
     "crop-a4": ("fr", 6.6, 9.3, 147),
 }
 SLEEVE = ("ls", 3.5, 12, 105)
+# 23 Dec 2026: sleeve prints dropped on every printed (DTG) piece to keep prices low; all-over prints keep their sleeves.
+SLEEVE_PRINTS = False
+PRICE_MULTIPLIER = 1.5   # selling price = cost (garment + print + shipping, with GST) x this, rounded up to ..49 / ..99
 SHIP = 100
 
 # ---------------------------------------------------------------- Vale 01 (UH32, unchanged)
@@ -308,7 +311,7 @@ def price_for(style, area, sleeve):
         cost = s["cost"] + SHIP
     else:
         cost = s["cost"] + AREAS[area][3] + (SLEEVE[3] if sleeve else 0) + SHIP
-    return round_price(cost * 1.8)
+    return round_price(cost * PRICE_MULTIPLIER)
 
 
 def colour(code, ink, img_base, views):
@@ -346,8 +349,9 @@ def vary_heroes(products):
 def build():
     products = []
     # Vale 01 on UH32, exactly as before (design codes already in Qikink)
-    for slug, no, name, stem, area, price, light, dark, short, long in VALE01:
+    for slug, no, name, stem, area, _old_price, light, dark, short, long in VALE01:
         placement, w, h, _ = AREAS[area]
+        price = price_for("UH32", area, False)
         view = "back" if placement == "bk" else "front"
         cols = []
         for code in light + dark:
@@ -386,7 +390,7 @@ def build():
                 area_used = area_override or area
                 placement, w, h, _ = AREAS[area_used]
                 view = "back" if placement == "bk" else "front"
-                has_sleeve = s["sleeve"]
+                has_sleeve = s["sleeve"] and SLEEVE_PRINTS
                 prints = [{"placement_sku": placement, "width_in": w, "height_in": h, "stem": stem + "{ink}_1"}]
                 if has_sleeve:
                     ink_fixed = s.get("sleeve_ink")
@@ -429,14 +433,15 @@ def build():
             fp, fw, fh, fc = AREAS[area3]
             prints = [{"placement_sku": fp, "width_in": fw, "height_in": fh, "stem": stem + "{ink}_1"}]
             cost = s["cost"] + fc + SHIP
-            if s["sleeve"]:
+            sleeve3 = s["sleeve"] and SLEEVE_PRINTS
+            if sleeve3:
                 prints.append({"placement_sku": SLEEVE[0], "width_in": SLEEVE[1], "height_in": SLEEVE[2],
                                "stem": stem + "Sleeve{ink}_1"})
                 cost += SLEEVE[3]
-            price = round_price(cost * 1.8)
+            price = round_price(cost * PRICE_MULTIPLIER)
             view = "front"
             views = {"img": "front", "img_alt": "back"}
-            if s["sleeve"]:
+            if sleeve3:
                 views["img_sleeve"] = "sleeve"
             cols = []
             for code in light + dark:
@@ -449,7 +454,7 @@ def build():
                 "style": style, "category": s["category"], "short": short, "long": long,
                 "price": price, "price_3xl": price + 100 if "3XL" in s["sizes"] else price,
                 "area": area3, "print_view": view,
-                "print_desc": ("Centre chest" if chest else "OONVALE rings small on the left chest") + (", plus a small mark down the left sleeve" if s["sleeve"] else ""),
+                "print_desc": ("Centre chest" if chest else "OONVALE rings small on the left chest") + (", plus a small mark down the left sleeve" if sleeve3 else ""),
                 "print_type_id": "1", "prints": prints, "colours": cols,
             })
             n += 1
@@ -509,7 +514,8 @@ def build():
             c["img_detail"] = f"/assets/p/{p['slug']}-{c['code']}-detail.jpg"
     catalog = {
         # Launch offer: % off every piece, by how many pieces are in the bag. Ends at "ends" (IST).
-        "offer": {"name": "Launch offer", "ends": "2027-01-10T23:59:59+05:30", "tiers": [[1, 15], [2, 20], [3, 25]]},
+        # 23 Dec 2026: prices cut to cost x 1.5, so no discount on one piece; 10% off each when you buy 2 or more.
+        "offer": {"name": "Combo offer", "ends": "2027-01-10T23:59:59+05:30", "tiers": [[2, 10]]},
         "product": "UH32 TriLayer Comfort Oversized Hoodie", "sku_prefix": "UOsHd",  # legacy fields for Vale 01
         "sizes": STYLES["UH32"]["sizes"], "size_chart_in": {k: list(v) for k, v in STYLES["UH32"]["chart"].items()},
         "categories": [{"slug": a, "name": b, "blurb": c} for a, b, c in CATEGORIES],

@@ -1,19 +1,11 @@
 {
  "offer": {
-  "name": "Launch offer",
+  "name": "Combo offer",
   "ends": "2027-01-10T23:59:59+05:30",
   "tiers": [
    [
-    1,
-    15
-   ],
-   [
     2,
-    20
-   ],
-   [
-    3,
-    25
+    10
    ]
   ]
  },
@@ -67,7 +59,7 @@
   {
    "slug": "sweatshirts",
    "name": "Sweatshirts",
-   "blurb": "Crew necks for every day, with a mark on the sleeve."
+   "blurb": "Crew necks for every day, regular and oversized."
   },
   {
    "slug": "jackets",
@@ -594,8 +586,8 @@
    "category": "oversized-hoodies",
    "short": "Two linked rings on the chest. Nothing more.",
    "long": "Our quietest piece. The OONVALE rings sit small on the left chest, so the hoodie does the talking: heavy, soft and cut loose.",
-   "price": 1699,
-   "price_3xl": 1799,
+   "price": 1449,
+   "price_3xl": 1549,
    "area": "pocket",
    "print_view": "front",
    "placement_sku": "lp",
@@ -673,8 +665,8 @@
    "category": "oversized-hoodies",
    "short": "OONVALE across the shoulders.",
    "long": "A clean, wide OONVALE wordmark across the upper back, with EST. 2026 underneath. Plain front, so it works for office days and weekends alike.",
-   "price": 1899,
-   "price_3xl": 1999,
+   "price": 1649,
+   "price_3xl": 1749,
    "area": "a3",
    "print_view": "back",
    "placement_sku": "bk",
@@ -742,8 +734,8 @@
    "category": "oversized-hoodies",
    "short": "ऊन on the chest.",
    "long": "ऊन means wool. The word that started the brand, set large on the chest in Devanagari with a small OONVALE beneath it.",
-   "price": 1799,
-   "price_3xl": 1899,
+   "price": 1499,
+   "price_3xl": 1599,
    "area": "a4",
    "print_view": "front",
    "placement_sku": "fr",
@@ -811,8 +803,8 @@
    "category": "oversized-hoodies",
    "short": "Warmth, made simple. On the back.",
    "long": "Our line, said once and small, under the rings on the upper back. For people who like a message that doesn't shout.",
-   "price": 1899,
-   "price_3xl": 1999,
+   "price": 1649,
+   "price_3xl": 1749,
    "area": "a3",
    "print_view": "back",
    "placement_sku": "bk",
@@ -870,8 +862,8 @@
    "category": "oversized-hoodies",
    "short": "OONVALE and ऊन on the chest.",
    "long": "A small two-line tag on the left chest: OONVALE in English and ऊन in Hindi. Easy to wear every day.",
-   "price": 1699,
-   "price_3xl": 1799,
+   "price": 1449,
+   "price_3xl": 1549,
    "area": "pocket",
    "print_view": "front",
    "placement_sku": "lp",
@@ -939,8 +931,8 @@
    "category": "oversized-hoodies",
    "short": "सुकून, with its meaning.",
    "long": "सुकून across the back, with a dictionary-style meaning: calm, comfort, peace of mind. The feeling of a heavy hoodie on a cold day.",
-   "price": 1899,
-   "price_3xl": 1999,
+   "price": 1649,
+   "price_3xl": 1749,
    "area": "a3",
    "print_view": "back",
    "placement_sku": "bk",
@@ -998,8 +990,8 @@
    "category": "oversized-hoodies",
    "short": "The rings, large on the back.",
    "long": "The OONVALE monogram at full size across the back, with the wordmark beneath. Our boldest piece.",
-   "price": 1899,
-   "price_3xl": 1999,
+   "price": 1649,
+   "price_3xl": 1749,
    "area": "a3",
    "print_view": "back",
    "placement_sku": "bk",
@@ -1067,8 +1059,8 @@
    "category": "oversized-hoodies",
    "short": "A boxed label on the chest.",
    "long": "Styled like a garment label: OONVALE, VALE 01 · EST. 2026 and ऊन से बना सुकून inside a thin box on the chest.",
-   "price": 1799,
-   "price_3xl": 1899,
+   "price": 1499,
+   "price_3xl": 1599,
    "area": "a4",
    "print_view": "front",
    "placement_sku": "fr",
@@ -1126,11 +1118,11 @@
    "category": "hoodies",
    "short": "Where we're from, on the chest.",
    "long": "The rings over 27.15° N · 74.85° E, the coordinates of the town where OONVALE began, with MADE IN INDIA underneath.",
-   "price": 1599,
-   "price_3xl": 1699,
+   "price": 1149,
+   "price_3xl": 1249,
    "area": "a4",
    "print_view": "front",
-   "print_desc": "Centre chest, plus a small mark down the left sleeve",
+   "print_desc": "Centre chest",
    "print_type_id": "1",
    "prints": [
     {
@@ -1138,12 +1130,6 @@
      "width_in": 7.8,
      "height_in": 11,
      "stem": "OV12Coordinates{ink}_1"
-    },
-    {
-     "placement_sku": "ls",
-     "width_in": 3.5,
-     "height_in": 12,
-     "stem": "OVS2SleeveOon{ink}_1"
     }
    ],
    "colours": [
@@ -1154,10 +1140,8 @@
      "ink": "light",
      "img": "/assets/p/coordinates-hoodie-Nb-front.jpg",
      "img_alt": "/assets/p/coordinates-hoodie-Nb-back.jpg",
-     "img_sleeve": "/assets/p/coordinates-hoodie-Nb-sleeve.jpg",
      "design_codes": [
-      "OV12CoordinatesL_1",
-      "OVS2SleeveOonL_1"
+      "OV12CoordinatesL_1"
      ],
      "img_detail": "/assets/p/coordinates-hoodie-Nb-detail.jpg"
     },
@@ -1168,10 +1152,8 @@
      "ink": "light",
      "img": "/assets/p/coordinates-hoodie-Bk-front.jpg",
      "img_alt": "/assets/p/coordinates-hoodie-Bk-back.jpg",
-     "img_sleeve": "/assets/p/coordinates-hoodie-Bk-sleeve.jpg",
      "design_codes": [
-      "OV12CoordinatesL_1",
-      "OVS2SleeveOonL_1"
+      "OV12CoordinatesL_1"
      ],
      "img_detail": "/assets/p/coordinates-hoodie-Bk-detail.jpg"
     },
@@ -1182,10 +1164,8 @@
      "ink": "light",
      "img": "/assets/p/coordinates-hoodie-Gn-front.jpg",
      "img_alt": "/assets/p/coordinates-hoodie-Gn-back.jpg",
-     "img_sleeve": "/assets/p/coordinates-hoodie-Gn-sleeve.jpg",
      "design_codes": [
-      "OV12CoordinatesL_1",
-      "OVS2SleeveOonL_1"
+      "OV12CoordinatesL_1"
      ],
      "img_detail": "/assets/p/coordinates-hoodie-Gn-detail.jpg"
     },
@@ -1196,10 +1176,8 @@
      "ink": "light",
      "img": "/assets/p/coordinates-hoodie-Mn-front.jpg",
      "img_alt": "/assets/p/coordinates-hoodie-Mn-back.jpg",
-     "img_sleeve": "/assets/p/coordinates-hoodie-Mn-sleeve.jpg",
      "design_codes": [
-      "OV12CoordinatesL_1",
-      "OVS2SleeveOonL_1"
+      "OV12CoordinatesL_1"
      ],
      "img_detail": "/assets/p/coordinates-hoodie-Mn-detail.jpg"
     },
@@ -1210,10 +1188,8 @@
      "ink": "dark",
      "img": "/assets/p/coordinates-hoodie-Wh-front.jpg",
      "img_alt": "/assets/p/coordinates-hoodie-Wh-back.jpg",
-     "img_sleeve": "/assets/p/coordinates-hoodie-Wh-sleeve.jpg",
      "design_codes": [
-      "OV12CoordinatesD_1",
-      "OVS2SleeveOonD_1"
+      "OV12CoordinatesD_1"
      ],
      "img_detail": "/assets/p/coordinates-hoodie-Wh-detail.jpg"
     },
@@ -1224,10 +1200,8 @@
      "ink": "dark",
      "img": "/assets/p/coordinates-hoodie-Lv-front.jpg",
      "img_alt": "/assets/p/coordinates-hoodie-Lv-back.jpg",
-     "img_sleeve": "/assets/p/coordinates-hoodie-Lv-sleeve.jpg",
      "design_codes": [
-      "OV12CoordinatesD_1",
-      "OVS2SleeveOonD_1"
+      "OV12CoordinatesD_1"
      ],
      "img_detail": "/assets/p/coordinates-hoodie-Lv-detail.jpg"
     }
@@ -1243,11 +1217,11 @@
    "category": "hoodies",
    "short": "slow days, warm layers. On the back.",
    "long": "Our favourite kind of day, written large across the upper back in a soft serif, with the rings beneath.",
-   "price": 1799,
-   "price_3xl": 1899,
+   "price": 1349,
+   "price_3xl": 1449,
    "area": "a3",
    "print_view": "back",
-   "print_desc": "Across the upper back, plus a small mark down the left sleeve",
+   "print_desc": "Across the upper back",
    "print_type_id": "1",
    "prints": [
     {
@@ -1255,12 +1229,6 @@
      "width_in": 12.76,
      "height_in": 18,
      "stem": "OV14SlowDays{ink}_1"
-    },
-    {
-     "placement_sku": "ls",
-     "width_in": 3.5,
-     "height_in": 12,
-     "stem": "OVS1SleeveWordmark{ink}_1"
     }
    ],
    "colours": [
@@ -1271,10 +1239,8 @@
      "ink": "dark",
      "img": "/assets/p/slow-days-hoodie-Lv-back.jpg",
      "img_alt": "/assets/p/slow-days-hoodie-Lv-front.jpg",
-     "img_sleeve": "/assets/p/slow-days-hoodie-Lv-sleeve.jpg",
      "design_codes": [
-      "OV14SlowDaysD_1",
-      "OVS1SleeveWordmarkD_1"
+      "OV14SlowDaysD_1"
      ],
      "img_detail": "/assets/p/slow-days-hoodie-Lv-detail.jpg"
     },
@@ -1285,10 +1251,8 @@
      "ink": "light",
      "img": "/assets/p/slow-days-hoodie-Bk-back.jpg",
      "img_alt": "/assets/p/slow-days-hoodie-Bk-front.jpg",
-     "img_sleeve": "/assets/p/slow-days-hoodie-Bk-sleeve.jpg",
      "design_codes": [
-      "OV14SlowDaysL_1",
-      "OVS1SleeveWordmarkL_1"
+      "OV14SlowDaysL_1"
      ],
      "img_detail": "/assets/p/slow-days-hoodie-Bk-detail.jpg"
     },
@@ -1299,10 +1263,8 @@
      "ink": "light",
      "img": "/assets/p/slow-days-hoodie-Nb-back.jpg",
      "img_alt": "/assets/p/slow-days-hoodie-Nb-front.jpg",
-     "img_sleeve": "/assets/p/slow-days-hoodie-Nb-sleeve.jpg",
      "design_codes": [
-      "OV14SlowDaysL_1",
-      "OVS1SleeveWordmarkL_1"
+      "OV14SlowDaysL_1"
      ],
      "img_detail": "/assets/p/slow-days-hoodie-Nb-detail.jpg"
     },
@@ -1313,10 +1275,8 @@
      "ink": "light",
      "img": "/assets/p/slow-days-hoodie-Mn-back.jpg",
      "img_alt": "/assets/p/slow-days-hoodie-Mn-front.jpg",
-     "img_sleeve": "/assets/p/slow-days-hoodie-Mn-sleeve.jpg",
      "design_codes": [
-      "OV14SlowDaysL_1",
-      "OVS1SleeveWordmarkL_1"
+      "OV14SlowDaysL_1"
      ],
      "img_detail": "/assets/p/slow-days-hoodie-Mn-detail.jpg"
     },
@@ -1327,10 +1287,8 @@
      "ink": "dark",
      "img": "/assets/p/slow-days-hoodie-Wh-back.jpg",
      "img_alt": "/assets/p/slow-days-hoodie-Wh-front.jpg",
-     "img_sleeve": "/assets/p/slow-days-hoodie-Wh-sleeve.jpg",
      "design_codes": [
-      "OV14SlowDaysD_1",
-      "OVS1SleeveWordmarkD_1"
+      "OV14SlowDaysD_1"
      ],
      "img_detail": "/assets/p/slow-days-hoodie-Wh-detail.jpg"
     }
@@ -1346,11 +1304,11 @@
    "category": "hoodies",
    "short": "ऊन inside a round crest.",
    "long": "A round seal with OONVALE around the top, EST · 2026 around the bottom and ऊन in the middle.",
-   "price": 1599,
-   "price_3xl": 1699,
+   "price": 1149,
+   "price_3xl": 1249,
    "area": "a4",
    "print_view": "front",
-   "print_desc": "Centre chest, plus a small mark down the left sleeve",
+   "print_desc": "Centre chest",
    "print_type_id": "1",
    "prints": [
     {
@@ -1358,12 +1316,6 @@
      "width_in": 7.8,
      "height_in": 11,
      "stem": "OV16TheCrest{ink}_1"
-    },
-    {
-     "placement_sku": "ls",
-     "width_in": 3.5,
-     "height_in": 12,
-     "stem": "OVS1SleeveWordmark{ink}_1"
     }
    ],
    "colours": [
@@ -1374,10 +1326,8 @@
      "ink": "dark",
      "img": "/assets/p/the-crest-hoodie-Wh-front.jpg",
      "img_alt": "/assets/p/the-crest-hoodie-Wh-back.jpg",
-     "img_sleeve": "/assets/p/the-crest-hoodie-Wh-sleeve.jpg",
      "design_codes": [
-      "OV16TheCrestD_1",
-      "OVS1SleeveWordmarkD_1"
+      "OV16TheCrestD_1"
      ],
      "img_detail": "/assets/p/the-crest-hoodie-Wh-detail.jpg"
     },
@@ -1388,10 +1338,8 @@
      "ink": "light",
      "img": "/assets/p/the-crest-hoodie-Bk-front.jpg",
      "img_alt": "/assets/p/the-crest-hoodie-Bk-back.jpg",
-     "img_sleeve": "/assets/p/the-crest-hoodie-Bk-sleeve.jpg",
      "design_codes": [
-      "OV16TheCrestL_1",
-      "OVS1SleeveWordmarkL_1"
+      "OV16TheCrestL_1"
      ],
      "img_detail": "/assets/p/the-crest-hoodie-Bk-detail.jpg"
     },
@@ -1402,10 +1350,8 @@
      "ink": "light",
      "img": "/assets/p/the-crest-hoodie-Gn-front.jpg",
      "img_alt": "/assets/p/the-crest-hoodie-Gn-back.jpg",
-     "img_sleeve": "/assets/p/the-crest-hoodie-Gn-sleeve.jpg",
      "design_codes": [
-      "OV16TheCrestL_1",
-      "OVS1SleeveWordmarkL_1"
+      "OV16TheCrestL_1"
      ],
      "img_detail": "/assets/p/the-crest-hoodie-Gn-detail.jpg"
     },
@@ -1416,10 +1362,8 @@
      "ink": "light",
      "img": "/assets/p/the-crest-hoodie-Nb-front.jpg",
      "img_alt": "/assets/p/the-crest-hoodie-Nb-back.jpg",
-     "img_sleeve": "/assets/p/the-crest-hoodie-Nb-sleeve.jpg",
      "design_codes": [
-      "OV16TheCrestL_1",
-      "OVS1SleeveWordmarkL_1"
+      "OV16TheCrestL_1"
      ],
      "img_detail": "/assets/p/the-crest-hoodie-Nb-detail.jpg"
     }
@@ -1435,11 +1379,11 @@
    "category": "hoodies",
    "short": "ऊन inside a round crest.",
    "long": "A round seal with OONVALE around the top, EST · 2026 around the bottom and ऊन in the middle.",
-   "price": 1549,
-   "price_3xl": 1649,
+   "price": 1149,
+   "price_3xl": 1249,
    "area": "a4",
    "print_view": "front",
-   "print_desc": "Centre chest, plus a small mark down the left sleeve",
+   "print_desc": "Centre chest",
    "print_type_id": "1",
    "prints": [
     {
@@ -1447,12 +1391,6 @@
      "width_in": 7.8,
      "height_in": 11,
      "stem": "OV16TheCrest{ink}_1"
-    },
-    {
-     "placement_sku": "ls",
-     "width_in": 3.5,
-     "height_in": 12,
-     "stem": "OVS1SleeveWordmark{ink}_1"
     }
    ],
    "colours": [
@@ -1463,10 +1401,8 @@
      "ink": "light",
      "img": "/assets/p/the-crest-pullover-hoodie-Bk-front.jpg",
      "img_alt": "/assets/p/the-crest-pullover-hoodie-Bk-back.jpg",
-     "img_sleeve": "/assets/p/the-crest-pullover-hoodie-Bk-sleeve.jpg",
      "design_codes": [
-      "OV16TheCrestL_1",
-      "OVS1SleeveWordmarkL_1"
+      "OV16TheCrestL_1"
      ],
      "img_detail": "/assets/p/the-crest-pullover-hoodie-Bk-detail.jpg"
     },
@@ -1477,10 +1413,8 @@
      "ink": "light",
      "img": "/assets/p/the-crest-pullover-hoodie-Nb-front.jpg",
      "img_alt": "/assets/p/the-crest-pullover-hoodie-Nb-back.jpg",
-     "img_sleeve": "/assets/p/the-crest-pullover-hoodie-Nb-sleeve.jpg",
      "design_codes": [
-      "OV16TheCrestL_1",
-      "OVS1SleeveWordmarkL_1"
+      "OV16TheCrestL_1"
      ],
      "img_detail": "/assets/p/the-crest-pullover-hoodie-Nb-detail.jpg"
     },
@@ -1491,10 +1425,8 @@
      "ink": "dark",
      "img": "/assets/p/the-crest-pullover-hoodie-Wh-front.jpg",
      "img_alt": "/assets/p/the-crest-pullover-hoodie-Wh-back.jpg",
-     "img_sleeve": "/assets/p/the-crest-pullover-hoodie-Wh-sleeve.jpg",
      "design_codes": [
-      "OV16TheCrestD_1",
-      "OVS1SleeveWordmarkD_1"
+      "OV16TheCrestD_1"
      ],
      "img_detail": "/assets/p/the-crest-pullover-hoodie-Wh-detail.jpg"
     },
@@ -1505,10 +1437,8 @@
      "ink": "dark",
      "img": "/assets/p/the-crest-pullover-hoodie-OFw-front.jpg",
      "img_alt": "/assets/p/the-crest-pullover-hoodie-OFw-back.jpg",
-     "img_sleeve": "/assets/p/the-crest-pullover-hoodie-OFw-sleeve.jpg",
      "design_codes": [
-      "OV16TheCrestD_1",
-      "OVS1SleeveWordmarkD_1"
+      "OV16TheCrestD_1"
      ],
      "img_detail": "/assets/p/the-crest-pullover-hoodie-OFw-detail.jpg"
     }
@@ -1524,11 +1454,11 @@
    "category": "hoodies",
    "short": "Where we're from, on the chest.",
    "long": "The rings over 27.15° N · 74.85° E, the coordinates of the town where OONVALE began, with MADE IN INDIA underneath.",
-   "price": 1549,
-   "price_3xl": 1649,
+   "price": 1149,
+   "price_3xl": 1249,
    "area": "a4",
    "print_view": "front",
-   "print_desc": "Centre chest, plus a small mark down the left sleeve",
+   "print_desc": "Centre chest",
    "print_type_id": "1",
    "prints": [
     {
@@ -1536,12 +1466,6 @@
      "width_in": 7.8,
      "height_in": 11,
      "stem": "OV12Coordinates{ink}_1"
-    },
-    {
-     "placement_sku": "ls",
-     "width_in": 3.5,
-     "height_in": 12,
-     "stem": "OVS2SleeveOon{ink}_1"
     }
    ],
    "colours": [
@@ -1552,10 +1476,8 @@
      "ink": "dark",
      "img": "/assets/p/coordinates-pullover-hoodie-OFw-front.jpg",
      "img_alt": "/assets/p/coordinates-pullover-hoodie-OFw-back.jpg",
-     "img_sleeve": "/assets/p/coordinates-pullover-hoodie-OFw-sleeve.jpg",
      "design_codes": [
-      "OV12CoordinatesD_1",
-      "OVS2SleeveOonD_1"
+      "OV12CoordinatesD_1"
      ],
      "img_detail": "/assets/p/coordinates-pullover-hoodie-OFw-detail.jpg"
     },
@@ -1566,10 +1488,8 @@
      "ink": "light",
      "img": "/assets/p/coordinates-pullover-hoodie-Bk-front.jpg",
      "img_alt": "/assets/p/coordinates-pullover-hoodie-Bk-back.jpg",
-     "img_sleeve": "/assets/p/coordinates-pullover-hoodie-Bk-sleeve.jpg",
      "design_codes": [
-      "OV12CoordinatesL_1",
-      "OVS2SleeveOonL_1"
+      "OV12CoordinatesL_1"
      ],
      "img_detail": "/assets/p/coordinates-pullover-hoodie-Bk-detail.jpg"
     },
@@ -1580,10 +1500,8 @@
      "ink": "light",
      "img": "/assets/p/coordinates-pullover-hoodie-Nb-front.jpg",
      "img_alt": "/assets/p/coordinates-pullover-hoodie-Nb-back.jpg",
-     "img_sleeve": "/assets/p/coordinates-pullover-hoodie-Nb-sleeve.jpg",
      "design_codes": [
-      "OV12CoordinatesL_1",
-      "OVS2SleeveOonL_1"
+      "OV12CoordinatesL_1"
      ],
      "img_detail": "/assets/p/coordinates-pullover-hoodie-Nb-detail.jpg"
     }
@@ -1599,11 +1517,11 @@
    "category": "hoodies",
    "short": "OONVALE Winter Club, with a big 26.",
    "long": "An arched OONVALE in a heavy serif, WINTER CLUB beneath it and a big 26 for the year we started. Varsity spirit, nothing loud.",
-   "price": 1549,
-   "price_3xl": 1649,
+   "price": 1149,
+   "price_3xl": 1249,
    "area": "a4",
    "print_view": "front",
-   "print_desc": "Centre chest, plus a small mark down the left sleeve",
+   "print_desc": "Centre chest",
    "print_type_id": "1",
    "prints": [
     {
@@ -1611,12 +1529,6 @@
      "width_in": 7.8,
      "height_in": 11,
      "stem": "OV09WinterClub{ink}_1"
-    },
-    {
-     "placement_sku": "ls",
-     "width_in": 3.5,
-     "height_in": 12,
-     "stem": "OVS2SleeveOon{ink}_1"
     }
    ],
    "colours": [
@@ -1627,10 +1539,8 @@
      "ink": "light",
      "img": "/assets/p/winter-club-pullover-hoodie-Nb-front.jpg",
      "img_alt": "/assets/p/winter-club-pullover-hoodie-Nb-back.jpg",
-     "img_sleeve": "/assets/p/winter-club-pullover-hoodie-Nb-sleeve.jpg",
      "design_codes": [
-      "OV09WinterClubL_1",
-      "OVS2SleeveOonL_1"
+      "OV09WinterClubL_1"
      ],
      "img_detail": "/assets/p/winter-club-pullover-hoodie-Nb-detail.jpg"
     },
@@ -1641,10 +1551,8 @@
      "ink": "light",
      "img": "/assets/p/winter-club-pullover-hoodie-Bk-front.jpg",
      "img_alt": "/assets/p/winter-club-pullover-hoodie-Bk-back.jpg",
-     "img_sleeve": "/assets/p/winter-club-pullover-hoodie-Bk-sleeve.jpg",
      "design_codes": [
-      "OV09WinterClubL_1",
-      "OVS2SleeveOonL_1"
+      "OV09WinterClubL_1"
      ],
      "img_detail": "/assets/p/winter-club-pullover-hoodie-Bk-detail.jpg"
     },
@@ -1655,10 +1563,8 @@
      "ink": "dark",
      "img": "/assets/p/winter-club-pullover-hoodie-Wh-front.jpg",
      "img_alt": "/assets/p/winter-club-pullover-hoodie-Wh-back.jpg",
-     "img_sleeve": "/assets/p/winter-club-pullover-hoodie-Wh-sleeve.jpg",
      "design_codes": [
-      "OV09WinterClubD_1",
-      "OVS2SleeveOonD_1"
+      "OV09WinterClubD_1"
      ],
      "img_detail": "/assets/p/winter-club-pullover-hoodie-Wh-detail.jpg"
     },
@@ -1669,10 +1575,8 @@
      "ink": "dark",
      "img": "/assets/p/winter-club-pullover-hoodie-OFw-front.jpg",
      "img_alt": "/assets/p/winter-club-pullover-hoodie-OFw-back.jpg",
-     "img_sleeve": "/assets/p/winter-club-pullover-hoodie-OFw-sleeve.jpg",
      "design_codes": [
-      "OV09WinterClubD_1",
-      "OVS2SleeveOonD_1"
+      "OV09WinterClubD_1"
      ],
      "img_detail": "/assets/p/winter-club-pullover-hoodie-OFw-detail.jpg"
     }
@@ -1688,11 +1592,11 @@
    "category": "hoodies",
    "short": "A varsity O on the chest.",
    "long": "A big serif O inside a double ring, like a patch on an old college jacket. Small on the left chest.",
-   "price": 2049,
-   "price_3xl": 2149,
+   "price": 1549,
+   "price_3xl": 1649,
    "area": "pocket",
    "print_view": "front",
-   "print_desc": "Small on the left chest, plus a small mark down the left sleeve",
+   "print_desc": "Small on the left chest",
    "print_type_id": "1",
    "prints": [
     {
@@ -1700,12 +1604,6 @@
      "width_in": 4,
      "height_in": 4,
      "stem": "OV15VarsityO{ink}_1"
-    },
-    {
-     "placement_sku": "ls",
-     "width_in": 3.5,
-     "height_in": 12,
-     "stem": "OVS1SleeveWordmark{ink}_1"
     }
    ],
    "colours": [
@@ -1716,10 +1614,8 @@
      "ink": "dark",
      "img": "/assets/p/varsity-o-zip-hoodie-Wh-front.jpg",
      "img_alt": "/assets/p/varsity-o-zip-hoodie-Wh-back.jpg",
-     "img_sleeve": "/assets/p/varsity-o-zip-hoodie-Wh-sleeve.jpg",
      "design_codes": [
-      "OV15VarsityOD_1",
-      "OVS1SleeveWordmarkD_1"
+      "OV15VarsityOD_1"
      ],
      "img_detail": "/assets/p/varsity-o-zip-hoodie-Wh-detail.jpg"
     },
@@ -1730,10 +1626,8 @@
      "ink": "light",
      "img": "/assets/p/varsity-o-zip-hoodie-Bk-front.jpg",
      "img_alt": "/assets/p/varsity-o-zip-hoodie-Bk-back.jpg",
-     "img_sleeve": "/assets/p/varsity-o-zip-hoodie-Bk-sleeve.jpg",
      "design_codes": [
-      "OV15VarsityOL_1",
-      "OVS1SleeveWordmarkL_1"
+      "OV15VarsityOL_1"
      ],
      "img_detail": "/assets/p/varsity-o-zip-hoodie-Bk-detail.jpg"
     }
@@ -1749,11 +1643,11 @@
    "category": "hoodies",
    "short": "One line that becomes the rings.",
    "long": "A single unbroken thread runs across the upper back and loops into the OONVALE rings: one thread, made warm.",
-   "price": 2349,
-   "price_3xl": 2449,
+   "price": 1799,
+   "price_3xl": 1899,
    "area": "a3",
    "print_view": "back",
-   "print_desc": "Across the upper back, plus a small mark down the left sleeve",
+   "print_desc": "Across the upper back",
    "print_type_id": "1",
    "prints": [
     {
@@ -1761,12 +1655,6 @@
      "width_in": 12.76,
      "height_in": 18,
      "stem": "OV13TheThread{ink}_1"
-    },
-    {
-     "placement_sku": "ls",
-     "width_in": 3.5,
-     "height_in": 12,
-     "stem": "OVS2SleeveOon{ink}_1"
     }
    ],
    "colours": [
@@ -1777,10 +1665,8 @@
      "ink": "light",
      "img": "/assets/p/the-thread-zip-hoodie-Bk-back.jpg",
      "img_alt": "/assets/p/the-thread-zip-hoodie-Bk-front.jpg",
-     "img_sleeve": "/assets/p/the-thread-zip-hoodie-Bk-sleeve.jpg",
      "design_codes": [
-      "OV13TheThreadL_1",
-      "OVS2SleeveOonL_1"
+      "OV13TheThreadL_1"
      ],
      "img_detail": "/assets/p/the-thread-zip-hoodie-Bk-detail.jpg"
     },
@@ -1791,10 +1677,8 @@
      "ink": "dark",
      "img": "/assets/p/the-thread-zip-hoodie-Wh-back.jpg",
      "img_alt": "/assets/p/the-thread-zip-hoodie-Wh-front.jpg",
-     "img_sleeve": "/assets/p/the-thread-zip-hoodie-Wh-sleeve.jpg",
      "design_codes": [
-      "OV13TheThreadD_1",
-      "OVS2SleeveOonD_1"
+      "OV13TheThreadD_1"
      ],
      "img_detail": "/assets/p/the-thread-zip-hoodie-Wh-detail.jpg"
     }
@@ -1810,11 +1694,11 @@
    "category": "hoodies",
    "short": "slow days, warm layers. On the back.",
    "long": "Our favourite kind of day, written large across the upper back in a soft serif, with the rings beneath.",
-   "price": 2349,
-   "price_3xl": 2449,
+   "price": 1799,
+   "price_3xl": 1899,
    "area": "a3",
    "print_view": "back",
-   "print_desc": "Across the upper back, plus a small mark down the left sleeve",
+   "print_desc": "Across the upper back",
    "print_type_id": "1",
    "prints": [
     {
@@ -1822,12 +1706,6 @@
      "width_in": 12.76,
      "height_in": 18,
      "stem": "OV14SlowDays{ink}_1"
-    },
-    {
-     "placement_sku": "ls",
-     "width_in": 3.5,
-     "height_in": 12,
-     "stem": "OVS1SleeveWordmark{ink}_1"
     }
    ],
    "colours": [
@@ -1838,10 +1716,8 @@
      "ink": "light",
      "img": "/assets/p/slow-days-zip-hoodie-Bk-back.jpg",
      "img_alt": "/assets/p/slow-days-zip-hoodie-Bk-front.jpg",
-     "img_sleeve": "/assets/p/slow-days-zip-hoodie-Bk-sleeve.jpg",
      "design_codes": [
-      "OV14SlowDaysL_1",
-      "OVS1SleeveWordmarkL_1"
+      "OV14SlowDaysL_1"
      ],
      "img_detail": "/assets/p/slow-days-zip-hoodie-Bk-detail.jpg"
     },
@@ -1852,10 +1728,8 @@
      "ink": "dark",
      "img": "/assets/p/slow-days-zip-hoodie-Wh-back.jpg",
      "img_alt": "/assets/p/slow-days-zip-hoodie-Wh-front.jpg",
-     "img_sleeve": "/assets/p/slow-days-zip-hoodie-Wh-sleeve.jpg",
      "design_codes": [
-      "OV14SlowDaysD_1",
-      "OVS1SleeveWordmarkD_1"
+      "OV14SlowDaysD_1"
      ],
      "img_detail": "/assets/p/slow-days-zip-hoodie-Wh-detail.jpg"
     }
@@ -1871,8 +1745,8 @@
    "category": "hoodies",
    "short": "slow days, warm layers. On the back.",
    "long": "Our favourite kind of day, written large across the upper back in a soft serif, with the rings beneath.",
-   "price": 2099,
-   "price_3xl": 2199,
+   "price": 1749,
+   "price_3xl": 1849,
    "area": "a3",
    "print_view": "back",
    "print_desc": "Across the upper back",
@@ -1946,8 +1820,8 @@
    "category": "hoodies",
    "short": "One line that becomes the rings.",
    "long": "A single unbroken thread runs across the upper back and loops into the OONVALE rings: one thread, made warm.",
-   "price": 2099,
-   "price_3xl": 2199,
+   "price": 1749,
+   "price_3xl": 1849,
    "area": "a3",
    "print_view": "back",
    "print_desc": "Across the upper back",
@@ -2021,8 +1895,8 @@
    "category": "hoodies",
    "short": "off duty. on comfort.",
    "long": "Two short lines on the chest, set in a soft serif: off duty, on comfort. For weekends, late nights and the days in between.",
-   "price": 1899,
-   "price_3xl": 1999,
+   "price": 1599,
+   "price_3xl": 1699,
    "area": "a4",
    "print_view": "front",
    "print_desc": "Centre chest",
@@ -2096,8 +1970,8 @@
    "category": "hoodies",
    "short": "off duty. on comfort.",
    "long": "Two short lines on the chest, set in a soft serif: off duty, on comfort. For weekends, late nights and the days in between.",
-   "price": 1099,
-   "price_3xl": 1099,
+   "price": 949,
+   "price_3xl": 949,
    "area": "crop-a4",
    "print_view": "front",
    "print_desc": "Centre chest",
@@ -2171,8 +2045,8 @@
    "category": "hoodies",
    "short": "ऊन inside a round crest.",
    "long": "A round seal with OONVALE around the top, EST · 2026 around the bottom and ऊन in the middle.",
-   "price": 1099,
-   "price_3xl": 1099,
+   "price": 949,
+   "price_3xl": 949,
    "area": "crop-a4",
    "print_view": "front",
    "print_desc": "Centre chest",
@@ -2234,8 +2108,8 @@
    "category": "hoodies",
    "short": "A varsity O on the chest.",
    "long": "A big serif O inside a double ring, like a patch on an old college jacket. Small on the left chest.",
-   "price": 1049,
-   "price_3xl": 1049,
+   "price": 899,
+   "price_3xl": 899,
    "area": "pocket",
    "print_view": "front",
    "print_desc": "Small on the left chest",
@@ -2309,11 +2183,11 @@
    "category": "sweatshirts",
    "short": "OONVALE Winter Club, with a big 26.",
    "long": "An arched OONVALE in a heavy serif, WINTER CLUB beneath it and a big 26 for the year we started. Varsity spirit, nothing loud.",
-   "price": 1399,
-   "price_3xl": 1499,
+   "price": 999,
+   "price_3xl": 1099,
    "area": "a4",
    "print_view": "front",
-   "print_desc": "Centre chest, plus a small mark down the left sleeve",
+   "print_desc": "Centre chest",
    "print_type_id": "1",
    "prints": [
     {
@@ -2321,12 +2195,6 @@
      "width_in": 7.8,
      "height_in": 11,
      "stem": "OV09WinterClub{ink}_1"
-    },
-    {
-     "placement_sku": "ls",
-     "width_in": 3.5,
-     "height_in": 12,
-     "stem": "OVS2SleeveOon{ink}_1"
     }
    ],
    "colours": [
@@ -2337,10 +2205,8 @@
      "ink": "light",
      "img": "/assets/p/winter-club-sweatshirt-Nb-front.jpg",
      "img_alt": "/assets/p/winter-club-sweatshirt-Nb-back.jpg",
-     "img_sleeve": "/assets/p/winter-club-sweatshirt-Nb-sleeve.jpg",
      "design_codes": [
-      "OV09WinterClubL_1",
-      "OVS2SleeveOonL_1"
+      "OV09WinterClubL_1"
      ],
      "img_detail": "/assets/p/winter-club-sweatshirt-Nb-detail.jpg"
     },
@@ -2351,10 +2217,8 @@
      "ink": "light",
      "img": "/assets/p/winter-club-sweatshirt-Bk-front.jpg",
      "img_alt": "/assets/p/winter-club-sweatshirt-Bk-back.jpg",
-     "img_sleeve": "/assets/p/winter-club-sweatshirt-Bk-sleeve.jpg",
      "design_codes": [
-      "OV09WinterClubL_1",
-      "OVS2SleeveOonL_1"
+      "OV09WinterClubL_1"
      ],
      "img_detail": "/assets/p/winter-club-sweatshirt-Bk-detail.jpg"
     },
@@ -2365,10 +2229,8 @@
      "ink": "light",
      "img": "/assets/p/winter-club-sweatshirt-Mn-front.jpg",
      "img_alt": "/assets/p/winter-club-sweatshirt-Mn-back.jpg",
-     "img_sleeve": "/assets/p/winter-club-sweatshirt-Mn-sleeve.jpg",
      "design_codes": [
-      "OV09WinterClubL_1",
-      "OVS2SleeveOonL_1"
+      "OV09WinterClubL_1"
      ],
      "img_detail": "/assets/p/winter-club-sweatshirt-Mn-detail.jpg"
     },
@@ -2379,10 +2241,8 @@
      "ink": "light",
      "img": "/assets/p/winter-club-sweatshirt-OG-front.jpg",
      "img_alt": "/assets/p/winter-club-sweatshirt-OG-back.jpg",
-     "img_sleeve": "/assets/p/winter-club-sweatshirt-OG-sleeve.jpg",
      "design_codes": [
-      "OV09WinterClubL_1",
-      "OVS2SleeveOonL_1"
+      "OV09WinterClubL_1"
      ],
      "img_detail": "/assets/p/winter-club-sweatshirt-OG-detail.jpg"
     },
@@ -2393,10 +2253,8 @@
      "ink": "dark",
      "img": "/assets/p/winter-club-sweatshirt-Wh-front.jpg",
      "img_alt": "/assets/p/winter-club-sweatshirt-Wh-back.jpg",
-     "img_sleeve": "/assets/p/winter-club-sweatshirt-Wh-sleeve.jpg",
      "design_codes": [
-      "OV09WinterClubD_1",
-      "OVS2SleeveOonD_1"
+      "OV09WinterClubD_1"
      ],
      "img_detail": "/assets/p/winter-club-sweatshirt-Wh-detail.jpg"
     },
@@ -2407,10 +2265,8 @@
      "ink": "dark",
      "img": "/assets/p/winter-club-sweatshirt-Lv-front.jpg",
      "img_alt": "/assets/p/winter-club-sweatshirt-Lv-back.jpg",
-     "img_sleeve": "/assets/p/winter-club-sweatshirt-Lv-sleeve.jpg",
      "design_codes": [
-      "OV09WinterClubD_1",
-      "OVS2SleeveOonD_1"
+      "OV09WinterClubD_1"
      ],
      "img_detail": "/assets/p/winter-club-sweatshirt-Lv-detail.jpg"
     }
@@ -2426,11 +2282,11 @@
    "category": "sweatshirts",
    "short": "Where we're from, on the chest.",
    "long": "The rings over 27.15° N · 74.85° E, the coordinates of the town where OONVALE began, with MADE IN INDIA underneath.",
-   "price": 1399,
-   "price_3xl": 1499,
+   "price": 999,
+   "price_3xl": 1099,
    "area": "a4",
    "print_view": "front",
-   "print_desc": "Centre chest, plus a small mark down the left sleeve",
+   "print_desc": "Centre chest",
    "print_type_id": "1",
    "prints": [
     {
@@ -2438,12 +2294,6 @@
      "width_in": 7.8,
      "height_in": 11,
      "stem": "OV12Coordinates{ink}_1"
-    },
-    {
-     "placement_sku": "ls",
-     "width_in": 3.5,
-     "height_in": 12,
-     "stem": "OVS2SleeveOon{ink}_1"
     }
    ],
    "colours": [
@@ -2454,10 +2304,8 @@
      "ink": "dark",
      "img": "/assets/p/coordinates-sweatshirt-Wh-front.jpg",
      "img_alt": "/assets/p/coordinates-sweatshirt-Wh-back.jpg",
-     "img_sleeve": "/assets/p/coordinates-sweatshirt-Wh-sleeve.jpg",
      "design_codes": [
-      "OV12CoordinatesD_1",
-      "OVS2SleeveOonD_1"
+      "OV12CoordinatesD_1"
      ],
      "img_detail": "/assets/p/coordinates-sweatshirt-Wh-detail.jpg"
     },
@@ -2468,10 +2316,8 @@
      "ink": "light",
      "img": "/assets/p/coordinates-sweatshirt-OG-front.jpg",
      "img_alt": "/assets/p/coordinates-sweatshirt-OG-back.jpg",
-     "img_sleeve": "/assets/p/coordinates-sweatshirt-OG-sleeve.jpg",
      "design_codes": [
-      "OV12CoordinatesL_1",
-      "OVS2SleeveOonL_1"
+      "OV12CoordinatesL_1"
      ],
      "img_detail": "/assets/p/coordinates-sweatshirt-OG-detail.jpg"
     },
@@ -2482,10 +2328,8 @@
      "ink": "light",
      "img": "/assets/p/coordinates-sweatshirt-Bk-front.jpg",
      "img_alt": "/assets/p/coordinates-sweatshirt-Bk-back.jpg",
-     "img_sleeve": "/assets/p/coordinates-sweatshirt-Bk-sleeve.jpg",
      "design_codes": [
-      "OV12CoordinatesL_1",
-      "OVS2SleeveOonL_1"
+      "OV12CoordinatesL_1"
      ],
      "img_detail": "/assets/p/coordinates-sweatshirt-Bk-detail.jpg"
     },
@@ -2496,10 +2340,8 @@
      "ink": "light",
      "img": "/assets/p/coordinates-sweatshirt-Nb-front.jpg",
      "img_alt": "/assets/p/coordinates-sweatshirt-Nb-back.jpg",
-     "img_sleeve": "/assets/p/coordinates-sweatshirt-Nb-sleeve.jpg",
      "design_codes": [
-      "OV12CoordinatesL_1",
-      "OVS2SleeveOonL_1"
+      "OV12CoordinatesL_1"
      ],
      "img_detail": "/assets/p/coordinates-sweatshirt-Nb-detail.jpg"
     },
@@ -2510,10 +2352,8 @@
      "ink": "dark",
      "img": "/assets/p/coordinates-sweatshirt-LBp-front.jpg",
      "img_alt": "/assets/p/coordinates-sweatshirt-LBp-back.jpg",
-     "img_sleeve": "/assets/p/coordinates-sweatshirt-LBp-sleeve.jpg",
      "design_codes": [
-      "OV12CoordinatesD_1",
-      "OVS2SleeveOonD_1"
+      "OV12CoordinatesD_1"
      ],
      "img_detail": "/assets/p/coordinates-sweatshirt-LBp-detail.jpg"
     }
@@ -2529,11 +2369,11 @@
    "category": "sweatshirts",
    "short": "off duty. on comfort.",
    "long": "Two short lines on the chest, set in a soft serif: off duty, on comfort. For weekends, late nights and the days in between.",
-   "price": 1399,
-   "price_3xl": 1499,
+   "price": 999,
+   "price_3xl": 1099,
    "area": "a4",
    "print_view": "front",
-   "print_desc": "Centre chest, plus a small mark down the left sleeve",
+   "print_desc": "Centre chest",
    "print_type_id": "1",
    "prints": [
     {
@@ -2541,12 +2381,6 @@
      "width_in": 7.8,
      "height_in": 11,
      "stem": "OV11OffDuty{ink}_1"
-    },
-    {
-     "placement_sku": "ls",
-     "width_in": 3.5,
-     "height_in": 12,
-     "stem": "OVS1SleeveWordmark{ink}_1"
     }
    ],
    "colours": [
@@ -2557,10 +2391,8 @@
      "ink": "dark",
      "img": "/assets/p/off-duty-sweatshirt-LBp-front.jpg",
      "img_alt": "/assets/p/off-duty-sweatshirt-LBp-back.jpg",
-     "img_sleeve": "/assets/p/off-duty-sweatshirt-LBp-sleeve.jpg",
      "design_codes": [
-      "OV11OffDutyD_1",
-      "OVS1SleeveWordmarkD_1"
+      "OV11OffDutyD_1"
      ],
      "img_detail": "/assets/p/off-duty-sweatshirt-LBp-detail.jpg"
     },
@@ -2571,10 +2403,8 @@
      "ink": "light",
      "img": "/assets/p/off-duty-sweatshirt-Bk-front.jpg",
      "img_alt": "/assets/p/off-duty-sweatshirt-Bk-back.jpg",
-     "img_sleeve": "/assets/p/off-duty-sweatshirt-Bk-sleeve.jpg",
      "design_codes": [
-      "OV11OffDutyL_1",
-      "OVS1SleeveWordmarkL_1"
+      "OV11OffDutyL_1"
      ],
      "img_detail": "/assets/p/off-duty-sweatshirt-Bk-detail.jpg"
     },
@@ -2585,10 +2415,8 @@
      "ink": "light",
      "img": "/assets/p/off-duty-sweatshirt-Mn-front.jpg",
      "img_alt": "/assets/p/off-duty-sweatshirt-Mn-back.jpg",
-     "img_sleeve": "/assets/p/off-duty-sweatshirt-Mn-sleeve.jpg",
      "design_codes": [
-      "OV11OffDutyL_1",
-      "OVS1SleeveWordmarkL_1"
+      "OV11OffDutyL_1"
      ],
      "img_detail": "/assets/p/off-duty-sweatshirt-Mn-detail.jpg"
     },
@@ -2599,10 +2427,8 @@
      "ink": "dark",
      "img": "/assets/p/off-duty-sweatshirt-Wh-front.jpg",
      "img_alt": "/assets/p/off-duty-sweatshirt-Wh-back.jpg",
-     "img_sleeve": "/assets/p/off-duty-sweatshirt-Wh-sleeve.jpg",
      "design_codes": [
-      "OV11OffDutyD_1",
-      "OVS1SleeveWordmarkD_1"
+      "OV11OffDutyD_1"
      ],
      "img_detail": "/assets/p/off-duty-sweatshirt-Wh-detail.jpg"
     },
@@ -2613,10 +2439,8 @@
      "ink": "dark",
      "img": "/assets/p/off-duty-sweatshirt-Lv-front.jpg",
      "img_alt": "/assets/p/off-duty-sweatshirt-Lv-back.jpg",
-     "img_sleeve": "/assets/p/off-duty-sweatshirt-Lv-sleeve.jpg",
      "design_codes": [
-      "OV11OffDutyD_1",
-      "OVS1SleeveWordmarkD_1"
+      "OV11OffDutyD_1"
      ],
      "img_detail": "/assets/p/off-duty-sweatshirt-Lv-detail.jpg"
     }
@@ -2632,8 +2456,8 @@
    "category": "sweatshirts",
    "short": "OONVALE Winter Club, with a big 26.",
    "long": "An arched OONVALE in a heavy serif, WINTER CLUB beneath it and a big 26 for the year we started. Varsity spirit, nothing loud.",
-   "price": 1649,
-   "price_3xl": 1749,
+   "price": 1349,
+   "price_3xl": 1449,
    "area": "a4",
    "print_view": "front",
    "print_desc": "Centre chest",
@@ -2731,8 +2555,8 @@
    "category": "sweatshirts",
    "short": "One line that becomes the rings.",
    "long": "A single unbroken thread runs across the upper back and loops into the OONVALE rings: one thread, made warm.",
-   "price": 1849,
-   "price_3xl": 1949,
+   "price": 1549,
+   "price_3xl": 1649,
    "area": "a3",
    "print_view": "back",
    "print_desc": "Across the upper back",
@@ -2806,8 +2630,8 @@
    "category": "sweatshirts",
    "short": "slow days, warm layers. On the back.",
    "long": "Our favourite kind of day, written large across the upper back in a soft serif, with the rings beneath.",
-   "price": 1849,
-   "price_3xl": 1949,
+   "price": 1549,
+   "price_3xl": 1649,
    "area": "a3",
    "print_view": "back",
    "print_desc": "Across the upper back",
@@ -2881,8 +2705,8 @@
    "category": "sweatshirts",
    "short": "The rings, repeated all over.",
    "long": "Small OONVALE rings in a staggered repeat, printed edge to edge, with the wordmark running down the left sleeve.",
-   "price": 1249,
-   "price_3xl": 1249,
+   "price": 1049,
+   "price_3xl": 1049,
    "area": "aop",
    "print_view": "model",
    "print_desc": "All over, printed edge to edge, with OONVALE down the left sleeve",
@@ -2959,8 +2783,8 @@
    "category": "sweatshirts",
    "short": "Flowing thread lines, all over.",
    "long": "Our thread drawing repeated in rows across the whole garment, with the wordmark running down the left sleeve.",
-   "price": 1249,
-   "price_3xl": 1249,
+   "price": 1049,
+   "price_3xl": 1049,
    "area": "aop",
    "print_view": "model",
    "print_desc": "All over, printed edge to edge, with OONVALE down the left sleeve",
@@ -3037,11 +2861,11 @@
    "category": "jackets",
    "short": "A varsity O on the chest.",
    "long": "A big serif O inside a double ring, like a patch on an old college jacket. Small on the left chest.",
-   "price": 1799,
-   "price_3xl": 1899,
+   "price": 1349,
+   "price_3xl": 1449,
    "area": "pocket",
    "print_view": "front",
-   "print_desc": "Small on the left chest, plus a small mark down the left sleeve",
+   "print_desc": "Small on the left chest",
    "print_type_id": "1",
    "prints": [
     {
@@ -3049,12 +2873,6 @@
      "width_in": 4,
      "height_in": 4,
      "stem": "OV15VarsityO{ink}_1"
-    },
-    {
-     "placement_sku": "ls",
-     "width_in": 3.5,
-     "height_in": 12,
-     "stem": "OVS1SleeveWordmarkD_1"
     }
    ],
    "colours": [
@@ -3066,8 +2884,7 @@
      "img": "/assets/p/varsity-o-varsity-jacket-Rd-front.jpg",
      "img_alt": "/assets/p/varsity-o-varsity-jacket-Rd-back.jpg",
      "design_codes": [
-      "OV15VarsityOL_1",
-      "OVS1SleeveWordmarkD_1"
+      "OV15VarsityOL_1"
      ],
      "img_detail": "/assets/p/varsity-o-varsity-jacket-Rd-detail.jpg"
     },
@@ -3079,8 +2896,7 @@
      "img": "/assets/p/varsity-o-varsity-jacket-Nb-front.jpg",
      "img_alt": "/assets/p/varsity-o-varsity-jacket-Nb-back.jpg",
      "design_codes": [
-      "OV15VarsityOL_1",
-      "OVS1SleeveWordmarkD_1"
+      "OV15VarsityOL_1"
      ],
      "img_detail": "/assets/p/varsity-o-varsity-jacket-Nb-detail.jpg"
     },
@@ -3092,8 +2908,7 @@
      "img": "/assets/p/varsity-o-varsity-jacket-Bk-front.jpg",
      "img_alt": "/assets/p/varsity-o-varsity-jacket-Bk-back.jpg",
      "design_codes": [
-      "OV15VarsityOL_1",
-      "OVS1SleeveWordmarkD_1"
+      "OV15VarsityOL_1"
      ],
      "img_detail": "/assets/p/varsity-o-varsity-jacket-Bk-detail.jpg"
     },
@@ -3105,8 +2920,7 @@
      "img": "/assets/p/varsity-o-varsity-jacket-Gn-front.jpg",
      "img_alt": "/assets/p/varsity-o-varsity-jacket-Gn-back.jpg",
      "design_codes": [
-      "OV15VarsityOL_1",
-      "OVS1SleeveWordmarkD_1"
+      "OV15VarsityOL_1"
      ],
      "img_detail": "/assets/p/varsity-o-varsity-jacket-Gn-detail.jpg"
     },
@@ -3118,8 +2932,7 @@
      "img": "/assets/p/varsity-o-varsity-jacket-Mn-front.jpg",
      "img_alt": "/assets/p/varsity-o-varsity-jacket-Mn-back.jpg",
      "design_codes": [
-      "OV15VarsityOL_1",
-      "OVS1SleeveWordmarkD_1"
+      "OV15VarsityOL_1"
      ],
      "img_detail": "/assets/p/varsity-o-varsity-jacket-Mn-detail.jpg"
     },
@@ -3131,8 +2944,7 @@
      "img": "/assets/p/varsity-o-varsity-jacket-Lv-front.jpg",
      "img_alt": "/assets/p/varsity-o-varsity-jacket-Lv-back.jpg",
      "design_codes": [
-      "OV15VarsityOD_1",
-      "OVS1SleeveWordmarkD_1"
+      "OV15VarsityOD_1"
      ],
      "img_detail": "/assets/p/varsity-o-varsity-jacket-Lv-detail.jpg"
     }
@@ -3148,11 +2960,11 @@
    "category": "jackets",
    "short": "OONVALE Winter Club, with a big 26.",
    "long": "An arched OONVALE in a heavy serif, WINTER CLUB beneath it and a big 26 for the year we started. Varsity spirit, nothing loud.",
-   "price": 1899,
-   "price_3xl": 1999,
+   "price": 1399,
+   "price_3xl": 1499,
    "area": "back-a4",
    "print_view": "back",
-   "print_desc": "Upper back, plus a small mark down the left sleeve",
+   "print_desc": "Upper back",
    "print_type_id": "1",
    "prints": [
     {
@@ -3160,12 +2972,6 @@
      "width_in": 8.3,
      "height_in": 11.7,
      "stem": "OV09WinterClub{ink}_1"
-    },
-    {
-     "placement_sku": "ls",
-     "width_in": 3.5,
-     "height_in": 12,
-     "stem": "OVS2SleeveOonD_1"
     }
    ],
    "colours": [
@@ -3177,8 +2983,7 @@
      "img": "/assets/p/winter-club-varsity-jacket-Nb-back.jpg",
      "img_alt": "/assets/p/winter-club-varsity-jacket-Nb-front.jpg",
      "design_codes": [
-      "OV09WinterClubL_1",
-      "OVS2SleeveOonD_1"
+      "OV09WinterClubL_1"
      ],
      "img_detail": "/assets/p/winter-club-varsity-jacket-Nb-detail.jpg"
     },
@@ -3190,8 +2995,7 @@
      "img": "/assets/p/winter-club-varsity-jacket-Mn-back.jpg",
      "img_alt": "/assets/p/winter-club-varsity-jacket-Mn-front.jpg",
      "design_codes": [
-      "OV09WinterClubL_1",
-      "OVS2SleeveOonD_1"
+      "OV09WinterClubL_1"
      ],
      "img_detail": "/assets/p/winter-club-varsity-jacket-Mn-detail.jpg"
     },
@@ -3203,8 +3007,7 @@
      "img": "/assets/p/winter-club-varsity-jacket-Bk-back.jpg",
      "img_alt": "/assets/p/winter-club-varsity-jacket-Bk-front.jpg",
      "design_codes": [
-      "OV09WinterClubL_1",
-      "OVS2SleeveOonD_1"
+      "OV09WinterClubL_1"
      ],
      "img_detail": "/assets/p/winter-club-varsity-jacket-Bk-detail.jpg"
     },
@@ -3216,8 +3019,7 @@
      "img": "/assets/p/winter-club-varsity-jacket-Gn-back.jpg",
      "img_alt": "/assets/p/winter-club-varsity-jacket-Gn-front.jpg",
      "design_codes": [
-      "OV09WinterClubL_1",
-      "OVS2SleeveOonD_1"
+      "OV09WinterClubL_1"
      ],
      "img_detail": "/assets/p/winter-club-varsity-jacket-Gn-detail.jpg"
     },
@@ -3229,8 +3031,7 @@
      "img": "/assets/p/winter-club-varsity-jacket-Lv-back.jpg",
      "img_alt": "/assets/p/winter-club-varsity-jacket-Lv-front.jpg",
      "design_codes": [
-      "OV09WinterClubD_1",
-      "OVS2SleeveOonD_1"
+      "OV09WinterClubD_1"
      ],
      "img_detail": "/assets/p/winter-club-varsity-jacket-Lv-detail.jpg"
     }
@@ -3246,11 +3047,11 @@
    "category": "jackets",
    "short": "ऊन inside a round crest.",
    "long": "A round seal with OONVALE around the top, EST · 2026 around the bottom and ऊन in the middle.",
-   "price": 1899,
-   "price_3xl": 1999,
+   "price": 1399,
+   "price_3xl": 1499,
    "area": "back-a4",
    "print_view": "back",
-   "print_desc": "Upper back, plus a small mark down the left sleeve",
+   "print_desc": "Upper back",
    "print_type_id": "1",
    "prints": [
     {
@@ -3258,12 +3059,6 @@
      "width_in": 8.3,
      "height_in": 11.7,
      "stem": "OV16TheCrest{ink}_1"
-    },
-    {
-     "placement_sku": "ls",
-     "width_in": 3.5,
-     "height_in": 12,
-     "stem": "OVS1SleeveWordmarkD_1"
     }
    ],
    "colours": [
@@ -3275,8 +3070,7 @@
      "img": "/assets/p/the-crest-varsity-jacket-Gn-back.jpg",
      "img_alt": "/assets/p/the-crest-varsity-jacket-Gn-front.jpg",
      "design_codes": [
-      "OV16TheCrestL_1",
-      "OVS1SleeveWordmarkD_1"
+      "OV16TheCrestL_1"
      ],
      "img_detail": "/assets/p/the-crest-varsity-jacket-Gn-detail.jpg"
     },
@@ -3288,8 +3082,7 @@
      "img": "/assets/p/the-crest-varsity-jacket-Bk-back.jpg",
      "img_alt": "/assets/p/the-crest-varsity-jacket-Bk-front.jpg",
      "design_codes": [
-      "OV16TheCrestL_1",
-      "OVS1SleeveWordmarkD_1"
+      "OV16TheCrestL_1"
      ],
      "img_detail": "/assets/p/the-crest-varsity-jacket-Bk-detail.jpg"
     },
@@ -3301,8 +3094,7 @@
      "img": "/assets/p/the-crest-varsity-jacket-Nb-back.jpg",
      "img_alt": "/assets/p/the-crest-varsity-jacket-Nb-front.jpg",
      "design_codes": [
-      "OV16TheCrestL_1",
-      "OVS1SleeveWordmarkD_1"
+      "OV16TheCrestL_1"
      ],
      "img_detail": "/assets/p/the-crest-varsity-jacket-Nb-detail.jpg"
     },
@@ -3314,8 +3106,7 @@
      "img": "/assets/p/the-crest-varsity-jacket-Lv-back.jpg",
      "img_alt": "/assets/p/the-crest-varsity-jacket-Lv-front.jpg",
      "design_codes": [
-      "OV16TheCrestD_1",
-      "OVS1SleeveWordmarkD_1"
+      "OV16TheCrestD_1"
      ],
      "img_detail": "/assets/p/the-crest-varsity-jacket-Lv-detail.jpg"
     }
@@ -3331,8 +3122,8 @@
    "category": "jackets",
    "short": "The rings, repeated all over.",
    "long": "Small OONVALE rings in a staggered repeat, printed edge to edge, with the wordmark running down the left sleeve.",
-   "price": 1649,
-   "price_3xl": 1649,
+   "price": 1349,
+   "price_3xl": 1349,
    "area": "aop",
    "print_view": "model",
    "print_desc": "All over, printed edge to edge, with OONVALE down the left sleeve",
@@ -3425,8 +3216,8 @@
    "category": "jackets",
    "short": "Flowing thread lines, all over.",
    "long": "Our thread drawing repeated in rows across the whole garment, with the wordmark running down the left sleeve.",
-   "price": 1649,
-   "price_3xl": 1649,
+   "price": 1349,
+   "price_3xl": 1349,
    "area": "aop",
    "print_view": "model",
    "print_desc": "All over, printed edge to edge, with OONVALE down the left sleeve",
@@ -3519,8 +3310,8 @@
    "category": "jackets",
    "short": "The rings, repeated all over.",
    "long": "Small OONVALE rings in a staggered repeat, printed edge to edge, with the wordmark running down the left sleeve.",
-   "price": 1549,
-   "price_3xl": 1549,
+   "price": 1299,
+   "price_3xl": 1299,
    "area": "aop",
    "print_view": "model",
    "print_desc": "All over, printed edge to edge, with OONVALE down the left sleeve",
@@ -3613,8 +3404,8 @@
    "category": "jackets",
    "short": "Flowing thread lines, all over.",
    "long": "Our thread drawing repeated in rows across the whole garment, with the wordmark running down the left sleeve.",
-   "price": 1549,
-   "price_3xl": 1549,
+   "price": 1299,
+   "price_3xl": 1299,
    "area": "aop",
    "print_view": "model",
    "print_desc": "All over, printed edge to edge, with OONVALE down the left sleeve",
@@ -3707,8 +3498,8 @@
    "category": "oversized-hoodies",
    "short": "Just the rings, on the chest.",
    "long": "The two OONVALE rings, small on the left chest. Nothing else to say.",
-   "price": 1699,
-   "price_3xl": 1799,
+   "price": 1449,
+   "price_3xl": 1549,
    "area": "pocket",
    "print_view": "front",
    "print_desc": "OONVALE rings small on the left chest",
@@ -3806,8 +3597,8 @@
    "category": "oversized-hoodies",
    "short": "A half sun over soft lines.",
    "long": "A rising half sun over three soft lines, with SLOW MORNINGS beneath.",
-   "price": 1799,
-   "price_3xl": 1899,
+   "price": 1499,
+   "price_3xl": 1599,
    "area": "a4",
    "print_view": "front",
    "print_desc": "Centre chest",
@@ -3905,8 +3696,8 @@
    "category": "oversized-hoodies",
    "short": "stay soft. the world is hard enough.",
    "long": "Two lines in a quiet italic serif across the chest: stay soft, the world is hard enough.",
-   "price": 1799,
-   "price_3xl": 1899,
+   "price": 1499,
+   "price_3xl": 1599,
    "area": "a4",
    "print_view": "front",
    "print_desc": "Centre chest",
@@ -4004,8 +3795,8 @@
    "category": "oversized-hoodies",
    "short": "A kite and उड़ते रहो.",
    "long": "A single kite on a long dotted string, with उड़ते रहो (keep flying) beneath it.",
-   "price": 1799,
-   "price_3xl": 1899,
+   "price": 1499,
+   "price_3xl": 1599,
    "area": "a4",
    "print_view": "front",
    "print_desc": "Centre chest",
@@ -4103,8 +3894,8 @@
    "category": "oversized-hoodies",
    "short": "A cutting chai, drawn simple.",
    "long": "A line-drawn cutting chai glass with steam rising, and chai hours. beneath. All day, every day.",
-   "price": 1799,
-   "price_3xl": 1899,
+   "price": 1499,
+   "price_3xl": 1599,
    "area": "a4",
    "print_view": "front",
    "print_desc": "Centre chest",
@@ -4202,8 +3993,8 @@
    "category": "oversized-hoodies",
    "short": "Seven moon phases in a row.",
    "long": "The moon from new to full in one clean row, with every phase counts. beneath.",
-   "price": 1799,
-   "price_3xl": 1899,
+   "price": 1499,
+   "price_3xl": 1599,
    "area": "a4",
    "print_view": "front",
    "print_desc": "Centre chest",
@@ -4301,8 +4092,8 @@
    "category": "oversized-hoodies",
    "short": "Nine shapes in a grid.",
    "long": "Circles, quarters and triangles in a three-by-three grid, in two tones. Form follows feeling.",
-   "price": 1799,
-   "price_3xl": 1899,
+   "price": 1499,
+   "price_3xl": 1599,
    "area": "a4",
    "print_view": "front",
    "print_desc": "Centre chest",
@@ -4400,8 +4191,8 @@
    "category": "oversized-hoodies",
    "short": "A striped setting sun.",
    "long": "A sunset drawn in stripes that thin out towards the horizon, with golden hour in italic beneath.",
-   "price": 1799,
-   "price_3xl": 1899,
+   "price": 1499,
+   "price_3xl": 1599,
    "area": "a4",
    "print_view": "front",
    "print_desc": "Centre chest",
@@ -4499,8 +4290,8 @@
    "category": "oversized-hoodies",
    "short": "not in a hurry.",
    "long": "Three words set across the chest, with a slow dotted line that ends in a single dot.",
-   "price": 1799,
-   "price_3xl": 1899,
+   "price": 1499,
+   "price_3xl": 1599,
    "area": "a4",
    "print_view": "front",
    "print_desc": "Centre chest",
@@ -4598,8 +4389,8 @@
    "category": "oversized-hoodies",
    "short": "stay in your orbit.",
    "long": "A small solar system of thin rings and planets around a warm sun, with stay in your orbit. beneath.",
-   "price": 1799,
-   "price_3xl": 1899,
+   "price": 1499,
+   "price_3xl": 1599,
    "area": "a4",
    "print_view": "front",
    "print_desc": "Centre chest",
@@ -4697,8 +4488,8 @@
    "category": "oversized-hoodies",
    "short": "A mountain line and a sun.",
    "long": "One continuous mountain line with a winding trail and a small sun, and THE LONG WAY UP beneath.",
-   "price": 1799,
-   "price_3xl": 1899,
+   "price": 1499,
+   "price_3xl": 1599,
    "area": "a4",
    "print_view": "front",
    "print_desc": "Centre chest",
@@ -4796,8 +4587,8 @@
    "category": "oversized-hoodies",
    "short": "A flame, and warm inside.",
    "long": "A simple two-tone flame with warm inside. beneath it. For the coldest days.",
-   "price": 1799,
-   "price_3xl": 1899,
+   "price": 1499,
+   "price_3xl": 1599,
    "area": "a4",
    "print_view": "front",
    "print_desc": "Centre chest",
@@ -4895,8 +4686,8 @@
    "category": "sweatshirts",
    "short": "Just the rings, on the chest.",
    "long": "The two OONVALE rings, small on the left chest. Nothing else to say.",
-   "price": 1549,
-   "price_3xl": 1649,
+   "price": 1299,
+   "price_3xl": 1399,
    "area": "pocket",
    "print_view": "front",
    "print_desc": "OONVALE rings small on the left chest",
@@ -4994,8 +4785,8 @@
    "category": "sweatshirts",
    "short": "A half sun over soft lines.",
    "long": "A rising half sun over three soft lines, with SLOW MORNINGS beneath.",
-   "price": 1649,
-   "price_3xl": 1749,
+   "price": 1349,
+   "price_3xl": 1449,
    "area": "a4",
    "print_view": "front",
    "print_desc": "Centre chest",
@@ -5093,8 +4884,8 @@
    "category": "sweatshirts",
    "short": "stay soft. the world is hard enough.",
    "long": "Two lines in a quiet italic serif across the chest: stay soft, the world is hard enough.",
-   "price": 1649,
-   "price_3xl": 1749,
+   "price": 1349,
+   "price_3xl": 1449,
    "area": "a4",
    "print_view": "front",
    "print_desc": "Centre chest",
@@ -5192,8 +4983,8 @@
    "category": "sweatshirts",
    "short": "A kite and उड़ते रहो.",
    "long": "A single kite on a long dotted string, with उड़ते रहो (keep flying) beneath it.",
-   "price": 1649,
-   "price_3xl": 1749,
+   "price": 1349,
+   "price_3xl": 1449,
    "area": "a4",
    "print_view": "front",
    "print_desc": "Centre chest",
@@ -5291,8 +5082,8 @@
    "category": "sweatshirts",
    "short": "A cutting chai, drawn simple.",
    "long": "A line-drawn cutting chai glass with steam rising, and chai hours. beneath. All day, every day.",
-   "price": 1649,
-   "price_3xl": 1749,
+   "price": 1349,
+   "price_3xl": 1449,
    "area": "a4",
    "print_view": "front",
    "print_desc": "Centre chest",
@@ -5390,8 +5181,8 @@
    "category": "sweatshirts",
    "short": "Seven moon phases in a row.",
    "long": "The moon from new to full in one clean row, with every phase counts. beneath.",
-   "price": 1649,
-   "price_3xl": 1749,
+   "price": 1349,
+   "price_3xl": 1449,
    "area": "a4",
    "print_view": "front",
    "print_desc": "Centre chest",
@@ -5489,8 +5280,8 @@
    "category": "sweatshirts",
    "short": "Nine shapes in a grid.",
    "long": "Circles, quarters and triangles in a three-by-three grid, in two tones. Form follows feeling.",
-   "price": 1649,
-   "price_3xl": 1749,
+   "price": 1349,
+   "price_3xl": 1449,
    "area": "a4",
    "print_view": "front",
    "print_desc": "Centre chest",
@@ -5588,8 +5379,8 @@
    "category": "sweatshirts",
    "short": "A striped setting sun.",
    "long": "A sunset drawn in stripes that thin out towards the horizon, with golden hour in italic beneath.",
-   "price": 1649,
-   "price_3xl": 1749,
+   "price": 1349,
+   "price_3xl": 1449,
    "area": "a4",
    "print_view": "front",
    "print_desc": "Centre chest",
@@ -5687,8 +5478,8 @@
    "category": "sweatshirts",
    "short": "not in a hurry.",
    "long": "Three words set across the chest, with a slow dotted line that ends in a single dot.",
-   "price": 1649,
-   "price_3xl": 1749,
+   "price": 1349,
+   "price_3xl": 1449,
    "area": "a4",
    "print_view": "front",
    "print_desc": "Centre chest",
@@ -5786,8 +5577,8 @@
    "category": "sweatshirts",
    "short": "stay in your orbit.",
    "long": "A small solar system of thin rings and planets around a warm sun, with stay in your orbit. beneath.",
-   "price": 1649,
-   "price_3xl": 1749,
+   "price": 1349,
+   "price_3xl": 1449,
    "area": "a4",
    "print_view": "front",
    "print_desc": "Centre chest",
@@ -5885,8 +5676,8 @@
    "category": "sweatshirts",
    "short": "A mountain line and a sun.",
    "long": "One continuous mountain line with a winding trail and a small sun, and THE LONG WAY UP beneath.",
-   "price": 1649,
-   "price_3xl": 1749,
+   "price": 1349,
+   "price_3xl": 1449,
    "area": "a4",
    "print_view": "front",
    "print_desc": "Centre chest",
@@ -5984,8 +5775,8 @@
    "category": "sweatshirts",
    "short": "A flame, and warm inside.",
    "long": "A simple two-tone flame with warm inside. beneath it. For the coldest days.",
-   "price": 1649,
-   "price_3xl": 1749,
+   "price": 1349,
+   "price_3xl": 1449,
    "area": "a4",
    "print_view": "front",
    "print_desc": "Centre chest",
@@ -6083,11 +5874,11 @@
    "category": "hoodies",
    "short": "Just the rings, on the chest.",
    "long": "The two OONVALE rings, small on the left chest. Nothing else to say.",
-   "price": 1499,
-   "price_3xl": 1599,
+   "price": 1099,
+   "price_3xl": 1199,
    "area": "pocket",
    "print_view": "front",
-   "print_desc": "OONVALE rings small on the left chest, plus a small mark down the left sleeve",
+   "print_desc": "OONVALE rings small on the left chest",
    "print_type_id": "1",
    "prints": [
     {
@@ -6095,12 +5886,6 @@
      "width_in": 4,
      "height_in": 4,
      "stem": "OV301TheMark{ink}_1"
-    },
-    {
-     "placement_sku": "ls",
-     "width_in": 3.5,
-     "height_in": 12,
-     "stem": "OV301TheMarkSleeve{ink}_1"
     }
    ],
    "colours": [
@@ -6111,10 +5896,8 @@
      "ink": "light",
      "img": "/assets/p/the-mark-hoodie-Nb-front.jpg",
      "img_alt": "/assets/p/the-mark-hoodie-Nb-back.jpg",
-     "img_sleeve": "/assets/p/the-mark-hoodie-Nb-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
-      "OV301TheMarkSleeveL_1"
+      "OV301TheMarkL_1"
      ],
      "img_detail": "/assets/p/the-mark-hoodie-Nb-detail.jpg"
     },
@@ -6125,10 +5908,8 @@
      "ink": "light",
      "img": "/assets/p/the-mark-hoodie-Bk-front.jpg",
      "img_alt": "/assets/p/the-mark-hoodie-Bk-back.jpg",
-     "img_sleeve": "/assets/p/the-mark-hoodie-Bk-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
-      "OV301TheMarkSleeveL_1"
+      "OV301TheMarkL_1"
      ],
      "img_detail": "/assets/p/the-mark-hoodie-Bk-detail.jpg"
     },
@@ -6139,10 +5920,8 @@
      "ink": "light",
      "img": "/assets/p/the-mark-hoodie-Gn-front.jpg",
      "img_alt": "/assets/p/the-mark-hoodie-Gn-back.jpg",
-     "img_sleeve": "/assets/p/the-mark-hoodie-Gn-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
-      "OV301TheMarkSleeveL_1"
+      "OV301TheMarkL_1"
      ],
      "img_detail": "/assets/p/the-mark-hoodie-Gn-detail.jpg"
     },
@@ -6153,10 +5932,8 @@
      "ink": "light",
      "img": "/assets/p/the-mark-hoodie-Mn-front.jpg",
      "img_alt": "/assets/p/the-mark-hoodie-Mn-back.jpg",
-     "img_sleeve": "/assets/p/the-mark-hoodie-Mn-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
-      "OV301TheMarkSleeveL_1"
+      "OV301TheMarkL_1"
      ],
      "img_detail": "/assets/p/the-mark-hoodie-Mn-detail.jpg"
     },
@@ -6167,10 +5944,8 @@
      "ink": "dark",
      "img": "/assets/p/the-mark-hoodie-Wh-front.jpg",
      "img_alt": "/assets/p/the-mark-hoodie-Wh-back.jpg",
-     "img_sleeve": "/assets/p/the-mark-hoodie-Wh-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
-      "OV301TheMarkSleeveD_1"
+      "OV301TheMarkD_1"
      ],
      "img_detail": "/assets/p/the-mark-hoodie-Wh-detail.jpg"
     },
@@ -6181,10 +5956,8 @@
      "ink": "dark",
      "img": "/assets/p/the-mark-hoodie-Lv-front.jpg",
      "img_alt": "/assets/p/the-mark-hoodie-Lv-back.jpg",
-     "img_sleeve": "/assets/p/the-mark-hoodie-Lv-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
-      "OV301TheMarkSleeveD_1"
+      "OV301TheMarkD_1"
      ],
      "img_detail": "/assets/p/the-mark-hoodie-Lv-detail.jpg"
     }
@@ -6200,11 +5973,11 @@
    "category": "hoodies",
    "short": "A half sun over soft lines.",
    "long": "A rising half sun over three soft lines, with SLOW MORNINGS beneath.",
-   "price": 1599,
-   "price_3xl": 1699,
+   "price": 1149,
+   "price_3xl": 1249,
    "area": "a4",
    "print_view": "front",
-   "print_desc": "Centre chest, plus a small mark down the left sleeve",
+   "print_desc": "Centre chest",
    "print_type_id": "1",
    "prints": [
     {
@@ -6212,12 +5985,6 @@
      "width_in": 7.8,
      "height_in": 11,
      "stem": "OV302SlowMornings{ink}_1"
-    },
-    {
-     "placement_sku": "ls",
-     "width_in": 3.5,
-     "height_in": 12,
-     "stem": "OV302SlowMorningsSleeve{ink}_1"
     }
    ],
    "colours": [
@@ -6228,10 +5995,8 @@
      "ink": "light",
      "img": "/assets/p/slow-mornings-hoodie-Gn-front.jpg",
      "img_alt": "/assets/p/slow-mornings-hoodie-Gn-back.jpg",
-     "img_sleeve": "/assets/p/slow-mornings-hoodie-Gn-sleeve.jpg",
      "design_codes": [
-      "OV302SlowMorningsL_1",
-      "OV302SlowMorningsSleeveL_1"
+      "OV302SlowMorningsL_1"
      ],
      "img_detail": "/assets/p/slow-mornings-hoodie-Gn-detail.jpg"
     },
@@ -6242,10 +6007,8 @@
      "ink": "light",
      "img": "/assets/p/slow-mornings-hoodie-Bk-front.jpg",
      "img_alt": "/assets/p/slow-mornings-hoodie-Bk-back.jpg",
-     "img_sleeve": "/assets/p/slow-mornings-hoodie-Bk-sleeve.jpg",
      "design_codes": [
-      "OV302SlowMorningsL_1",
-      "OV302SlowMorningsSleeveL_1"
+      "OV302SlowMorningsL_1"
      ],
      "img_detail": "/assets/p/slow-mornings-hoodie-Bk-detail.jpg"
     },
@@ -6256,10 +6019,8 @@
      "ink": "light",
      "img": "/assets/p/slow-mornings-hoodie-Nb-front.jpg",
      "img_alt": "/assets/p/slow-mornings-hoodie-Nb-back.jpg",
-     "img_sleeve": "/assets/p/slow-mornings-hoodie-Nb-sleeve.jpg",
      "design_codes": [
-      "OV302SlowMorningsL_1",
-      "OV302SlowMorningsSleeveL_1"
+      "OV302SlowMorningsL_1"
      ],
      "img_detail": "/assets/p/slow-mornings-hoodie-Nb-detail.jpg"
     },
@@ -6270,10 +6031,8 @@
      "ink": "light",
      "img": "/assets/p/slow-mornings-hoodie-Mn-front.jpg",
      "img_alt": "/assets/p/slow-mornings-hoodie-Mn-back.jpg",
-     "img_sleeve": "/assets/p/slow-mornings-hoodie-Mn-sleeve.jpg",
      "design_codes": [
-      "OV302SlowMorningsL_1",
-      "OV302SlowMorningsSleeveL_1"
+      "OV302SlowMorningsL_1"
      ],
      "img_detail": "/assets/p/slow-mornings-hoodie-Mn-detail.jpg"
     },
@@ -6284,10 +6043,8 @@
      "ink": "dark",
      "img": "/assets/p/slow-mornings-hoodie-Wh-front.jpg",
      "img_alt": "/assets/p/slow-mornings-hoodie-Wh-back.jpg",
-     "img_sleeve": "/assets/p/slow-mornings-hoodie-Wh-sleeve.jpg",
      "design_codes": [
-      "OV302SlowMorningsD_1",
-      "OV302SlowMorningsSleeveD_1"
+      "OV302SlowMorningsD_1"
      ],
      "img_detail": "/assets/p/slow-mornings-hoodie-Wh-detail.jpg"
     },
@@ -6298,10 +6055,8 @@
      "ink": "dark",
      "img": "/assets/p/slow-mornings-hoodie-Lv-front.jpg",
      "img_alt": "/assets/p/slow-mornings-hoodie-Lv-back.jpg",
-     "img_sleeve": "/assets/p/slow-mornings-hoodie-Lv-sleeve.jpg",
      "design_codes": [
-      "OV302SlowMorningsD_1",
-      "OV302SlowMorningsSleeveD_1"
+      "OV302SlowMorningsD_1"
      ],
      "img_detail": "/assets/p/slow-mornings-hoodie-Lv-detail.jpg"
     }
@@ -6317,11 +6072,11 @@
    "category": "hoodies",
    "short": "stay soft. the world is hard enough.",
    "long": "Two lines in a quiet italic serif across the chest: stay soft, the world is hard enough.",
-   "price": 1599,
-   "price_3xl": 1699,
+   "price": 1149,
+   "price_3xl": 1249,
    "area": "a4",
    "print_view": "front",
-   "print_desc": "Centre chest, plus a small mark down the left sleeve",
+   "print_desc": "Centre chest",
    "print_type_id": "1",
    "prints": [
     {
@@ -6329,12 +6084,6 @@
      "width_in": 7.8,
      "height_in": 11,
      "stem": "OV303StaySoft{ink}_1"
-    },
-    {
-     "placement_sku": "ls",
-     "width_in": 3.5,
-     "height_in": 12,
-     "stem": "OV303StaySoftSleeve{ink}_1"
     }
    ],
    "colours": [
@@ -6345,10 +6094,8 @@
      "ink": "dark",
      "img": "/assets/p/stay-soft-hoodie-Lv-front.jpg",
      "img_alt": "/assets/p/stay-soft-hoodie-Lv-back.jpg",
-     "img_sleeve": "/assets/p/stay-soft-hoodie-Lv-sleeve.jpg",
      "design_codes": [
-      "OV303StaySoftD_1",
-      "OV303StaySoftSleeveD_1"
+      "OV303StaySoftD_1"
      ],
      "img_detail": "/assets/p/stay-soft-hoodie-Lv-detail.jpg"
     },
@@ -6359,10 +6106,8 @@
      "ink": "light",
      "img": "/assets/p/stay-soft-hoodie-Bk-front.jpg",
      "img_alt": "/assets/p/stay-soft-hoodie-Bk-back.jpg",
-     "img_sleeve": "/assets/p/stay-soft-hoodie-Bk-sleeve.jpg",
      "design_codes": [
-      "OV303StaySoftL_1",
-      "OV303StaySoftSleeveL_1"
+      "OV303StaySoftL_1"
      ],
      "img_detail": "/assets/p/stay-soft-hoodie-Bk-detail.jpg"
     },
@@ -6373,10 +6118,8 @@
      "ink": "light",
      "img": "/assets/p/stay-soft-hoodie-Nb-front.jpg",
      "img_alt": "/assets/p/stay-soft-hoodie-Nb-back.jpg",
-     "img_sleeve": "/assets/p/stay-soft-hoodie-Nb-sleeve.jpg",
      "design_codes": [
-      "OV303StaySoftL_1",
-      "OV303StaySoftSleeveL_1"
+      "OV303StaySoftL_1"
      ],
      "img_detail": "/assets/p/stay-soft-hoodie-Nb-detail.jpg"
     },
@@ -6387,10 +6130,8 @@
      "ink": "light",
      "img": "/assets/p/stay-soft-hoodie-Gn-front.jpg",
      "img_alt": "/assets/p/stay-soft-hoodie-Gn-back.jpg",
-     "img_sleeve": "/assets/p/stay-soft-hoodie-Gn-sleeve.jpg",
      "design_codes": [
-      "OV303StaySoftL_1",
-      "OV303StaySoftSleeveL_1"
+      "OV303StaySoftL_1"
      ],
      "img_detail": "/assets/p/stay-soft-hoodie-Gn-detail.jpg"
     },
@@ -6401,10 +6142,8 @@
      "ink": "light",
      "img": "/assets/p/stay-soft-hoodie-Mn-front.jpg",
      "img_alt": "/assets/p/stay-soft-hoodie-Mn-back.jpg",
-     "img_sleeve": "/assets/p/stay-soft-hoodie-Mn-sleeve.jpg",
      "design_codes": [
-      "OV303StaySoftL_1",
-      "OV303StaySoftSleeveL_1"
+      "OV303StaySoftL_1"
      ],
      "img_detail": "/assets/p/stay-soft-hoodie-Mn-detail.jpg"
     },
@@ -6415,10 +6154,8 @@
      "ink": "dark",
      "img": "/assets/p/stay-soft-hoodie-Wh-front.jpg",
      "img_alt": "/assets/p/stay-soft-hoodie-Wh-back.jpg",
-     "img_sleeve": "/assets/p/stay-soft-hoodie-Wh-sleeve.jpg",
      "design_codes": [
-      "OV303StaySoftD_1",
-      "OV303StaySoftSleeveD_1"
+      "OV303StaySoftD_1"
      ],
      "img_detail": "/assets/p/stay-soft-hoodie-Wh-detail.jpg"
     }
@@ -6434,11 +6171,11 @@
    "category": "hoodies",
    "short": "A kite and उड़ते रहो.",
    "long": "A single kite on a long dotted string, with उड़ते रहो (keep flying) beneath it.",
-   "price": 1599,
-   "price_3xl": 1699,
+   "price": 1149,
+   "price_3xl": 1249,
    "area": "a4",
    "print_view": "front",
-   "print_desc": "Centre chest, plus a small mark down the left sleeve",
+   "print_desc": "Centre chest",
    "print_type_id": "1",
    "prints": [
     {
@@ -6446,12 +6183,6 @@
      "width_in": 7.8,
      "height_in": 11,
      "stem": "OV304Patang{ink}_1"
-    },
-    {
-     "placement_sku": "ls",
-     "width_in": 3.5,
-     "height_in": 12,
-     "stem": "OV304PatangSleeve{ink}_1"
     }
    ],
    "colours": [
@@ -6462,10 +6193,8 @@
      "ink": "light",
      "img": "/assets/p/patang-hoodie-Mn-front.jpg",
      "img_alt": "/assets/p/patang-hoodie-Mn-back.jpg",
-     "img_sleeve": "/assets/p/patang-hoodie-Mn-sleeve.jpg",
      "design_codes": [
-      "OV304PatangL_1",
-      "OV304PatangSleeveL_1"
+      "OV304PatangL_1"
      ],
      "img_detail": "/assets/p/patang-hoodie-Mn-detail.jpg"
     },
@@ -6476,10 +6205,8 @@
      "ink": "light",
      "img": "/assets/p/patang-hoodie-Bk-front.jpg",
      "img_alt": "/assets/p/patang-hoodie-Bk-back.jpg",
-     "img_sleeve": "/assets/p/patang-hoodie-Bk-sleeve.jpg",
      "design_codes": [
-      "OV304PatangL_1",
-      "OV304PatangSleeveL_1"
+      "OV304PatangL_1"
      ],
      "img_detail": "/assets/p/patang-hoodie-Bk-detail.jpg"
     },
@@ -6490,10 +6217,8 @@
      "ink": "light",
      "img": "/assets/p/patang-hoodie-Nb-front.jpg",
      "img_alt": "/assets/p/patang-hoodie-Nb-back.jpg",
-     "img_sleeve": "/assets/p/patang-hoodie-Nb-sleeve.jpg",
      "design_codes": [
-      "OV304PatangL_1",
-      "OV304PatangSleeveL_1"
+      "OV304PatangL_1"
      ],
      "img_detail": "/assets/p/patang-hoodie-Nb-detail.jpg"
     },
@@ -6504,10 +6229,8 @@
      "ink": "light",
      "img": "/assets/p/patang-hoodie-Gn-front.jpg",
      "img_alt": "/assets/p/patang-hoodie-Gn-back.jpg",
-     "img_sleeve": "/assets/p/patang-hoodie-Gn-sleeve.jpg",
      "design_codes": [
-      "OV304PatangL_1",
-      "OV304PatangSleeveL_1"
+      "OV304PatangL_1"
      ],
      "img_detail": "/assets/p/patang-hoodie-Gn-detail.jpg"
     },
@@ -6518,10 +6241,8 @@
      "ink": "dark",
      "img": "/assets/p/patang-hoodie-Wh-front.jpg",
      "img_alt": "/assets/p/patang-hoodie-Wh-back.jpg",
-     "img_sleeve": "/assets/p/patang-hoodie-Wh-sleeve.jpg",
      "design_codes": [
-      "OV304PatangD_1",
-      "OV304PatangSleeveD_1"
+      "OV304PatangD_1"
      ],
      "img_detail": "/assets/p/patang-hoodie-Wh-detail.jpg"
     },
@@ -6532,10 +6253,8 @@
      "ink": "dark",
      "img": "/assets/p/patang-hoodie-Lv-front.jpg",
      "img_alt": "/assets/p/patang-hoodie-Lv-back.jpg",
-     "img_sleeve": "/assets/p/patang-hoodie-Lv-sleeve.jpg",
      "design_codes": [
-      "OV304PatangD_1",
-      "OV304PatangSleeveD_1"
+      "OV304PatangD_1"
      ],
      "img_detail": "/assets/p/patang-hoodie-Lv-detail.jpg"
     }
@@ -6551,11 +6270,11 @@
    "category": "hoodies",
    "short": "A cutting chai, drawn simple.",
    "long": "A line-drawn cutting chai glass with steam rising, and chai hours. beneath. All day, every day.",
-   "price": 1599,
-   "price_3xl": 1699,
+   "price": 1149,
+   "price_3xl": 1249,
    "area": "a4",
    "print_view": "front",
-   "print_desc": "Centre chest, plus a small mark down the left sleeve",
+   "print_desc": "Centre chest",
    "print_type_id": "1",
    "prints": [
     {
@@ -6563,12 +6282,6 @@
      "width_in": 7.8,
      "height_in": 11,
      "stem": "OV305ChaiHours{ink}_1"
-    },
-    {
-     "placement_sku": "ls",
-     "width_in": 3.5,
-     "height_in": 12,
-     "stem": "OV305ChaiHoursSleeve{ink}_1"
     }
    ],
    "colours": [
@@ -6579,10 +6292,8 @@
      "ink": "dark",
      "img": "/assets/p/chai-hours-hoodie-Wh-front.jpg",
      "img_alt": "/assets/p/chai-hours-hoodie-Wh-back.jpg",
-     "img_sleeve": "/assets/p/chai-hours-hoodie-Wh-sleeve.jpg",
      "design_codes": [
-      "OV305ChaiHoursD_1",
-      "OV305ChaiHoursSleeveD_1"
+      "OV305ChaiHoursD_1"
      ],
      "img_detail": "/assets/p/chai-hours-hoodie-Wh-detail.jpg"
     },
@@ -6593,10 +6304,8 @@
      "ink": "light",
      "img": "/assets/p/chai-hours-hoodie-Bk-front.jpg",
      "img_alt": "/assets/p/chai-hours-hoodie-Bk-back.jpg",
-     "img_sleeve": "/assets/p/chai-hours-hoodie-Bk-sleeve.jpg",
      "design_codes": [
-      "OV305ChaiHoursL_1",
-      "OV305ChaiHoursSleeveL_1"
+      "OV305ChaiHoursL_1"
      ],
      "img_detail": "/assets/p/chai-hours-hoodie-Bk-detail.jpg"
     },
@@ -6607,10 +6316,8 @@
      "ink": "light",
      "img": "/assets/p/chai-hours-hoodie-Nb-front.jpg",
      "img_alt": "/assets/p/chai-hours-hoodie-Nb-back.jpg",
-     "img_sleeve": "/assets/p/chai-hours-hoodie-Nb-sleeve.jpg",
      "design_codes": [
-      "OV305ChaiHoursL_1",
-      "OV305ChaiHoursSleeveL_1"
+      "OV305ChaiHoursL_1"
      ],
      "img_detail": "/assets/p/chai-hours-hoodie-Nb-detail.jpg"
     },
@@ -6621,10 +6328,8 @@
      "ink": "light",
      "img": "/assets/p/chai-hours-hoodie-Gn-front.jpg",
      "img_alt": "/assets/p/chai-hours-hoodie-Gn-back.jpg",
-     "img_sleeve": "/assets/p/chai-hours-hoodie-Gn-sleeve.jpg",
      "design_codes": [
-      "OV305ChaiHoursL_1",
-      "OV305ChaiHoursSleeveL_1"
+      "OV305ChaiHoursL_1"
      ],
      "img_detail": "/assets/p/chai-hours-hoodie-Gn-detail.jpg"
     },
@@ -6635,10 +6340,8 @@
      "ink": "light",
      "img": "/assets/p/chai-hours-hoodie-Mn-front.jpg",
      "img_alt": "/assets/p/chai-hours-hoodie-Mn-back.jpg",
-     "img_sleeve": "/assets/p/chai-hours-hoodie-Mn-sleeve.jpg",
      "design_codes": [
-      "OV305ChaiHoursL_1",
-      "OV305ChaiHoursSleeveL_1"
+      "OV305ChaiHoursL_1"
      ],
      "img_detail": "/assets/p/chai-hours-hoodie-Mn-detail.jpg"
     },
@@ -6649,10 +6352,8 @@
      "ink": "dark",
      "img": "/assets/p/chai-hours-hoodie-Lv-front.jpg",
      "img_alt": "/assets/p/chai-hours-hoodie-Lv-back.jpg",
-     "img_sleeve": "/assets/p/chai-hours-hoodie-Lv-sleeve.jpg",
      "design_codes": [
-      "OV305ChaiHoursD_1",
-      "OV305ChaiHoursSleeveD_1"
+      "OV305ChaiHoursD_1"
      ],
      "img_detail": "/assets/p/chai-hours-hoodie-Lv-detail.jpg"
     }
@@ -6668,11 +6369,11 @@
    "category": "hoodies",
    "short": "Seven moon phases in a row.",
    "long": "The moon from new to full in one clean row, with every phase counts. beneath.",
-   "price": 1599,
-   "price_3xl": 1699,
+   "price": 1149,
+   "price_3xl": 1249,
    "area": "a4",
    "print_view": "front",
-   "print_desc": "Centre chest, plus a small mark down the left sleeve",
+   "print_desc": "Centre chest",
    "print_type_id": "1",
    "prints": [
     {
@@ -6680,12 +6381,6 @@
      "width_in": 7.8,
      "height_in": 11,
      "stem": "OV306EveryPhase{ink}_1"
-    },
-    {
-     "placement_sku": "ls",
-     "width_in": 3.5,
-     "height_in": 12,
-     "stem": "OV306EveryPhaseSleeve{ink}_1"
     }
    ],
    "colours": [
@@ -6696,10 +6391,8 @@
      "ink": "light",
      "img": "/assets/p/every-phase-hoodie-Bk-front.jpg",
      "img_alt": "/assets/p/every-phase-hoodie-Bk-back.jpg",
-     "img_sleeve": "/assets/p/every-phase-hoodie-Bk-sleeve.jpg",
      "design_codes": [
-      "OV306EveryPhaseL_1",
-      "OV306EveryPhaseSleeveL_1"
+      "OV306EveryPhaseL_1"
      ],
      "img_detail": "/assets/p/every-phase-hoodie-Bk-detail.jpg"
     },
@@ -6710,10 +6403,8 @@
      "ink": "light",
      "img": "/assets/p/every-phase-hoodie-Nb-front.jpg",
      "img_alt": "/assets/p/every-phase-hoodie-Nb-back.jpg",
-     "img_sleeve": "/assets/p/every-phase-hoodie-Nb-sleeve.jpg",
      "design_codes": [
-      "OV306EveryPhaseL_1",
-      "OV306EveryPhaseSleeveL_1"
+      "OV306EveryPhaseL_1"
      ],
      "img_detail": "/assets/p/every-phase-hoodie-Nb-detail.jpg"
     },
@@ -6724,10 +6415,8 @@
      "ink": "light",
      "img": "/assets/p/every-phase-hoodie-Gn-front.jpg",
      "img_alt": "/assets/p/every-phase-hoodie-Gn-back.jpg",
-     "img_sleeve": "/assets/p/every-phase-hoodie-Gn-sleeve.jpg",
      "design_codes": [
-      "OV306EveryPhaseL_1",
-      "OV306EveryPhaseSleeveL_1"
+      "OV306EveryPhaseL_1"
      ],
      "img_detail": "/assets/p/every-phase-hoodie-Gn-detail.jpg"
     },
@@ -6738,10 +6427,8 @@
      "ink": "light",
      "img": "/assets/p/every-phase-hoodie-Mn-front.jpg",
      "img_alt": "/assets/p/every-phase-hoodie-Mn-back.jpg",
-     "img_sleeve": "/assets/p/every-phase-hoodie-Mn-sleeve.jpg",
      "design_codes": [
-      "OV306EveryPhaseL_1",
-      "OV306EveryPhaseSleeveL_1"
+      "OV306EveryPhaseL_1"
      ],
      "img_detail": "/assets/p/every-phase-hoodie-Mn-detail.jpg"
     },
@@ -6752,10 +6439,8 @@
      "ink": "dark",
      "img": "/assets/p/every-phase-hoodie-Wh-front.jpg",
      "img_alt": "/assets/p/every-phase-hoodie-Wh-back.jpg",
-     "img_sleeve": "/assets/p/every-phase-hoodie-Wh-sleeve.jpg",
      "design_codes": [
-      "OV306EveryPhaseD_1",
-      "OV306EveryPhaseSleeveD_1"
+      "OV306EveryPhaseD_1"
      ],
      "img_detail": "/assets/p/every-phase-hoodie-Wh-detail.jpg"
     },
@@ -6766,10 +6451,8 @@
      "ink": "dark",
      "img": "/assets/p/every-phase-hoodie-Lv-front.jpg",
      "img_alt": "/assets/p/every-phase-hoodie-Lv-back.jpg",
-     "img_sleeve": "/assets/p/every-phase-hoodie-Lv-sleeve.jpg",
      "design_codes": [
-      "OV306EveryPhaseD_1",
-      "OV306EveryPhaseSleeveD_1"
+      "OV306EveryPhaseD_1"
      ],
      "img_detail": "/assets/p/every-phase-hoodie-Lv-detail.jpg"
     }
@@ -6785,11 +6468,11 @@
    "category": "hoodies",
    "short": "Nine shapes in a grid.",
    "long": "Circles, quarters and triangles in a three-by-three grid, in two tones. Form follows feeling.",
-   "price": 1599,
-   "price_3xl": 1699,
+   "price": 1149,
+   "price_3xl": 1249,
    "area": "a4",
    "print_view": "front",
-   "print_desc": "Centre chest, plus a small mark down the left sleeve",
+   "print_desc": "Centre chest",
    "print_type_id": "1",
    "prints": [
     {
@@ -6797,12 +6480,6 @@
      "width_in": 7.8,
      "height_in": 11,
      "stem": "OV307Bauhaus{ink}_1"
-    },
-    {
-     "placement_sku": "ls",
-     "width_in": 3.5,
-     "height_in": 12,
-     "stem": "OV307BauhausSleeve{ink}_1"
     }
    ],
    "colours": [
@@ -6813,10 +6490,8 @@
      "ink": "light",
      "img": "/assets/p/bauhaus-hoodie-Nb-front.jpg",
      "img_alt": "/assets/p/bauhaus-hoodie-Nb-back.jpg",
-     "img_sleeve": "/assets/p/bauhaus-hoodie-Nb-sleeve.jpg",
      "design_codes": [
-      "OV307BauhausL_1",
-      "OV307BauhausSleeveL_1"
+      "OV307BauhausL_1"
      ],
      "img_detail": "/assets/p/bauhaus-hoodie-Nb-detail.jpg"
     },
@@ -6827,10 +6502,8 @@
      "ink": "light",
      "img": "/assets/p/bauhaus-hoodie-Bk-front.jpg",
      "img_alt": "/assets/p/bauhaus-hoodie-Bk-back.jpg",
-     "img_sleeve": "/assets/p/bauhaus-hoodie-Bk-sleeve.jpg",
      "design_codes": [
-      "OV307BauhausL_1",
-      "OV307BauhausSleeveL_1"
+      "OV307BauhausL_1"
      ],
      "img_detail": "/assets/p/bauhaus-hoodie-Bk-detail.jpg"
     },
@@ -6841,10 +6514,8 @@
      "ink": "light",
      "img": "/assets/p/bauhaus-hoodie-Gn-front.jpg",
      "img_alt": "/assets/p/bauhaus-hoodie-Gn-back.jpg",
-     "img_sleeve": "/assets/p/bauhaus-hoodie-Gn-sleeve.jpg",
      "design_codes": [
-      "OV307BauhausL_1",
-      "OV307BauhausSleeveL_1"
+      "OV307BauhausL_1"
      ],
      "img_detail": "/assets/p/bauhaus-hoodie-Gn-detail.jpg"
     },
@@ -6855,10 +6526,8 @@
      "ink": "light",
      "img": "/assets/p/bauhaus-hoodie-Mn-front.jpg",
      "img_alt": "/assets/p/bauhaus-hoodie-Mn-back.jpg",
-     "img_sleeve": "/assets/p/bauhaus-hoodie-Mn-sleeve.jpg",
      "design_codes": [
-      "OV307BauhausL_1",
-      "OV307BauhausSleeveL_1"
+      "OV307BauhausL_1"
      ],
      "img_detail": "/assets/p/bauhaus-hoodie-Mn-detail.jpg"
     },
@@ -6869,10 +6538,8 @@
      "ink": "dark",
      "img": "/assets/p/bauhaus-hoodie-Wh-front.jpg",
      "img_alt": "/assets/p/bauhaus-hoodie-Wh-back.jpg",
-     "img_sleeve": "/assets/p/bauhaus-hoodie-Wh-sleeve.jpg",
      "design_codes": [
-      "OV307BauhausD_1",
-      "OV307BauhausSleeveD_1"
+      "OV307BauhausD_1"
      ],
      "img_detail": "/assets/p/bauhaus-hoodie-Wh-detail.jpg"
     },
@@ -6883,10 +6550,8 @@
      "ink": "dark",
      "img": "/assets/p/bauhaus-hoodie-Lv-front.jpg",
      "img_alt": "/assets/p/bauhaus-hoodie-Lv-back.jpg",
-     "img_sleeve": "/assets/p/bauhaus-hoodie-Lv-sleeve.jpg",
      "design_codes": [
-      "OV307BauhausD_1",
-      "OV307BauhausSleeveD_1"
+      "OV307BauhausD_1"
      ],
      "img_detail": "/assets/p/bauhaus-hoodie-Lv-detail.jpg"
     }
@@ -6902,11 +6567,11 @@
    "category": "hoodies",
    "short": "A striped setting sun.",
    "long": "A sunset drawn in stripes that thin out towards the horizon, with golden hour in italic beneath.",
-   "price": 1599,
-   "price_3xl": 1699,
+   "price": 1149,
+   "price_3xl": 1249,
    "area": "a4",
    "print_view": "front",
-   "print_desc": "Centre chest, plus a small mark down the left sleeve",
+   "print_desc": "Centre chest",
    "print_type_id": "1",
    "prints": [
     {
@@ -6914,12 +6579,6 @@
      "width_in": 7.8,
      "height_in": 11,
      "stem": "OV308GoldenHour{ink}_1"
-    },
-    {
-     "placement_sku": "ls",
-     "width_in": 3.5,
-     "height_in": 12,
-     "stem": "OV308GoldenHourSleeve{ink}_1"
     }
    ],
    "colours": [
@@ -6930,10 +6589,8 @@
      "ink": "light",
      "img": "/assets/p/golden-hour-hoodie-Gn-front.jpg",
      "img_alt": "/assets/p/golden-hour-hoodie-Gn-back.jpg",
-     "img_sleeve": "/assets/p/golden-hour-hoodie-Gn-sleeve.jpg",
      "design_codes": [
-      "OV308GoldenHourL_1",
-      "OV308GoldenHourSleeveL_1"
+      "OV308GoldenHourL_1"
      ],
      "img_detail": "/assets/p/golden-hour-hoodie-Gn-detail.jpg"
     },
@@ -6944,10 +6601,8 @@
      "ink": "light",
      "img": "/assets/p/golden-hour-hoodie-Bk-front.jpg",
      "img_alt": "/assets/p/golden-hour-hoodie-Bk-back.jpg",
-     "img_sleeve": "/assets/p/golden-hour-hoodie-Bk-sleeve.jpg",
      "design_codes": [
-      "OV308GoldenHourL_1",
-      "OV308GoldenHourSleeveL_1"
+      "OV308GoldenHourL_1"
      ],
      "img_detail": "/assets/p/golden-hour-hoodie-Bk-detail.jpg"
     },
@@ -6958,10 +6613,8 @@
      "ink": "light",
      "img": "/assets/p/golden-hour-hoodie-Nb-front.jpg",
      "img_alt": "/assets/p/golden-hour-hoodie-Nb-back.jpg",
-     "img_sleeve": "/assets/p/golden-hour-hoodie-Nb-sleeve.jpg",
      "design_codes": [
-      "OV308GoldenHourL_1",
-      "OV308GoldenHourSleeveL_1"
+      "OV308GoldenHourL_1"
      ],
      "img_detail": "/assets/p/golden-hour-hoodie-Nb-detail.jpg"
     },
@@ -6972,10 +6625,8 @@
      "ink": "light",
      "img": "/assets/p/golden-hour-hoodie-Mn-front.jpg",
      "img_alt": "/assets/p/golden-hour-hoodie-Mn-back.jpg",
-     "img_sleeve": "/assets/p/golden-hour-hoodie-Mn-sleeve.jpg",
      "design_codes": [
-      "OV308GoldenHourL_1",
-      "OV308GoldenHourSleeveL_1"
+      "OV308GoldenHourL_1"
      ],
      "img_detail": "/assets/p/golden-hour-hoodie-Mn-detail.jpg"
     },
@@ -6986,10 +6637,8 @@
      "ink": "dark",
      "img": "/assets/p/golden-hour-hoodie-Wh-front.jpg",
      "img_alt": "/assets/p/golden-hour-hoodie-Wh-back.jpg",
-     "img_sleeve": "/assets/p/golden-hour-hoodie-Wh-sleeve.jpg",
      "design_codes": [
-      "OV308GoldenHourD_1",
-      "OV308GoldenHourSleeveD_1"
+      "OV308GoldenHourD_1"
      ],
      "img_detail": "/assets/p/golden-hour-hoodie-Wh-detail.jpg"
     },
@@ -7000,10 +6649,8 @@
      "ink": "dark",
      "img": "/assets/p/golden-hour-hoodie-Lv-front.jpg",
      "img_alt": "/assets/p/golden-hour-hoodie-Lv-back.jpg",
-     "img_sleeve": "/assets/p/golden-hour-hoodie-Lv-sleeve.jpg",
      "design_codes": [
-      "OV308GoldenHourD_1",
-      "OV308GoldenHourSleeveD_1"
+      "OV308GoldenHourD_1"
      ],
      "img_detail": "/assets/p/golden-hour-hoodie-Lv-detail.jpg"
     }
@@ -7019,11 +6666,11 @@
    "category": "hoodies",
    "short": "not in a hurry.",
    "long": "Three words set across the chest, with a slow dotted line that ends in a single dot.",
-   "price": 1599,
-   "price_3xl": 1699,
+   "price": 1149,
+   "price_3xl": 1249,
    "area": "a4",
    "print_view": "front",
-   "print_desc": "Centre chest, plus a small mark down the left sleeve",
+   "print_desc": "Centre chest",
    "print_type_id": "1",
    "prints": [
     {
@@ -7031,12 +6678,6 @@
      "width_in": 7.8,
      "height_in": 11,
      "stem": "OV309NotInAHurry{ink}_1"
-    },
-    {
-     "placement_sku": "ls",
-     "width_in": 3.5,
-     "height_in": 12,
-     "stem": "OV309NotInAHurrySleeve{ink}_1"
     }
    ],
    "colours": [
@@ -7047,10 +6688,8 @@
      "ink": "dark",
      "img": "/assets/p/not-in-a-hurry-hoodie-Lv-front.jpg",
      "img_alt": "/assets/p/not-in-a-hurry-hoodie-Lv-back.jpg",
-     "img_sleeve": "/assets/p/not-in-a-hurry-hoodie-Lv-sleeve.jpg",
      "design_codes": [
-      "OV309NotInAHurryD_1",
-      "OV309NotInAHurrySleeveD_1"
+      "OV309NotInAHurryD_1"
      ],
      "img_detail": "/assets/p/not-in-a-hurry-hoodie-Lv-detail.jpg"
     },
@@ -7061,10 +6700,8 @@
      "ink": "light",
      "img": "/assets/p/not-in-a-hurry-hoodie-Bk-front.jpg",
      "img_alt": "/assets/p/not-in-a-hurry-hoodie-Bk-back.jpg",
-     "img_sleeve": "/assets/p/not-in-a-hurry-hoodie-Bk-sleeve.jpg",
      "design_codes": [
-      "OV309NotInAHurryL_1",
-      "OV309NotInAHurrySleeveL_1"
+      "OV309NotInAHurryL_1"
      ],
      "img_detail": "/assets/p/not-in-a-hurry-hoodie-Bk-detail.jpg"
     },
@@ -7075,10 +6712,8 @@
      "ink": "light",
      "img": "/assets/p/not-in-a-hurry-hoodie-Nb-front.jpg",
      "img_alt": "/assets/p/not-in-a-hurry-hoodie-Nb-back.jpg",
-     "img_sleeve": "/assets/p/not-in-a-hurry-hoodie-Nb-sleeve.jpg",
      "design_codes": [
-      "OV309NotInAHurryL_1",
-      "OV309NotInAHurrySleeveL_1"
+      "OV309NotInAHurryL_1"
      ],
      "img_detail": "/assets/p/not-in-a-hurry-hoodie-Nb-detail.jpg"
     },
@@ -7089,10 +6724,8 @@
      "ink": "light",
      "img": "/assets/p/not-in-a-hurry-hoodie-Gn-front.jpg",
      "img_alt": "/assets/p/not-in-a-hurry-hoodie-Gn-back.jpg",
-     "img_sleeve": "/assets/p/not-in-a-hurry-hoodie-Gn-sleeve.jpg",
      "design_codes": [
-      "OV309NotInAHurryL_1",
-      "OV309NotInAHurrySleeveL_1"
+      "OV309NotInAHurryL_1"
      ],
      "img_detail": "/assets/p/not-in-a-hurry-hoodie-Gn-detail.jpg"
     },
@@ -7103,10 +6736,8 @@
      "ink": "light",
      "img": "/assets/p/not-in-a-hurry-hoodie-Mn-front.jpg",
      "img_alt": "/assets/p/not-in-a-hurry-hoodie-Mn-back.jpg",
-     "img_sleeve": "/assets/p/not-in-a-hurry-hoodie-Mn-sleeve.jpg",
      "design_codes": [
-      "OV309NotInAHurryL_1",
-      "OV309NotInAHurrySleeveL_1"
+      "OV309NotInAHurryL_1"
      ],
      "img_detail": "/assets/p/not-in-a-hurry-hoodie-Mn-detail.jpg"
     },
@@ -7117,10 +6748,8 @@
      "ink": "dark",
      "img": "/assets/p/not-in-a-hurry-hoodie-Wh-front.jpg",
      "img_alt": "/assets/p/not-in-a-hurry-hoodie-Wh-back.jpg",
-     "img_sleeve": "/assets/p/not-in-a-hurry-hoodie-Wh-sleeve.jpg",
      "design_codes": [
-      "OV309NotInAHurryD_1",
-      "OV309NotInAHurrySleeveD_1"
+      "OV309NotInAHurryD_1"
      ],
      "img_detail": "/assets/p/not-in-a-hurry-hoodie-Wh-detail.jpg"
     }
@@ -7136,11 +6765,11 @@
    "category": "hoodies",
    "short": "stay in your orbit.",
    "long": "A small solar system of thin rings and planets around a warm sun, with stay in your orbit. beneath.",
-   "price": 1599,
-   "price_3xl": 1699,
+   "price": 1149,
+   "price_3xl": 1249,
    "area": "a4",
    "print_view": "front",
-   "print_desc": "Centre chest, plus a small mark down the left sleeve",
+   "print_desc": "Centre chest",
    "print_type_id": "1",
    "prints": [
     {
@@ -7148,12 +6777,6 @@
      "width_in": 7.8,
      "height_in": 11,
      "stem": "OV310Orbit{ink}_1"
-    },
-    {
-     "placement_sku": "ls",
-     "width_in": 3.5,
-     "height_in": 12,
-     "stem": "OV310OrbitSleeve{ink}_1"
     }
    ],
    "colours": [
@@ -7164,10 +6787,8 @@
      "ink": "light",
      "img": "/assets/p/orbit-hoodie-Mn-front.jpg",
      "img_alt": "/assets/p/orbit-hoodie-Mn-back.jpg",
-     "img_sleeve": "/assets/p/orbit-hoodie-Mn-sleeve.jpg",
      "design_codes": [
-      "OV310OrbitL_1",
-      "OV310OrbitSleeveL_1"
+      "OV310OrbitL_1"
      ],
      "img_detail": "/assets/p/orbit-hoodie-Mn-detail.jpg"
     },
@@ -7178,10 +6799,8 @@
      "ink": "light",
      "img": "/assets/p/orbit-hoodie-Bk-front.jpg",
      "img_alt": "/assets/p/orbit-hoodie-Bk-back.jpg",
-     "img_sleeve": "/assets/p/orbit-hoodie-Bk-sleeve.jpg",
      "design_codes": [
-      "OV310OrbitL_1",
-      "OV310OrbitSleeveL_1"
+      "OV310OrbitL_1"
      ],
      "img_detail": "/assets/p/orbit-hoodie-Bk-detail.jpg"
     },
@@ -7192,10 +6811,8 @@
      "ink": "light",
      "img": "/assets/p/orbit-hoodie-Nb-front.jpg",
      "img_alt": "/assets/p/orbit-hoodie-Nb-back.jpg",
-     "img_sleeve": "/assets/p/orbit-hoodie-Nb-sleeve.jpg",
      "design_codes": [
-      "OV310OrbitL_1",
-      "OV310OrbitSleeveL_1"
+      "OV310OrbitL_1"
      ],
      "img_detail": "/assets/p/orbit-hoodie-Nb-detail.jpg"
     },
@@ -7206,10 +6823,8 @@
      "ink": "light",
      "img": "/assets/p/orbit-hoodie-Gn-front.jpg",
      "img_alt": "/assets/p/orbit-hoodie-Gn-back.jpg",
-     "img_sleeve": "/assets/p/orbit-hoodie-Gn-sleeve.jpg",
      "design_codes": [
-      "OV310OrbitL_1",
-      "OV310OrbitSleeveL_1"
+      "OV310OrbitL_1"
      ],
      "img_detail": "/assets/p/orbit-hoodie-Gn-detail.jpg"
     },
@@ -7220,10 +6835,8 @@
      "ink": "dark",
      "img": "/assets/p/orbit-hoodie-Wh-front.jpg",
      "img_alt": "/assets/p/orbit-hoodie-Wh-back.jpg",
-     "img_sleeve": "/assets/p/orbit-hoodie-Wh-sleeve.jpg",
      "design_codes": [
-      "OV310OrbitD_1",
-      "OV310OrbitSleeveD_1"
+      "OV310OrbitD_1"
      ],
      "img_detail": "/assets/p/orbit-hoodie-Wh-detail.jpg"
     },
@@ -7234,10 +6847,8 @@
      "ink": "dark",
      "img": "/assets/p/orbit-hoodie-Lv-front.jpg",
      "img_alt": "/assets/p/orbit-hoodie-Lv-back.jpg",
-     "img_sleeve": "/assets/p/orbit-hoodie-Lv-sleeve.jpg",
      "design_codes": [
-      "OV310OrbitD_1",
-      "OV310OrbitSleeveD_1"
+      "OV310OrbitD_1"
      ],
      "img_detail": "/assets/p/orbit-hoodie-Lv-detail.jpg"
     }
@@ -7253,11 +6864,11 @@
    "category": "hoodies",
    "short": "A mountain line and a sun.",
    "long": "One continuous mountain line with a winding trail and a small sun, and THE LONG WAY UP beneath.",
-   "price": 1599,
-   "price_3xl": 1699,
+   "price": 1149,
+   "price_3xl": 1249,
    "area": "a4",
    "print_view": "front",
-   "print_desc": "Centre chest, plus a small mark down the left sleeve",
+   "print_desc": "Centre chest",
    "print_type_id": "1",
    "prints": [
     {
@@ -7265,12 +6876,6 @@
      "width_in": 7.8,
      "height_in": 11,
      "stem": "OV311TheLongWay{ink}_1"
-    },
-    {
-     "placement_sku": "ls",
-     "width_in": 3.5,
-     "height_in": 12,
-     "stem": "OV311TheLongWaySleeve{ink}_1"
     }
    ],
    "colours": [
@@ -7281,10 +6886,8 @@
      "ink": "dark",
      "img": "/assets/p/the-long-way-hoodie-Wh-front.jpg",
      "img_alt": "/assets/p/the-long-way-hoodie-Wh-back.jpg",
-     "img_sleeve": "/assets/p/the-long-way-hoodie-Wh-sleeve.jpg",
      "design_codes": [
-      "OV311TheLongWayD_1",
-      "OV311TheLongWaySleeveD_1"
+      "OV311TheLongWayD_1"
      ],
      "img_detail": "/assets/p/the-long-way-hoodie-Wh-detail.jpg"
     },
@@ -7295,10 +6898,8 @@
      "ink": "light",
      "img": "/assets/p/the-long-way-hoodie-Bk-front.jpg",
      "img_alt": "/assets/p/the-long-way-hoodie-Bk-back.jpg",
-     "img_sleeve": "/assets/p/the-long-way-hoodie-Bk-sleeve.jpg",
      "design_codes": [
-      "OV311TheLongWayL_1",
-      "OV311TheLongWaySleeveL_1"
+      "OV311TheLongWayL_1"
      ],
      "img_detail": "/assets/p/the-long-way-hoodie-Bk-detail.jpg"
     },
@@ -7309,10 +6910,8 @@
      "ink": "light",
      "img": "/assets/p/the-long-way-hoodie-Nb-front.jpg",
      "img_alt": "/assets/p/the-long-way-hoodie-Nb-back.jpg",
-     "img_sleeve": "/assets/p/the-long-way-hoodie-Nb-sleeve.jpg",
      "design_codes": [
-      "OV311TheLongWayL_1",
-      "OV311TheLongWaySleeveL_1"
+      "OV311TheLongWayL_1"
      ],
      "img_detail": "/assets/p/the-long-way-hoodie-Nb-detail.jpg"
     },
@@ -7323,10 +6922,8 @@
      "ink": "light",
      "img": "/assets/p/the-long-way-hoodie-Gn-front.jpg",
      "img_alt": "/assets/p/the-long-way-hoodie-Gn-back.jpg",
-     "img_sleeve": "/assets/p/the-long-way-hoodie-Gn-sleeve.jpg",
      "design_codes": [
-      "OV311TheLongWayL_1",
-      "OV311TheLongWaySleeveL_1"
+      "OV311TheLongWayL_1"
      ],
      "img_detail": "/assets/p/the-long-way-hoodie-Gn-detail.jpg"
     },
@@ -7337,10 +6934,8 @@
      "ink": "light",
      "img": "/assets/p/the-long-way-hoodie-Mn-front.jpg",
      "img_alt": "/assets/p/the-long-way-hoodie-Mn-back.jpg",
-     "img_sleeve": "/assets/p/the-long-way-hoodie-Mn-sleeve.jpg",
      "design_codes": [
-      "OV311TheLongWayL_1",
-      "OV311TheLongWaySleeveL_1"
+      "OV311TheLongWayL_1"
      ],
      "img_detail": "/assets/p/the-long-way-hoodie-Mn-detail.jpg"
     },
@@ -7351,10 +6946,8 @@
      "ink": "dark",
      "img": "/assets/p/the-long-way-hoodie-Lv-front.jpg",
      "img_alt": "/assets/p/the-long-way-hoodie-Lv-back.jpg",
-     "img_sleeve": "/assets/p/the-long-way-hoodie-Lv-sleeve.jpg",
      "design_codes": [
-      "OV311TheLongWayD_1",
-      "OV311TheLongWaySleeveD_1"
+      "OV311TheLongWayD_1"
      ],
      "img_detail": "/assets/p/the-long-way-hoodie-Lv-detail.jpg"
     }
@@ -7370,11 +6963,11 @@
    "category": "hoodies",
    "short": "A flame, and warm inside.",
    "long": "A simple two-tone flame with warm inside. beneath it. For the coldest days.",
-   "price": 1599,
-   "price_3xl": 1699,
+   "price": 1149,
+   "price_3xl": 1249,
    "area": "a4",
    "print_view": "front",
-   "print_desc": "Centre chest, plus a small mark down the left sleeve",
+   "print_desc": "Centre chest",
    "print_type_id": "1",
    "prints": [
     {
@@ -7382,12 +6975,6 @@
      "width_in": 7.8,
      "height_in": 11,
      "stem": "OV312WarmInside{ink}_1"
-    },
-    {
-     "placement_sku": "ls",
-     "width_in": 3.5,
-     "height_in": 12,
-     "stem": "OV312WarmInsideSleeve{ink}_1"
     }
    ],
    "colours": [
@@ -7398,10 +6985,8 @@
      "ink": "light",
      "img": "/assets/p/warm-inside-hoodie-Bk-front.jpg",
      "img_alt": "/assets/p/warm-inside-hoodie-Bk-back.jpg",
-     "img_sleeve": "/assets/p/warm-inside-hoodie-Bk-sleeve.jpg",
      "design_codes": [
-      "OV312WarmInsideL_1",
-      "OV312WarmInsideSleeveL_1"
+      "OV312WarmInsideL_1"
      ],
      "img_detail": "/assets/p/warm-inside-hoodie-Bk-detail.jpg"
     },
@@ -7412,10 +6997,8 @@
      "ink": "light",
      "img": "/assets/p/warm-inside-hoodie-Nb-front.jpg",
      "img_alt": "/assets/p/warm-inside-hoodie-Nb-back.jpg",
-     "img_sleeve": "/assets/p/warm-inside-hoodie-Nb-sleeve.jpg",
      "design_codes": [
-      "OV312WarmInsideL_1",
-      "OV312WarmInsideSleeveL_1"
+      "OV312WarmInsideL_1"
      ],
      "img_detail": "/assets/p/warm-inside-hoodie-Nb-detail.jpg"
     },
@@ -7426,10 +7009,8 @@
      "ink": "light",
      "img": "/assets/p/warm-inside-hoodie-Gn-front.jpg",
      "img_alt": "/assets/p/warm-inside-hoodie-Gn-back.jpg",
-     "img_sleeve": "/assets/p/warm-inside-hoodie-Gn-sleeve.jpg",
      "design_codes": [
-      "OV312WarmInsideL_1",
-      "OV312WarmInsideSleeveL_1"
+      "OV312WarmInsideL_1"
      ],
      "img_detail": "/assets/p/warm-inside-hoodie-Gn-detail.jpg"
     },
@@ -7440,10 +7021,8 @@
      "ink": "light",
      "img": "/assets/p/warm-inside-hoodie-Mn-front.jpg",
      "img_alt": "/assets/p/warm-inside-hoodie-Mn-back.jpg",
-     "img_sleeve": "/assets/p/warm-inside-hoodie-Mn-sleeve.jpg",
      "design_codes": [
-      "OV312WarmInsideL_1",
-      "OV312WarmInsideSleeveL_1"
+      "OV312WarmInsideL_1"
      ],
      "img_detail": "/assets/p/warm-inside-hoodie-Mn-detail.jpg"
     },
@@ -7454,10 +7033,8 @@
      "ink": "dark",
      "img": "/assets/p/warm-inside-hoodie-Wh-front.jpg",
      "img_alt": "/assets/p/warm-inside-hoodie-Wh-back.jpg",
-     "img_sleeve": "/assets/p/warm-inside-hoodie-Wh-sleeve.jpg",
      "design_codes": [
-      "OV312WarmInsideD_1",
-      "OV312WarmInsideSleeveD_1"
+      "OV312WarmInsideD_1"
      ],
      "img_detail": "/assets/p/warm-inside-hoodie-Wh-detail.jpg"
     },
@@ -7468,10 +7045,8 @@
      "ink": "dark",
      "img": "/assets/p/warm-inside-hoodie-Lv-front.jpg",
      "img_alt": "/assets/p/warm-inside-hoodie-Lv-back.jpg",
-     "img_sleeve": "/assets/p/warm-inside-hoodie-Lv-sleeve.jpg",
      "design_codes": [
-      "OV312WarmInsideD_1",
-      "OV312WarmInsideSleeveD_1"
+      "OV312WarmInsideD_1"
      ],
      "img_detail": "/assets/p/warm-inside-hoodie-Lv-detail.jpg"
     }
@@ -7487,11 +7062,11 @@
    "category": "sweatshirts",
    "short": "Just the rings, on the chest.",
    "long": "The two OONVALE rings, small on the left chest. Nothing else to say.",
-   "price": 1299,
-   "price_3xl": 1399,
+   "price": 949,
+   "price_3xl": 1049,
    "area": "pocket",
    "print_view": "front",
-   "print_desc": "OONVALE rings small on the left chest, plus a small mark down the left sleeve",
+   "print_desc": "OONVALE rings small on the left chest",
    "print_type_id": "1",
    "prints": [
     {
@@ -7499,12 +7074,6 @@
      "width_in": 4,
      "height_in": 4,
      "stem": "OV301TheMark{ink}_1"
-    },
-    {
-     "placement_sku": "ls",
-     "width_in": 3.5,
-     "height_in": 12,
-     "stem": "OV301TheMarkSleeve{ink}_1"
     }
    ],
    "colours": [
@@ -7515,10 +7084,8 @@
      "ink": "light",
      "img": "/assets/p/the-mark-sweatshirt-Nb-front.jpg",
      "img_alt": "/assets/p/the-mark-sweatshirt-Nb-back.jpg",
-     "img_sleeve": "/assets/p/the-mark-sweatshirt-Nb-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
-      "OV301TheMarkSleeveL_1"
+      "OV301TheMarkL_1"
      ],
      "img_detail": "/assets/p/the-mark-sweatshirt-Nb-detail.jpg"
     },
@@ -7529,10 +7096,8 @@
      "ink": "light",
      "img": "/assets/p/the-mark-sweatshirt-Bk-front.jpg",
      "img_alt": "/assets/p/the-mark-sweatshirt-Bk-back.jpg",
-     "img_sleeve": "/assets/p/the-mark-sweatshirt-Bk-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
-      "OV301TheMarkSleeveL_1"
+      "OV301TheMarkL_1"
      ],
      "img_detail": "/assets/p/the-mark-sweatshirt-Bk-detail.jpg"
     },
@@ -7543,10 +7108,8 @@
      "ink": "light",
      "img": "/assets/p/the-mark-sweatshirt-OG-front.jpg",
      "img_alt": "/assets/p/the-mark-sweatshirt-OG-back.jpg",
-     "img_sleeve": "/assets/p/the-mark-sweatshirt-OG-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
-      "OV301TheMarkSleeveL_1"
+      "OV301TheMarkL_1"
      ],
      "img_detail": "/assets/p/the-mark-sweatshirt-OG-detail.jpg"
     },
@@ -7557,10 +7120,8 @@
      "ink": "light",
      "img": "/assets/p/the-mark-sweatshirt-Mn-front.jpg",
      "img_alt": "/assets/p/the-mark-sweatshirt-Mn-back.jpg",
-     "img_sleeve": "/assets/p/the-mark-sweatshirt-Mn-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkL_1",
-      "OV301TheMarkSleeveL_1"
+      "OV301TheMarkL_1"
      ],
      "img_detail": "/assets/p/the-mark-sweatshirt-Mn-detail.jpg"
     },
@@ -7571,10 +7132,8 @@
      "ink": "dark",
      "img": "/assets/p/the-mark-sweatshirt-Wh-front.jpg",
      "img_alt": "/assets/p/the-mark-sweatshirt-Wh-back.jpg",
-     "img_sleeve": "/assets/p/the-mark-sweatshirt-Wh-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
-      "OV301TheMarkSleeveD_1"
+      "OV301TheMarkD_1"
      ],
      "img_detail": "/assets/p/the-mark-sweatshirt-Wh-detail.jpg"
     },
@@ -7585,10 +7144,8 @@
      "ink": "dark",
      "img": "/assets/p/the-mark-sweatshirt-Lv-front.jpg",
      "img_alt": "/assets/p/the-mark-sweatshirt-Lv-back.jpg",
-     "img_sleeve": "/assets/p/the-mark-sweatshirt-Lv-sleeve.jpg",
      "design_codes": [
-      "OV301TheMarkD_1",
-      "OV301TheMarkSleeveD_1"
+      "OV301TheMarkD_1"
      ],
      "img_detail": "/assets/p/the-mark-sweatshirt-Lv-detail.jpg"
     }
@@ -7604,11 +7161,11 @@
    "category": "sweatshirts",
    "short": "A half sun over soft lines.",
    "long": "A rising half sun over three soft lines, with SLOW MORNINGS beneath.",
-   "price": 1399,
-   "price_3xl": 1499,
+   "price": 999,
+   "price_3xl": 1099,
    "area": "a4",
    "print_view": "front",
-   "print_desc": "Centre chest, plus a small mark down the left sleeve",
+   "print_desc": "Centre chest",
    "print_type_id": "1",
    "prints": [
     {
@@ -7616,12 +7173,6 @@
      "width_in": 7.8,
      "height_in": 11,
      "stem": "OV302SlowMornings{ink}_1"
-    },
-    {
-     "placement_sku": "ls",
-     "width_in": 3.5,
-     "height_in": 12,
-     "stem": "OV302SlowMorningsSleeve{ink}_1"
     }
    ],
    "colours": [
@@ -7632,10 +7183,8 @@
      "ink": "dark",
      "img": "/assets/p/slow-mornings-sweatshirt-Lv-front.jpg",
      "img_alt": "/assets/p/slow-mornings-sweatshirt-Lv-back.jpg",
-     "img_sleeve": "/assets/p/slow-mornings-sweatshirt-Lv-sleeve.jpg",
      "design_codes": [
-      "OV302SlowMorningsD_1",
-      "OV302SlowMorningsSleeveD_1"
+      "OV302SlowMorningsD_1"
      ],
      "img_detail": "/assets/p/slow-mornings-sweatshirt-Lv-detail.jpg"
     },
@@ -7646,10 +7195,8 @@
      "ink": "light",
      "img": "/assets/p/slow-mornings-sweatshirt-Bk-front.jpg",
      "img_alt": "/assets/p/slow-mornings-sweatshirt-Bk-back.jpg",
-     "img_sleeve": "/assets/p/slow-mornings-sweatshirt-Bk-sleeve.jpg",
      "design_codes": [
-      "OV302SlowMorningsL_1",
-      "OV302SlowMorningsSleeveL_1"
+      "OV302SlowMorningsL_1"
      ],
      "img_detail": "/assets/p/slow-mornings-sweatshirt-Bk-detail.jpg"
     },
@@ -7660,10 +7207,8 @@
      "ink": "light",
      "img": "/assets/p/slow-mornings-sweatshirt-Nb-front.jpg",
      "img_alt": "/assets/p/slow-mornings-sweatshirt-Nb-back.jpg",
-     "img_sleeve": "/assets/p/slow-mornings-sweatshirt-Nb-sleeve.jpg",
      "design_codes": [
-      "OV302SlowMorningsL_1",
-      "OV302SlowMorningsSleeveL_1"
+      "OV302SlowMorningsL_1"
      ],
      "img_detail": "/assets/p/slow-mornings-sweatshirt-Nb-detail.jpg"
     },
@@ -7674,10 +7219,8 @@
      "ink": "light",
      "img": "/assets/p/slow-mornings-sweatshirt-OG-front.jpg",
      "img_alt": "/assets/p/slow-mornings-sweatshirt-OG-back.jpg",
-     "img_sleeve": "/assets/p/slow-mornings-sweatshirt-OG-sleeve.jpg",
      "design_codes": [
-      "OV302SlowMorningsL_1",
-      "OV302SlowMorningsSleeveL_1"
+      "OV302SlowMorningsL_1"
      ],
      "img_detail": "/assets/p/slow-mornings-sweatshirt-OG-detail.jpg"
     },
@@ -7688,10 +7231,8 @@
      "ink": "light",
      "img": "/assets/p/slow-mornings-sweatshirt-Mn-front.jpg",
      "img_alt": "/assets/p/slow-mornings-sweatshirt-Mn-back.jpg",
-     "img_sleeve": "/assets/p/slow-mornings-sweatshirt-Mn-sleeve.jpg",
      "design_codes": [
-      "OV302SlowMorningsL_1",
-      "OV302SlowMorningsSleeveL_1"
+      "OV302SlowMorningsL_1"
      ],
      "img_detail": "/assets/p/slow-mornings-sweatshirt-Mn-detail.jpg"
     },
@@ -7702,10 +7243,8 @@
      "ink": "dark",
      "img": "/assets/p/slow-mornings-sweatshirt-Wh-front.jpg",
      "img_alt": "/assets/p/slow-mornings-sweatshirt-Wh-back.jpg",
-     "img_sleeve": "/assets/p/slow-mornings-sweatshirt-Wh-sleeve.jpg",
      "design_codes": [
-      "OV302SlowMorningsD_1",
-      "OV302SlowMorningsSleeveD_1"
+      "OV302SlowMorningsD_1"
      ],
      "img_detail": "/assets/p/slow-mornings-sweatshirt-Wh-detail.jpg"
     }
@@ -7721,11 +7260,11 @@
    "category": "sweatshirts",
    "short": "stay soft. the world is hard enough.",
    "long": "Two lines in a quiet italic serif across the chest: stay soft, the world is hard enough.",
-   "price": 1399,
-   "price_3xl": 1499,
+   "price": 999,
+   "price_3xl": 1099,
    "area": "a4",
    "print_view": "front",
-   "print_desc": "Centre chest, plus a small mark down the left sleeve",
+   "print_desc": "Centre chest",
    "print_type_id": "1",
    "prints": [
     {
@@ -7733,12 +7272,6 @@
      "width_in": 7.8,
      "height_in": 11,
      "stem": "OV303StaySoft{ink}_1"
-    },
-    {
-     "placement_sku": "ls",
-     "width_in": 3.5,
-     "height_in": 12,
-     "stem": "OV303StaySoftSleeve{ink}_1"
     }
    ],
    "colours": [
@@ -7749,10 +7282,8 @@
      "ink": "light",
      "img": "/assets/p/stay-soft-sweatshirt-Mn-front.jpg",
      "img_alt": "/assets/p/stay-soft-sweatshirt-Mn-back.jpg",
-     "img_sleeve": "/assets/p/stay-soft-sweatshirt-Mn-sleeve.jpg",
      "design_codes": [
-      "OV303StaySoftL_1",
-      "OV303StaySoftSleeveL_1"
+      "OV303StaySoftL_1"
      ],
      "img_detail": "/assets/p/stay-soft-sweatshirt-Mn-detail.jpg"
     },
@@ -7763,10 +7294,8 @@
      "ink": "light",
      "img": "/assets/p/stay-soft-sweatshirt-Bk-front.jpg",
      "img_alt": "/assets/p/stay-soft-sweatshirt-Bk-back.jpg",
-     "img_sleeve": "/assets/p/stay-soft-sweatshirt-Bk-sleeve.jpg",
      "design_codes": [
-      "OV303StaySoftL_1",
-      "OV303StaySoftSleeveL_1"
+      "OV303StaySoftL_1"
      ],
      "img_detail": "/assets/p/stay-soft-sweatshirt-Bk-detail.jpg"
     },
@@ -7777,10 +7306,8 @@
      "ink": "light",
      "img": "/assets/p/stay-soft-sweatshirt-Nb-front.jpg",
      "img_alt": "/assets/p/stay-soft-sweatshirt-Nb-back.jpg",
-     "img_sleeve": "/assets/p/stay-soft-sweatshirt-Nb-sleeve.jpg",
      "design_codes": [
-      "OV303StaySoftL_1",
-      "OV303StaySoftSleeveL_1"
+      "OV303StaySoftL_1"
      ],
      "img_detail": "/assets/p/stay-soft-sweatshirt-Nb-detail.jpg"
     },
@@ -7791,10 +7318,8 @@
      "ink": "light",
      "img": "/assets/p/stay-soft-sweatshirt-OG-front.jpg",
      "img_alt": "/assets/p/stay-soft-sweatshirt-OG-back.jpg",
-     "img_sleeve": "/assets/p/stay-soft-sweatshirt-OG-sleeve.jpg",
      "design_codes": [
-      "OV303StaySoftL_1",
-      "OV303StaySoftSleeveL_1"
+      "OV303StaySoftL_1"
      ],
      "img_detail": "/assets/p/stay-soft-sweatshirt-OG-detail.jpg"
     },
@@ -7805,10 +7330,8 @@
      "ink": "dark",
      "img": "/assets/p/stay-soft-sweatshirt-Wh-front.jpg",
      "img_alt": "/assets/p/stay-soft-sweatshirt-Wh-back.jpg",
-     "img_sleeve": "/assets/p/stay-soft-sweatshirt-Wh-sleeve.jpg",
      "design_codes": [
-      "OV303StaySoftD_1",
-      "OV303StaySoftSleeveD_1"
+      "OV303StaySoftD_1"
      ],
      "img_detail": "/assets/p/stay-soft-sweatshirt-Wh-detail.jpg"
     },
@@ -7819,10 +7342,8 @@
      "ink": "dark",
      "img": "/assets/p/stay-soft-sweatshirt-Lv-front.jpg",
      "img_alt": "/assets/p/stay-soft-sweatshirt-Lv-back.jpg",
-     "img_sleeve": "/assets/p/stay-soft-sweatshirt-Lv-sleeve.jpg",
      "design_codes": [
-      "OV303StaySoftD_1",
-      "OV303StaySoftSleeveD_1"
+      "OV303StaySoftD_1"
      ],
      "img_detail": "/assets/p/stay-soft-sweatshirt-Lv-detail.jpg"
     }
@@ -7838,11 +7359,11 @@
    "category": "sweatshirts",
    "short": "A kite and उड़ते रहो.",
    "long": "A single kite on a long dotted string, with उड़ते रहो (keep flying) beneath it.",
-   "price": 1399,
-   "price_3xl": 1499,
+   "price": 999,
+   "price_3xl": 1099,
    "area": "a4",
    "print_view": "front",
-   "print_desc": "Centre chest, plus a small mark down the left sleeve",
+   "print_desc": "Centre chest",
    "print_type_id": "1",
    "prints": [
     {
@@ -7850,12 +7371,6 @@
      "width_in": 7.8,
      "height_in": 11,
      "stem": "OV304Patang{ink}_1"
-    },
-    {
-     "placement_sku": "ls",
-     "width_in": 3.5,
-     "height_in": 12,
-     "stem": "OV304PatangSleeve{ink}_1"
     }
    ],
    "colours": [
@@ -7866,10 +7381,8 @@
      "ink": "dark",
      "img": "/assets/p/patang-sweatshirt-Wh-front.jpg",
      "img_alt": "/assets/p/patang-sweatshirt-Wh-back.jpg",
-     "img_sleeve": "/assets/p/patang-sweatshirt-Wh-sleeve.jpg",
      "design_codes": [
-      "OV304PatangD_1",
-      "OV304PatangSleeveD_1"
+      "OV304PatangD_1"
      ],
      "img_detail": "/assets/p/patang-sweatshirt-Wh-detail.jpg"
     },
@@ -7880,10 +7393,8 @@
      "ink": "light",
      "img": "/assets/p/patang-sweatshirt-Bk-front.jpg",
      "img_alt": "/assets/p/patang-sweatshirt-Bk-back.jpg",
-     "img_sleeve": "/assets/p/patang-sweatshirt-Bk-sleeve.jpg",
      "design_codes": [
-      "OV304PatangL_1",
-      "OV304PatangSleeveL_1"
+      "OV304PatangL_1"
      ],
      "img_detail": "/assets/p/patang-sweatshirt-Bk-detail.jpg"
     },
@@ -7894,10 +7405,8 @@
      "ink": "light",
      "img": "/assets/p/patang-sweatshirt-Nb-front.jpg",
      "img_alt": "/assets/p/patang-sweatshirt-Nb-back.jpg",
-     "img_sleeve": "/assets/p/patang-sweatshirt-Nb-sleeve.jpg",
      "design_codes": [
-      "OV304PatangL_1",
-      "OV304PatangSleeveL_1"
+      "OV304PatangL_1"
      ],
      "img_detail": "/assets/p/patang-sweatshirt-Nb-detail.jpg"
     },
@@ -7908,10 +7417,8 @@
      "ink": "light",
      "img": "/assets/p/patang-sweatshirt-OG-front.jpg",
      "img_alt": "/assets/p/patang-sweatshirt-OG-back.jpg",
-     "img_sleeve": "/assets/p/patang-sweatshirt-OG-sleeve.jpg",
      "design_codes": [
-      "OV304PatangL_1",
-      "OV304PatangSleeveL_1"
+      "OV304PatangL_1"
      ],
      "img_detail": "/assets/p/patang-sweatshirt-OG-detail.jpg"
     },
@@ -7922,10 +7429,8 @@
      "ink": "light",
      "img": "/assets/p/patang-sweatshirt-Mn-front.jpg",
      "img_alt": "/assets/p/patang-sweatshirt-Mn-back.jpg",
-     "img_sleeve": "/assets/p/patang-sweatshirt-Mn-sleeve.jpg",
      "design_codes": [
-      "OV304PatangL_1",
-      "OV304PatangSleeveL_1"
+      "OV304PatangL_1"
      ],
      "img_detail": "/assets/p/patang-sweatshirt-Mn-detail.jpg"
     },
@@ -7936,10 +7441,8 @@
      "ink": "dark",
      "img": "/assets/p/patang-sweatshirt-Lv-front.jpg",
      "img_alt": "/assets/p/patang-sweatshirt-Lv-back.jpg",
-     "img_sleeve": "/assets/p/patang-sweatshirt-Lv-sleeve.jpg",
      "design_codes": [
-      "OV304PatangD_1",
-      "OV304PatangSleeveD_1"
+      "OV304PatangD_1"
      ],
      "img_detail": "/assets/p/patang-sweatshirt-Lv-detail.jpg"
     }
@@ -7955,11 +7458,11 @@
    "category": "sweatshirts",
    "short": "A cutting chai, drawn simple.",
    "long": "A line-drawn cutting chai glass with steam rising, and chai hours. beneath. All day, every day.",
-   "price": 1399,
-   "price_3xl": 1499,
+   "price": 999,
+   "price_3xl": 1099,
    "area": "a4",
    "print_view": "front",
-   "print_desc": "Centre chest, plus a small mark down the left sleeve",
+   "print_desc": "Centre chest",
    "print_type_id": "1",
    "prints": [
     {
@@ -7967,12 +7470,6 @@
      "width_in": 7.8,
      "height_in": 11,
      "stem": "OV305ChaiHours{ink}_1"
-    },
-    {
-     "placement_sku": "ls",
-     "width_in": 3.5,
-     "height_in": 12,
-     "stem": "OV305ChaiHoursSleeve{ink}_1"
     }
    ],
    "colours": [
@@ -7983,10 +7480,8 @@
      "ink": "light",
      "img": "/assets/p/chai-hours-sweatshirt-OG-front.jpg",
      "img_alt": "/assets/p/chai-hours-sweatshirt-OG-back.jpg",
-     "img_sleeve": "/assets/p/chai-hours-sweatshirt-OG-sleeve.jpg",
      "design_codes": [
-      "OV305ChaiHoursL_1",
-      "OV305ChaiHoursSleeveL_1"
+      "OV305ChaiHoursL_1"
      ],
      "img_detail": "/assets/p/chai-hours-sweatshirt-OG-detail.jpg"
     },
@@ -7997,10 +7492,8 @@
      "ink": "light",
      "img": "/assets/p/chai-hours-sweatshirt-Bk-front.jpg",
      "img_alt": "/assets/p/chai-hours-sweatshirt-Bk-back.jpg",
-     "img_sleeve": "/assets/p/chai-hours-sweatshirt-Bk-sleeve.jpg",
      "design_codes": [
-      "OV305ChaiHoursL_1",
-      "OV305ChaiHoursSleeveL_1"
+      "OV305ChaiHoursL_1"
      ],
      "img_detail": "/assets/p/chai-hours-sweatshirt-Bk-detail.jpg"
     },
@@ -8011,10 +7504,8 @@
      "ink": "light",
      "img": "/assets/p/chai-hours-sweatshirt-Nb-front.jpg",
      "img_alt": "/assets/p/chai-hours-sweatshirt-Nb-back.jpg",
-     "img_sleeve": "/assets/p/chai-hours-sweatshirt-Nb-sleeve.jpg",
      "design_codes": [
-      "OV305ChaiHoursL_1",
-      "OV305ChaiHoursSleeveL_1"
+      "OV305ChaiHoursL_1"
      ],
      "img_detail": "/assets/p/chai-hours-sweatshirt-Nb-detail.jpg"
     },
@@ -8025,10 +7516,8 @@
      "ink": "light",
      "img": "/assets/p/chai-hours-sweatshirt-Mn-front.jpg",
      "img_alt": "/assets/p/chai-hours-sweatshirt-Mn-back.jpg",
-     "img_sleeve": "/assets/p/chai-hours-sweatshirt-Mn-sleeve.jpg",
      "design_codes": [
-      "OV305ChaiHoursL_1",
-      "OV305ChaiHoursSleeveL_1"
+      "OV305ChaiHoursL_1"
      ],
      "img_detail": "/assets/p/chai-hours-sweatshirt-Mn-detail.jpg"
     },
@@ -8039,10 +7528,8 @@
      "ink": "dark",
      "img": "/assets/p/chai-hours-sweatshirt-Wh-front.jpg",
      "img_alt": "/assets/p/chai-hours-sweatshirt-Wh-back.jpg",
-     "img_sleeve": "/assets/p/chai-hours-sweatshirt-Wh-sleeve.jpg",
      "design_codes": [
-      "OV305ChaiHoursD_1",
-      "OV305ChaiHoursSleeveD_1"
+      "OV305ChaiHoursD_1"
      ],
      "img_detail": "/assets/p/chai-hours-sweatshirt-Wh-detail.jpg"
     },
@@ -8053,10 +7540,8 @@
      "ink": "dark",
      "img": "/assets/p/chai-hours-sweatshirt-Lv-front.jpg",
      "img_alt": "/assets/p/chai-hours-sweatshirt-Lv-back.jpg",
-     "img_sleeve": "/assets/p/chai-hours-sweatshirt-Lv-sleeve.jpg",
      "design_codes": [
-      "OV305ChaiHoursD_1",
-      "OV305ChaiHoursSleeveD_1"
+      "OV305ChaiHoursD_1"
      ],
      "img_detail": "/assets/p/chai-hours-sweatshirt-Lv-detail.jpg"
     }
@@ -8072,11 +7557,11 @@
    "category": "sweatshirts",
    "short": "Seven moon phases in a row.",
    "long": "The moon from new to full in one clean row, with every phase counts. beneath.",
-   "price": 1399,
-   "price_3xl": 1499,
+   "price": 999,
+   "price_3xl": 1099,
    "area": "a4",
    "print_view": "front",
-   "print_desc": "Centre chest, plus a small mark down the left sleeve",
+   "print_desc": "Centre chest",
    "print_type_id": "1",
    "prints": [
     {
@@ -8084,12 +7569,6 @@
      "width_in": 7.8,
      "height_in": 11,
      "stem": "OV306EveryPhase{ink}_1"
-    },
-    {
-     "placement_sku": "ls",
-     "width_in": 3.5,
-     "height_in": 12,
-     "stem": "OV306EveryPhaseSleeve{ink}_1"
     }
    ],
    "colours": [
@@ -8100,10 +7579,8 @@
      "ink": "light",
      "img": "/assets/p/every-phase-sweatshirt-Bk-front.jpg",
      "img_alt": "/assets/p/every-phase-sweatshirt-Bk-back.jpg",
-     "img_sleeve": "/assets/p/every-phase-sweatshirt-Bk-sleeve.jpg",
      "design_codes": [
-      "OV306EveryPhaseL_1",
-      "OV306EveryPhaseSleeveL_1"
+      "OV306EveryPhaseL_1"
      ],
      "img_detail": "/assets/p/every-phase-sweatshirt-Bk-detail.jpg"
     },
@@ -8114,10 +7591,8 @@
      "ink": "light",
      "img": "/assets/p/every-phase-sweatshirt-Nb-front.jpg",
      "img_alt": "/assets/p/every-phase-sweatshirt-Nb-back.jpg",
-     "img_sleeve": "/assets/p/every-phase-sweatshirt-Nb-sleeve.jpg",
      "design_codes": [
-      "OV306EveryPhaseL_1",
-      "OV306EveryPhaseSleeveL_1"
+      "OV306EveryPhaseL_1"
      ],
      "img_detail": "/assets/p/every-phase-sweatshirt-Nb-detail.jpg"
     },
@@ -8128,10 +7603,8 @@
      "ink": "light",
      "img": "/assets/p/every-phase-sweatshirt-OG-front.jpg",
      "img_alt": "/assets/p/every-phase-sweatshirt-OG-back.jpg",
-     "img_sleeve": "/assets/p/every-phase-sweatshirt-OG-sleeve.jpg",
      "design_codes": [
-      "OV306EveryPhaseL_1",
-      "OV306EveryPhaseSleeveL_1"
+      "OV306EveryPhaseL_1"
      ],
      "img_detail": "/assets/p/every-phase-sweatshirt-OG-detail.jpg"
     },
@@ -8142,10 +7615,8 @@
      "ink": "light",
      "img": "/assets/p/every-phase-sweatshirt-Mn-front.jpg",
      "img_alt": "/assets/p/every-phase-sweatshirt-Mn-back.jpg",
-     "img_sleeve": "/assets/p/every-phase-sweatshirt-Mn-sleeve.jpg",
      "design_codes": [
-      "OV306EveryPhaseL_1",
-      "OV306EveryPhaseSleeveL_1"
+      "OV306EveryPhaseL_1"
      ],
      "img_detail": "/assets/p/every-phase-sweatshirt-Mn-detail.jpg"
     },
@@ -8156,10 +7627,8 @@
      "ink": "dark",
      "img": "/assets/p/every-phase-sweatshirt-Wh-front.jpg",
      "img_alt": "/assets/p/every-phase-sweatshirt-Wh-back.jpg",
-     "img_sleeve": "/assets/p/every-phase-sweatshirt-Wh-sleeve.jpg",
      "design_codes": [
-      "OV306EveryPhaseD_1",
-      "OV306EveryPhaseSleeveD_1"
+      "OV306EveryPhaseD_1"
      ],
      "img_detail": "/assets/p/every-phase-sweatshirt-Wh-detail.jpg"
     },
@@ -8170,10 +7639,8 @@
      "ink": "dark",
      "img": "/assets/p/every-phase-sweatshirt-Lv-front.jpg",
      "img_alt": "/assets/p/every-phase-sweatshirt-Lv-back.jpg",
-     "img_sleeve": "/assets/p/every-phase-sweatshirt-Lv-sleeve.jpg",
      "design_codes": [
-      "OV306EveryPhaseD_1",
-      "OV306EveryPhaseSleeveD_1"
+      "OV306EveryPhaseD_1"
      ],
      "img_detail": "/assets/p/every-phase-sweatshirt-Lv-detail.jpg"
     }
@@ -8189,11 +7656,11 @@
    "category": "sweatshirts",
    "short": "Nine shapes in a grid.",
    "long": "Circles, quarters and triangles in a three-by-three grid, in two tones. Form follows feeling.",
-   "price": 1399,
-   "price_3xl": 1499,
+   "price": 999,
+   "price_3xl": 1099,
    "area": "a4",
    "print_view": "front",
-   "print_desc": "Centre chest, plus a small mark down the left sleeve",
+   "print_desc": "Centre chest",
    "print_type_id": "1",
    "prints": [
     {
@@ -8201,12 +7668,6 @@
      "width_in": 7.8,
      "height_in": 11,
      "stem": "OV307Bauhaus{ink}_1"
-    },
-    {
-     "placement_sku": "ls",
-     "width_in": 3.5,
-     "height_in": 12,
-     "stem": "OV307BauhausSleeve{ink}_1"
     }
    ],
    "colours": [
@@ -8217,10 +7678,8 @@
      "ink": "light",
      "img": "/assets/p/bauhaus-sweatshirt-Nb-front.jpg",
      "img_alt": "/assets/p/bauhaus-sweatshirt-Nb-back.jpg",
-     "img_sleeve": "/assets/p/bauhaus-sweatshirt-Nb-sleeve.jpg",
      "design_codes": [
-      "OV307BauhausL_1",
-      "OV307BauhausSleeveL_1"
+      "OV307BauhausL_1"
      ],
      "img_detail": "/assets/p/bauhaus-sweatshirt-Nb-detail.jpg"
     },
@@ -8231,10 +7690,8 @@
      "ink": "light",
      "img": "/assets/p/bauhaus-sweatshirt-Bk-front.jpg",
      "img_alt": "/assets/p/bauhaus-sweatshirt-Bk-back.jpg",
-     "img_sleeve": "/assets/p/bauhaus-sweatshirt-Bk-sleeve.jpg",
      "design_codes": [
-      "OV307BauhausL_1",
-      "OV307BauhausSleeveL_1"
+      "OV307BauhausL_1"
      ],
      "img_detail": "/assets/p/bauhaus-sweatshirt-Bk-detail.jpg"
     },
@@ -8245,10 +7702,8 @@
      "ink": "light",
      "img": "/assets/p/bauhaus-sweatshirt-OG-front.jpg",
      "img_alt": "/assets/p/bauhaus-sweatshirt-OG-back.jpg",
-     "img_sleeve": "/assets/p/bauhaus-sweatshirt-OG-sleeve.jpg",
      "design_codes": [
-      "OV307BauhausL_1",
-      "OV307BauhausSleeveL_1"
+      "OV307BauhausL_1"
      ],
      "img_detail": "/assets/p/bauhaus-sweatshirt-OG-detail.jpg"
     },
@@ -8259,10 +7714,8 @@
      "ink": "light",
      "img": "/assets/p/bauhaus-sweatshirt-Mn-front.jpg",
      "img_alt": "/assets/p/bauhaus-sweatshirt-Mn-back.jpg",
-     "img_sleeve": "/assets/p/bauhaus-sweatshirt-Mn-sleeve.jpg",
      "design_codes": [
-      "OV307BauhausL_1",
-      "OV307BauhausSleeveL_1"
+      "OV307BauhausL_1"
      ],
      "img_detail": "/assets/p/bauhaus-sweatshirt-Mn-detail.jpg"
     },
@@ -8273,10 +7726,8 @@
      "ink": "dark",
      "img": "/assets/p/bauhaus-sweatshirt-Wh-front.jpg",
      "img_alt": "/assets/p/bauhaus-sweatshirt-Wh-back.jpg",
-     "img_sleeve": "/assets/p/bauhaus-sweatshirt-Wh-sleeve.jpg",
      "design_codes": [
-      "OV307BauhausD_1",
-      "OV307BauhausSleeveD_1"
+      "OV307BauhausD_1"
      ],
      "img_detail": "/assets/p/bauhaus-sweatshirt-Wh-detail.jpg"
     },
@@ -8287,10 +7738,8 @@
      "ink": "dark",
      "img": "/assets/p/bauhaus-sweatshirt-Lv-front.jpg",
      "img_alt": "/assets/p/bauhaus-sweatshirt-Lv-back.jpg",
-     "img_sleeve": "/assets/p/bauhaus-sweatshirt-Lv-sleeve.jpg",
      "design_codes": [
-      "OV307BauhausD_1",
-      "OV307BauhausSleeveD_1"
+      "OV307BauhausD_1"
      ],
      "img_detail": "/assets/p/bauhaus-sweatshirt-Lv-detail.jpg"
     }
@@ -8306,11 +7755,11 @@
    "category": "sweatshirts",
    "short": "A striped setting sun.",
    "long": "A sunset drawn in stripes that thin out towards the horizon, with golden hour in italic beneath.",
-   "price": 1399,
-   "price_3xl": 1499,
+   "price": 999,
+   "price_3xl": 1099,
    "area": "a4",
    "print_view": "front",
-   "print_desc": "Centre chest, plus a small mark down the left sleeve",
+   "print_desc": "Centre chest",
    "print_type_id": "1",
    "prints": [
     {
@@ -8318,12 +7767,6 @@
      "width_in": 7.8,
      "height_in": 11,
      "stem": "OV308GoldenHour{ink}_1"
-    },
-    {
-     "placement_sku": "ls",
-     "width_in": 3.5,
-     "height_in": 12,
-     "stem": "OV308GoldenHourSleeve{ink}_1"
     }
    ],
    "colours": [
@@ -8334,10 +7777,8 @@
      "ink": "dark",
      "img": "/assets/p/golden-hour-sweatshirt-Lv-front.jpg",
      "img_alt": "/assets/p/golden-hour-sweatshirt-Lv-back.jpg",
-     "img_sleeve": "/assets/p/golden-hour-sweatshirt-Lv-sleeve.jpg",
      "design_codes": [
-      "OV308GoldenHourD_1",
-      "OV308GoldenHourSleeveD_1"
+      "OV308GoldenHourD_1"
      ],
      "img_detail": "/assets/p/golden-hour-sweatshirt-Lv-detail.jpg"
     },
@@ -8348,10 +7789,8 @@
      "ink": "light",
      "img": "/assets/p/golden-hour-sweatshirt-Bk-front.jpg",
      "img_alt": "/assets/p/golden-hour-sweatshirt-Bk-back.jpg",
-     "img_sleeve": "/assets/p/golden-hour-sweatshirt-Bk-sleeve.jpg",
      "design_codes": [
-      "OV308GoldenHourL_1",
-      "OV308GoldenHourSleeveL_1"
+      "OV308GoldenHourL_1"
      ],
      "img_detail": "/assets/p/golden-hour-sweatshirt-Bk-detail.jpg"
     },
@@ -8362,10 +7801,8 @@
      "ink": "light",
      "img": "/assets/p/golden-hour-sweatshirt-Nb-front.jpg",
      "img_alt": "/assets/p/golden-hour-sweatshirt-Nb-back.jpg",
-     "img_sleeve": "/assets/p/golden-hour-sweatshirt-Nb-sleeve.jpg",
      "design_codes": [
-      "OV308GoldenHourL_1",
-      "OV308GoldenHourSleeveL_1"
+      "OV308GoldenHourL_1"
      ],
      "img_detail": "/assets/p/golden-hour-sweatshirt-Nb-detail.jpg"
     },
@@ -8376,10 +7813,8 @@
      "ink": "light",
      "img": "/assets/p/golden-hour-sweatshirt-OG-front.jpg",
      "img_alt": "/assets/p/golden-hour-sweatshirt-OG-back.jpg",
-     "img_sleeve": "/assets/p/golden-hour-sweatshirt-OG-sleeve.jpg",
      "design_codes": [
-      "OV308GoldenHourL_1",
-      "OV308GoldenHourSleeveL_1"
+      "OV308GoldenHourL_1"
      ],
      "img_detail": "/assets/p/golden-hour-sweatshirt-OG-detail.jpg"
     },
@@ -8390,10 +7825,8 @@
      "ink": "light",
      "img": "/assets/p/golden-hour-sweatshirt-Mn-front.jpg",
      "img_alt": "/assets/p/golden-hour-sweatshirt-Mn-back.jpg",
-     "img_sleeve": "/assets/p/golden-hour-sweatshirt-Mn-sleeve.jpg",
      "design_codes": [
-      "OV308GoldenHourL_1",
-      "OV308GoldenHourSleeveL_1"
+      "OV308GoldenHourL_1"
      ],
      "img_detail": "/assets/p/golden-hour-sweatshirt-Mn-detail.jpg"
     },
@@ -8404,10 +7837,8 @@
      "ink": "dark",
      "img": "/assets/p/golden-hour-sweatshirt-Wh-front.jpg",
      "img_alt": "/assets/p/golden-hour-sweatshirt-Wh-back.jpg",
-     "img_sleeve": "/assets/p/golden-hour-sweatshirt-Wh-sleeve.jpg",
      "design_codes": [
-      "OV308GoldenHourD_1",
-      "OV308GoldenHourSleeveD_1"
+      "OV308GoldenHourD_1"
      ],
      "img_detail": "/assets/p/golden-hour-sweatshirt-Wh-detail.jpg"
     }
@@ -8423,11 +7854,11 @@
    "category": "sweatshirts",
    "short": "not in a hurry.",
    "long": "Three words set across the chest, with a slow dotted line that ends in a single dot.",
-   "price": 1399,
-   "price_3xl": 1499,
+   "price": 999,
+   "price_3xl": 1099,
    "area": "a4",
    "print_view": "front",
-   "print_desc": "Centre chest, plus a small mark down the left sleeve",
+   "print_desc": "Centre chest",
    "print_type_id": "1",
    "prints": [
     {
@@ -8435,12 +7866,6 @@
      "width_in": 7.8,
      "height_in": 11,
      "stem": "OV309NotInAHurry{ink}_1"
-    },
-    {
-     "placement_sku": "ls",
-     "width_in": 3.5,
-     "height_in": 12,
-     "stem": "OV309NotInAHurrySleeve{ink}_1"
     }
    ],
    "colours": [
@@ -8451,10 +7876,8 @@
      "ink": "light",
      "img": "/assets/p/not-in-a-hurry-sweatshirt-Mn-front.jpg",
      "img_alt": "/assets/p/not-in-a-hurry-sweatshirt-Mn-back.jpg",
-     "img_sleeve": "/assets/p/not-in-a-hurry-sweatshirt-Mn-sleeve.jpg",
      "design_codes": [
-      "OV309NotInAHurryL_1",
-      "OV309NotInAHurrySleeveL_1"
+      "OV309NotInAHurryL_1"
      ],
      "img_detail": "/assets/p/not-in-a-hurry-sweatshirt-Mn-detail.jpg"
     },
@@ -8465,10 +7888,8 @@
      "ink": "light",
      "img": "/assets/p/not-in-a-hurry-sweatshirt-Bk-front.jpg",
      "img_alt": "/assets/p/not-in-a-hurry-sweatshirt-Bk-back.jpg",
-     "img_sleeve": "/assets/p/not-in-a-hurry-sweatshirt-Bk-sleeve.jpg",
      "design_codes": [
-      "OV309NotInAHurryL_1",
-      "OV309NotInAHurrySleeveL_1"
+      "OV309NotInAHurryL_1"
      ],
      "img_detail": "/assets/p/not-in-a-hurry-sweatshirt-Bk-detail.jpg"
     },
@@ -8479,10 +7900,8 @@
      "ink": "light",
      "img": "/assets/p/not-in-a-hurry-sweatshirt-Nb-front.jpg",
      "img_alt": "/assets/p/not-in-a-hurry-sweatshirt-Nb-back.jpg",
-     "img_sleeve": "/assets/p/not-in-a-hurry-sweatshirt-Nb-sleeve.jpg",
      "design_codes": [
-      "OV309NotInAHurryL_1",
-      "OV309NotInAHurrySleeveL_1"
+      "OV309NotInAHurryL_1"
      ],
      "img_detail": "/assets/p/not-in-a-hurry-sweatshirt-Nb-detail.jpg"
     },
@@ -8493,10 +7912,8 @@
      "ink": "light",
      "img": "/assets/p/not-in-a-hurry-sweatshirt-OG-front.jpg",
      "img_alt": "/assets/p/not-in-a-hurry-sweatshirt-OG-back.jpg",
-     "img_sleeve": "/assets/p/not-in-a-hurry-sweatshirt-OG-sleeve.jpg",
      "design_codes": [
-      "OV309NotInAHurryL_1",
-      "OV309NotInAHurrySleeveL_1"
+      "OV309NotInAHurryL_1"
      ],
      "img_detail": "/assets/p/not-in-a-hurry-sweatshirt-OG-detail.jpg"
     },
@@ -8507,10 +7924,8 @@
      "ink": "dark",
      "img": "/assets/p/not-in-a-hurry-sweatshirt-Wh-front.jpg",
      "img_alt": "/assets/p/not-in-a-hurry-sweatshirt-Wh-back.jpg",
-     "img_sleeve": "/assets/p/not-in-a-hurry-sweatshirt-Wh-sleeve.jpg",
      "design_codes": [
-      "OV309NotInAHurryD_1",
-      "OV309NotInAHurrySleeveD_1"
+      "OV309NotInAHurryD_1"
      ],
      "img_detail": "/assets/p/not-in-a-hurry-sweatshirt-Wh-detail.jpg"
     },
@@ -8521,10 +7936,8 @@
      "ink": "dark",
      "img": "/assets/p/not-in-a-hurry-sweatshirt-Lv-front.jpg",
      "img_alt": "/assets/p/not-in-a-hurry-sweatshirt-Lv-back.jpg",
-     "img_sleeve": "/assets/p/not-in-a-hurry-sweatshirt-Lv-sleeve.jpg",
      "design_codes": [
-      "OV309NotInAHurryD_1",
-      "OV309NotInAHurrySleeveD_1"
+      "OV309NotInAHurryD_1"
      ],
      "img_detail": "/assets/p/not-in-a-hurry-sweatshirt-Lv-detail.jpg"
     }
@@ -8540,11 +7953,11 @@
    "category": "sweatshirts",
    "short": "stay in your orbit.",
    "long": "A small solar system of thin rings and planets around a warm sun, with stay in your orbit. beneath.",
-   "price": 1399,
-   "price_3xl": 1499,
+   "price": 999,
+   "price_3xl": 1099,
    "area": "a4",
    "print_view": "front",
-   "print_desc": "Centre chest, plus a small mark down the left sleeve",
+   "print_desc": "Centre chest",
    "print_type_id": "1",
    "prints": [
     {
@@ -8552,12 +7965,6 @@
      "width_in": 7.8,
      "height_in": 11,
      "stem": "OV310Orbit{ink}_1"
-    },
-    {
-     "placement_sku": "ls",
-     "width_in": 3.5,
-     "height_in": 12,
-     "stem": "OV310OrbitSleeve{ink}_1"
     }
    ],
    "colours": [
@@ -8568,10 +7975,8 @@
      "ink": "dark",
      "img": "/assets/p/orbit-sweatshirt-Wh-front.jpg",
      "img_alt": "/assets/p/orbit-sweatshirt-Wh-back.jpg",
-     "img_sleeve": "/assets/p/orbit-sweatshirt-Wh-sleeve.jpg",
      "design_codes": [
-      "OV310OrbitD_1",
-      "OV310OrbitSleeveD_1"
+      "OV310OrbitD_1"
      ],
      "img_detail": "/assets/p/orbit-sweatshirt-Wh-detail.jpg"
     },
@@ -8582,10 +7987,8 @@
      "ink": "light",
      "img": "/assets/p/orbit-sweatshirt-Bk-front.jpg",
      "img_alt": "/assets/p/orbit-sweatshirt-Bk-back.jpg",
-     "img_sleeve": "/assets/p/orbit-sweatshirt-Bk-sleeve.jpg",
      "design_codes": [
-      "OV310OrbitL_1",
-      "OV310OrbitSleeveL_1"
+      "OV310OrbitL_1"
      ],
      "img_detail": "/assets/p/orbit-sweatshirt-Bk-detail.jpg"
     },
@@ -8596,10 +7999,8 @@
      "ink": "light",
      "img": "/assets/p/orbit-sweatshirt-Nb-front.jpg",
      "img_alt": "/assets/p/orbit-sweatshirt-Nb-back.jpg",
-     "img_sleeve": "/assets/p/orbit-sweatshirt-Nb-sleeve.jpg",
      "design_codes": [
-      "OV310OrbitL_1",
-      "OV310OrbitSleeveL_1"
+      "OV310OrbitL_1"
      ],
      "img_detail": "/assets/p/orbit-sweatshirt-Nb-detail.jpg"
     },
@@ -8610,10 +8011,8 @@
      "ink": "light",
      "img": "/assets/p/orbit-sweatshirt-OG-front.jpg",
      "img_alt": "/assets/p/orbit-sweatshirt-OG-back.jpg",
-     "img_sleeve": "/assets/p/orbit-sweatshirt-OG-sleeve.jpg",
      "design_codes": [
-      "OV310OrbitL_1",
-      "OV310OrbitSleeveL_1"
+      "OV310OrbitL_1"
      ],
      "img_detail": "/assets/p/orbit-sweatshirt-OG-detail.jpg"
     },
@@ -8624,10 +8023,8 @@
      "ink": "light",
      "img": "/assets/p/orbit-sweatshirt-Mn-front.jpg",
      "img_alt": "/assets/p/orbit-sweatshirt-Mn-back.jpg",
-     "img_sleeve": "/assets/p/orbit-sweatshirt-Mn-sleeve.jpg",
      "design_codes": [
-      "OV310OrbitL_1",
-      "OV310OrbitSleeveL_1"
+      "OV310OrbitL_1"
      ],
      "img_detail": "/assets/p/orbit-sweatshirt-Mn-detail.jpg"
     },
@@ -8638,10 +8035,8 @@
      "ink": "dark",
      "img": "/assets/p/orbit-sweatshirt-Lv-front.jpg",
      "img_alt": "/assets/p/orbit-sweatshirt-Lv-back.jpg",
-     "img_sleeve": "/assets/p/orbit-sweatshirt-Lv-sleeve.jpg",
      "design_codes": [
-      "OV310OrbitD_1",
-      "OV310OrbitSleeveD_1"
+      "OV310OrbitD_1"
      ],
      "img_detail": "/assets/p/orbit-sweatshirt-Lv-detail.jpg"
     }
@@ -8657,11 +8052,11 @@
    "category": "sweatshirts",
    "short": "A mountain line and a sun.",
    "long": "One continuous mountain line with a winding trail and a small sun, and THE LONG WAY UP beneath.",
-   "price": 1399,
-   "price_3xl": 1499,
+   "price": 999,
+   "price_3xl": 1099,
    "area": "a4",
    "print_view": "front",
-   "print_desc": "Centre chest, plus a small mark down the left sleeve",
+   "print_desc": "Centre chest",
    "print_type_id": "1",
    "prints": [
     {
@@ -8669,12 +8064,6 @@
      "width_in": 7.8,
      "height_in": 11,
      "stem": "OV311TheLongWay{ink}_1"
-    },
-    {
-     "placement_sku": "ls",
-     "width_in": 3.5,
-     "height_in": 12,
-     "stem": "OV311TheLongWaySleeve{ink}_1"
     }
    ],
    "colours": [
@@ -8685,10 +8074,8 @@
      "ink": "light",
      "img": "/assets/p/the-long-way-sweatshirt-OG-front.jpg",
      "img_alt": "/assets/p/the-long-way-sweatshirt-OG-back.jpg",
-     "img_sleeve": "/assets/p/the-long-way-sweatshirt-OG-sleeve.jpg",
      "design_codes": [
-      "OV311TheLongWayL_1",
-      "OV311TheLongWaySleeveL_1"
+      "OV311TheLongWayL_1"
      ],
      "img_detail": "/assets/p/the-long-way-sweatshirt-OG-detail.jpg"
     },
@@ -8699,10 +8086,8 @@
      "ink": "light",
      "img": "/assets/p/the-long-way-sweatshirt-Bk-front.jpg",
      "img_alt": "/assets/p/the-long-way-sweatshirt-Bk-back.jpg",
-     "img_sleeve": "/assets/p/the-long-way-sweatshirt-Bk-sleeve.jpg",
      "design_codes": [
-      "OV311TheLongWayL_1",
-      "OV311TheLongWaySleeveL_1"
+      "OV311TheLongWayL_1"
      ],
      "img_detail": "/assets/p/the-long-way-sweatshirt-Bk-detail.jpg"
     },
@@ -8713,10 +8098,8 @@
      "ink": "light",
      "img": "/assets/p/the-long-way-sweatshirt-Nb-front.jpg",
      "img_alt": "/assets/p/the-long-way-sweatshirt-Nb-back.jpg",
-     "img_sleeve": "/assets/p/the-long-way-sweatshirt-Nb-sleeve.jpg",
      "design_codes": [
-      "OV311TheLongWayL_1",
-      "OV311TheLongWaySleeveL_1"
+      "OV311TheLongWayL_1"
      ],
      "img_detail": "/assets/p/the-long-way-sweatshirt-Nb-detail.jpg"
     },
@@ -8727,10 +8110,8 @@
      "ink": "light",
      "img": "/assets/p/the-long-way-sweatshirt-Mn-front.jpg",
      "img_alt": "/assets/p/the-long-way-sweatshirt-Mn-back.jpg",
-     "img_sleeve": "/assets/p/the-long-way-sweatshirt-Mn-sleeve.jpg",
      "design_codes": [
-      "OV311TheLongWayL_1",
-      "OV311TheLongWaySleeveL_1"
+      "OV311TheLongWayL_1"
      ],
      "img_detail": "/assets/p/the-long-way-sweatshirt-Mn-detail.jpg"
     },
@@ -8741,10 +8122,8 @@
      "ink": "dark",
      "img": "/assets/p/the-long-way-sweatshirt-Wh-front.jpg",
      "img_alt": "/assets/p/the-long-way-sweatshirt-Wh-back.jpg",
-     "img_sleeve": "/assets/p/the-long-way-sweatshirt-Wh-sleeve.jpg",
      "design_codes": [
-      "OV311TheLongWayD_1",
-      "OV311TheLongWaySleeveD_1"
+      "OV311TheLongWayD_1"
      ],
      "img_detail": "/assets/p/the-long-way-sweatshirt-Wh-detail.jpg"
     },
@@ -8755,10 +8134,8 @@
      "ink": "dark",
      "img": "/assets/p/the-long-way-sweatshirt-Lv-front.jpg",
      "img_alt": "/assets/p/the-long-way-sweatshirt-Lv-back.jpg",
-     "img_sleeve": "/assets/p/the-long-way-sweatshirt-Lv-sleeve.jpg",
      "design_codes": [
-      "OV311TheLongWayD_1",
-      "OV311TheLongWaySleeveD_1"
+      "OV311TheLongWayD_1"
      ],
      "img_detail": "/assets/p/the-long-way-sweatshirt-Lv-detail.jpg"
     }
@@ -8774,11 +8151,11 @@
    "category": "sweatshirts",
    "short": "A flame, and warm inside.",
    "long": "A simple two-tone flame with warm inside. beneath it. For the coldest days.",
-   "price": 1399,
-   "price_3xl": 1499,
+   "price": 999,
+   "price_3xl": 1099,
    "area": "a4",
    "print_view": "front",
-   "print_desc": "Centre chest, plus a small mark down the left sleeve",
+   "print_desc": "Centre chest",
    "print_type_id": "1",
    "prints": [
     {
@@ -8786,12 +8163,6 @@
      "width_in": 7.8,
      "height_in": 11,
      "stem": "OV312WarmInside{ink}_1"
-    },
-    {
-     "placement_sku": "ls",
-     "width_in": 3.5,
-     "height_in": 12,
-     "stem": "OV312WarmInsideSleeve{ink}_1"
     }
    ],
    "colours": [
@@ -8802,10 +8173,8 @@
      "ink": "light",
      "img": "/assets/p/warm-inside-sweatshirt-Bk-front.jpg",
      "img_alt": "/assets/p/warm-inside-sweatshirt-Bk-back.jpg",
-     "img_sleeve": "/assets/p/warm-inside-sweatshirt-Bk-sleeve.jpg",
      "design_codes": [
-      "OV312WarmInsideL_1",
-      "OV312WarmInsideSleeveL_1"
+      "OV312WarmInsideL_1"
      ],
      "img_detail": "/assets/p/warm-inside-sweatshirt-Bk-detail.jpg"
     },
@@ -8816,10 +8185,8 @@
      "ink": "light",
      "img": "/assets/p/warm-inside-sweatshirt-Nb-front.jpg",
      "img_alt": "/assets/p/warm-inside-sweatshirt-Nb-back.jpg",
-     "img_sleeve": "/assets/p/warm-inside-sweatshirt-Nb-sleeve.jpg",
      "design_codes": [
-      "OV312WarmInsideL_1",
-      "OV312WarmInsideSleeveL_1"
+      "OV312WarmInsideL_1"
      ],
      "img_detail": "/assets/p/warm-inside-sweatshirt-Nb-detail.jpg"
     },
@@ -8830,10 +8197,8 @@
      "ink": "light",
      "img": "/assets/p/warm-inside-sweatshirt-OG-front.jpg",
      "img_alt": "/assets/p/warm-inside-sweatshirt-OG-back.jpg",
-     "img_sleeve": "/assets/p/warm-inside-sweatshirt-OG-sleeve.jpg",
      "design_codes": [
-      "OV312WarmInsideL_1",
-      "OV312WarmInsideSleeveL_1"
+      "OV312WarmInsideL_1"
      ],
      "img_detail": "/assets/p/warm-inside-sweatshirt-OG-detail.jpg"
     },
@@ -8844,10 +8209,8 @@
      "ink": "light",
      "img": "/assets/p/warm-inside-sweatshirt-Mn-front.jpg",
      "img_alt": "/assets/p/warm-inside-sweatshirt-Mn-back.jpg",
-     "img_sleeve": "/assets/p/warm-inside-sweatshirt-Mn-sleeve.jpg",
      "design_codes": [
-      "OV312WarmInsideL_1",
-      "OV312WarmInsideSleeveL_1"
+      "OV312WarmInsideL_1"
      ],
      "img_detail": "/assets/p/warm-inside-sweatshirt-Mn-detail.jpg"
     },
@@ -8858,10 +8221,8 @@
      "ink": "dark",
      "img": "/assets/p/warm-inside-sweatshirt-Wh-front.jpg",
      "img_alt": "/assets/p/warm-inside-sweatshirt-Wh-back.jpg",
-     "img_sleeve": "/assets/p/warm-inside-sweatshirt-Wh-sleeve.jpg",
      "design_codes": [
-      "OV312WarmInsideD_1",
-      "OV312WarmInsideSleeveD_1"
+      "OV312WarmInsideD_1"
      ],
      "img_detail": "/assets/p/warm-inside-sweatshirt-Wh-detail.jpg"
     },
@@ -8872,10 +8233,8 @@
      "ink": "dark",
      "img": "/assets/p/warm-inside-sweatshirt-Lv-front.jpg",
      "img_alt": "/assets/p/warm-inside-sweatshirt-Lv-back.jpg",
-     "img_sleeve": "/assets/p/warm-inside-sweatshirt-Lv-sleeve.jpg",
      "design_codes": [
-      "OV312WarmInsideD_1",
-      "OV312WarmInsideSleeveD_1"
+      "OV312WarmInsideD_1"
      ],
      "img_detail": "/assets/p/warm-inside-sweatshirt-Lv-detail.jpg"
     }
@@ -8891,8 +8250,8 @@
    "category": "jackets",
    "short": "Kites drifting all over.",
    "long": "Little rust kites on dotted strings, scattered edge to edge like a Sankranti sky, with the wordmark down the left sleeve.",
-   "price": 1649,
-   "price_3xl": 1649,
+   "price": 1349,
+   "price_3xl": 1349,
    "area": "aop",
    "print_view": "model",
    "print_desc": "All over, printed edge to edge, with OONVALE down the left sleeve",
@@ -9044,8 +8403,8 @@
    "category": "jackets",
    "short": "Shapes in a quiet grid, all over.",
    "long": "Circles, quarters, triangles and squares in a fine grid, in two tones, printed edge to edge.",
-   "price": 1649,
-   "price_3xl": 1649,
+   "price": 1349,
+   "price_3xl": 1349,
    "area": "aop",
    "print_view": "model",
    "print_desc": "All over, printed edge to edge, with OONVALE down the left sleeve",
@@ -9197,8 +8556,8 @@
    "category": "jackets",
    "short": "Rows of moon phases, all over.",
    "long": "The moon from new to full and back, in offset rows across the whole jacket, with a rust full moon in each row.",
-   "price": 1649,
-   "price_3xl": 1649,
+   "price": 1349,
+   "price_3xl": 1349,
    "area": "aop",
    "print_view": "model",
    "print_desc": "All over, printed edge to edge, with OONVALE down the left sleeve",
@@ -9350,8 +8709,8 @@
    "category": "jackets",
    "short": "Cutting chai, all over.",
    "long": "Line-drawn cutting chai glasses with steam rising, scattered across the jacket. For every chai break.",
-   "price": 1649,
-   "price_3xl": 1649,
+   "price": 1349,
+   "price_3xl": 1349,
    "area": "aop",
    "print_view": "model",
    "print_desc": "All over, printed edge to edge, with OONVALE down the left sleeve",
@@ -9503,8 +8862,8 @@
    "category": "jackets",
    "short": "Striped suns, all over.",
    "long": "Rows of striped setting suns on a thin horizon line, printed edge to edge.",
-   "price": 1649,
-   "price_3xl": 1649,
+   "price": 1349,
+   "price_3xl": 1349,
    "area": "aop",
    "print_view": "model",
    "print_desc": "All over, printed edge to edge, with OONVALE down the left sleeve",
@@ -9656,8 +9015,8 @@
    "category": "jackets",
    "short": "Mountain lines and suns, all over.",
    "long": "One continuous mountain line in rows, each peak with a small rust sun and a dotted trail beneath.",
-   "price": 1649,
-   "price_3xl": 1649,
+   "price": 1349,
+   "price_3xl": 1349,
    "area": "aop",
    "print_view": "model",
    "print_desc": "All over, printed edge to edge, with OONVALE down the left sleeve",
@@ -9809,8 +9168,8 @@
    "category": "jackets",
    "short": "Kites drifting all over.",
    "long": "Little rust kites on dotted strings, scattered edge to edge like a Sankranti sky, with the wordmark down the left sleeve.",
-   "price": 1549,
-   "price_3xl": 1549,
+   "price": 1299,
+   "price_3xl": 1299,
    "area": "aop",
    "print_view": "model",
    "print_desc": "All over, printed edge to edge, with OONVALE down the left sleeve",
@@ -9962,8 +9321,8 @@
    "category": "jackets",
    "short": "Shapes in a quiet grid, all over.",
    "long": "Circles, quarters, triangles and squares in a fine grid, in two tones, printed edge to edge.",
-   "price": 1549,
-   "price_3xl": 1549,
+   "price": 1299,
+   "price_3xl": 1299,
    "area": "aop",
    "print_view": "model",
    "print_desc": "All over, printed edge to edge, with OONVALE down the left sleeve",
@@ -10115,8 +9474,8 @@
    "category": "jackets",
    "short": "Rows of moon phases, all over.",
    "long": "The moon from new to full and back, in offset rows across the whole jacket, with a rust full moon in each row.",
-   "price": 1549,
-   "price_3xl": 1549,
+   "price": 1299,
+   "price_3xl": 1299,
    "area": "aop",
    "print_view": "model",
    "print_desc": "All over, printed edge to edge, with OONVALE down the left sleeve",
@@ -10268,8 +9627,8 @@
    "category": "jackets",
    "short": "Cutting chai, all over.",
    "long": "Line-drawn cutting chai glasses with steam rising, scattered across the jacket. For every chai break.",
-   "price": 1549,
-   "price_3xl": 1549,
+   "price": 1299,
+   "price_3xl": 1299,
    "area": "aop",
    "print_view": "model",
    "print_desc": "All over, printed edge to edge, with OONVALE down the left sleeve",
@@ -10421,8 +9780,8 @@
    "category": "jackets",
    "short": "Striped suns, all over.",
    "long": "Rows of striped setting suns on a thin horizon line, printed edge to edge.",
-   "price": 1549,
-   "price_3xl": 1549,
+   "price": 1299,
+   "price_3xl": 1299,
    "area": "aop",
    "print_view": "model",
    "print_desc": "All over, printed edge to edge, with OONVALE down the left sleeve",
@@ -10574,8 +9933,8 @@
    "category": "jackets",
    "short": "Mountain lines and suns, all over.",
    "long": "One continuous mountain line in rows, each peak with a small rust sun and a dotted trail beneath.",
-   "price": 1549,
-   "price_3xl": 1549,
+   "price": 1299,
+   "price_3xl": 1299,
    "area": "aop",
    "print_view": "model",
    "print_desc": "All over, printed edge to edge, with OONVALE down the left sleeve",
@@ -10727,8 +10086,8 @@
    "category": "hoodies",
    "short": "quiet is a flex.",
    "long": "quiet is a flex. Two lines in a soft serif on the left chest, with a small rust dot.",
-   "price": 1849,
-   "price_3xl": 1949,
+   "price": 1549,
+   "price_3xl": 1649,
    "area": "pocket",
    "print_view": "front",
    "print_desc": "Small on the left chest",
@@ -10778,8 +10137,8 @@
    "category": "hoodies",
    "short": "soft heart, strong spine.",
    "long": "soft heart, strong spine. A half-filled heart and two lines, small on the left chest.",
-   "price": 1849,
-   "price_3xl": 1949,
+   "price": 1549,
+   "price_3xl": 1649,
    "area": "pocket",
    "print_view": "front",
    "print_desc": "Small on the left chest",
@@ -10829,8 +10188,8 @@
    "category": "hoodies",
    "short": "rest is productive.",
    "long": "rest is productive. A rust crescent moon over two lines, small on the left chest.",
-   "price": 1849,
-   "price_3xl": 1949,
+   "price": 1549,
+   "price_3xl": 1649,
    "area": "pocket",
    "print_view": "front",
    "print_desc": "Small on the left chest",
@@ -10880,8 +10239,8 @@
    "category": "hoodies",
    "short": "become your own home.",
    "long": "become your own home. A little line-drawn house with a rust door, small on the left chest.",
-   "price": 1849,
-   "price_3xl": 1949,
+   "price": 1549,
+   "price_3xl": 1649,
    "area": "pocket",
    "print_view": "front",
    "print_desc": "Small on the left chest",
@@ -10931,8 +10290,8 @@
    "category": "hoodies",
    "short": "bloom anyway.",
    "long": "bloom anyway. A five-petal rust flower over two lines, small on the left chest.",
-   "price": 1849,
-   "price_3xl": 1949,
+   "price": 1549,
+   "price_3xl": 1649,
    "area": "pocket",
    "print_view": "front",
    "print_desc": "Small on the left chest",
@@ -10982,8 +10341,8 @@
    "category": "hoodies",
    "short": "धीरे धीरे, सब होगा।",
    "long": "धीरे धीरे, सब होगा। (slowly, it all works out). A rising sun over two Hindi lines, small on the left chest.",
-   "price": 1849,
-   "price_3xl": 1949,
+   "price": 1549,
+   "price_3xl": 1649,
    "area": "pocket",
    "print_view": "front",
    "print_desc": "Small on the left chest",
@@ -11033,8 +10392,8 @@
    "category": "hoodies",
    "short": "made of warmer things.",
    "long": "made of warmer things. The OONVALE rings over two lines, small on the left chest.",
-   "price": 1849,
-   "price_3xl": 1949,
+   "price": 1549,
+   "price_3xl": 1649,
    "area": "pocket",
    "print_view": "front",
    "print_desc": "Small on the left chest",
@@ -11084,8 +10443,8 @@
    "category": "hoodies",
    "short": "keep your light on.",
    "long": "keep your light on. A four-point rust spark over two lines, small on the left chest.",
-   "price": 1849,
-   "price_3xl": 1949,
+   "price": 1549,
+   "price_3xl": 1649,
    "area": "pocket",
    "print_view": "front",
    "print_desc": "Small on the left chest",
