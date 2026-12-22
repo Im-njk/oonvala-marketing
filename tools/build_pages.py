@@ -7,7 +7,7 @@ import json, os, html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CAT = json.load(open(f"{ROOT}/data/catalog.json", encoding="utf-8"))
-V = "19"  # cache-busting version for css/js
+V = "20"  # cache-busting version for css/js
 EMAIL = "kumawatneeraj2@gmail.com"
 IG = "https://www.instagram.com/oonvale.in/"
 SITE = "https://oonvale.in"
@@ -144,7 +144,7 @@ def build_shop():
   <section class="shop-head">
     <p class="eyebrow">New: Vale 03 · {n} pieces</p>
     <h1 class="title">The shop.</h1>
-    <p class="lede">Hoodies, sweatshirts and jackets, made to order in India. One idea per piece, nothing extra. Free shipping across India.</p>
+    <p class="lede">Hoodies, sweatshirts and jackets, made to order in India. One idea per piece, nothing extra. Free shipping across {AREA}.</p>
     {chips("")}
   </section>
 {"".join(sections)}
@@ -249,7 +249,7 @@ def build_products():
         <li><strong>Fabric</strong> {esc(fabric)}</li>
         <li><strong>Print</strong> {esc(where)}, {method}</li>
         <li><strong>Made to order</strong> Printed in India and shipped in 2–3 working days</li>
-        <li><strong>Delivery</strong> Free across India, usually 3–5 working days after dispatch</li>
+        <li><strong>Delivery</strong> Free within {AREA}, usually 3–5 working days after dispatch</li>
         <li><strong>Care</strong> Wash inside out in cold water. Don't iron on the print</li>
       </ul>
     </div>
@@ -269,10 +269,14 @@ def build_products():
     </ul>
   </section>
 """
-        write(f"/shop/{p['slug']}/", head(f"{p['name']}{'' if p.get('vale') != '01' else ' hoodie'} — Oonvale", f"{p['short']} {st['name'] if p.get('vale') != '01' else 'Oversized heavyweight hoodie'}, {inr(p['price'])}. Free shipping across India.",
+        write(f"/shop/{p['slug']}/", head(f"{p['name']}{'' if p.get('vale') != '01' else ' hoodie'} — Oonvale", f"{p['short']} {st['name'] if p.get('vale') != '01' else 'Oversized heavyweight hoodie'}, {inr(p['price'])}. Free shipping across {AREA}.",
                                          f"/shop/{p['slug']}/", c0["img"]) + body + FOOT)
 
 # ---------------------------------------------------------------- bag + checkout
+# Delivery area. Without a GSTIN we sell only inside Rajasthan; set to None to ship across India again.
+SHIP_ONLY = "Rajasthan"
+AREA = SHIP_ONLY or "India"
+
 STATES = ["Andaman and Nicobar Islands", "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chandigarh", "Chhattisgarh",
   "Dadra and Nagar Haveli and Daman and Diu", "Delhi", "Goa", "Gujarat", "Haryana", "Himachal Pradesh", "Jammu and Kashmir",
   "Jharkhand", "Karnataka", "Kerala", "Ladakh", "Lakshadweep", "Madhya Pradesh", "Maharashtra", "Manipur", "Meghalaya", "Mizoram",
@@ -280,7 +284,7 @@ STATES = ["Andaman and Nicobar Islands", "Andhra Pradesh", "Arunachal Pradesh", 
   "Uttarakhand", "West Bengal"]
 
 def build_bag():
-    opts = "".join(f"<option>{s}</option>" for s in STATES)
+    opts = "".join(f"<option>{s}</option>" for s in STATES) if not SHIP_ONLY else f"<option selected>{SHIP_ONLY}</option>"
     body = f"""
   <section class="bag-page">
     <h1 class="title">Your bag</h1>
@@ -328,7 +332,7 @@ def build_bag():
         <p class="offer-nudge" id="offer-nudge" hidden></p>
         <ul class="ticks">
           <li>Made to order in India</li>
-          <li>Free shipping across India</li>
+          <li>Free shipping across {AREA}</li>{"<li>All-India delivery coming soon</li>" if SHIP_ONLY else ""}
           <li>Free replacement if it arrives damaged or misprinted</li>
         </ul>
       </aside>

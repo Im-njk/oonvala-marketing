@@ -216,6 +216,11 @@ async function initBag() {
     if (!/^[1-9]\d{5}$/.test((f.pin || "").trim())) problems.push("a 6-digit pincode");
     if (!f.state) problems.push("your state");
     if (problems.length) { err.textContent = "Please add " + problems.join(", ") + "."; err.hidden = false; return; }
+    // For now we deliver only inside Rajasthan (pincodes 30xxxx to 34xxxx). Keep in step with SHIP_ONLY in backend/Code.gs.
+    if (f.state !== "Rajasthan" || !/^3[0-4]\d{4}$/.test(f.pin.trim())) {
+      err.textContent = "For now we deliver only within Rajasthan. Please use a Rajasthan address and pincode. All-India delivery is coming soon.";
+      err.hidden = false; return;
+    }
 
     const address = { name: f.name.trim(), email: f.email.trim(), phone, address1: f.address1.trim(), address2: (f.address2 || "").trim(),
                       city: f.city.trim(), state: f.state, pin: f.pin.trim() };

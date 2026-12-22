@@ -50,6 +50,8 @@ var ORDERS_SHEET = "Orders";
 var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 var PHONE_RE = /^\+91[6-9]\d{9}$/;
 var PIN_RE = /^[1-9]\d{5}$/;
+// Delivery area. Without a GSTIN we sell only inside Rajasthan (pincodes 30xxxx to 34xxxx). Set to "" to ship across India.
+var SHIP_ONLY = "Rajasthan";
 var MAX_QTY = 5;
 
 var STATES = ["Andaman and Nicobar Islands", "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar",
@@ -179,6 +181,8 @@ function createOrder_(data) {
   if (addr.city.length < 2) return { ok: false, error: "Please enter your city." };
   if (STATES.indexOf(addr.state) === -1) return { ok: false, error: "Please choose your state." };
   if (!PIN_RE.test(addr.pin)) return { ok: false, error: "Please enter a valid 6-digit pincode." };
+  if (SHIP_ONLY && (addr.state !== SHIP_ONLY || !/^3[0-4]\d{4}$/.test(addr.pin)))
+    return { ok: false, error: "For now we deliver only within Rajasthan. Please use a Rajasthan address and pincode." };
 
   // 3) save
   var orderNo = withLock_(function () {
