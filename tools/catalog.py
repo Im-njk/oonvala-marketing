@@ -121,7 +121,11 @@ AREAS = {
 SLEEVE = ("ls", 3.5, 12, 105)
 # 23 Dec 2026: sleeve prints dropped on every printed (DTG) piece to keep prices low; all-over prints keep their sleeves.
 SLEEVE_PRINTS = False
-PRICE_MULTIPLIER = 1.5   # selling price = cost (garment + print + shipping, with GST) x this, rounded up to ..49 / ..99
+PRICE_MULTIPLIER = 1.5   # no longer used for prices (kept for reference)
+# 23 Dec 2026: every piece earns about Rs 250 on its own and about Rs 200 in a combo (Rs 50 off each on 2+ pieces).
+MARGIN = 250             # profit per piece we aim for, after Razorpay fees
+GATEWAY_FEE = 0.0236     # Razorpay 2% + 18% GST
+XXXL_EXTRA = 50          # 3XL costs Qikink about Rs 21-52 more
 SHIP = 100
 
 # ---------------------------------------------------------------- Vale 01 (UH32, unchanged)
@@ -305,13 +309,18 @@ def round_price(x):
     return int(math.ceil(x / 50.0) * 50 - 1)
 
 
+def price_from_cost(cost):
+    """Price that leaves MARGIN after the gateway fee, rounded to the nearest ten and ending in 9: 762 -> 1039."""
+    return int(round((cost + MARGIN) / (1 - GATEWAY_FEE) / 10.0) * 10 - 1)
+
+
 def price_for(style, area, sleeve):
     s = STYLES[style]
     if s.get("aop"):
         cost = s["cost"] + SHIP
     else:
         cost = s["cost"] + AREAS[area][3] + (SLEEVE[3] if sleeve else 0) + SHIP
-    return round_price(cost * PRICE_MULTIPLIER)
+    return price_from_cost(cost)
 
 
 def colour(code, ink, img_base, views):
@@ -365,7 +374,7 @@ def build():
         products.append({
             "slug": slug, "no": no, "name": name, "design": name, "vale": "01", "style": "UH32",
             "category": "oversized-hoodies", "short": short, "long": long,
-            "price": price, "price_3xl": price + 100, "area": area, "print_view": view,
+            "price": price, "price_3xl": price + XXXL_EXTRA, "area": area, "print_view": view,
             "placement_sku": placement, "width_in": w, "height_in": h,
             "print_type_id": "1",
             "prints": [{"placement_sku": placement, "width_in": w, "height_in": h, "stem": stem}],
@@ -415,7 +424,7 @@ def build():
             products.append({
                 "slug": slug, "no": f"{n:02d}", "name": f"{dname} {s['name']}", "design": dname, "vale": "02",
                 "style": style, "category": s["category"], "short": short, "long": long,
-                "price": price, "price_3xl": price + 100 if has_3xl else price,
+                "price": price, "price_3xl": price + XXXL_EXTRA if has_3xl else price,
                 "area": area_used, "print_view": view, "print_desc": print_desc,
                 "print_type_id": "2" if s.get("aop") else "1",
                 "prints": prints, "colours": cols,
@@ -438,7 +447,7 @@ def build():
                 prints.append({"placement_sku": SLEEVE[0], "width_in": SLEEVE[1], "height_in": SLEEVE[2],
                                "stem": stem + "Sleeve{ink}_1"})
                 cost += SLEEVE[3]
-            price = round_price(cost * PRICE_MULTIPLIER)
+            price = price_from_cost(cost)
             view = "front"
             views = {"img": "front", "img_alt": "back"}
             if sleeve3:
@@ -452,7 +461,7 @@ def build():
             products.append({
                 "slug": slug, "no": f"{n:02d}", "name": f"{dname} {s['name']}", "design": dname, "vale": "03",
                 "style": style, "category": s["category"], "short": short, "long": long,
-                "price": price, "price_3xl": price + 100 if "3XL" in s["sizes"] else price,
+                "price": price, "price_3xl": price + XXXL_EXTRA if "3XL" in s["sizes"] else price,
                 "area": area3, "print_view": view,
                 "print_desc": ("Centre chest" if chest else "OONVALE rings small on the left chest") + (", plus a small mark down the left sleeve" if sleeve3 else ""),
                 "print_type_id": "1", "prints": prints, "colours": cols,
@@ -502,7 +511,7 @@ def build():
             products.append({
                 "slug": slug, "no": f"{n:02d}", "name": f"{dname} {s['name']}", "design": dname, "vale": "04",
                 "style": style, "category": s["category"], "short": short, "long": long,
-                "price": price, "price_3xl": price + 100 if "3XL" in s["sizes"] else price,
+                "price": price, "price_3xl": price + XXXL_EXTRA if "3XL" in s["sizes"] else price,
                 "area": "pocket", "print_view": "front", "print_desc": "Small on the left chest",
                 "print_type_id": "1", "prints": prints, "colours": cols,
             })
@@ -514,8 +523,8 @@ def build():
             c["img_detail"] = f"/assets/p/{p['slug']}-{c['code']}-detail.jpg"
     catalog = {
         # Launch offer: % off every piece, by how many pieces are in the bag. Ends at "ends" (IST).
-        # 23 Dec 2026: prices cut to cost x 1.5, so no discount on one piece; 10% off each when you buy 2 or more.
-        "offer": {"name": "Combo offer", "ends": "2027-01-10T23:59:59+05:30", "tiers": [[2, 10]]},
+        # 23 Dec 2026: prices are cost + about Rs 250; buy 2 or more and every piece is Rs 50 off ("flat" = rupees, not %).
+        "offer": {"name": "Combo offer", "kind": "flat", "ends": "2027-01-10T23:59:59+05:30", "tiers": [[2, 50]]},
         "product": "UH32 TriLayer Comfort Oversized Hoodie", "sku_prefix": "UOsHd",  # legacy fields for Vale 01
         "sizes": STYLES["UH32"]["sizes"], "size_chart_in": {k: list(v) for k, v in STYLES["UH32"]["chart"].items()},
         "categories": [{"slug": a, "name": b, "blurb": c} for a, b, c in CATEGORIES],

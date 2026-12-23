@@ -10,26 +10,31 @@ const inr = n => "₹" + Number(n).toLocaleString("en-IN");
 
 let catalogPromise;
 function catalog() {
-  catalogPromise = catalogPromise || fetch("/data/catalog.json?v=13").then(r => r.json());
+  catalogPromise = catalogPromise || fetch("/data/catalog.json?v=14").then(r => r.json());
   return catalogPromise;
 }
 const product = (cat, slug) => cat.products.find(p => p.slug === slug);
 const colourOf = (p, code) => p && p.colours.find(c => c.code === code);
 const unitPrice = (p, size) => (size === "3XL" ? p.price_3xl : p.price);
-/* launch offer: same rule as offerPct_() in the backend, which decides the real amount */
+/* offer: same rule as offerPct_() in the backend, which decides the real amount.
+   kind "flat": the tier value is rupees off each piece; otherwise it is % off. */
+let OFFER_FLAT = false;
 function offerPct(cat, pieces) {
   const o = cat.offer;
+  OFFER_FLAT = !!(o && o.kind === "flat");
   if (!o || !pieces || Date.now() > new Date(o.ends).getTime()) return 0;
   let pct = 0; o.tiers.forEach(([n, p]) => { if (pieces >= n) pct = p; }); return pct;
 }
-const offerPrice = (unit, pct) => pct ? Math.round(unit * (100 - pct) / 100 / 10) * 10 - 1 : unit;
-const priceHtml = (unit, pct) => pct ? `<s class="was">${inr(unit)}</s> <span class="now">${inr(offerPrice(unit, pct))}</span> <span class="off">${pct}% off</span>` : inr(unit);
+const offerPrice = (unit, pct) => !pct ? unit : OFFER_FLAT ? unit - pct : Math.round(unit * (100 - pct) / 100 / 10) * 10 - 1;
+const offLabel = v => OFFER_FLAT ? `${inr(v)} off` : `${v}% off`;
+const priceHtml = (unit, pct) => pct ? `<s class="was">${inr(unit)}</s> <span class="now">${inr(offerPrice(unit, pct))}</span> <span class="off">${offLabel(pct)}</span>` : inr(unit);
 const offerOn = cat => !!(cat.offer && cat.offer.tiers && cat.offer.tiers.length && Date.now() <= new Date(cat.offer.ends).getTime());
 function offerBar(cat) {
   const o = cat.offer;
   if (!offerOn(cat) || $("#offer-bar")) return;
   const days = Math.max(0, Math.ceil((new Date(o.ends) - Date.now()) / 86400000));
-  const tiers = o.tiers.map(([n, p]) => n === 1 ? `${p}% off everything` : `${p}% off on ${n}${n === o.tiers[o.tiers.length - 1][0] ? "+" : ""} pieces`).join(" · ");
+  const flat = o.kind === "flat";
+  const tiers = o.tiers.map(([n, p]) => n === 1 ? `${flat ? inr(p) : p + "%"} off everything` : `${flat ? inr(p) + " off each" : p + "% off"} on ${n}${n === o.tiers[o.tiers.length - 1][0] ? "+" : ""} pieces`).join(" · ");
   const bar = document.createElement("div");
   bar.id = "offer-bar"; bar.className = "offer-bar"; bar.setAttribute("role", "note");
   bar.innerHTML = `<strong>${o.name}</strong><span>${tiers}</span><span class="ends">${days <= 1 ? "Ends today" : `Ends in ${days} days`}</span>`;
@@ -127,7 +132,7 @@ async function initProduct(root) {
     if (tip) {
       const more = offerOn(cat) ? cat.offer.tiers.filter(([n]) => n > 1) : [];
       tip.hidden = !more.length;
-      if (more.length) tip.textContent = more.map(([n, q], i) => `${i ? "" : "Buy "}${n}${i === more.length - 1 ? " or more" : ""} for ${q}% off each`).join(", ") + ". Mix any designs.";
+      if (more.length) tip.textContent = more.map(([n, q], i) => `${i ? "" : "Buy "}${n}${i === more.length - 1 ? " or more" : ""} and get ${cat.offer.kind === "flat" ? inr(q) : q + "%"} off each`).join(", ") + ". Mix any designs.";
     }
   }
 
@@ -203,13 +208,13 @@ async function initBag() {
     const offRow = $("#sum-offer-row");
     if (offRow) {
       offRow.hidden = !pct;
-      if (pct) { $("#sum-offer-label").textContent = `${cat.offer.name} (${pct}% off)`; $("#sum-offer").textContent = "−" + inr(mrp - sub); }
+      if (pct) { $("#sum-offer-label").textContent = `${cat.offer.name} (${offLabel(pct)}${OFFER_FLAT ? " each" : ""})`; $("#sum-offer").textContent = "−" + inr(mrp - sub); }
     }
     const nudge = $("#offer-nudge"), next = cat.offer && cat.offer.tiers.find(([n]) => n > pieces);
     if (nudge) {
       const np = next ? offerPct(cat, next[0]) : 0;
       nudge.hidden = !(pieces && next && np > pct);
-      if (!nudge.hidden) nudge.textContent = `Add ${next[0] - pieces} more piece${next[0] - pieces > 1 ? "s" : ""} and get ${np}% off everything in your bag.`;
+      if (!nudge.hidden) nudge.textContent = `Add ${next[0] - pieces} more piece${next[0] - pieces > 1 ? "s" : ""} and get ${OFFER_FLAT ? inr(np) + " off every piece" : np + "% off everything"} in your bag.`;
     }
     saveBag(bag);
   }

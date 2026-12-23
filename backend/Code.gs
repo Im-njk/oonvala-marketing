@@ -1062,7 +1062,8 @@ function invoiceHtml_(r) {
     "<div><div class=lbl>Payment</div>Paid in full" + (method ? " by " + esc_(method.toUpperCase()) : "") + " via Razorpay<br>" +
     (r["Payment id"] ? "Payment id: " + esc_(r["Payment id"]) + "<br>" : "") + "Place of supply: " + esc_(r["State"]) + "</div></div>" +
     "<table class=items><tr><th>#</th><th>Item</th><th class=r>Qty</th><th class=r>Price</th><th class=r>Amount</th></tr>" + rows + "</table>" +
-    "<table class=tot>" + (saved ? "<tr><td>Launch offer (" + offerPct + "% off)</td><td class=r>−" + money_(saved) + "</td></tr>" : "") +
+    "<table class=tot>" + (saved ? "<tr><td>" + esc_((CATALOG.offer && CATALOG.offer.name) || "Offer") + " (" +
+      (CATALOG.offer && CATALOG.offer.kind === "flat" ? money_(offerPct) + " off each" : offerPct + "% off") + ")</td><td class=r>−" + money_(saved) + "</td></tr>" : "") +
     "<tr><td>Subtotal</td><td class=r>" + money_(total) + "</td></tr><tr><td>Shipping</td><td class=r>Free</td></tr>" +
     "<tr class=g><td>Total paid</td><td class=r>" + money_(total) + "</td></tr></table>" +
     "<div class=note>" + (gstin
@@ -1313,8 +1314,12 @@ function offerPct_(pieces, now) {
   o.tiers.forEach(function (t) { if (pieces >= t[0]) pct = t[1]; });
   return pct;
 }
-/** Offer price: % off, rounded to the nearest ten and ending in 9 (1699 at 15% → 1439). */
-function offerPrice_(unit, pct) { return Math.round(unit * (100 - pct) / 100 / 10) * 10 - 1; }
+/** Offer price. kind "flat": the tier value is rupees off each piece (1039 - 50 = 989).
+ *  Otherwise % off, rounded to the nearest ten and ending in 9 (1699 at 15% → 1439). */
+function offerPrice_(unit, pct) {
+  if (CATALOG.offer && CATALOG.offer.kind === "flat") return unit - pct;
+  return Math.round(unit * (100 - pct) / 100 / 10) * 10 - 1;
+}
 
 function productBySlug_(slug) {
   return CATALOG.products.filter(function (p) { return p.slug === slug; })[0];
