@@ -155,14 +155,17 @@ function createOrder_(data) {
     if (!p || !c || sizesOf_(p).indexOf(size) === -1 || !(qty >= 1 && qty <= MAX_QTY))
       return { ok: false, error: "One of the items is no longer available. Please refresh your bag." };
     var unit = size === "3XL" ? p.price_3xl : p.price;
+    var mrp = Math.max((size === "3XL" ? p.mrp_3xl : p.mrp) || 0, unit);   // the struck-through price the shop shows
     total += unit * qty;
-    lines.push({ slug: p.slug, name: p.name, style: p.style || "UH32", colour: c.code, colourName: c.name, size: size, qty: qty, unit: unit });
+    var line = { slug: p.slug, name: p.name, style: p.style || "UH32", colour: c.code, colourName: c.name, size: size, qty: qty, unit: unit };
+    if (mrp > unit) line.mrp = mrp;
+    lines.push(line);
   }
   // launch offer: the same rule the store shows, applied here so the browser can't change it
   var pieces = lines.reduce(function (a, l) { return a + l.qty; }, 0), pct = offerPct_(pieces);
   if (pct) {
     total = 0;
-    lines.forEach(function (l) { l.mrp = l.unit; l.unit = offerPrice_(l.unit, pct); l.offer = pct; total += l.unit * l.qty; });
+    lines.forEach(function (l) { l.mrp = l.mrp || l.unit; l.unit = offerPrice_(l.unit, pct); l.offer = pct; total += l.unit * l.qty; });
   }
 
   // 2) address
@@ -1062,8 +1065,8 @@ function invoiceHtml_(r) {
     "<div><div class=lbl>Payment</div>Paid in full" + (method ? " by " + esc_(method.toUpperCase()) : "") + " via Razorpay<br>" +
     (r["Payment id"] ? "Payment id: " + esc_(r["Payment id"]) + "<br>" : "") + "Place of supply: " + esc_(r["State"]) + "</div></div>" +
     "<table class=items><tr><th>#</th><th>Item</th><th class=r>Qty</th><th class=r>Price</th><th class=r>Amount</th></tr>" + rows + "</table>" +
-    "<table class=tot>" + (saved ? "<tr><td>" + esc_((CATALOG.offer && CATALOG.offer.name) || "Offer") + " (" +
-      (CATALOG.offer && CATALOG.offer.kind === "flat" ? money_(offerPct) + " off each" : offerPct + "% off") + ")</td><td class=r>−" + money_(saved) + "</td></tr>" : "") +
+    "<table class=tot>" + (saved ? "<tr><td>" + (offerPct ? "Discount + " + esc_(((CATALOG.offer && CATALOG.offer.name) || "offer").toLowerCase()) + " (" +
+      (CATALOG.offer && CATALOG.offer.kind === "flat" ? money_(offerPct) + " off each" : offerPct + "% off") + ")" : "Discount") + "</td><td class=r>−" + money_(saved) + "</td></tr>" : "") +
     "<tr><td>Subtotal</td><td class=r>" + money_(total) + "</td></tr><tr><td>Shipping</td><td class=r>Free</td></tr>" +
     "<tr class=g><td>Total paid</td><td class=r>" + money_(total) + "</td></tr></table>" +
     "<div class=note>" + (gstin

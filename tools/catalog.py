@@ -121,7 +121,7 @@ AREAS = {
 SLEEVE = ("ls", 3.5, 12, 105)
 # 23 Dec 2026: sleeve prints dropped on every printed (DTG) piece to keep prices low; all-over prints keep their sleeves.
 SLEEVE_PRINTS = False
-PRICE_MULTIPLIER = 1.5   # no longer used for prices (kept for reference)
+PRICE_MULTIPLIER = 1.5   # MRP shown struck through = cost x this; the real price is cost + MARGIN
 # 23 Dec 2026: every piece earns about Rs 250 on its own and about Rs 200 in a combo (Rs 50 off each on 2+ pieces).
 MARGIN = 250             # profit per piece we aim for, after Razorpay fees
 GATEWAY_FEE = 0.0236     # Razorpay 2% + 18% GST
@@ -518,6 +518,22 @@ def build():
             n += 1
 
     vary_heroes(products)
+    # MRP: the price each piece sold at before the 23 Dec 2026 discount (cost x 1.5, up to ..49/..99; 3XL + 100).
+    # The shop shows it struck through next to the real price, which is what customers pay.
+    for p in products:
+        st = STYLES[p["style"]]
+        if st.get("aop"):
+            cost = st["cost"] + SHIP
+        else:
+            cost = st["cost"] + SHIP
+            for pr in p["prints"]:
+                if pr["placement_sku"] == SLEEVE[0]:
+                    cost += SLEEVE[3]
+                else:
+                    cost += next(a[3] for a in AREAS.values() if a[0] == pr["placement_sku"] and a[1] == pr["width_in"])
+        mrp = round_price(cost * PRICE_MULTIPLIER)
+        p["mrp"] = mrp if mrp > p["price"] else p["price"]
+        p["mrp_3xl"] = (p["mrp"] + 100) if p["price_3xl"] != p["price"] else p["mrp"]
     for p in products:                      # close-up of fabric and print, made by tools/detail_cards.py
         for c in p["colours"]:
             c["img_detail"] = f"/assets/p/{p['slug']}-{c['code']}-detail.jpg"

@@ -7,7 +7,7 @@ import json, os, html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CAT = json.load(open(f"{ROOT}/data/catalog.json", encoding="utf-8"))
-V = "25"  # cache-busting version for css/js
+V = "26"  # cache-busting version for css/js
 EMAIL = "kumawatneeraj2@gmail.com"
 IG = "https://www.instagram.com/oonvale.in/"
 SITE = "https://oonvale.in"
@@ -106,6 +106,15 @@ def write(path, content):
     os.makedirs(os.path.dirname(full), exist_ok=True)
     open(full, "w", encoding="utf-8").write(content)
 
+def price_html(p):
+    """Struck-through MRP, the real price and the % off, when the piece sells below its MRP."""
+    mrp, now = p.get("mrp", p["price"]), p["price"]
+    if mrp <= now:
+        return inr(now)
+    return (f'<s class="was">{inr(mrp)}</s> <span class="now">{inr(now)}</span> '
+            f'<span class="off">{round((mrp - now) / mrp * 100)}% off</span>')
+
+
 def card(p):
     c = p["colours"][0]
     dots = "".join(f'<span class="dot" style="--c:{x["hex"]}" title="{esc(x["name"])}"></span>' for x in p["colours"])
@@ -116,7 +125,7 @@ def card(p):
           <span class="no">{esc(label(p))}</span>
           <span class="name">{esc(p['name'])}</span>
           <span class="short">{esc(p['short'])}</span>
-          <span class="row"><span class="price" data-price="{p['price']}">{inr(p['price'])}</span><span class="dots">{dots}</span></span>
+          <span class="row"><span class="price" data-price="{p['price']}" data-mrp="{p.get('mrp', p['price'])}">{price_html(p)}</span><span class="dots">{dots}</span></span>
         </div>
       </a>
     </li>"""
@@ -220,7 +229,7 @@ def build_products():
     <div class="buy">
       <p class="no">{esc(label(p))}</p>
       <h1 class="title">{esc(p['name'])}</h1>
-      <p class="price" id="price">{inr(p['price'])}</p>
+      <p class="price" id="price">{price_html(p)}</p>
       <p class="offer-tip" id="offer-tip" hidden></p>
       <p class="desc">{esc(p['long'])}</p>
 

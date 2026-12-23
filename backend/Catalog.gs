@@ -655,7 +655,9 @@ var CATALOG = {
      "img_alt": "/assets/p/the-essential-Wh-back.jpg",
      "img_detail": "/assets/p/the-essential-Wh-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 1449,
+   "mrp_3xl": 1549
   },
   {
    "slug": "the-signature",
@@ -724,7 +726,9 @@ var CATALOG = {
      "img_alt": "/assets/p/the-signature-Wh-front.jpg",
      "img_detail": "/assets/p/the-signature-Wh-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 1649,
+   "mrp_3xl": 1749
   },
   {
    "slug": "desi-edition",
@@ -793,7 +797,9 @@ var CATALOG = {
      "img_alt": "/assets/p/desi-edition-Mn-back.jpg",
      "img_detail": "/assets/p/desi-edition-Mn-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 1499,
+   "mrp_3xl": 1599
   },
   {
    "slug": "the-statement",
@@ -852,7 +858,9 @@ var CATALOG = {
      "img_alt": "/assets/p/the-statement-Bk-front.jpg",
      "img_detail": "/assets/p/the-statement-Bk-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 1649,
+   "mrp_3xl": 1749
   },
   {
    "slug": "pocket-tag",
@@ -921,7 +929,9 @@ var CATALOG = {
      "img_alt": "/assets/p/pocket-tag-Wh-back.jpg",
      "img_detail": "/assets/p/pocket-tag-Wh-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 1449,
+   "mrp_3xl": 1549
   },
   {
    "slug": "sukoon",
@@ -980,7 +990,9 @@ var CATALOG = {
      "img_alt": "/assets/p/sukoon-Wh-front.jpg",
      "img_detail": "/assets/p/sukoon-Wh-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 1649,
+   "mrp_3xl": 1749
   },
   {
    "slug": "big-rings",
@@ -1049,7 +1061,9 @@ var CATALOG = {
      "img_alt": "/assets/p/big-rings-Wh-front.jpg",
      "img_detail": "/assets/p/big-rings-Wh-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 1649,
+   "mrp_3xl": 1749
   },
   {
    "slug": "the-label",
@@ -1108,7 +1122,9 @@ var CATALOG = {
      "img_alt": "/assets/p/the-label-Bk-back.jpg",
      "img_detail": "/assets/p/the-label-Bk-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 1499,
+   "mrp_3xl": 1599
   },
   {
    "slug": "coordinates-hoodie",
@@ -1207,7 +1223,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/coordinates-hoodie-Lv-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 1149,
+   "mrp_3xl": 1249
   },
   {
    "slug": "slow-days-hoodie",
@@ -1294,7 +1312,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/slow-days-hoodie-Wh-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 1349,
+   "mrp_3xl": 1449
   },
   {
    "slug": "the-crest-hoodie",
@@ -1369,7 +1389,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/the-crest-hoodie-Nb-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 1149,
+   "mrp_3xl": 1249
   },
   {
    "slug": "the-crest-pullover-hoodie",
@@ -1444,7 +1466,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/the-crest-pullover-hoodie-OFw-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 1149,
+   "mrp_3xl": 1249
   },
   {
    "slug": "coordinates-pullover-hoodie",
@@ -1507,7 +1531,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/coordinates-pullover-hoodie-Nb-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 1149,
+   "mrp_3xl": 1249
   },
   {
    "slug": "winter-club-pullover-hoodie",
@@ -1582,7 +1608,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/winter-club-pullover-hoodie-OFw-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 1149,
+   "mrp_3xl": 1249
   },
   {
    "slug": "varsity-o-zip-hoodie",
@@ -1633,7 +1661,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/varsity-o-zip-hoodie-Bk-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 1549,
+   "mrp_3xl": 1649
   },
   {
    "slug": "the-thread-zip-hoodie",
@@ -1684,7 +1714,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/the-thread-zip-hoodie-Wh-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 1799,
+   "mrp_3xl": 1899
   },
   {
    "slug": "slow-days-zip-hoodie",
@@ -1735,7 +1767,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/slow-days-zip-hoodie-Wh-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 1799,
+   "mrp_3xl": 1899
   },
   {
    "slug": "slow-days-acid-wash-hoodie",
@@ -1810,7 +1844,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/slow-days-acid-wash-hoodie-Gn-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 1749,
+   "mrp_3xl": 1849
   },
   {
    "slug": "the-thread-acid-wash-hoodie",
@@ -1885,7 +1921,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/the-thread-acid-wash-hoodie-Mn-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 1749,
+   "mrp_3xl": 1849
   },
   {
    "slug": "off-duty-acid-wash-hoodie",
@@ -1960,7 +1998,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/off-duty-acid-wash-hoodie-Gn-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 1599,
+   "mrp_3xl": 1699
   },
   {
    "slug": "off-duty-cropped-hoodie",
@@ -2035,7 +2075,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/off-duty-cropped-hoodie-MYl-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 949,
+   "mrp_3xl": 949
   },
   {
    "slug": "the-crest-cropped-hoodie",
@@ -2098,7 +2140,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/the-crest-cropped-hoodie-Mn-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 949,
+   "mrp_3xl": 949
   },
   {
    "slug": "varsity-o-cropped-hoodie",
@@ -2173,7 +2217,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/varsity-o-cropped-hoodie-LBp-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 899,
+   "mrp_3xl": 899
   },
   {
    "slug": "winter-club-sweatshirt",
@@ -2272,7 +2318,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/winter-club-sweatshirt-Lv-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 999,
+   "mrp_3xl": 1099
   },
   {
    "slug": "coordinates-sweatshirt",
@@ -2359,7 +2407,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/coordinates-sweatshirt-LBp-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 999,
+   "mrp_3xl": 1099
   },
   {
    "slug": "off-duty-sweatshirt",
@@ -2446,7 +2496,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/off-duty-sweatshirt-Lv-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 999,
+   "mrp_3xl": 1099
   },
   {
    "slug": "winter-club-oversized-sweatshirt",
@@ -2545,7 +2597,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/winter-club-oversized-sweatshirt-Lv-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 1349,
+   "mrp_3xl": 1449
   },
   {
    "slug": "the-thread-oversized-sweatshirt",
@@ -2620,7 +2674,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/the-thread-oversized-sweatshirt-LBp-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 1549,
+   "mrp_3xl": 1649
   },
   {
    "slug": "slow-days-oversized-sweatshirt",
@@ -2695,7 +2751,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/slow-days-oversized-sweatshirt-Lv-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 1549,
+   "mrp_3xl": 1649
   },
   {
    "slug": "ring-monogram-printed-sweatshirt",
@@ -2773,7 +2831,9 @@ var CATALOG = {
      "img_detail": "/assets/p/ring-monogram-printed-sweatshirt-Oat-detail.jpg"
     }
    ],
-   "tile_stem": "OVA1RingMonogram{ink}_tile"
+   "tile_stem": "OVA1RingMonogram{ink}_tile",
+   "mrp": 1049,
+   "mrp_3xl": 1049
   },
   {
    "slug": "thread-lines-printed-sweatshirt",
@@ -2851,7 +2911,9 @@ var CATALOG = {
      "img_detail": "/assets/p/thread-lines-printed-sweatshirt-Ch-detail.jpg"
     }
    ],
-   "tile_stem": "OVA2ThreadLines{ink}_tile"
+   "tile_stem": "OVA2ThreadLines{ink}_tile",
+   "mrp": 1049,
+   "mrp_3xl": 1049
   },
   {
    "slug": "varsity-o-varsity-jacket",
@@ -2950,7 +3012,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/varsity-o-varsity-jacket-Lv-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 1349,
+   "mrp_3xl": 1449
   },
   {
    "slug": "winter-club-varsity-jacket",
@@ -3037,7 +3101,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/winter-club-varsity-jacket-Lv-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 1399,
+   "mrp_3xl": 1499
   },
   {
    "slug": "the-crest-varsity-jacket",
@@ -3112,7 +3178,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/the-crest-varsity-jacket-Lv-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 1399,
+   "mrp_3xl": 1499
   },
   {
    "slug": "ring-monogram-bomber-jacket",
@@ -3206,7 +3274,9 @@ var CATALOG = {
      "img_detail": "/assets/p/ring-monogram-bomber-jacket-Oat-detail.jpg"
     }
    ],
-   "tile_stem": "OVA1RingMonogram{ink}_tile"
+   "tile_stem": "OVA1RingMonogram{ink}_tile",
+   "mrp": 1349,
+   "mrp_3xl": 1349
   },
   {
    "slug": "thread-lines-bomber-jacket",
@@ -3300,7 +3370,9 @@ var CATALOG = {
      "img_detail": "/assets/p/thread-lines-bomber-jacket-Ch-detail.jpg"
     }
    ],
-   "tile_stem": "OVA2ThreadLines{ink}_tile"
+   "tile_stem": "OVA2ThreadLines{ink}_tile",
+   "mrp": 1349,
+   "mrp_3xl": 1349
   },
   {
    "slug": "ring-monogram-womens-bomber-jacket",
@@ -3394,7 +3466,9 @@ var CATALOG = {
      "img_detail": "/assets/p/ring-monogram-womens-bomber-jacket-Oat-detail.jpg"
     }
    ],
-   "tile_stem": "OVA1RingMonogram{ink}_tile"
+   "tile_stem": "OVA1RingMonogram{ink}_tile",
+   "mrp": 1299,
+   "mrp_3xl": 1299
   },
   {
    "slug": "thread-lines-womens-bomber-jacket",
@@ -3488,7 +3562,9 @@ var CATALOG = {
      "img_detail": "/assets/p/thread-lines-womens-bomber-jacket-Oat-detail.jpg"
     }
    ],
-   "tile_stem": "OVA2ThreadLines{ink}_tile"
+   "tile_stem": "OVA2ThreadLines{ink}_tile",
+   "mrp": 1299,
+   "mrp_3xl": 1299
   },
   {
    "slug": "the-mark-oversized-hoodie",
@@ -3587,7 +3663,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/the-mark-oversized-hoodie-Lv-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 1449,
+   "mrp_3xl": 1549
   },
   {
    "slug": "slow-mornings-oversized-hoodie",
@@ -3686,7 +3764,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/slow-mornings-oversized-hoodie-Lv-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 1499,
+   "mrp_3xl": 1599
   },
   {
    "slug": "stay-soft-oversized-hoodie",
@@ -3785,7 +3865,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/stay-soft-oversized-hoodie-Wh-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 1499,
+   "mrp_3xl": 1599
   },
   {
    "slug": "patang-oversized-hoodie",
@@ -3884,7 +3966,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/patang-oversized-hoodie-Lv-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 1499,
+   "mrp_3xl": 1599
   },
   {
    "slug": "chai-hours-oversized-hoodie",
@@ -3983,7 +4067,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/chai-hours-oversized-hoodie-Lv-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 1499,
+   "mrp_3xl": 1599
   },
   {
    "slug": "every-phase-oversized-hoodie",
@@ -4082,7 +4168,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/every-phase-oversized-hoodie-Lv-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 1499,
+   "mrp_3xl": 1599
   },
   {
    "slug": "bauhaus-oversized-hoodie",
@@ -4181,7 +4269,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/bauhaus-oversized-hoodie-Lv-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 1499,
+   "mrp_3xl": 1599
   },
   {
    "slug": "golden-hour-oversized-hoodie",
@@ -4280,7 +4370,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/golden-hour-oversized-hoodie-Lv-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 1499,
+   "mrp_3xl": 1599
   },
   {
    "slug": "not-in-a-hurry-oversized-hoodie",
@@ -4379,7 +4471,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/not-in-a-hurry-oversized-hoodie-Wh-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 1499,
+   "mrp_3xl": 1599
   },
   {
    "slug": "orbit-oversized-hoodie",
@@ -4478,7 +4572,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/orbit-oversized-hoodie-Lv-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 1499,
+   "mrp_3xl": 1599
   },
   {
    "slug": "the-long-way-oversized-hoodie",
@@ -4577,7 +4673,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/the-long-way-oversized-hoodie-Lv-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 1499,
+   "mrp_3xl": 1599
   },
   {
    "slug": "warm-inside-oversized-hoodie",
@@ -4676,7 +4774,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/warm-inside-oversized-hoodie-Lv-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 1499,
+   "mrp_3xl": 1599
   },
   {
    "slug": "the-mark-oversized-sweatshirt",
@@ -4775,7 +4875,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/the-mark-oversized-sweatshirt-Lv-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 1299,
+   "mrp_3xl": 1399
   },
   {
    "slug": "slow-mornings-oversized-sweatshirt",
@@ -4874,7 +4976,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/slow-mornings-oversized-sweatshirt-Lv-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 1349,
+   "mrp_3xl": 1449
   },
   {
    "slug": "stay-soft-oversized-sweatshirt",
@@ -4973,7 +5077,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/stay-soft-oversized-sweatshirt-Wh-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 1349,
+   "mrp_3xl": 1449
   },
   {
    "slug": "patang-oversized-sweatshirt",
@@ -5072,7 +5178,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/patang-oversized-sweatshirt-Lv-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 1349,
+   "mrp_3xl": 1449
   },
   {
    "slug": "chai-hours-oversized-sweatshirt",
@@ -5171,7 +5279,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/chai-hours-oversized-sweatshirt-Lv-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 1349,
+   "mrp_3xl": 1449
   },
   {
    "slug": "every-phase-oversized-sweatshirt",
@@ -5270,7 +5380,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/every-phase-oversized-sweatshirt-Lv-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 1349,
+   "mrp_3xl": 1449
   },
   {
    "slug": "bauhaus-oversized-sweatshirt",
@@ -5369,7 +5481,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/bauhaus-oversized-sweatshirt-Lv-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 1349,
+   "mrp_3xl": 1449
   },
   {
    "slug": "golden-hour-oversized-sweatshirt",
@@ -5468,7 +5582,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/golden-hour-oversized-sweatshirt-Lv-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 1349,
+   "mrp_3xl": 1449
   },
   {
    "slug": "not-in-a-hurry-oversized-sweatshirt",
@@ -5567,7 +5683,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/not-in-a-hurry-oversized-sweatshirt-Wh-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 1349,
+   "mrp_3xl": 1449
   },
   {
    "slug": "orbit-oversized-sweatshirt",
@@ -5666,7 +5784,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/orbit-oversized-sweatshirt-Lv-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 1349,
+   "mrp_3xl": 1449
   },
   {
    "slug": "the-long-way-oversized-sweatshirt",
@@ -5765,7 +5885,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/the-long-way-oversized-sweatshirt-Lv-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 1349,
+   "mrp_3xl": 1449
   },
   {
    "slug": "warm-inside-oversized-sweatshirt",
@@ -5864,7 +5986,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/warm-inside-oversized-sweatshirt-Lv-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 1349,
+   "mrp_3xl": 1449
   },
   {
    "slug": "the-mark-hoodie",
@@ -5963,7 +6087,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/the-mark-hoodie-Lv-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 1099,
+   "mrp_3xl": 1199
   },
   {
    "slug": "slow-mornings-hoodie",
@@ -6062,7 +6188,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/slow-mornings-hoodie-Lv-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 1149,
+   "mrp_3xl": 1249
   },
   {
    "slug": "stay-soft-hoodie",
@@ -6161,7 +6289,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/stay-soft-hoodie-Wh-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 1149,
+   "mrp_3xl": 1249
   },
   {
    "slug": "patang-hoodie",
@@ -6260,7 +6390,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/patang-hoodie-Lv-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 1149,
+   "mrp_3xl": 1249
   },
   {
    "slug": "chai-hours-hoodie",
@@ -6359,7 +6491,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/chai-hours-hoodie-Lv-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 1149,
+   "mrp_3xl": 1249
   },
   {
    "slug": "every-phase-hoodie",
@@ -6458,7 +6592,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/every-phase-hoodie-Lv-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 1149,
+   "mrp_3xl": 1249
   },
   {
    "slug": "bauhaus-hoodie",
@@ -6557,7 +6693,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/bauhaus-hoodie-Lv-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 1149,
+   "mrp_3xl": 1249
   },
   {
    "slug": "golden-hour-hoodie",
@@ -6656,7 +6794,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/golden-hour-hoodie-Lv-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 1149,
+   "mrp_3xl": 1249
   },
   {
    "slug": "not-in-a-hurry-hoodie",
@@ -6755,7 +6895,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/not-in-a-hurry-hoodie-Wh-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 1149,
+   "mrp_3xl": 1249
   },
   {
    "slug": "orbit-hoodie",
@@ -6854,7 +6996,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/orbit-hoodie-Lv-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 1149,
+   "mrp_3xl": 1249
   },
   {
    "slug": "the-long-way-hoodie",
@@ -6953,7 +7097,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/the-long-way-hoodie-Lv-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 1149,
+   "mrp_3xl": 1249
   },
   {
    "slug": "warm-inside-hoodie",
@@ -7052,7 +7198,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/warm-inside-hoodie-Lv-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 1149,
+   "mrp_3xl": 1249
   },
   {
    "slug": "the-mark-sweatshirt",
@@ -7151,7 +7299,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/the-mark-sweatshirt-Lv-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 949,
+   "mrp_3xl": 1049
   },
   {
    "slug": "slow-mornings-sweatshirt",
@@ -7250,7 +7400,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/slow-mornings-sweatshirt-Wh-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 999,
+   "mrp_3xl": 1099
   },
   {
    "slug": "stay-soft-sweatshirt",
@@ -7349,7 +7501,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/stay-soft-sweatshirt-Lv-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 999,
+   "mrp_3xl": 1099
   },
   {
    "slug": "patang-sweatshirt",
@@ -7448,7 +7602,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/patang-sweatshirt-Lv-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 999,
+   "mrp_3xl": 1099
   },
   {
    "slug": "chai-hours-sweatshirt",
@@ -7547,7 +7703,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/chai-hours-sweatshirt-Lv-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 999,
+   "mrp_3xl": 1099
   },
   {
    "slug": "every-phase-sweatshirt",
@@ -7646,7 +7804,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/every-phase-sweatshirt-Lv-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 999,
+   "mrp_3xl": 1099
   },
   {
    "slug": "bauhaus-sweatshirt",
@@ -7745,7 +7905,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/bauhaus-sweatshirt-Lv-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 999,
+   "mrp_3xl": 1099
   },
   {
    "slug": "golden-hour-sweatshirt",
@@ -7844,7 +8006,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/golden-hour-sweatshirt-Wh-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 999,
+   "mrp_3xl": 1099
   },
   {
    "slug": "not-in-a-hurry-sweatshirt",
@@ -7943,7 +8107,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/not-in-a-hurry-sweatshirt-Lv-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 999,
+   "mrp_3xl": 1099
   },
   {
    "slug": "orbit-sweatshirt",
@@ -8042,7 +8208,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/orbit-sweatshirt-Lv-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 999,
+   "mrp_3xl": 1099
   },
   {
    "slug": "the-long-way-sweatshirt",
@@ -8141,7 +8309,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/the-long-way-sweatshirt-Lv-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 999,
+   "mrp_3xl": 1099
   },
   {
    "slug": "warm-inside-sweatshirt",
@@ -8240,7 +8410,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/warm-inside-sweatshirt-Lv-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 999,
+   "mrp_3xl": 1099
   },
   {
    "slug": "patang-sky-bomber-jacket",
@@ -8393,7 +8565,9 @@ var CATALOG = {
      "img_detail": "/assets/p/patang-sky-bomber-jacket-Oat-detail.jpg"
     }
    ],
-   "tile_stem": "OVA31PatangSky{ink}_tile"
+   "tile_stem": "OVA31PatangSky{ink}_tile",
+   "mrp": 1349,
+   "mrp_3xl": 1349
   },
   {
    "slug": "bauhaus-grid-bomber-jacket",
@@ -8546,7 +8720,9 @@ var CATALOG = {
      "img_detail": "/assets/p/bauhaus-grid-bomber-jacket-Oat-detail.jpg"
     }
    ],
-   "tile_stem": "OVA32BauhausGrid{ink}_tile"
+   "tile_stem": "OVA32BauhausGrid{ink}_tile",
+   "mrp": 1349,
+   "mrp_3xl": 1349
   },
   {
    "slug": "moon-phases-bomber-jacket",
@@ -8699,7 +8875,9 @@ var CATALOG = {
      "img_detail": "/assets/p/moon-phases-bomber-jacket-Oat-detail.jpg"
     }
    ],
-   "tile_stem": "OVA33MoonPhases{ink}_tile"
+   "tile_stem": "OVA33MoonPhases{ink}_tile",
+   "mrp": 1349,
+   "mrp_3xl": 1349
   },
   {
    "slug": "chai-break-bomber-jacket",
@@ -8852,7 +9030,9 @@ var CATALOG = {
      "img_detail": "/assets/p/chai-break-bomber-jacket-Oat-detail.jpg"
     }
    ],
-   "tile_stem": "OVA34ChaiBreak{ink}_tile"
+   "tile_stem": "OVA34ChaiBreak{ink}_tile",
+   "mrp": 1349,
+   "mrp_3xl": 1349
   },
   {
    "slug": "golden-hours-bomber-jacket",
@@ -9005,7 +9185,9 @@ var CATALOG = {
      "img_detail": "/assets/p/golden-hours-bomber-jacket-Rst-detail.jpg"
     }
    ],
-   "tile_stem": "OVA35GoldenHours{ink}_tile"
+   "tile_stem": "OVA35GoldenHours{ink}_tile",
+   "mrp": 1349,
+   "mrp_3xl": 1349
   },
   {
    "slug": "peaks-bomber-jacket",
@@ -9158,7 +9340,9 @@ var CATALOG = {
      "img_detail": "/assets/p/peaks-bomber-jacket-Oat-detail.jpg"
     }
    ],
-   "tile_stem": "OVA36Peaks{ink}_tile"
+   "tile_stem": "OVA36Peaks{ink}_tile",
+   "mrp": 1349,
+   "mrp_3xl": 1349
   },
   {
    "slug": "patang-sky-womens-bomber-jacket",
@@ -9311,7 +9495,9 @@ var CATALOG = {
      "img_detail": "/assets/p/patang-sky-womens-bomber-jacket-Ch-detail.jpg"
     }
    ],
-   "tile_stem": "OVA31PatangSky{ink}_tile"
+   "tile_stem": "OVA31PatangSky{ink}_tile",
+   "mrp": 1299,
+   "mrp_3xl": 1299
   },
   {
    "slug": "bauhaus-grid-womens-bomber-jacket",
@@ -9464,7 +9650,9 @@ var CATALOG = {
      "img_detail": "/assets/p/bauhaus-grid-womens-bomber-jacket-Ch-detail.jpg"
     }
    ],
-   "tile_stem": "OVA32BauhausGrid{ink}_tile"
+   "tile_stem": "OVA32BauhausGrid{ink}_tile",
+   "mrp": 1299,
+   "mrp_3xl": 1299
   },
   {
    "slug": "moon-phases-womens-bomber-jacket",
@@ -9617,7 +9805,9 @@ var CATALOG = {
      "img_detail": "/assets/p/moon-phases-womens-bomber-jacket-Olv-detail.jpg"
     }
    ],
-   "tile_stem": "OVA33MoonPhases{ink}_tile"
+   "tile_stem": "OVA33MoonPhases{ink}_tile",
+   "mrp": 1299,
+   "mrp_3xl": 1299
   },
   {
    "slug": "chai-break-womens-bomber-jacket",
@@ -9770,7 +9960,9 @@ var CATALOG = {
      "img_detail": "/assets/p/chai-break-womens-bomber-jacket-Ch-detail.jpg"
     }
    ],
-   "tile_stem": "OVA34ChaiBreak{ink}_tile"
+   "tile_stem": "OVA34ChaiBreak{ink}_tile",
+   "mrp": 1299,
+   "mrp_3xl": 1299
   },
   {
    "slug": "golden-hours-womens-bomber-jacket",
@@ -9923,7 +10115,9 @@ var CATALOG = {
      "img_detail": "/assets/p/golden-hours-womens-bomber-jacket-Ch-detail.jpg"
     }
    ],
-   "tile_stem": "OVA35GoldenHours{ink}_tile"
+   "tile_stem": "OVA35GoldenHours{ink}_tile",
+   "mrp": 1299,
+   "mrp_3xl": 1299
   },
   {
    "slug": "peaks-womens-bomber-jacket",
@@ -10076,7 +10270,9 @@ var CATALOG = {
      "img_detail": "/assets/p/peaks-womens-bomber-jacket-Ch-detail.jpg"
     }
    ],
-   "tile_stem": "OVA36Peaks{ink}_tile"
+   "tile_stem": "OVA36Peaks{ink}_tile",
+   "mrp": 1299,
+   "mrp_3xl": 1299
   },
   {
    "slug": "quiet-is-a-flex-zip-hoodie",
@@ -10127,7 +10323,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/quiet-is-a-flex-zip-hoodie-Bk-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 1549,
+   "mrp_3xl": 1649
   },
   {
    "slug": "soft-heart-zip-hoodie",
@@ -10178,7 +10376,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/soft-heart-zip-hoodie-Wh-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 1549,
+   "mrp_3xl": 1649
   },
   {
    "slug": "rest-is-productive-zip-hoodie",
@@ -10229,7 +10429,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/rest-is-productive-zip-hoodie-Wh-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 1549,
+   "mrp_3xl": 1649
   },
   {
    "slug": "own-home-zip-hoodie",
@@ -10280,7 +10482,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/own-home-zip-hoodie-Wh-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 1549,
+   "mrp_3xl": 1649
   },
   {
    "slug": "bloom-anyway-zip-hoodie",
@@ -10331,7 +10535,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/bloom-anyway-zip-hoodie-Bk-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 1549,
+   "mrp_3xl": 1649
   },
   {
    "slug": "dheere-dheere-zip-hoodie",
@@ -10382,7 +10588,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/dheere-dheere-zip-hoodie-Wh-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 1549,
+   "mrp_3xl": 1649
   },
   {
    "slug": "warmer-things-zip-hoodie",
@@ -10433,7 +10641,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/warmer-things-zip-hoodie-Wh-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 1549,
+   "mrp_3xl": 1649
   },
   {
    "slug": "keep-your-light-on-zip-hoodie",
@@ -10484,7 +10694,9 @@ var CATALOG = {
      ],
      "img_detail": "/assets/p/keep-your-light-on-zip-hoodie-Wh-detail.jpg"
     }
-   ]
+   ],
+   "mrp": 1549,
+   "mrp_3xl": 1649
   }
  ]
 };

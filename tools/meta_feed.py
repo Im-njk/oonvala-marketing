@@ -44,7 +44,10 @@ def main():
                 "sale_price": "",
                 "sale_price_effective_date": "",
             }
-            if pct1 and offer.get("ends"):
+            if p.get("mrp", p["price"]) > p["price"]:      # struck-through MRP as price, what customers pay as sale price
+                row["price"] = f"{p['mrp']:.2f} INR"
+                row["sale_price"] = f"{p['price']:.2f} INR"
+            elif pct1 and offer.get("ends"):
                 row["sale_price"] = f"{off_price(p['price'], pct1):.2f} INR"
                 row["sale_price_effective_date"] = f"2026-12-20T00:00+05:30/{offer['ends'][:16]}+05:30"
             rows.append(row)
