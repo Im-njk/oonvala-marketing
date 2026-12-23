@@ -562,6 +562,8 @@ function initFilters(bar) {
     sort: SORTS.some(s => s[0] === q.get("sort")) ? q.get("sort") : "" };
 
   const results = $("#results"), resultsGrid = results && $(".grid", results);
+  const page = location.pathname.replace(/^\/shop\/?/, "").replace(/\/$/, "") || "all";   // "all" or a category slug
+  const snapshot = () => ({ page, type: [...state.type], price: [...state.price], feature: [...state.feat], sort: state.sort });
   const sections = $$("section.cat"), pageGrid = !results ? $("main .grid, .grid") : null;
   const noRes = results ? $(".no-results", results) : $(".no-results");
 
@@ -576,7 +578,10 @@ function initFilters(bar) {
       l.innerHTML = `<input type="checkbox"> <span></span>`;
       $("span", l).textContent = text;
       const box = $("input", l); box.value = val; box.checked = state[key].has(val);
-      box.addEventListener("change", () => { box.checked ? state[key].add(val) : state[key].delete(val); apply(true); });
+      box.addEventListener("change", () => {
+        box.checked ? state[key].add(val) : state[key].delete(val);
+        apply({ event: "shop_filter_changed", filter: key, value: val, label: text, selected: box.checked });
+      });
       panel.appendChild(l);
     });
     return d;
@@ -586,7 +591,7 @@ function initFilters(bar) {
   sort.innerHTML = `<span class="visually-hidden">Sort</span><select aria-label="Sort products"></select>`;
   const sel = $("select", sort);
   SORTS.forEach(([v, t]) => { const o = document.createElement("option"); o.value = v; o.textContent = t; if (v === state.sort) o.selected = true; sel.appendChild(o); });
-  sel.addEventListener("change", () => { state.sort = sel.value; apply(true); });
+  sel.addEventListener("change", () => { state.sort = sel.value; apply({ event: "shop_sort_changed", value: sel.value || "recommended" }); });
   const clear = document.createElement("button");
   clear.type = "button"; clear.className = "link flt-clear"; clear.textContent = "Clear all";
   const count = document.createElement("span");
@@ -598,15 +603,31 @@ function initFilters(bar) {
   if (feats.length > 1) groups.push(group("feat", "Feature", feats.map(k => [k, FEATURE_LABELS[k]])));
   bar.replaceChildren(...groups, sort, clear, count);
   // one panel open at a time; close on outside click or Escape
-  groups.forEach(g => g.addEventListener("toggle", () => { if (g.open) groups.forEach(o => { if (o !== g) o.open = false; }); }));
+  groups.forEach(g => g.addEventListener("toggle", () => {
+    if (!g.open) return;
+    groups.forEach(o => { if (o !== g) o.open = false; });
+    ph("shop_filter_opened", { ...snapshot(), filter: g.dataset.key });
+  }));
   document.addEventListener("click", e => { if (!bar.contains(e.target)) groups.forEach(g => { g.open = false; }); });
   document.addEventListener("keydown", e => { if (e.key === "Escape") groups.forEach(g => { g.open = false; }); });
-  const clearAll = () => { state.type.clear(); state.price.clear(); state.feat.clear(); state.sort = "";
-    $$("input", bar).forEach(b => { b.checked = false; }); sel.value = ""; apply(true); };
-  clear.addEventListener("click", clearAll);
-  $$("[data-clear]").forEach(b => b.addEventListener("click", clearAll));
+  const clearAll = where => { const before = snapshot();
+    state.type.clear(); state.price.clear(); state.feat.clear(); state.sort = "";
+    $$("input", bar).forEach(b => { b.checked = false; }); sel.value = "";
+    apply({ event: "shop_filters_cleared", from: where, cleared: before }); };
+  clear.addEventListener("click", () => clearAll("filter_bar"));
+  $$("[data-clear]").forEach(b => b.addEventListener("click", () => clearAll("no_results")));
+  $$(".chips a").forEach(a => a.addEventListener("click", () =>
+    ph("shop_category_clicked", { ...snapshot(), category: (a.getAttribute("href") || "").replace(/^\/shop\/?/, "").replace(/\/$/, "") || "all" })));
+  // which product people open after filtering (clicks on cards while a filter or sort is on)
+  document.addEventListener("click", e => {
+    const a = e.target.closest && e.target.closest(".card a"); if (!a) return;
+    const s0 = snapshot(); if (!(s0.type.length || s0.price.length || s0.feature.length || s0.sort)) return;
+    const li = a.closest(".card"), shown = $$(results && !results.hidden ? "#results .card" : ".grid .card:not([hidden])");
+    ph("shop_filtered_product_clicked", { ...s0, product: li.dataset.slug, product_type: li.dataset.type,
+      product_price: Number(li.dataset.cost), position: shown.indexOf(li) + 1, results: shown.length });
+  });
 
-  function apply(changed) {
+  function apply(change) {
     const match = x => (!state.type.size || state.type.has(x.type)) &&
       (!state.price.size || [...state.price].some(k => { const b = PRICE_BANDS.find(z => z[0] === k); return x.price >= b[2] && x.price <= b[3]; })) &&
       (!state.feat.size || [...state.feat].every(k => x.feats.includes(k)));
@@ -629,7 +650,13 @@ function initFilters(bar) {
     [["type", state.type], ["price", state.price], ["feat", state.feat]].forEach(([k, v]) => { v.size ? u.searchParams.set(k, [...v].join(",")) : u.searchParams.delete(k); });
     state.sort ? u.searchParams.set("sort", state.sort) : u.searchParams.delete("sort");
     history.replaceState(null, "", u);
-    if (changed) ph("shop_filtered", { type: [...state.type], price: [...state.price], feature: [...state.feat], sort: state.sort, results: list.length });
+    if (change) {
+      const { event, ...rest } = change, base = { ...snapshot(), results: list.length, active: !!active };
+      ph(event, { ...base, ...rest });
+      if (active && !list.length) ph("shop_filter_no_results", base);
+    } else if (active) {
+      ph("shop_filter_landed", { ...snapshot(), results: list.length });   // opened a link that already has filters
+    }
   }
   apply(false);
 }
