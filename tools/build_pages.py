@@ -7,7 +7,7 @@ import json, os, html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CAT = json.load(open(f"{ROOT}/data/catalog.json", encoding="utf-8"))
-V = "26"  # cache-busting version for css/js
+V = "27"  # cache-busting version for css/js
 EMAIL = "kumawatneeraj2@gmail.com"
 IG = "https://www.instagram.com/oonvale.in/"
 SITE = "https://oonvale.in"
@@ -115,10 +115,23 @@ def price_html(p):
             f'<span class="off">{round((mrp - now) / mrp * 100)}% off</span>')
 
 
+FEATURES = [  # (key, label, test) for the shop's Feature filter
+    ("chest", "Small chest print", lambda p, st: p["area"] == "pocket"),
+    ("front", "Big front print", lambda p, st: p["area"] in ("a4", "crop-a4") and p.get("print_view") != "back"),
+    ("back", "Back print", lambda p, st: p.get("print_view") == "back"),
+    ("aop", "All-over print", lambda p, st: p["area"] == "aop"),
+    ("heavy", "Heavyweight 400 GSM", lambda p, st: st["fabric"].startswith("400")),
+    ("oversized", "Oversized fit", lambda p, st: p["style"] in ("UH32", "UH35")),
+    ("zip", "Zip-up", lambda p, st: p["style"] == "UH38"),
+]
+
+
 def card(p):
+    st = CAT["styles"][p["style"]]
+    feats = ",".join(k for k, _, f in FEATURES if f(p, st))
     c = p["colours"][0]
     dots = "".join(f'<span class="dot" style="--c:{x["hex"]}" title="{esc(x["name"])}"></span>' for x in p["colours"])
-    return f"""<li class="card">
+    return f"""<li class="card" data-slug="{p['slug']}" data-type="{esc(st['name'])}" data-cost="{p['price']}" data-feat="{feats}">
       <a href="/shop/{p['slug']}/">
         <div class="card-img"><img src="{c['img']}" alt="{esc(p['name'])} in {esc(c['name'])}" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -135,6 +148,10 @@ def chips(active):
     items = [("", "All", "/shop/")] + [(c["slug"], c["name"], f"/shop/{c['slug']}/") for c in CATS]
     return '<nav class="chips" aria-label="Categories">' + "".join(
         f'<a href="{href}"{" aria-current=\"page\"" if slug == active else ""}>{esc(name)}</a>' for slug, name, href in items) + "</nav>"
+
+# The shop's filter bar: filled in by shop.js from the cards on the page (Type, Price, Feature, Sort).
+FILTER_BAR = '<div class="filters-bar" id="filters" aria-label="Filter products"></div>'
+
 
 def build_shop():
     sections = []
@@ -156,7 +173,9 @@ def build_shop():
     <h1 class="title">The shop.</h1>
     <p class="lede">Hoodies, sweatshirts and jackets, made to order in India. One idea per piece, nothing extra. Free shipping across {AREA}.</p>
     {chips("")}
+    {FILTER_BAR}
   </section>
+  <section class="results" id="results" hidden><ul class="grid"></ul><p class="no-results" hidden>Nothing matches these filters. <button type="button" class="link" data-clear>Clear filters</button></p></section>
 {"".join(sections)}
 """
     write("/shop/", head("Shop — Oonvale", f"{n} hoodies, sweatshirts and jackets, made to order in India. Free shipping.", "/shop/",
@@ -170,7 +189,9 @@ def build_shop():
     <h1 class="title">{esc(c['name'])}</h1>
     <p class="lede">{esc(c['blurb'])} Made to order in India, free shipping.</p>
     {chips(c['slug'])}
+    {FILTER_BAR}
   </section>
+  <p class="no-results" hidden>Nothing matches these filters. <button type="button" class="link" data-clear>Clear filters</button></p>
   <ul class="grid">
 {cards}
   </ul>

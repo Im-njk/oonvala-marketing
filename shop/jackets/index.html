@@ -17,8 +17,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/style.css?v=26">
-  <link rel="stylesheet" href="/shop.css?v=26">
+  <link rel="stylesheet" href="/style.css?v=27">
+  <link rel="stylesheet" href="/shop.css?v=27">
   
 </head>
 <body>
@@ -41,9 +41,11 @@
     <h1 class="title">Jackets</h1>
     <p class="lede">A varsity jacket and printed bombers. Made to order in India, free shipping.</p>
     <nav class="chips" aria-label="Categories"><a href="/shop/">All</a><a href="/shop/oversized-hoodies/">Oversized hoodies</a><a href="/shop/hoodies/">Hoodies</a><a href="/shop/sweatshirts/">Sweatshirts</a><a href="/shop/jackets/" aria-current="page">Jackets</a></nav>
+    <div class="filters-bar" id="filters" aria-label="Filter products"></div>
   </section>
+  <p class="no-results" hidden>Nothing matches these filters. <button type="button" class="link" data-clear>Clear filters</button></p>
   <ul class="grid">
-<li class="card">
+<li class="card" data-slug="patang-sky-bomber-jacket" data-type="Bomber Jacket" data-cost="1169" data-feat="aop">
       <a href="/shop/patang-sky-bomber-jacket/">
         <div class="card-img"><img src="/assets/p/patang-sky-bomber-jacket-Rst-model.jpg" alt="Patang Sky Bomber Jacket in Rust" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -54,7 +56,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="bauhaus-grid-bomber-jacket" data-type="Bomber Jacket" data-cost="1169" data-feat="aop">
       <a href="/shop/bauhaus-grid-bomber-jacket/">
         <div class="card-img"><img src="/assets/p/bauhaus-grid-bomber-jacket-Nvy-model.jpg" alt="Bauhaus Grid Bomber Jacket in Midnight Navy" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -65,7 +67,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="moon-phases-bomber-jacket" data-type="Bomber Jacket" data-cost="1169" data-feat="aop">
       <a href="/shop/moon-phases-bomber-jacket/">
         <div class="card-img"><img src="/assets/p/moon-phases-bomber-jacket-Olv-model.jpg" alt="Moon Phases Bomber Jacket in Olive" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -76,7 +78,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="chai-break-bomber-jacket" data-type="Bomber Jacket" data-cost="1169" data-feat="aop">
       <a href="/shop/chai-break-bomber-jacket/">
         <div class="card-img"><img src="/assets/p/chai-break-bomber-jacket-Ch-model.jpg" alt="Chai Break Bomber Jacket in Charcoal" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -87,7 +89,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="golden-hours-bomber-jacket" data-type="Bomber Jacket" data-cost="1169" data-feat="aop">
       <a href="/shop/golden-hours-bomber-jacket/">
         <div class="card-img"><img src="/assets/p/golden-hours-bomber-jacket-Oat-model.jpg" alt="Golden Hours Bomber Jacket in Oat" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -98,7 +100,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="peaks-bomber-jacket" data-type="Bomber Jacket" data-cost="1169" data-feat="aop">
       <a href="/shop/peaks-bomber-jacket/">
         <div class="card-img"><img src="/assets/p/peaks-bomber-jacket-Rst-model.jpg" alt="Peaks Bomber Jacket in Rust" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -109,7 +111,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="patang-sky-womens-bomber-jacket" data-type="Women&#x27;s Bomber Jacket" data-cost="1129" data-feat="aop">
       <a href="/shop/patang-sky-womens-bomber-jacket/">
         <div class="card-img"><img src="/assets/p/patang-sky-womens-bomber-jacket-Nvy-model.jpg" alt="Patang Sky Women&#x27;s Bomber Jacket in Midnight Navy" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -120,7 +122,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="bauhaus-grid-womens-bomber-jacket" data-type="Women&#x27;s Bomber Jacket" data-cost="1129" data-feat="aop">
       <a href="/shop/bauhaus-grid-womens-bomber-jacket/">
         <div class="card-img"><img src="/assets/p/bauhaus-grid-womens-bomber-jacket-Olv-model.jpg" alt="Bauhaus Grid Women&#x27;s Bomber Jacket in Olive" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -131,7 +133,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="moon-phases-womens-bomber-jacket" data-type="Women&#x27;s Bomber Jacket" data-cost="1129" data-feat="aop">
       <a href="/shop/moon-phases-womens-bomber-jacket/">
         <div class="card-img"><img src="/assets/p/moon-phases-womens-bomber-jacket-Ch-model.jpg" alt="Moon Phases Women&#x27;s Bomber Jacket in Charcoal" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -142,7 +144,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="chai-break-womens-bomber-jacket" data-type="Women&#x27;s Bomber Jacket" data-cost="1129" data-feat="aop">
       <a href="/shop/chai-break-womens-bomber-jacket/">
         <div class="card-img"><img src="/assets/p/chai-break-womens-bomber-jacket-Oat-model.jpg" alt="Chai Break Women&#x27;s Bomber Jacket in Oat" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -153,7 +155,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="golden-hours-womens-bomber-jacket" data-type="Women&#x27;s Bomber Jacket" data-cost="1129" data-feat="aop">
       <a href="/shop/golden-hours-womens-bomber-jacket/">
         <div class="card-img"><img src="/assets/p/golden-hours-womens-bomber-jacket-Rst-model.jpg" alt="Golden Hours Women&#x27;s Bomber Jacket in Rust" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -164,7 +166,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="peaks-womens-bomber-jacket" data-type="Women&#x27;s Bomber Jacket" data-cost="1129" data-feat="aop">
       <a href="/shop/peaks-womens-bomber-jacket/">
         <div class="card-img"><img src="/assets/p/peaks-womens-bomber-jacket-Nvy-model.jpg" alt="Peaks Women&#x27;s Bomber Jacket in Midnight Navy" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -175,7 +177,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="varsity-o-varsity-jacket" data-type="Varsity Jacket" data-cost="1169" data-feat="chest">
       <a href="/shop/varsity-o-varsity-jacket/">
         <div class="card-img"><img src="/assets/p/varsity-o-varsity-jacket-Rd-front.jpg" alt="Varsity O Varsity Jacket in Red" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -186,7 +188,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="winter-club-varsity-jacket" data-type="Varsity Jacket" data-cost="1209" data-feat="back">
       <a href="/shop/winter-club-varsity-jacket/">
         <div class="card-img"><img src="/assets/p/winter-club-varsity-jacket-Nb-back.jpg" alt="Winter Club Varsity Jacket in Navy Blue" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -197,7 +199,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="the-crest-varsity-jacket" data-type="Varsity Jacket" data-cost="1209" data-feat="back">
       <a href="/shop/the-crest-varsity-jacket/">
         <div class="card-img"><img src="/assets/p/the-crest-varsity-jacket-Gn-back.jpg" alt="The Crest Varsity Jacket in Bottle Green" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -208,7 +210,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="ring-monogram-bomber-jacket" data-type="Bomber Jacket" data-cost="1169" data-feat="aop">
       <a href="/shop/ring-monogram-bomber-jacket/">
         <div class="card-img"><img src="/assets/p/ring-monogram-bomber-jacket-Ch-model.jpg" alt="Ring Monogram Bomber Jacket in Charcoal" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -219,7 +221,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="thread-lines-bomber-jacket" data-type="Bomber Jacket" data-cost="1169" data-feat="aop">
       <a href="/shop/thread-lines-bomber-jacket/">
         <div class="card-img"><img src="/assets/p/thread-lines-bomber-jacket-Oat-model.jpg" alt="Thread Lines Bomber Jacket in Oat" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -230,7 +232,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="ring-monogram-womens-bomber-jacket" data-type="Women&#x27;s Bomber Jacket" data-cost="1129" data-feat="aop">
       <a href="/shop/ring-monogram-womens-bomber-jacket/">
         <div class="card-img"><img src="/assets/p/ring-monogram-womens-bomber-jacket-Ch-model.jpg" alt="Ring Monogram Women&#x27;s Bomber Jacket in Charcoal" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -241,7 +243,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="thread-lines-womens-bomber-jacket" data-type="Women&#x27;s Bomber Jacket" data-cost="1129" data-feat="aop">
       <a href="/shop/thread-lines-womens-bomber-jacket/">
         <div class="card-img"><img src="/assets/p/thread-lines-womens-bomber-jacket-Ch-model.jpg" alt="Thread Lines Women&#x27;s Bomber Jacket in Charcoal" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -271,6 +273,6 @@
   </footer>
 </main>
 <script src="/env.js?v=7"></script>
-<script src="/shop.js?v=26"></script>
+<script src="/shop.js?v=27"></script>
 </body>
 </html>

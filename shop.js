@@ -536,6 +536,104 @@ function initContact(form) {
   });
 }
 
+
+/* ---------------- shop filters: Type, Price, Feature, Sort ---------------- */
+const PRICE_BANDS = [["u1000", "Under ₹1,000", 0, 999], ["1000", "₹1,000 – ₹1,199", 1000, 1199],
+  ["1200", "₹1,200 – ₹1,399", 1200, 1399], ["1400", "₹1,400 and above", 1400, 1e9]];
+const FEATURE_LABELS = { chest: "Small chest print", front: "Big front print", back: "Back print", aop: "All-over print",
+  heavy: "Heavyweight 400 GSM", oversized: "Oversized fit", zip: "Zip-up" };
+const SORTS = [["", "Recommended"], ["new", "Newest"], ["price-asc", "Price: low to high"], ["price-desc", "Price: high to low"]];
+
+function initFilters(bar) {
+  // every product once, in page order (the shop page shows each product in one category section)
+  const seen = new Set(), cards = [];
+  $$(".card[data-slug]").forEach(li => { if (!seen.has(li.dataset.slug)) { seen.add(li.dataset.slug); cards.push(li); } });
+  if (!cards.length) return;
+  const info = cards.map((li, i) => ({ li, i, slug: li.dataset.slug, type: li.dataset.type, price: Number(li.dataset.cost),
+    feats: (li.dataset.feat || "").split(",").filter(Boolean) }));
+  const types = [...new Set(info.map(x => x.type))];
+  const feats = Object.keys(FEATURE_LABELS).filter(k => info.some(x => x.feats.includes(k)));
+  const bands = PRICE_BANDS.filter(([, , lo, hi]) => info.some(x => x.price >= lo && x.price <= hi));
+
+  const q = new URLSearchParams(location.search);
+  const state = { type: new Set((q.get("type") || "").split(",").filter(t => types.includes(t))),
+    price: new Set((q.get("price") || "").split(",").filter(k => bands.some(b => b[0] === k))),
+    feat: new Set((q.get("feat") || "").split(",").filter(k => feats.includes(k))),
+    sort: SORTS.some(s => s[0] === q.get("sort")) ? q.get("sort") : "" };
+
+  const results = $("#results"), resultsGrid = results && $(".grid", results);
+  const sections = $$("section.cat"), pageGrid = !results ? $("main .grid, .grid") : null;
+  const noRes = results ? $(".no-results", results) : $(".no-results");
+
+  const group = (key, label, options) => {
+    const d = document.createElement("details");
+    d.className = "flt"; d.dataset.key = key;
+    d.innerHTML = `<summary><span class="flt-name">${label}</span><span class="flt-count"></span></summary><div class="flt-panel" role="group" aria-label="${label}"></div>`;
+    const panel = $(".flt-panel", d);
+    options.forEach(([val, text]) => {
+      const l = document.createElement("label");
+      l.className = "flt-opt";
+      l.innerHTML = `<input type="checkbox"> <span></span>`;
+      $("span", l).textContent = text;
+      const box = $("input", l); box.value = val; box.checked = state[key].has(val);
+      box.addEventListener("change", () => { box.checked ? state[key].add(val) : state[key].delete(val); apply(true); });
+      panel.appendChild(l);
+    });
+    return d;
+  };
+  const sort = document.createElement("label");
+  sort.className = "flt-sort";
+  sort.innerHTML = `<span class="visually-hidden">Sort</span><select aria-label="Sort products"></select>`;
+  const sel = $("select", sort);
+  SORTS.forEach(([v, t]) => { const o = document.createElement("option"); o.value = v; o.textContent = t; if (v === state.sort) o.selected = true; sel.appendChild(o); });
+  sel.addEventListener("change", () => { state.sort = sel.value; apply(true); });
+  const clear = document.createElement("button");
+  clear.type = "button"; clear.className = "link flt-clear"; clear.textContent = "Clear all";
+  const count = document.createElement("span");
+  count.className = "flt-total"; count.setAttribute("aria-live", "polite");
+
+  const groups = [];
+  if (types.length > 1) groups.push(group("type", "Type", types.map(t => [t, t])));
+  if (bands.length > 1) groups.push(group("price", "Price", bands.map(([k, l]) => [k, l])));
+  if (feats.length > 1) groups.push(group("feat", "Feature", feats.map(k => [k, FEATURE_LABELS[k]])));
+  bar.replaceChildren(...groups, sort, clear, count);
+  // one panel open at a time; close on outside click or Escape
+  groups.forEach(g => g.addEventListener("toggle", () => { if (g.open) groups.forEach(o => { if (o !== g) o.open = false; }); }));
+  document.addEventListener("click", e => { if (!bar.contains(e.target)) groups.forEach(g => { g.open = false; }); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") groups.forEach(g => { g.open = false; }); });
+  const clearAll = () => { state.type.clear(); state.price.clear(); state.feat.clear(); state.sort = "";
+    $$("input", bar).forEach(b => { b.checked = false; }); sel.value = ""; apply(true); };
+  clear.addEventListener("click", clearAll);
+  $$("[data-clear]").forEach(b => b.addEventListener("click", clearAll));
+
+  function apply(changed) {
+    const match = x => (!state.type.size || state.type.has(x.type)) &&
+      (!state.price.size || [...state.price].some(k => { const b = PRICE_BANDS.find(z => z[0] === k); return x.price >= b[2] && x.price <= b[3]; })) &&
+      (!state.feat.size || [...state.feat].every(k => x.feats.includes(k)));
+    let list = info.filter(match);
+    if (state.sort === "price-asc") list.sort((a, b) => a.price - b.price || a.i - b.i);
+    else if (state.sort === "price-desc") list.sort((a, b) => b.price - a.price || a.i - b.i);
+    const active = state.type.size || state.price.size || state.feat.size || state.sort;
+    if (results) {                                 // shop page: one grid of results instead of the category sections
+      results.hidden = !active; sections.forEach(sec => { sec.hidden = !!active; });
+      if (active) resultsGrid.replaceChildren(...list.map(x => x.li.cloneNode(true)));
+    } else if (pageGrid) {                         // category page: filter and order the one grid in place
+      info.forEach(x => { x.li.hidden = !list.includes(x); });
+      (state.sort ? list : info).forEach(x => pageGrid.appendChild(x.li));
+    }
+    if (noRes) noRes.hidden = !active || list.length > 0;
+    count.textContent = active ? `${list.length} piece${list.length === 1 ? "" : "s"}` : "";
+    clear.hidden = !active;
+    groups.forEach(g => { const n = state[g.dataset.key].size; $(".flt-count", g).textContent = n ? ` · ${n}` : ""; g.classList.toggle("on", !!n); });
+    const u = new URL(location.href);
+    [["type", state.type], ["price", state.price], ["feat", state.feat]].forEach(([k, v]) => { v.size ? u.searchParams.set(k, [...v].join(",")) : u.searchParams.delete(k); });
+    state.sort ? u.searchParams.set("sort", state.sort) : u.searchParams.delete("sort");
+    history.replaceState(null, "", u);
+    if (changed) ph("shop_filtered", { type: [...state.type], price: [...state.price], feature: [...state.feat], sort: state.sort, results: list.length });
+  }
+  apply(false);
+}
+
 /* ---------------- boot ---------------- */
 updateCount();
 initOffer();
@@ -548,3 +646,5 @@ const claimFind = $("#claim-find");
 if (claimFind) initClaim(claimFind);
 const contactForm = $("#contact-form");
 if (contactForm) initContact(contactForm);
+const filtersBar = $("#filters");
+if (filtersBar) initFilters(filtersBar);

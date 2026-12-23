@@ -17,8 +17,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/style.css?v=26">
-  <link rel="stylesheet" href="/shop.css?v=26">
+  <link rel="stylesheet" href="/style.css?v=27">
+  <link rel="stylesheet" href="/shop.css?v=27">
   
 </head>
 <body>
@@ -41,13 +41,15 @@
     <h1 class="title">The shop.</h1>
     <p class="lede">Hoodies, sweatshirts and jackets, made to order in India. One idea per piece, nothing extra. Free shipping across Rajasthan.</p>
     <nav class="chips" aria-label="Categories"><a href="/shop/" aria-current="page">All</a><a href="/shop/oversized-hoodies/">Oversized hoodies</a><a href="/shop/hoodies/">Hoodies</a><a href="/shop/sweatshirts/">Sweatshirts</a><a href="/shop/jackets/">Jackets</a></nav>
+    <div class="filters-bar" id="filters" aria-label="Filter products"></div>
   </section>
+  <section class="results" id="results" hidden><ul class="grid"></ul><p class="no-results" hidden>Nothing matches these filters. <button type="button" class="link" data-clear>Clear filters</button></p></section>
 
   <section class="cat" id="oversized-hoodies">
     <div class="cat-head"><h2>Oversized hoodies</h2><a href="/shop/oversized-hoodies/">See all 20</a></div>
     <p class="cat-blurb">Heavy 400 GSM, cut loose. Our first drop.</p>
     <ul class="grid">
-<li class="card">
+<li class="card" data-slug="the-mark-oversized-hoodie" data-type="Oversized Hoodie" data-cost="1219" data-feat="chest,heavy,oversized">
       <a href="/shop/the-mark-oversized-hoodie/">
         <div class="card-img"><img src="/assets/p/the-mark-oversized-hoodie-Nb-front.jpg" alt="The Mark Oversized Hoodie in Navy Blue" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -58,7 +60,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="slow-mornings-oversized-hoodie" data-type="Oversized Hoodie" data-cost="1259" data-feat="front,heavy,oversized">
       <a href="/shop/slow-mornings-oversized-hoodie/">
         <div class="card-img"><img src="/assets/p/slow-mornings-oversized-hoodie-Gn-front.jpg" alt="Slow Mornings Oversized Hoodie in Bottle Green" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -69,7 +71,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="stay-soft-oversized-hoodie" data-type="Oversized Hoodie" data-cost="1259" data-feat="front,heavy,oversized">
       <a href="/shop/stay-soft-oversized-hoodie/">
         <div class="card-img"><img src="/assets/p/stay-soft-oversized-hoodie-Lv-front.jpg" alt="Stay Soft Oversized Hoodie in Lavender" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -80,7 +82,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="patang-oversized-hoodie" data-type="Oversized Hoodie" data-cost="1259" data-feat="front,heavy,oversized">
       <a href="/shop/patang-oversized-hoodie/">
         <div class="card-img"><img src="/assets/p/patang-oversized-hoodie-Mn-front.jpg" alt="Patang Oversized Hoodie in Maroon" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -91,7 +93,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="chai-hours-oversized-hoodie" data-type="Oversized Hoodie" data-cost="1259" data-feat="front,heavy,oversized">
       <a href="/shop/chai-hours-oversized-hoodie/">
         <div class="card-img"><img src="/assets/p/chai-hours-oversized-hoodie-Wh-front.jpg" alt="Chai Hours Oversized Hoodie in White" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -102,7 +104,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="every-phase-oversized-hoodie" data-type="Oversized Hoodie" data-cost="1259" data-feat="front,heavy,oversized">
       <a href="/shop/every-phase-oversized-hoodie/">
         <div class="card-img"><img src="/assets/p/every-phase-oversized-hoodie-Bk-front.jpg" alt="Every Phase Oversized Hoodie in Black" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -113,7 +115,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="bauhaus-oversized-hoodie" data-type="Oversized Hoodie" data-cost="1259" data-feat="front,heavy,oversized">
       <a href="/shop/bauhaus-oversized-hoodie/">
         <div class="card-img"><img src="/assets/p/bauhaus-oversized-hoodie-Nb-front.jpg" alt="Bauhaus Oversized Hoodie in Navy Blue" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -124,7 +126,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="golden-hour-oversized-hoodie" data-type="Oversized Hoodie" data-cost="1259" data-feat="front,heavy,oversized">
       <a href="/shop/golden-hour-oversized-hoodie/">
         <div class="card-img"><img src="/assets/p/golden-hour-oversized-hoodie-Gn-front.jpg" alt="Golden Hour Oversized Hoodie in Bottle Green" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -135,7 +137,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="not-in-a-hurry-oversized-hoodie" data-type="Oversized Hoodie" data-cost="1259" data-feat="front,heavy,oversized">
       <a href="/shop/not-in-a-hurry-oversized-hoodie/">
         <div class="card-img"><img src="/assets/p/not-in-a-hurry-oversized-hoodie-Lv-front.jpg" alt="Not in a Hurry Oversized Hoodie in Lavender" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -146,7 +148,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="orbit-oversized-hoodie" data-type="Oversized Hoodie" data-cost="1259" data-feat="front,heavy,oversized">
       <a href="/shop/orbit-oversized-hoodie/">
         <div class="card-img"><img src="/assets/p/orbit-oversized-hoodie-Mn-front.jpg" alt="Orbit Oversized Hoodie in Maroon" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -157,7 +159,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="the-long-way-oversized-hoodie" data-type="Oversized Hoodie" data-cost="1259" data-feat="front,heavy,oversized">
       <a href="/shop/the-long-way-oversized-hoodie/">
         <div class="card-img"><img src="/assets/p/the-long-way-oversized-hoodie-Wh-front.jpg" alt="The Long Way Oversized Hoodie in White" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -168,7 +170,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="warm-inside-oversized-hoodie" data-type="Oversized Hoodie" data-cost="1259" data-feat="front,heavy,oversized">
       <a href="/shop/warm-inside-oversized-hoodie/">
         <div class="card-img"><img src="/assets/p/warm-inside-oversized-hoodie-Bk-front.jpg" alt="Warm Inside Oversized Hoodie in Black" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -179,7 +181,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="the-essential" data-type="Oversized Hoodie" data-cost="1219" data-feat="chest,heavy,oversized">
       <a href="/shop/the-essential/">
         <div class="card-img"><img src="/assets/p/the-essential-Nb-front.jpg" alt="The Essential in Navy Blue" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -190,7 +192,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="the-signature" data-type="Oversized Hoodie" data-cost="1379" data-feat="back,heavy,oversized">
       <a href="/shop/the-signature/">
         <div class="card-img"><img src="/assets/p/the-signature-Gn-back.jpg" alt="The Signature in Bottle Green" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -201,7 +203,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="desi-edition" data-type="Oversized Hoodie" data-cost="1259" data-feat="front,heavy,oversized">
       <a href="/shop/desi-edition/">
         <div class="card-img"><img src="/assets/p/desi-edition-Lv-front.jpg" alt="Desi Edition in Lavender" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -212,7 +214,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="the-statement" data-type="Oversized Hoodie" data-cost="1379" data-feat="back,heavy,oversized">
       <a href="/shop/the-statement/">
         <div class="card-img"><img src="/assets/p/the-statement-Wh-back.jpg" alt="The Statement in White" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -223,7 +225,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="pocket-tag" data-type="Oversized Hoodie" data-cost="1219" data-feat="chest,heavy,oversized">
       <a href="/shop/pocket-tag/">
         <div class="card-img"><img src="/assets/p/pocket-tag-Bk-front.jpg" alt="Pocket Tag in Black" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -234,7 +236,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="sukoon" data-type="Oversized Hoodie" data-cost="1379" data-feat="back,heavy,oversized">
       <a href="/shop/sukoon/">
         <div class="card-img"><img src="/assets/p/sukoon-Nb-back.jpg" alt="Sukoon in Navy Blue" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -245,7 +247,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="big-rings" data-type="Oversized Hoodie" data-cost="1379" data-feat="back,heavy,oversized">
       <a href="/shop/big-rings/">
         <div class="card-img"><img src="/assets/p/big-rings-Lv-back.jpg" alt="Big Rings in Lavender" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -256,7 +258,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="the-label" data-type="Oversized Hoodie" data-cost="1259" data-feat="front,heavy,oversized">
       <a href="/shop/the-label/">
         <div class="card-img"><img src="/assets/p/the-label-Wh-front.jpg" alt="The Label in White" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -273,7 +275,7 @@
     <div class="cat-head"><h2>Hoodies</h2><a href="/shop/hoodies/">See all 35</a></div>
     <p class="cat-blurb">Regular, pullover, zip, acid wash and cropped.</p>
     <ul class="grid">
-<li class="card">
+<li class="card" data-slug="quiet-is-a-flex-zip-hoodie" data-type="Zip Hoodie" data-cost="1299" data-feat="chest,heavy,zip">
       <a href="/shop/quiet-is-a-flex-zip-hoodie/">
         <div class="card-img"><img src="/assets/p/quiet-is-a-flex-zip-hoodie-Wh-front.jpg" alt="Quiet Is a Flex Zip Hoodie in White" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -284,7 +286,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="soft-heart-zip-hoodie" data-type="Zip Hoodie" data-cost="1299" data-feat="chest,heavy,zip">
       <a href="/shop/soft-heart-zip-hoodie/">
         <div class="card-img"><img src="/assets/p/soft-heart-zip-hoodie-Bk-front.jpg" alt="Soft Heart Zip Hoodie in Black" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -295,7 +297,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="rest-is-productive-zip-hoodie" data-type="Zip Hoodie" data-cost="1299" data-feat="chest,heavy,zip">
       <a href="/shop/rest-is-productive-zip-hoodie/">
         <div class="card-img"><img src="/assets/p/rest-is-productive-zip-hoodie-Bk-front.jpg" alt="Rest Is Productive Zip Hoodie in Black" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -306,7 +308,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="own-home-zip-hoodie" data-type="Zip Hoodie" data-cost="1299" data-feat="chest,heavy,zip">
       <a href="/shop/own-home-zip-hoodie/">
         <div class="card-img"><img src="/assets/p/own-home-zip-hoodie-Bk-front.jpg" alt="Own Home Zip Hoodie in Black" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -317,7 +319,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="bloom-anyway-zip-hoodie" data-type="Zip Hoodie" data-cost="1299" data-feat="chest,heavy,zip">
       <a href="/shop/bloom-anyway-zip-hoodie/">
         <div class="card-img"><img src="/assets/p/bloom-anyway-zip-hoodie-Wh-front.jpg" alt="Bloom Anyway Zip Hoodie in White" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -328,7 +330,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="dheere-dheere-zip-hoodie" data-type="Zip Hoodie" data-cost="1299" data-feat="chest,heavy,zip">
       <a href="/shop/dheere-dheere-zip-hoodie/">
         <div class="card-img"><img src="/assets/p/dheere-dheere-zip-hoodie-Bk-front.jpg" alt="Dheere Dheere Zip Hoodie in Black" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -339,7 +341,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="warmer-things-zip-hoodie" data-type="Zip Hoodie" data-cost="1299" data-feat="chest,heavy,zip">
       <a href="/shop/warmer-things-zip-hoodie/">
         <div class="card-img"><img src="/assets/p/warmer-things-zip-hoodie-Bk-front.jpg" alt="Warmer Things Zip Hoodie in Black" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -350,7 +352,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="keep-your-light-on-zip-hoodie" data-type="Zip Hoodie" data-cost="1299" data-feat="chest,heavy,zip">
       <a href="/shop/keep-your-light-on-zip-hoodie/">
         <div class="card-img"><img src="/assets/p/keep-your-light-on-zip-hoodie-Bk-front.jpg" alt="Keep Your Light On Zip Hoodie in Black" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -361,7 +363,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="the-mark-hoodie" data-type="Hoodie" data-cost="989" data-feat="chest">
       <a href="/shop/the-mark-hoodie/">
         <div class="card-img"><img src="/assets/p/the-mark-hoodie-Nb-front.jpg" alt="The Mark Hoodie in Navy Blue" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -372,7 +374,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="slow-mornings-hoodie" data-type="Hoodie" data-cost="1039" data-feat="front">
       <a href="/shop/slow-mornings-hoodie/">
         <div class="card-img"><img src="/assets/p/slow-mornings-hoodie-Gn-front.jpg" alt="Slow Mornings Hoodie in Bottle Green" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -383,7 +385,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="stay-soft-hoodie" data-type="Hoodie" data-cost="1039" data-feat="front">
       <a href="/shop/stay-soft-hoodie/">
         <div class="card-img"><img src="/assets/p/stay-soft-hoodie-Lv-front.jpg" alt="Stay Soft Hoodie in Lavender" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -394,7 +396,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="patang-hoodie" data-type="Hoodie" data-cost="1039" data-feat="front">
       <a href="/shop/patang-hoodie/">
         <div class="card-img"><img src="/assets/p/patang-hoodie-Mn-front.jpg" alt="Patang Hoodie in Maroon" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -405,7 +407,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="chai-hours-hoodie" data-type="Hoodie" data-cost="1039" data-feat="front">
       <a href="/shop/chai-hours-hoodie/">
         <div class="card-img"><img src="/assets/p/chai-hours-hoodie-Wh-front.jpg" alt="Chai Hours Hoodie in White" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -416,7 +418,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="every-phase-hoodie" data-type="Hoodie" data-cost="1039" data-feat="front">
       <a href="/shop/every-phase-hoodie/">
         <div class="card-img"><img src="/assets/p/every-phase-hoodie-Bk-front.jpg" alt="Every Phase Hoodie in Black" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -427,7 +429,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="bauhaus-hoodie" data-type="Hoodie" data-cost="1039" data-feat="front">
       <a href="/shop/bauhaus-hoodie/">
         <div class="card-img"><img src="/assets/p/bauhaus-hoodie-Nb-front.jpg" alt="Bauhaus Hoodie in Navy Blue" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -438,7 +440,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="golden-hour-hoodie" data-type="Hoodie" data-cost="1039" data-feat="front">
       <a href="/shop/golden-hour-hoodie/">
         <div class="card-img"><img src="/assets/p/golden-hour-hoodie-Gn-front.jpg" alt="Golden Hour Hoodie in Bottle Green" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -449,7 +451,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="not-in-a-hurry-hoodie" data-type="Hoodie" data-cost="1039" data-feat="front">
       <a href="/shop/not-in-a-hurry-hoodie/">
         <div class="card-img"><img src="/assets/p/not-in-a-hurry-hoodie-Lv-front.jpg" alt="Not in a Hurry Hoodie in Lavender" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -460,7 +462,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="orbit-hoodie" data-type="Hoodie" data-cost="1039" data-feat="front">
       <a href="/shop/orbit-hoodie/">
         <div class="card-img"><img src="/assets/p/orbit-hoodie-Mn-front.jpg" alt="Orbit Hoodie in Maroon" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -471,7 +473,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="the-long-way-hoodie" data-type="Hoodie" data-cost="1039" data-feat="front">
       <a href="/shop/the-long-way-hoodie/">
         <div class="card-img"><img src="/assets/p/the-long-way-hoodie-Wh-front.jpg" alt="The Long Way Hoodie in White" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -482,7 +484,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="warm-inside-hoodie" data-type="Hoodie" data-cost="1039" data-feat="front">
       <a href="/shop/warm-inside-hoodie/">
         <div class="card-img"><img src="/assets/p/warm-inside-hoodie-Bk-front.jpg" alt="Warm Inside Hoodie in Black" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -493,7 +495,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="coordinates-hoodie" data-type="Hoodie" data-cost="1039" data-feat="front">
       <a href="/shop/coordinates-hoodie/">
         <div class="card-img"><img src="/assets/p/coordinates-hoodie-Nb-front.jpg" alt="Coordinates Hoodie in Navy Blue" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -504,7 +506,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="slow-days-hoodie" data-type="Hoodie" data-cost="1149" data-feat="back">
       <a href="/shop/slow-days-hoodie/">
         <div class="card-img"><img src="/assets/p/slow-days-hoodie-Lv-back.jpg" alt="Slow Days Hoodie in Lavender" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -515,7 +517,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="the-crest-hoodie" data-type="Hoodie" data-cost="1039" data-feat="front">
       <a href="/shop/the-crest-hoodie/">
         <div class="card-img"><img src="/assets/p/the-crest-hoodie-Wh-front.jpg" alt="The Crest Hoodie in White" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -526,7 +528,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="the-crest-pullover-hoodie" data-type="Pullover Hoodie" data-cost="1029" data-feat="front">
       <a href="/shop/the-crest-pullover-hoodie/">
         <div class="card-img"><img src="/assets/p/the-crest-pullover-hoodie-Bk-front.jpg" alt="The Crest Pullover Hoodie in Black" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -537,7 +539,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="coordinates-pullover-hoodie" data-type="Pullover Hoodie" data-cost="1029" data-feat="front">
       <a href="/shop/coordinates-pullover-hoodie/">
         <div class="card-img"><img src="/assets/p/coordinates-pullover-hoodie-OFw-front.jpg" alt="Coordinates Pullover Hoodie in Off White" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -548,7 +550,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="winter-club-pullover-hoodie" data-type="Pullover Hoodie" data-cost="1029" data-feat="front">
       <a href="/shop/winter-club-pullover-hoodie/">
         <div class="card-img"><img src="/assets/p/winter-club-pullover-hoodie-Nb-front.jpg" alt="Winter Club Pullover Hoodie in Navy Blue" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -559,7 +561,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="varsity-o-zip-hoodie" data-type="Zip Hoodie" data-cost="1299" data-feat="chest,heavy,zip">
       <a href="/shop/varsity-o-zip-hoodie/">
         <div class="card-img"><img src="/assets/p/varsity-o-zip-hoodie-Wh-front.jpg" alt="Varsity O Zip Hoodie in White" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -570,7 +572,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="the-thread-zip-hoodie" data-type="Zip Hoodie" data-cost="1459" data-feat="back,heavy,zip">
       <a href="/shop/the-thread-zip-hoodie/">
         <div class="card-img"><img src="/assets/p/the-thread-zip-hoodie-Bk-back.jpg" alt="The Thread Zip Hoodie in Black" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -581,7 +583,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="slow-days-zip-hoodie" data-type="Zip Hoodie" data-cost="1459" data-feat="back,heavy,zip">
       <a href="/shop/slow-days-zip-hoodie/">
         <div class="card-img"><img src="/assets/p/slow-days-zip-hoodie-Bk-back.jpg" alt="Slow Days Zip Hoodie in Black" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -592,7 +594,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="slow-days-acid-wash-hoodie" data-type="Acid Wash Hoodie" data-cost="1439" data-feat="back">
       <a href="/shop/slow-days-acid-wash-hoodie/">
         <div class="card-img"><img src="/assets/p/slow-days-acid-wash-hoodie-Nb-back.jpg" alt="Slow Days Acid Wash Hoodie in Navy Blue" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -603,7 +605,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="the-thread-acid-wash-hoodie" data-type="Acid Wash Hoodie" data-cost="1439" data-feat="back">
       <a href="/shop/the-thread-acid-wash-hoodie/">
         <div class="card-img"><img src="/assets/p/the-thread-acid-wash-hoodie-Gn-back.jpg" alt="The Thread Acid Wash Hoodie in Bottle Green" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -614,7 +616,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="off-duty-acid-wash-hoodie" data-type="Acid Wash Hoodie" data-cost="1329" data-feat="front">
       <a href="/shop/off-duty-acid-wash-hoodie/">
         <div class="card-img"><img src="/assets/p/off-duty-acid-wash-hoodie-Mn-front.jpg" alt="Off Duty Acid Wash Hoodie in Maroon" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -625,7 +627,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="off-duty-cropped-hoodie" data-type="Cropped Hoodie" data-cost="879" data-feat="front">
       <a href="/shop/off-duty-cropped-hoodie/">
         <div class="card-img"><img src="/assets/p/off-duty-cropped-hoodie-Bk-front.jpg" alt="Off Duty Cropped Hoodie in Black" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -636,7 +638,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="the-crest-cropped-hoodie" data-type="Cropped Hoodie" data-cost="879" data-feat="front">
       <a href="/shop/the-crest-cropped-hoodie/">
         <div class="card-img"><img src="/assets/p/the-crest-cropped-hoodie-LBp-front.jpg" alt="The Crest Cropped Hoodie in Light Baby Pink" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -647,7 +649,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="varsity-o-cropped-hoodie" data-type="Cropped Hoodie" data-cost="839" data-feat="chest">
       <a href="/shop/varsity-o-cropped-hoodie/">
         <div class="card-img"><img src="/assets/p/varsity-o-cropped-hoodie-MYl-front.jpg" alt="Varsity O Cropped Hoodie in Mustard Yellow" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -664,7 +666,7 @@
     <div class="cat-head"><h2>Sweatshirts</h2><a href="/shop/sweatshirts/">See all 32</a></div>
     <p class="cat-blurb">Crew necks for every day, regular and oversized.</p>
     <ul class="grid">
-<li class="card">
+<li class="card" data-slug="the-mark-oversized-sweatshirt" data-type="Oversized Sweatshirt" data-cost="1129" data-feat="chest,heavy,oversized">
       <a href="/shop/the-mark-oversized-sweatshirt/">
         <div class="card-img"><img src="/assets/p/the-mark-oversized-sweatshirt-Nb-front.jpg" alt="The Mark Oversized Sweatshirt in Navy Blue" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -675,7 +677,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="slow-mornings-oversized-sweatshirt" data-type="Oversized Sweatshirt" data-cost="1179" data-feat="front,heavy,oversized">
       <a href="/shop/slow-mornings-oversized-sweatshirt/">
         <div class="card-img"><img src="/assets/p/slow-mornings-oversized-sweatshirt-Gn-front.jpg" alt="Slow Mornings Oversized Sweatshirt in Bottle Green" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -686,7 +688,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="stay-soft-oversized-sweatshirt" data-type="Oversized Sweatshirt" data-cost="1179" data-feat="front,heavy,oversized">
       <a href="/shop/stay-soft-oversized-sweatshirt/">
         <div class="card-img"><img src="/assets/p/stay-soft-oversized-sweatshirt-Lv-front.jpg" alt="Stay Soft Oversized Sweatshirt in Lavender" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -697,7 +699,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="patang-oversized-sweatshirt" data-type="Oversized Sweatshirt" data-cost="1179" data-feat="front,heavy,oversized">
       <a href="/shop/patang-oversized-sweatshirt/">
         <div class="card-img"><img src="/assets/p/patang-oversized-sweatshirt-Mn-front.jpg" alt="Patang Oversized Sweatshirt in Maroon" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -708,7 +710,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="chai-hours-oversized-sweatshirt" data-type="Oversized Sweatshirt" data-cost="1179" data-feat="front,heavy,oversized">
       <a href="/shop/chai-hours-oversized-sweatshirt/">
         <div class="card-img"><img src="/assets/p/chai-hours-oversized-sweatshirt-Wh-front.jpg" alt="Chai Hours Oversized Sweatshirt in White" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -719,7 +721,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="every-phase-oversized-sweatshirt" data-type="Oversized Sweatshirt" data-cost="1179" data-feat="front,heavy,oversized">
       <a href="/shop/every-phase-oversized-sweatshirt/">
         <div class="card-img"><img src="/assets/p/every-phase-oversized-sweatshirt-Bk-front.jpg" alt="Every Phase Oversized Sweatshirt in Black" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -730,7 +732,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="bauhaus-oversized-sweatshirt" data-type="Oversized Sweatshirt" data-cost="1179" data-feat="front,heavy,oversized">
       <a href="/shop/bauhaus-oversized-sweatshirt/">
         <div class="card-img"><img src="/assets/p/bauhaus-oversized-sweatshirt-Nb-front.jpg" alt="Bauhaus Oversized Sweatshirt in Navy Blue" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -741,7 +743,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="golden-hour-oversized-sweatshirt" data-type="Oversized Sweatshirt" data-cost="1179" data-feat="front,heavy,oversized">
       <a href="/shop/golden-hour-oversized-sweatshirt/">
         <div class="card-img"><img src="/assets/p/golden-hour-oversized-sweatshirt-Gn-front.jpg" alt="Golden Hour Oversized Sweatshirt in Bottle Green" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -752,7 +754,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="not-in-a-hurry-oversized-sweatshirt" data-type="Oversized Sweatshirt" data-cost="1179" data-feat="front,heavy,oversized">
       <a href="/shop/not-in-a-hurry-oversized-sweatshirt/">
         <div class="card-img"><img src="/assets/p/not-in-a-hurry-oversized-sweatshirt-Lv-front.jpg" alt="Not in a Hurry Oversized Sweatshirt in Lavender" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -763,7 +765,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="orbit-oversized-sweatshirt" data-type="Oversized Sweatshirt" data-cost="1179" data-feat="front,heavy,oversized">
       <a href="/shop/orbit-oversized-sweatshirt/">
         <div class="card-img"><img src="/assets/p/orbit-oversized-sweatshirt-Mn-front.jpg" alt="Orbit Oversized Sweatshirt in Maroon" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -774,7 +776,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="the-long-way-oversized-sweatshirt" data-type="Oversized Sweatshirt" data-cost="1179" data-feat="front,heavy,oversized">
       <a href="/shop/the-long-way-oversized-sweatshirt/">
         <div class="card-img"><img src="/assets/p/the-long-way-oversized-sweatshirt-Wh-front.jpg" alt="The Long Way Oversized Sweatshirt in White" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -785,7 +787,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="warm-inside-oversized-sweatshirt" data-type="Oversized Sweatshirt" data-cost="1179" data-feat="front,heavy,oversized">
       <a href="/shop/warm-inside-oversized-sweatshirt/">
         <div class="card-img"><img src="/assets/p/warm-inside-oversized-sweatshirt-Bk-front.jpg" alt="Warm Inside Oversized Sweatshirt in Black" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -796,7 +798,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="the-mark-sweatshirt" data-type="Sweatshirt" data-cost="889" data-feat="chest">
       <a href="/shop/the-mark-sweatshirt/">
         <div class="card-img"><img src="/assets/p/the-mark-sweatshirt-Nb-front.jpg" alt="The Mark Sweatshirt in Navy Blue" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -807,7 +809,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="slow-mornings-sweatshirt" data-type="Sweatshirt" data-cost="929" data-feat="front">
       <a href="/shop/slow-mornings-sweatshirt/">
         <div class="card-img"><img src="/assets/p/slow-mornings-sweatshirt-Lv-front.jpg" alt="Slow Mornings Sweatshirt in Lavender" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -818,7 +820,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="stay-soft-sweatshirt" data-type="Sweatshirt" data-cost="929" data-feat="front">
       <a href="/shop/stay-soft-sweatshirt/">
         <div class="card-img"><img src="/assets/p/stay-soft-sweatshirt-Mn-front.jpg" alt="Stay Soft Sweatshirt in Maroon" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -829,7 +831,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="patang-sweatshirt" data-type="Sweatshirt" data-cost="929" data-feat="front">
       <a href="/shop/patang-sweatshirt/">
         <div class="card-img"><img src="/assets/p/patang-sweatshirt-Wh-front.jpg" alt="Patang Sweatshirt in White" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -840,7 +842,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="chai-hours-sweatshirt" data-type="Sweatshirt" data-cost="929" data-feat="front">
       <a href="/shop/chai-hours-sweatshirt/">
         <div class="card-img"><img src="/assets/p/chai-hours-sweatshirt-OG-front.jpg" alt="Chai Hours Sweatshirt in Olive Green" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -851,7 +853,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="every-phase-sweatshirt" data-type="Sweatshirt" data-cost="929" data-feat="front">
       <a href="/shop/every-phase-sweatshirt/">
         <div class="card-img"><img src="/assets/p/every-phase-sweatshirt-Bk-front.jpg" alt="Every Phase Sweatshirt in Black" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -862,7 +864,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="bauhaus-sweatshirt" data-type="Sweatshirt" data-cost="929" data-feat="front">
       <a href="/shop/bauhaus-sweatshirt/">
         <div class="card-img"><img src="/assets/p/bauhaus-sweatshirt-Nb-front.jpg" alt="Bauhaus Sweatshirt in Navy Blue" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -873,7 +875,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="golden-hour-sweatshirt" data-type="Sweatshirt" data-cost="929" data-feat="front">
       <a href="/shop/golden-hour-sweatshirt/">
         <div class="card-img"><img src="/assets/p/golden-hour-sweatshirt-Lv-front.jpg" alt="Golden Hour Sweatshirt in Lavender" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -884,7 +886,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="not-in-a-hurry-sweatshirt" data-type="Sweatshirt" data-cost="929" data-feat="front">
       <a href="/shop/not-in-a-hurry-sweatshirt/">
         <div class="card-img"><img src="/assets/p/not-in-a-hurry-sweatshirt-Mn-front.jpg" alt="Not in a Hurry Sweatshirt in Maroon" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -895,7 +897,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="orbit-sweatshirt" data-type="Sweatshirt" data-cost="929" data-feat="front">
       <a href="/shop/orbit-sweatshirt/">
         <div class="card-img"><img src="/assets/p/orbit-sweatshirt-Wh-front.jpg" alt="Orbit Sweatshirt in White" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -906,7 +908,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="the-long-way-sweatshirt" data-type="Sweatshirt" data-cost="929" data-feat="front">
       <a href="/shop/the-long-way-sweatshirt/">
         <div class="card-img"><img src="/assets/p/the-long-way-sweatshirt-OG-front.jpg" alt="The Long Way Sweatshirt in Olive Green" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -917,7 +919,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="warm-inside-sweatshirt" data-type="Sweatshirt" data-cost="929" data-feat="front">
       <a href="/shop/warm-inside-sweatshirt/">
         <div class="card-img"><img src="/assets/p/warm-inside-sweatshirt-Bk-front.jpg" alt="Warm Inside Sweatshirt in Black" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -928,7 +930,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="winter-club-sweatshirt" data-type="Sweatshirt" data-cost="929" data-feat="front">
       <a href="/shop/winter-club-sweatshirt/">
         <div class="card-img"><img src="/assets/p/winter-club-sweatshirt-Nb-front.jpg" alt="Winter Club Sweatshirt in Navy Blue" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -939,7 +941,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="coordinates-sweatshirt" data-type="Sweatshirt" data-cost="929" data-feat="front">
       <a href="/shop/coordinates-sweatshirt/">
         <div class="card-img"><img src="/assets/p/coordinates-sweatshirt-Wh-front.jpg" alt="Coordinates Sweatshirt in White" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -950,7 +952,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="off-duty-sweatshirt" data-type="Sweatshirt" data-cost="929" data-feat="front">
       <a href="/shop/off-duty-sweatshirt/">
         <div class="card-img"><img src="/assets/p/off-duty-sweatshirt-LBp-front.jpg" alt="Off Duty Sweatshirt in Light Baby Pink" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -961,7 +963,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="winter-club-oversized-sweatshirt" data-type="Oversized Sweatshirt" data-cost="1179" data-feat="front,heavy,oversized">
       <a href="/shop/winter-club-oversized-sweatshirt/">
         <div class="card-img"><img src="/assets/p/winter-club-oversized-sweatshirt-Gn-front.jpg" alt="Winter Club Oversized Sweatshirt in Bottle Green" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -972,7 +974,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="the-thread-oversized-sweatshirt" data-type="Oversized Sweatshirt" data-cost="1289" data-feat="back,heavy,oversized">
       <a href="/shop/the-thread-oversized-sweatshirt/">
         <div class="card-img"><img src="/assets/p/the-thread-oversized-sweatshirt-Bk-back.jpg" alt="The Thread Oversized Sweatshirt in Black" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -983,7 +985,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="slow-days-oversized-sweatshirt" data-type="Oversized Sweatshirt" data-cost="1289" data-feat="back,heavy,oversized">
       <a href="/shop/slow-days-oversized-sweatshirt/">
         <div class="card-img"><img src="/assets/p/slow-days-oversized-sweatshirt-Nb-back.jpg" alt="Slow Days Oversized Sweatshirt in Navy Blue" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -994,7 +996,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="ring-monogram-printed-sweatshirt" data-type="Printed Sweatshirt" data-cost="939" data-feat="aop">
       <a href="/shop/ring-monogram-printed-sweatshirt/">
         <div class="card-img"><img src="/assets/p/ring-monogram-printed-sweatshirt-Ch-model.jpg" alt="Ring Monogram Printed Sweatshirt in Charcoal" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -1005,7 +1007,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="thread-lines-printed-sweatshirt" data-type="Printed Sweatshirt" data-cost="939" data-feat="aop">
       <a href="/shop/thread-lines-printed-sweatshirt/">
         <div class="card-img"><img src="/assets/p/thread-lines-printed-sweatshirt-Oat-model.jpg" alt="Thread Lines Printed Sweatshirt in Oat" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -1022,7 +1024,7 @@
     <div class="cat-head"><h2>Jackets</h2><a href="/shop/jackets/">See all 19</a></div>
     <p class="cat-blurb">A varsity jacket and printed bombers.</p>
     <ul class="grid">
-<li class="card">
+<li class="card" data-slug="patang-sky-bomber-jacket" data-type="Bomber Jacket" data-cost="1169" data-feat="aop">
       <a href="/shop/patang-sky-bomber-jacket/">
         <div class="card-img"><img src="/assets/p/patang-sky-bomber-jacket-Rst-model.jpg" alt="Patang Sky Bomber Jacket in Rust" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -1033,7 +1035,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="bauhaus-grid-bomber-jacket" data-type="Bomber Jacket" data-cost="1169" data-feat="aop">
       <a href="/shop/bauhaus-grid-bomber-jacket/">
         <div class="card-img"><img src="/assets/p/bauhaus-grid-bomber-jacket-Nvy-model.jpg" alt="Bauhaus Grid Bomber Jacket in Midnight Navy" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -1044,7 +1046,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="moon-phases-bomber-jacket" data-type="Bomber Jacket" data-cost="1169" data-feat="aop">
       <a href="/shop/moon-phases-bomber-jacket/">
         <div class="card-img"><img src="/assets/p/moon-phases-bomber-jacket-Olv-model.jpg" alt="Moon Phases Bomber Jacket in Olive" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -1055,7 +1057,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="chai-break-bomber-jacket" data-type="Bomber Jacket" data-cost="1169" data-feat="aop">
       <a href="/shop/chai-break-bomber-jacket/">
         <div class="card-img"><img src="/assets/p/chai-break-bomber-jacket-Ch-model.jpg" alt="Chai Break Bomber Jacket in Charcoal" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -1066,7 +1068,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="golden-hours-bomber-jacket" data-type="Bomber Jacket" data-cost="1169" data-feat="aop">
       <a href="/shop/golden-hours-bomber-jacket/">
         <div class="card-img"><img src="/assets/p/golden-hours-bomber-jacket-Oat-model.jpg" alt="Golden Hours Bomber Jacket in Oat" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -1077,7 +1079,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="peaks-bomber-jacket" data-type="Bomber Jacket" data-cost="1169" data-feat="aop">
       <a href="/shop/peaks-bomber-jacket/">
         <div class="card-img"><img src="/assets/p/peaks-bomber-jacket-Rst-model.jpg" alt="Peaks Bomber Jacket in Rust" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -1088,7 +1090,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="patang-sky-womens-bomber-jacket" data-type="Women&#x27;s Bomber Jacket" data-cost="1129" data-feat="aop">
       <a href="/shop/patang-sky-womens-bomber-jacket/">
         <div class="card-img"><img src="/assets/p/patang-sky-womens-bomber-jacket-Nvy-model.jpg" alt="Patang Sky Women&#x27;s Bomber Jacket in Midnight Navy" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -1099,7 +1101,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="bauhaus-grid-womens-bomber-jacket" data-type="Women&#x27;s Bomber Jacket" data-cost="1129" data-feat="aop">
       <a href="/shop/bauhaus-grid-womens-bomber-jacket/">
         <div class="card-img"><img src="/assets/p/bauhaus-grid-womens-bomber-jacket-Olv-model.jpg" alt="Bauhaus Grid Women&#x27;s Bomber Jacket in Olive" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -1110,7 +1112,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="moon-phases-womens-bomber-jacket" data-type="Women&#x27;s Bomber Jacket" data-cost="1129" data-feat="aop">
       <a href="/shop/moon-phases-womens-bomber-jacket/">
         <div class="card-img"><img src="/assets/p/moon-phases-womens-bomber-jacket-Ch-model.jpg" alt="Moon Phases Women&#x27;s Bomber Jacket in Charcoal" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -1121,7 +1123,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="chai-break-womens-bomber-jacket" data-type="Women&#x27;s Bomber Jacket" data-cost="1129" data-feat="aop">
       <a href="/shop/chai-break-womens-bomber-jacket/">
         <div class="card-img"><img src="/assets/p/chai-break-womens-bomber-jacket-Oat-model.jpg" alt="Chai Break Women&#x27;s Bomber Jacket in Oat" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -1132,7 +1134,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="golden-hours-womens-bomber-jacket" data-type="Women&#x27;s Bomber Jacket" data-cost="1129" data-feat="aop">
       <a href="/shop/golden-hours-womens-bomber-jacket/">
         <div class="card-img"><img src="/assets/p/golden-hours-womens-bomber-jacket-Rst-model.jpg" alt="Golden Hours Women&#x27;s Bomber Jacket in Rust" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -1143,7 +1145,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="peaks-womens-bomber-jacket" data-type="Women&#x27;s Bomber Jacket" data-cost="1129" data-feat="aop">
       <a href="/shop/peaks-womens-bomber-jacket/">
         <div class="card-img"><img src="/assets/p/peaks-womens-bomber-jacket-Nvy-model.jpg" alt="Peaks Women&#x27;s Bomber Jacket in Midnight Navy" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -1154,7 +1156,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="varsity-o-varsity-jacket" data-type="Varsity Jacket" data-cost="1169" data-feat="chest">
       <a href="/shop/varsity-o-varsity-jacket/">
         <div class="card-img"><img src="/assets/p/varsity-o-varsity-jacket-Rd-front.jpg" alt="Varsity O Varsity Jacket in Red" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -1165,7 +1167,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="winter-club-varsity-jacket" data-type="Varsity Jacket" data-cost="1209" data-feat="back">
       <a href="/shop/winter-club-varsity-jacket/">
         <div class="card-img"><img src="/assets/p/winter-club-varsity-jacket-Nb-back.jpg" alt="Winter Club Varsity Jacket in Navy Blue" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -1176,7 +1178,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="the-crest-varsity-jacket" data-type="Varsity Jacket" data-cost="1209" data-feat="back">
       <a href="/shop/the-crest-varsity-jacket/">
         <div class="card-img"><img src="/assets/p/the-crest-varsity-jacket-Gn-back.jpg" alt="The Crest Varsity Jacket in Bottle Green" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -1187,7 +1189,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="ring-monogram-bomber-jacket" data-type="Bomber Jacket" data-cost="1169" data-feat="aop">
       <a href="/shop/ring-monogram-bomber-jacket/">
         <div class="card-img"><img src="/assets/p/ring-monogram-bomber-jacket-Ch-model.jpg" alt="Ring Monogram Bomber Jacket in Charcoal" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -1198,7 +1200,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="thread-lines-bomber-jacket" data-type="Bomber Jacket" data-cost="1169" data-feat="aop">
       <a href="/shop/thread-lines-bomber-jacket/">
         <div class="card-img"><img src="/assets/p/thread-lines-bomber-jacket-Oat-model.jpg" alt="Thread Lines Bomber Jacket in Oat" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -1209,7 +1211,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="ring-monogram-womens-bomber-jacket" data-type="Women&#x27;s Bomber Jacket" data-cost="1129" data-feat="aop">
       <a href="/shop/ring-monogram-womens-bomber-jacket/">
         <div class="card-img"><img src="/assets/p/ring-monogram-womens-bomber-jacket-Ch-model.jpg" alt="Ring Monogram Women&#x27;s Bomber Jacket in Charcoal" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -1220,7 +1222,7 @@
         </div>
       </a>
     </li>
-<li class="card">
+<li class="card" data-slug="thread-lines-womens-bomber-jacket" data-type="Women&#x27;s Bomber Jacket" data-cost="1129" data-feat="aop">
       <a href="/shop/thread-lines-womens-bomber-jacket/">
         <div class="card-img"><img src="/assets/p/thread-lines-womens-bomber-jacket-Ch-model.jpg" alt="Thread Lines Women&#x27;s Bomber Jacket in Charcoal" loading="lazy" width="784" height="980"></div>
         <div class="card-meta">
@@ -1251,6 +1253,6 @@
   </footer>
 </main>
 <script src="/env.js?v=7"></script>
-<script src="/shop.js?v=26"></script>
+<script src="/shop.js?v=27"></script>
 </body>
 </html>
