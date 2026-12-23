@@ -95,7 +95,7 @@ FOOT = f"""
     </nav>
   </footer>
 </main>
-<script src="/env.js?v=6"></script>
+<script src="/env.js?v=7"></script>
 <script src="/shop.js?v={V}"></script>
 </body>
 </html>

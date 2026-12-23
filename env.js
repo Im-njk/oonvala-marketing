@@ -40,7 +40,7 @@
     var privatePage = /^\/(track|claim|bag)\//.test(location.pathname);
     window.posthog.init(PH_KEY, {
       api_host: "https://us.i.posthog.com",
-      person_profiles: "identified_only",   // no personal profiles; we never identify people
+      person_profiles: "always",            // a profile per visitor, keyed by a random id; we never send names or contacts
       capture_pageview: "history_change",
       session_recording: {
         maskAllInputs: true,
