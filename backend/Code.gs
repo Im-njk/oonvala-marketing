@@ -610,7 +610,10 @@ function syncTracking() {
     if (sh.awb && sh.tracking_link) setCell_(sheet, idx, "Tracking link", sh.tracking_link);
     if (sh.courier_provider_name) setCell_(sheet, idx, "Courier", String(sh.courier_provider_name).trim());
     setCell_(sheet, idx, "Last sync", new Date());
-    if (/Delivered/i.test(String(o.status)) && !r["Delivered on"]) setCell_(sheet, idx, "Delivered on", new Date());
+    if (/Delivered/i.test(String(o.status)) && !r["Delivered on"]) {
+      setCell_(sheet, idx, "Delivered on", new Date());
+      try { deliveredEmail_(r); } catch (err) { console.error(err); }
+    }
     if (!hadAwb && sh.awb) {
       try { shippedEmail_(r, sh); } catch (err) { console.error(err); }
     }
@@ -743,6 +746,7 @@ function createReview_(d) {
       "Phone": "'" + String(d.phone || "").replace(/\D/g, "").slice(-10), "Colour": chk.line.colour || "", "Size": chk.line.size || "",
       "Photos": photoIds.join(","), "Photo status": photoIds.length ? "Pending" : "" });
     clearRatingsCache_();
+    try { reviewThanksEmail_(chk.row, productBySlug_(chk.slug), stars, text, photoIds.length); } catch (err) { console.error(err); }
     try {
       MailApp.sendEmail(ownerEmail_(), "New rating " + no + ": " + stars + "★ · " + productBySlug_(chk.slug).name,
         (name || chk.name) + " · order " + chk.order + "\n\n" + (text || "(no written review)") + (photoIds.length ? "\n\n" + photoIds.length + " photo(s) waiting for your approval." : "") +
@@ -879,9 +883,7 @@ function createQuery_(data) {
       name + " <" + email + ">" + (phone ? " · " + phone : "") + "\n\n" + msg + "\n\nReply from the dashboard.");
   } catch (err) { console.error(err); }
   try {
-    MailApp.sendEmail({ to: email, name: "OONVALE", subject: "We've got your message (" + no + ")",
-      body: "Hi " + name.split(" ")[0] + ",\n\nThanks for writing to OONVALE. We've got your message and we'll reply within 24–48 hours.\n\n" +
-        "Your message:\n" + msg + "\n\nOONVALE" });
+    queryAckEmail_(no, name, email, topic, msg);
   } catch (err) { console.error(err); }
   return { ok: true, query: no };
 }
@@ -1098,17 +1100,22 @@ function adminDecideClaim_(no, approve, note) {
   return { ok: true };
 }
 
+/* 9) claim decision */
 function claimEmail_(c, approve, note) {
-  var first = plain_(c["Name"]).split(" ")[0];
-  var body = approve
-    ? "Hi " + first + ",\n\nWe've approved your claim " + c["Claim no"] + " for order " + c["Order no"] + ". " +
-      (String(c["Wants"]) === "Refund"
-        ? "Your refund is on its way to your original payment method. It usually shows within 5–7 working days."
-        : "We're printing a replacement for you and will email the tracking link when it ships.") +
-      (note ? "\n\n" + note : "") + "\n\nOONVALE"
-    : "Hi " + first + ",\n\nWe've looked at your claim " + c["Claim no"] + " for order " + c["Order no"] +
-      " and we're not able to approve it.\n\n" + note + "\n\nOur returns policy: " + SITE + "/policies/returns/\n\nOONVALE";
-  MailApp.sendEmail({ to: plain_(c["Email"]), name: "OONVALE", subject: "Your claim " + c["Claim no"] + (approve ? " is approved" : ""), body: body });
+  var refund = String(c["Wants"]) === "Refund";
+  sendMail_({ to: plain_(c["Email"]), subject: "Your claim " + c["Claim no"] + (approve ? " is approved" : ""),
+    preheader: approve ? (refund ? "Your refund is on its way." : "We're printing a replacement for you.") : "About your claim for order " + c["Order no"],
+    title: approve ? (refund ? "Approved. Your refund is on its way." : "Approved. A new one is on its way.") : "About your claim",
+    intro: "<p style='margin:0'>Hi " + h_(first_(c["Name"])) + ", " + (approve
+      ? "we've approved your claim <b>" + h_(c["Claim no"]) + "</b> for order <b>" + h_(c["Order no"]) + "</b>. " +
+        (refund ? "The refund goes back to your original payment method and usually shows within 5–7 working days." : "We're printing a replacement and will email the tracking link when it ships.")
+      : "we've looked at your claim <b>" + h_(c["Claim no"]) + "</b> for order <b>" + h_(c["Order no"]) + "</b> and we're not able to approve it.") + "</p>",
+    body: (note ? mailBox_("<div style='white-space:pre-wrap;'>" + h_(note) + "</div>") : "") +
+      (approve ? "" : "<p style='margin:0;'>You can read our <a href='" + SITE + "/policies/returns/' style='color:" + MAIL.ink + ";'>returns policy</a>, or reply to this email if you'd like to talk it through.</p>"),
+    text: "Hi " + first_(c["Name"]) + ",\n\n" + (approve
+      ? "We've approved your claim " + c["Claim no"] + " for order " + c["Order no"] + ". " + (refund ? "Your refund is on its way to your original payment method (5–7 working days)." : "We're printing a replacement and will email the tracking link when it ships.")
+      : "We've looked at your claim " + c["Claim no"] + " for order " + c["Order no"] + " and we're not able to approve it.") +
+      (note ? "\n\n" + note : "") + (approve ? "" : "\n\nOur returns policy: " + SITE + "/policies/returns/") });
 }
 
 function queryLite_(q) {
@@ -1128,9 +1135,7 @@ function adminReplyQuery_(no, text, close) {
   if (!f) return { ok: false, error: "Query not found." };
   if (t.length < 2) return { ok: false, error: "Write a reply first." };
   var q = f.row;
-  MailApp.sendEmail({ to: plain_(q["Email"]), name: "OONVALE", replyTo: ownerEmail_(),
-    subject: "Re: your message to OONVALE (" + q["Query no"] + ")",
-    body: t + "\n\n— OONVALE\n\n> " + plain_(q["Message"]).replace(/\n/g, "\n> ") });
+  queryReplyEmail_(q, t);
   var old = plain_(q["Reply"]);
   setCell_(f.sheet, f.index, "Reply", safe_((old ? old + "\n---\n" : "") + t));
   setCell_(f.sheet, f.index, "Replied at", new Date());
@@ -1368,13 +1373,7 @@ function createClaim_(data) {
       "3. Then in the sheet: Claims tab → select the row → Oonvale → Approve / Reject selected claim.");
   } catch (err) { console.error(err); }
   try {
-    MailApp.sendEmail({
-      to: email, name: "OONVALE", subject: "We've got your claim " + no + " for order " + chk.order,
-      body: "Hi " + name.split(" ")[0] + ",\n\nSorry something went wrong with your order. We've received your claim " + no +
-        " (" + CLAIM_REASONS[reason] + ") and we'll check your video and photos within 2 working days.\n\n" +
-        "Please keep the hoodie and its packaging as they are until we reply. You don't need to send anything back unless we ask.\n\n" +
-        "OONVALE"
-    });
+    claimAckEmail_(no, chk.order, name, email, CLAIM_REASONS[reason]);
   } catch (err) { console.error(err); }
   return { ok: true, claim: no, order: chk.order };
 }
@@ -1399,16 +1398,7 @@ function decideClaim_(approve) {
   var status = approve ? "Approved: " + String(c["Wants"]).toLowerCase() : "Rejected";
   setCell_(sheet, idx, "Status", status);
   setCell_(sheet, idx, "Decision note", (note ? note + " · " : "") + stamp_());
-  var first = plain_(c["Name"]).split(" ")[0];
-  var body = approve
-    ? "Hi " + first + ",\n\nWe've approved your claim " + c["Claim no"] + " for order " + c["Order no"] + ". " +
-      (String(c["Wants"]) === "Refund"
-        ? "Your refund is on its way to your original payment method. It usually shows within 5–7 working days."
-        : "We're printing a replacement for you and will email the tracking link when it ships.") +
-      (note ? "\n\n" + note : "") + "\n\nOONVALE"
-    : "Hi " + first + ",\n\nWe've looked at your claim " + c["Claim no"] + " for order " + c["Order no"] +
-      " and we're not able to approve it.\n\n" + note + "\n\nOur returns policy: " + SITE + "/policies/returns/\n\nOONVALE";
-  MailApp.sendEmail({ to: plain_(c["Email"]), name: "OONVALE", subject: "Your claim " + c["Claim no"] + (approve ? " is approved" : ""), body: body });
+  claimEmail_(c, approve, note);
   alert_(approve
     ? "Approved and emailed. Now: " + (String(c["Wants"]) === "Refund"
         ? "refund the payment in Razorpay (Transactions → this payment → Refund)."
@@ -1439,14 +1429,83 @@ function notifyOwner_(no, a, lines, total) {
     "\n" + a.city + ", " + a.state + " " + a.pin + "\n\nNext: collect payment, then Oonvale → Mark selected order as Paid → Push selected order to Qikink.");
 }
 
+/* ---------------- customer emails: one OONVALE layout (HTML, with a plain-text copy) ---------------- */
+var MAIL = { ink: "#1e1e1c", paper: "#f4f0e8", oat: "#eae3d6", line: "#d8d0c1", muted: "#5e5a52", rust: "#b4572e", olive: "#5b6146", star: "#c7892b" };
+function h_(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+function inr_(n) { return "₹" + Number(n || 0).toLocaleString("en-IN"); }
+function isTest_() { return /test\./.test(SITE); }
+function first_(name) { return String(plain_(name) || "").trim().split(" ")[0] || "there"; }
+
+/** Sends one customer email in the OONVALE layout. o: {to, subject, preheader, title, intro (html), body (html), text, attachments, replyTo} */
+function sendMail_(o) {
+  MailApp.sendEmail({ to: o.to, name: "OONVALE", replyTo: o.replyTo || ownerEmail_(), subject: (isTest_() ? "[TEST] " : "") + o.subject,
+    htmlBody: mailHtml_(o), body: o.text + "\n\nWarmth, made simple.\nOONVALE · " + SITE.replace(/^https?:\/\//, ""), attachments: o.attachments || [] });
+}
+
+function mailHtml_(o) {
+  var M = MAIL, font = "font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;";
+  return '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"></head>' +
+    '<body style="margin:0;padding:0;background:' + M.paper + ';">' +
+    '<div style="display:none;max-height:0;overflow:hidden;opacity:0;">' + h_(o.preheader || "") + '</div>' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:' + M.paper + ';"><tr><td align="center" style="padding:24px 12px;">' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:14px;overflow:hidden;' + font + 'color:' + M.ink + ';">' +
+    '<tr><td align="center" style="background:' + M.ink + ';padding:22px 24px;"><a href="' + SITE + '" style="text-decoration:none;"><img src="' + SITE + '/assets/brand/oonvale-logo-email.png" width="132" height="71" alt="OONVALE" style="display:block;border:0;"></a></td></tr>' +
+    (isTest_() ? '<tr><td align="center" style="background:#e8b400;color:' + M.ink + ';font-size:12px;font-weight:600;padding:6px;">TEST EMAIL · test.oonvale.in</td></tr>' : '') +
+    '<tr><td style="padding:32px 28px 8px;">' +
+    '<h1 style="margin:0 0 12px;font-size:26px;line-height:1.2;font-weight:500;letter-spacing:-0.01em;">' + h_(o.title) + '</h1>' +
+    '<div style="font-size:16px;line-height:1.6;color:#3a3833;">' + (o.intro || "") + '</div>' +
+    '</td></tr><tr><td style="padding:8px 28px 28px;font-size:15px;line-height:1.6;color:#3a3833;">' + (o.body || "") + '</td></tr>' +
+    '<tr><td style="background:' + M.oat + ';padding:22px 28px;font-size:13px;line-height:1.6;color:' + M.muted + ';text-align:center;">' +
+    '<div style="font-size:15px;color:' + M.ink + ';margin-bottom:6px;">Warmth, made simple.</div>' +
+    '<a href="' + SITE + '/shop/" style="color:' + M.muted + ';">Shop</a> &nbsp;·&nbsp; <a href="' + SITE + '/track/" style="color:' + M.muted + ';">Track order</a> &nbsp;·&nbsp; <a href="' + SITE + '/contact/" style="color:' + M.muted + ';">Help</a> &nbsp;·&nbsp; <a href="https://instagram.com/oonvale.in" style="color:' + M.muted + ';">Instagram</a>' +
+    '<div style="margin-top:8px;">Made to order in India · Free delivery across ' + (SHIP_ONLY || "India") + '</div>' +
+    '</td></tr></table></td></tr></table></body></html>';
+}
+
+function mailButton_(label, url) {
+  return '<table role="presentation" cellpadding="0" cellspacing="0" style="margin:20px 0 6px;"><tr><td style="background:' + MAIL.ink + ';border-radius:999px;">' +
+    '<a href="' + h_(url) + '" style="display:inline-block;padding:13px 28px;font-size:15px;font-weight:600;color:#ffffff;text-decoration:none;border-radius:999px;">' + h_(label) + '</a></td></tr></table>';
+}
+function mailBox_(inner) { return '<div style="background:' + MAIL.paper + ';border-radius:10px;padding:14px 16px;margin:14px 0;">' + inner + '</div>'; }
+function mailLabel_(t) { return '<div style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:' + MAIL.muted + ';margin:22px 0 8px;">' + h_(t) + '</div>'; }
+
+/** Item rows with the product photo in the colour ordered. */
+function mailItems_(lines) {
+  return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid ' + MAIL.line + ';">' + lines.map(function (l) {
+    var p = productBySlug_(l.slug), c = p && (p.colours.filter(function (x) { return x.code === l.colour; })[0] || p.colours[0]);
+    var img = c && c.img ? SITE + c.img : "";
+    return '<tr><td width="76" style="padding:12px 12px 12px 0;border-bottom:1px solid ' + MAIL.line + ';vertical-align:top;">' +
+      (img ? '<a href="' + SITE + '/shop/' + h_(l.slug) + '/"><img src="' + h_(img) + '" width="64" height="80" alt="" style="display:block;border-radius:8px;object-fit:cover;background:#eee;"></a>' : '') + '</td>' +
+      '<td style="padding:12px 0;border-bottom:1px solid ' + MAIL.line + ';vertical-align:top;font-size:15px;"><div style="font-weight:600;color:' + MAIL.ink + ';">' + h_(l.name) + '</div>' +
+      '<div style="color:' + MAIL.muted + ';font-size:14px;">' + h_(l.colourName || "") + ' · Size ' + h_(l.size) + ' · Qty ' + h_(l.qty) + '</div></td>' +
+      '<td align="right" style="padding:12px 0;border-bottom:1px solid ' + MAIL.line + ';vertical-align:top;font-size:15px;white-space:nowrap;">' + inr_(l.unit * l.qty) + '</td></tr>';
+  }).join("") + '</table>';
+}
+function mailTotal_(label, total) {
+  return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:6px;">' +
+    '<tr><td style="padding:6px 0;color:' + MAIL.muted + ';">Delivery</td><td align="right" style="padding:6px 0;color:' + MAIL.olive + ';">Free</td></tr>' +
+    '<tr><td style="padding:6px 0;font-size:17px;font-weight:600;color:' + MAIL.ink + ';">' + h_(label) + '</td><td align="right" style="padding:6px 0;font-size:17px;font-weight:600;color:' + MAIL.ink + ';">' + inr_(total) + '</td></tr></table>';
+}
+/** Order progress: paid → printing → shipped → delivered, with the steps done so far in colour. */
+function mailSteps_(done) {
+  var steps = ["Paid", "Printing", "Shipped", "Delivered"];
+  return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:18px 0 4px;"><tr>' + steps.map(function (t, i) {
+    var on = i < done;
+    return '<td align="center" style="font-size:12px;color:' + (on ? MAIL.ink : MAIL.muted) + ';">' +
+      '<div style="height:6px;border-radius:3px;background:' + (on ? MAIL.olive : MAIL.line) + ';margin:0 3px 8px;"></div>' + (on ? "✓ " : "") + t + '</td>';
+  }).join("") + '</tr></table>';
+}
+function mailStars_(n) { return '<span style="color:' + MAIL.star + ';font-size:18px;letter-spacing:2px;">' + "★★★★★".slice(0, n) + '</span><span style="color:' + MAIL.line + ';font-size:18px;letter-spacing:2px;">' + "★★★★★".slice(0, 5 - n) + '</span>'; }
+function linesOf_(r) { try { return JSON.parse(r["Items JSON"]) || []; } catch (e) { return []; } }
+
+/* 1) order placed, payment still to come (only when online payment couldn't be started) */
 function confirmCustomer_(no, a, lines, total) {
-  MailApp.sendEmail({
-    to: a.email, name: "OONVALE", subject: "We've got your order " + no,
-    body: "Hi " + a.name.split(" ")[0] + ",\n\nThanks for ordering from OONVALE.\n\nOrder " + no + "\n" + itemsText_(lines) +
-      "\nTotal: ₹" + total + " (free shipping)\n\nNo payment has been taken yet. We'll send you a payment link within 24 hours. " +
-      "Your hoodie is made to order and goes to print as soon as payment is in.\n\nTrack your order: " + SITE + "/track/\n\n" +
-      "Warmth, made simple.\nOONVALE"
-  });
+  sendMail_({ to: a.email, subject: "We've got your order " + no, preheader: "No payment taken yet. We'll send you a payment link within 24 hours.",
+    title: "Thanks, " + first_(a.name) + ". We've got your order.",
+    intro: "<p style='margin:0'>Order <b>" + h_(no) + "</b> is saved. <b>No payment has been taken yet.</b> We'll send you a payment link within 24 hours, and your hoodie goes to print as soon as payment is in.</p>",
+    body: mailLabel_("Your order") + mailItems_(lines) + mailTotal_("Total", total) + mailButton_("View your order", SITE + "/track/?order=" + no),
+    text: "Hi " + first_(a.name) + ",\n\nThanks for ordering from OONVALE.\n\nOrder " + no + "\n" + itemsText_(lines) + "\nTotal: ₹" + total +
+      " (free delivery)\n\nNo payment has been taken yet. We'll send you a payment link within 24 hours.\n\nTrack your order: " + SITE + "/track/?order=" + no });
 }
 
 function paidOwner_(no, a, lines, total, payId, pushed) {
@@ -1459,25 +1518,117 @@ function paidOwner_(no, a, lines, total, payId, pushed) {
     (pushed || "Next: Oonvale → Push selected order to Qikink."));
 }
 
+/* 2) payment received, with the invoice attached */
 function paidCustomer_(no, a, lines, total, pdf) {
-  MailApp.sendEmail({
-    to: a.email, name: "OONVALE", subject: "Payment received for order " + no,
-    attachments: pdf ? [pdf] : [],
-    body: "Hi " + a.name.split(" ")[0] + ",\n\nThanks for ordering from OONVALE. We've received your payment.\n\nOrder " + no + "\n" +
-      itemsText_(lines) + "\nTotal paid: ₹" + total + " (free shipping)\n\n" +
-      "Your hoodie is made to order. It's printed and dispatched within 2–3 working days, and we'll email you the tracking link when it ships.\n\n" +
-      (pdf ? "Your invoice is attached. " : "") + "You can also download it any time from the Track page.\n\n" +
-      "Track your order: " + SITE + "/track/?order=" + no + "\n\nWarmth, made simple.\nOONVALE"
-  });
+  sendMail_({ to: a.email, subject: "Payment received · order " + no, attachments: pdf ? [pdf] : [],
+    preheader: "Your hoodie is going to print. It ships in 2–3 working days.",
+    title: "Payment received. Your hoodie is going to print.",
+    intro: "<p style='margin:0'>Thanks, " + h_(first_(a.name)) + ". We've received " + inr_(total) + " for order <b>" + h_(no) + "</b>. " +
+      "Each piece is printed just for you and dispatched within 2–3 working days. We'll email the tracking link when it ships.</p>" + mailSteps_(1),
+    body: mailLabel_("Your order") + mailItems_(lines) + mailTotal_("Total paid", total) +
+      mailLabel_("Delivering to") + "<div>" + h_(a.name) + "<br>" + h_(a.address1) + (a.address2 ? ", " + h_(a.address2) : "") + "<br>" + h_(a.city) + ", " + h_(a.state) + " " + h_(a.pin) + "</div>" +
+      mailButton_("Track your order", SITE + "/track/?order=" + no) +
+      "<p style='margin:10px 0 0;font-size:14px;color:" + MAIL.muted + ";'>" + (pdf ? "Your invoice is attached, and you" : "You") + " can download it any time from the Track page.</p>",
+    text: "Hi " + first_(a.name) + ",\n\nWe've received your payment for order " + no + ".\n\n" + itemsText_(lines) + "\nTotal paid: ₹" + total +
+      " (free delivery)\n\nYour hoodie is printed and dispatched within 2–3 working days. We'll email you the tracking link when it ships.\n" +
+      (pdf ? "Your invoice is attached.\n" : "") + "\nTrack your order: " + SITE + "/track/?order=" + no });
 }
 
+/* 3) shipped */
 function shippedEmail_(r, sh) {
-  MailApp.sendEmail({
-    to: plain_(r["Email"]), name: "OONVALE", subject: "Your OONVALE order " + r["Order no"] + " has shipped",
-    body: "Hi " + plain_(r["Name"]).split(" ")[0] + ",\n\nYour order " + r["Order no"] + " is on its way" +
-      (sh.courier_provider_name ? " with " + String(sh.courier_provider_name).trim() : "") + ".\n\nAWB: " + sh.awb +
-      "\nTrack it: " + sh.tracking_link + "\n\nWarmth, made simple.\nOONVALE"
-  });
+  var no = String(r["Order no"]), courier = sh.courier_provider_name ? String(sh.courier_provider_name).trim() : "";
+  sendMail_({ to: plain_(r["Email"]), subject: "Your order " + no + " has shipped", preheader: "On its way" + (courier ? " with " + courier : "") + ". Usually 3–5 working days.",
+    title: "Your OONVALE order is on its way.",
+    intro: "<p style='margin:0'>Good news, " + h_(first_(r["Name"])) + ". Order <b>" + h_(no) + "</b> has left the print studio" + (courier ? " with <b>" + h_(courier) + "</b>" : "") + ". It usually arrives in 3–5 working days.</p>" + mailSteps_(3),
+    body: mailBox_("<div style='font-size:13px;color:" + MAIL.muted + ";'>Tracking number (AWB)</div><div style='font-size:18px;font-weight:600;letter-spacing:.02em;'>" + h_(sh.awb) + "</div>") +
+      mailButton_("Track your parcel", sh.tracking_link || SITE + "/track/?order=" + no) + mailLabel_("In this parcel") + mailItems_(linesOf_(r)) +
+      "<p style='margin:16px 0 0;font-size:14px;color:" + MAIL.muted + ";'>Please record a short video while opening the parcel. If anything is wrong, it helps us sort it out fast.</p>",
+    text: "Hi " + first_(r["Name"]) + ",\n\nYour order " + no + " is on its way" + (courier ? " with " + courier : "") + ".\n\nAWB: " + sh.awb + "\nTrack it: " + (sh.tracking_link || SITE + "/track/?order=" + no) });
+}
+
+/* 4) delivered: ask for a rating, one tap per star */
+function deliveredEmail_(r) {
+  var no = String(r["Order no"]), seen = {}, lines = linesOf_(r).filter(function (l) { if (seen[l.slug]) return false; seen[l.slug] = 1; return !!productBySlug_(l.slug); });
+  if (!lines.length) return;
+  var rows = lines.map(function (l) {
+    var p = productBySlug_(l.slug), c = p.colours.filter(function (x) { return x.code === l.colour; })[0] || p.colours[0];
+    var stars = [1, 2, 3, 4, 5].map(function (n) {
+      return '<a href="' + SITE + '/shop/' + encodeURIComponent(p.slug) + '/?rate=1&order=' + encodeURIComponent(no) + '&stars=' + n + '#reviews" style="color:' + MAIL.star + ';font-size:30px;text-decoration:none;padding:0 2px;" aria-label="' + n + ' stars">★</a>';
+    }).join("");
+    return '<tr><td width="76" style="padding:14px 12px 14px 0;border-bottom:1px solid ' + MAIL.line + ';vertical-align:middle;"><img src="' + SITE + h_(c.img) + '" width="64" height="80" alt="" style="display:block;border-radius:8px;object-fit:cover;"></td>' +
+      '<td style="padding:14px 0;border-bottom:1px solid ' + MAIL.line + ';vertical-align:middle;"><div style="font-weight:600;font-size:15px;">' + h_(p.name) + '</div><div style="margin-top:4px;white-space:nowrap;">' + stars + '</div></td></tr>';
+  }).join("");
+  sendMail_({ to: plain_(r["Email"]), subject: "Delivered! How do you like it?", preheader: "Tap a star to rate your OONVALE piece. It takes 30 seconds.",
+    title: "Delivered. We hope you love it.", intro: "<p style='margin:0'>Hi " + h_(first_(r["Name"])) + ", order <b>" + h_(no) + "</b> has been delivered." +
+      " Wear it, wash it once, and tell us how it feels. <b>Tap a star</b> to rate. You can add a photo too.</p>" + mailSteps_(4),
+    body: '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid ' + MAIL.line + ';">' + rows + '</table>' +
+      "<p style='margin:16px 0 0;font-size:14px;color:" + MAIL.muted + ";'>Your rating helps other people in " + (SHIP_ONLY || "India") + " pick the right piece. You'll need your order number (" + h_(no) + ") and the mobile number you ordered with.</p>" +
+      "<p style='margin:10px 0 0;font-size:14px;color:" + MAIL.muted + ";'>Something not right? <a href='" + SITE + "/claim/?order=" + encodeURIComponent(no) + "' style='color:" + MAIL.ink + ";'>Report it within 7 days</a>.</p>",
+    text: "Hi " + first_(r["Name"]) + ",\n\nYour order " + no + " has been delivered. We hope you love it.\n\nRate what you bought:\n" +
+      lines.map(function (l) { return "- " + productBySlug_(l.slug).name + ": " + SITE + "/shop/" + l.slug + "/?rate=1&order=" + no + "#reviews"; }).join("\n") +
+      "\n\nSomething not right? Report it within 7 days: " + SITE + "/claim/?order=" + no });
+}
+
+/* 5) thanks for the rating */
+function reviewThanksEmail_(r, p, stars, text, photos) {
+  sendMail_({ to: plain_(r["Email"]), subject: "Thanks for rating the " + p.name, preheader: "Your rating is live on oonvale.in.",
+    title: "Thank you for your rating.",
+    intro: "<p style='margin:0'>Hi " + h_(first_(r["Name"])) + ", your rating for the <b>" + h_(p.name) + "</b> is now live.</p>",
+    body: mailBox_(mailStars_(stars) + (text ? "<div style='margin-top:8px;color:#3a3833;'>“" + h_(text) + "”</div>" : "")) +
+      (photos ? "<p style='margin:0 0 4px;'>Your " + (photos > 1 ? photos + " photos" : "photo") + " will show next to your review after a quick check.</p>" : "") +
+      mailButton_("See your review", SITE + "/shop/" + p.slug + "/#reviews") +
+      "<p style='margin:10px 0 0;font-size:14px;color:" + MAIL.muted + ";'>Tag us on Instagram <a href='https://instagram.com/oonvale.in' style='color:" + MAIL.ink + ";'>@oonvale.in</a> when you wear it. We share our favourites.</p>",
+    text: "Hi " + first_(r["Name"]) + ",\n\nThanks for rating the " + p.name + " (" + stars + "/5). Your rating is live." +
+      (photos ? " Your photos will show after a quick check." : "") + "\n\n" + SITE + "/shop/" + p.slug + "/#reviews" });
+}
+
+/* 6) contact form: we've got your message */
+function queryAckEmail_(no, name, email, topic, msg) {
+  sendMail_({ to: email, subject: "We've got your message (" + no + ")", preheader: "We'll reply within 24–48 hours.",
+    title: "We've got your message.", intro: "<p style='margin:0'>Hi " + h_(first_(name)) + ", thanks for writing to OONVALE. We'll reply within 24–48 hours. Just reply to this email if you want to add anything.</p>",
+    body: mailLabel_("Your message · " + no + " · " + topic) + mailBox_("<div style='white-space:pre-wrap;'>" + h_(msg) + "</div>"),
+    text: "Hi " + first_(name) + ",\n\nThanks for writing to OONVALE. We've got your message (" + no + ") and we'll reply within 24–48 hours.\n\nYour message:\n" + msg });
+}
+
+/* 7) our reply to a contact-form message */
+function queryReplyEmail_(q, t) {
+  sendMail_({ to: plain_(q["Email"]), subject: "Re: your message to OONVALE (" + q["Query no"] + ")", preheader: t.slice(0, 90),
+    title: "A reply from OONVALE", intro: "<p style='margin:0'>Hi " + h_(first_(q["Name"])) + ",</p>",
+    body: "<div style='white-space:pre-wrap;font-size:16px;color:" + MAIL.ink + ";'>" + h_(t) + "</div>" +
+      "<p style='margin:18px 0 0;font-size:14px;color:" + MAIL.muted + ";'>Reply to this email if you have more questions.</p>" +
+      mailLabel_("You wrote") + mailBox_("<div style='white-space:pre-wrap;font-size:14px;color:" + MAIL.muted + ";'>" + h_(plain_(q["Message"])) + "</div>"),
+    text: t + "\n\n> " + plain_(q["Message"]).replace(/\n/g, "\n> ") });
+}
+
+/* 8) claim received */
+function claimAckEmail_(no, order, name, email, reason) {
+  sendMail_({ to: email, subject: "We've got your claim " + no + " for order " + order, preheader: "We'll check your video and photos within 2 working days.",
+    title: "Sorry about this. We're on it.",
+    intro: "<p style='margin:0'>Hi " + h_(first_(name)) + ", we've received your claim <b>" + h_(no) + "</b> (" + h_(reason) + ") for order <b>" + h_(order) + "</b>. We'll check your video and photos within 2 working days.</p>",
+    body: mailBox_("<b>Please keep the hoodie and its packaging as they are</b> until we reply. You don't need to send anything back unless we ask."),
+    text: "Hi " + first_(name) + ",\n\nSorry something went wrong. We've received your claim " + no + " (" + reason + ") for order " + order +
+      " and we'll check your video and photos within 2 working days.\n\nPlease keep the hoodie and its packaging as they are until we reply." });
+}
+
+/** Test backend only: sends one of every customer email to the owner, filled from a paid order, to check how they look. */
+function previewEmails() {
+  if (!isTest_()) throw new Error("Test backend only");
+  var me = ownerEmail_(), r = readRows_(ordersSheet_()).filter(isPaid_).pop();
+  if (!r) throw new Error("Needs one paid order");
+  r = JSON.parse(JSON.stringify(r)); r["Email"] = me;
+  var lines = linesOf_(r), total = Number(r["Total (₹)"]) || 0;
+  var a = { name: plain_(r["Name"]), email: me, address1: plain_(r["Address 1"]), address2: plain_(r["Address 2"]), city: plain_(r["City"]), state: r["State"], pin: plain_(r["Pincode"]) };
+  confirmCustomer_(r["Order no"], a, lines, total);
+  paidCustomer_(r["Order no"], a, lines, total, null);
+  shippedEmail_(r, { awb: "1234567890123", tracking_link: SITE + "/track/?order=" + r["Order no"], courier_provider_name: "Delhivery" });
+  deliveredEmail_(r);
+  reviewThanksEmail_(r, productBySlug_(lines[0].slug), 5, "Fabric bahut soft hai, print sharp.", 1);
+  queryAckEmail_("Q1099", a.name, me, "Size help", "Mera size L hai, oversized mein kaunsa lun?");
+  queryReplyEmail_({ "Email": me, "Name": a.name, "Query no": "Q1099", "Message": "Mera size L hai, oversized mein kaunsa lun?" }, "Hi! Oversized fit already loose hai, to apna normal size L hi lijiye.");
+  claimAckEmail_("CL1099", r["Order no"], a.name, me, "Print is wrong");
+  claimEmail_({ "Email": me, "Name": a.name, "Claim no": "CL1099", "Order no": r["Order no"], "Wants": "Replacement" }, true, "");
+  claimEmail_({ "Email": me, "Name": a.name, "Claim no": "CL1098", "Order no": r["Order no"], "Wants": "Refund" }, false, "The video doesn't show the parcel being opened.");
+  console.log("Sent 10 preview emails to " + me);
 }
 
 function itemsText_(lines) {

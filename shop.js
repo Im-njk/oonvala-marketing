@@ -781,7 +781,7 @@ function initReviews(p) {
 
   const check = $("#rate-check"), form = $("#rate-form"), done = $("#rate-done");
   const checkErr = $("#rate-check-error"), err = $("#rate-error");
-  let stars = 0, verified = null, photos = [];   // photos: [{data: base64 JPEG, url: preview}]
+  let stars = 0, verified = null, photos = [], preStars = 0;   // photos: [{data: base64 JPEG, url: preview}]
   const photoRow = $("#photo-row"), photoAdd = $("#photo-add"), photoInput = $("#photo-input");
   function paintPhotos() {
     $$(".photo-thumb", photoRow).forEach(x => x.remove());
@@ -858,6 +858,7 @@ function initReviews(p) {
       $("#rate-hi").textContent = `Hi${j.name ? " " + j.name : ""}! How do you like your ${p.name}?`;
       if (j.name) form.elements.name.value = j.name;
       check.hidden = true; form.hidden = false;
+      if (preStars && !stars) { stars = preStars; paintStars(); }
       $("[data-star]", form).focus();
     } catch (ex) {
       checkErr.textContent = ex.message && ex.message !== "Failed to fetch" ? ex.message : "Couldn't check right now. Please try again.";
@@ -888,6 +889,7 @@ function initReviews(p) {
   loadList();
   const q = new URLSearchParams(location.search);
   if (q.get("rate") === "1") open((q.get("order") || "").toUpperCase());
+  const pre = Number(q.get("stars")); if (pre >= 1 && pre <= 5) preStars = pre;
 }
 
 /* ---------------- boot ---------------- */
