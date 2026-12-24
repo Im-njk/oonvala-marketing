@@ -711,9 +711,10 @@ const starsHtml = r => `<span class="stars" style="--r:${Number(r) || 0}" aria-h
 const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
 async function loadRatings(fresh) {
   const KEY = "oonvale-ratings";
+  // show the last ratings this browser saw straight away, then always fetch the latest and repaint
   if (!fresh) try {
     const c = JSON.parse(sessionStorage.getItem(KEY) || "null");
-    if (c && Date.now() - c.t < 10 * 60 * 1000) { RATINGS = c.r; paintRatings(); return RATINGS; }
+    if (c && c.r) { RATINGS = c.r; paintRatings(); }
   } catch (e) {}
   try {
     const j = await fetch(`${API_URL}?action=ratings`).then(r => r.json());
