@@ -40,6 +40,8 @@
  *   ADMIN_EMAIL           optional; the only account that can sign in to the dashboard
  *                         (default kumawatneeraj2@gmail.com). The password is set from the sheet
  *                         menu (Oonvale → Set dashboard password) and only its salted hash is kept.
+ *   REVIEW_PHOTOS_FOLDER  set by the backend: the Drive folder that keeps buyers' review photos.
+ *                         Run authorizeDrive once from the editor so the web app may use Drive.
  *   REVIEWS_ALLOW_UNDELIVERED test backend only: "on" lets paid orders be rated before delivery
  *                         (CLAIMS_ALLOW_UNDELIVERED "on" does the same)
  *   CLAIMS_ALLOW_UNDELIVERED  test backend only: "on" lets paid orders raise a claim before they
@@ -671,7 +673,8 @@ function adminProducts_() {
 
 /* ---------------- ratings and reviews: only buyers of a paid, delivered order can rate what they bought ---------------- */
 var REVIEWS_SHEET = "Reviews";
-var REVIEW_COLS = ["Time", "Review no", "Status", "Product", "Stars", "Review", "Name", "Order no", "Phone", "Colour", "Size"];
+var REVIEW_COLS = ["Time", "Review no", "Status", "Product", "Stars", "Review", "Name", "Order no", "Phone", "Colour", "Size", "Photos", "Photo status"];
+var REVIEW_MAX_PHOTOS = 3, REVIEW_PHOTO_BYTES = 2 * 1024 * 1024;
 function reviewsSheet_() { return sheetWithCols_(REVIEWS_SHEET, REVIEW_COLS); }
 
 /** Checks the order number and phone, that the order is paid and delivered, that it holds this product,
@@ -706,19 +709,44 @@ function createReview_(d) {
   if (!(stars >= 1 && stars <= 5)) return { ok: false, error: "Tap the stars to give a rating." };
   var text = String(d.text || "").replace(/\s+\n/g, "\n").trim().slice(0, 1000);
   var name = clean_(d.name, 40);
+  // photos: JPEG data, already made smaller by the store, checked before anything is saved
+  var blobs = [], raw = Array.isArray(d.photos) ? d.photos : [];
+  if (raw.length > REVIEW_MAX_PHOTOS) return { ok: false, error: "You can add up to " + REVIEW_MAX_PHOTOS + " photos." };
+  for (var i = 0; i < raw.length; i++) {
+    var bytes;
+    try { bytes = Utilities.base64Decode(String(raw[i]).replace(/^data:image\/jpeg;base64,/, "")); } catch (e) { return { ok: false, error: "One of the photos couldn't be read. Please try another." }; }
+    if (bytes.length > REVIEW_PHOTO_BYTES || bytes.length < 1000 || (bytes[0] & 255) !== 0xFF || (bytes[1] & 255) !== 0xD8)
+      return { ok: false, error: "One of the photos couldn't be read. Please try another." };
+    blobs.push(bytes);
+  }
+  var pre = reviewCheck_(d.order, d.phone, d.product);
+  if (!pre.ok) return pre;
+  var photoIds = [];
+  if (blobs.length) {
+    try {
+      var folder = reviewPhotosFolder_();
+      blobs.forEach(function (b, k) {
+        var f = folder.createFile(Utilities.newBlob(b, "image/jpeg", pre.order + "-" + pre.slug + "-" + (k + 1) + ".jpg"));
+        f.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+        photoIds.push(f.getId());
+      });
+    } catch (err) { console.error(err); return { ok: false, error: "Couldn't save your photos right now. Try again, or post without photos." }; }
+  }
   return withLock_(function () {
     var chk = reviewCheck_(d.order, d.phone, d.product);
-    if (!chk.ok) return chk;
+    if (!chk.ok) { trashPhotos_(photoIds); return chk; }
     var sheet = reviewsSheet_(), max = 1000;
     readRows_(sheet).forEach(function (v) { var n = parseInt(String(v["Review no"]).replace(/^[A-Z]+/, ""), 10); if (n > max) max = n; });
     var no = "R" + (max + 1);
     appendRow_(sheet, { "Time": new Date(), "Review no": no, "Status": "Live", "Product": chk.slug, "Stars": stars,
       "Review": safe_(text), "Name": safe_(name || chk.name || "Buyer"), "Order no": chk.order,
-      "Phone": "'" + String(d.phone || "").replace(/\D/g, "").slice(-10), "Colour": chk.line.colour || "", "Size": chk.line.size || "" });
+      "Phone": "'" + String(d.phone || "").replace(/\D/g, "").slice(-10), "Colour": chk.line.colour || "", "Size": chk.line.size || "",
+      "Photos": photoIds.join(","), "Photo status": photoIds.length ? "Pending" : "" });
     clearRatingsCache_();
     try {
       MailApp.sendEmail(ownerEmail_(), "New rating " + no + ": " + stars + "★ · " + productBySlug_(chk.slug).name,
-        (name || chk.name) + " · order " + chk.order + "\n\n" + (text || "(no written review)") + "\n\nYou can hide it from the dashboard → Reviews.");
+        (name || chk.name) + " · order " + chk.order + "\n\n" + (text || "(no written review)") + (photoIds.length ? "\n\n" + photoIds.length + " photo(s) waiting for your approval." : "") +
+        "\n\nDashboard → Reviews to approve photos or hide the review.");
     } catch (err) { console.error(err); }
     return { ok: true, review: no };
   });
@@ -736,6 +764,20 @@ function rateList_(r) {
   }); } catch (e) {}
   return out;
 }
+
+/** The Drive folder that holds review photos (made on first use; its id is kept in Script properties). */
+function reviewPhotosFolder_() {
+  var id = prop_("REVIEW_PHOTOS_FOLDER");
+  if (id) { try { return DriveApp.getFolderById(id); } catch (e) {} }
+  var f = DriveApp.createFolder("Oonvale review photos" + (/test\./.test(SITE) ? " (TEST)" : ""));
+  PropertiesService.getScriptProperties().setProperty("REVIEW_PHOTOS_FOLDER", f.getId());
+  return f;
+}
+function trashPhotos_(ids) { (ids || []).forEach(function (id) { try { DriveApp.getFileById(id).setTrashed(true); } catch (e) {} }); }
+function photoUrl_(id, w) { return "https://drive.google.com/thumbnail?id=" + encodeURIComponent(id) + "&sz=w" + (w || 1000); }
+function photoIds_(v) { return String(v["Photos"] || "").split(",").filter(function (x) { return /^[\w-]{10,}$/.test(x); }); }
+/** Run once from the editor (Run → authorizeDrive) so the web app may save review photos to Drive. */
+function authorizeDrive() { reviewPhotosFolder_(); console.log("Drive is ready for review photos."); }
 
 function liveReviews_() { return readRows_(reviewsSheet_()).filter(function (v) { return String(v["Status"]) === "Live" && Number(v["Stars"]) >= 1; }); }
 function clearRatingsCache_() { CacheService.getScriptCache().removeAll(["ratings"]); }
@@ -765,6 +807,7 @@ function publicReviews_(slug) {
   return { ok: true, product: p.slug, count: list.length, average: list.length ? Math.round(total / list.length * 10) / 10 : 0,
     counts: counts, reviews: list.reverse().slice(0, 50).map(function (v) {
       return { stars: Number(v["Stars"]), text: plain_(v["Review"]), name: plain_(v["Name"]).split(" ")[0] || "Buyer",
+               photos: String(v["Photo status"]) === "Approved" ? photoIds_(v).map(function (id) { return [photoUrl_(id, 400), photoUrl_(id, 1600)]; }) : [],
                time: iso_(v["Time"]), colour: colours[v["Colour"]] || "", size: String(v["Size"] || "") };
     }) };
 }
@@ -773,8 +816,24 @@ function reviewLite_(v) {
   var p = productBySlug_(String(v["Product"]));
   return { no: String(v["Review no"]), time: iso_(v["Time"]), status: String(v["Status"]), product: String(v["Product"]),
     productName: p ? p.name : String(v["Product"]), stars: Number(v["Stars"]) || 0, text: plain_(v["Review"]), name: plain_(v["Name"]),
-    order: String(v["Order no"]), size: String(v["Size"] || ""),
+    order: String(v["Order no"]), size: String(v["Size"] || ""), photoStatus: String(v["Photo status"] || ""),
+    photos: String(v["Photo status"]) === "Rejected" ? [] : photoIds_(v).map(function (id) { return [photoUrl_(id, 400), photoUrl_(id, 1600)]; }),
     colour: (p && (p.colours.filter(function (c) { return c.code === String(v["Colour"]); })[0] || {}).name) || String(v["Colour"] || "") };
+}
+
+/** Approve a review's photos (they then show on the store) or reject them (they stay off the store and leave Drive). */
+function adminReviewPhotos_(no, approve) {
+  return withLock_(function () {
+    var sheet = reviewsSheet_(), rows = readRows_(sheet);
+    for (var i = 0; i < rows.length; i++) {
+      if (String(rows[i]["Review no"]) !== String(no)) continue;
+      if (!photoIds_(rows[i]).length) return { ok: false, error: "This review has no photos." };
+      if (!approve) trashPhotos_(photoIds_(rows[i]));
+      setCell_(sheet, i + 2, "Photo status", approve ? "Approved" : "Rejected");
+      return { ok: true };
+    }
+    return { ok: false, error: "Review not found." };
+  });
 }
 
 /** Hide (spam, abuse, personal details) or show again a review. */
@@ -929,6 +988,7 @@ function admin_(d) {
     case "products": return adminProducts_();
     case "reviews": return { ok: true, reviews: readRows_(reviewsSheet_()).map(reviewLite_).reverse() };
     case "setReview": return adminSetReview_(d.review, d.show);
+    case "reviewPhotos": return adminReviewPhotos_(d.review, d.approve);
   }
   return { ok: false, error: "Unknown action." };
 }

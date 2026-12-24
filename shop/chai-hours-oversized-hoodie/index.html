@@ -17,8 +17,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/style.css?v=31">
-  <link rel="stylesheet" href="/shop.css?v=31">
+  <link rel="stylesheet" href="/style.css?v=32">
+  <link rel="stylesheet" href="/shop.css?v=32">
   
 </head>
 <body>
@@ -120,6 +120,13 @@
       </div>
       <div class="form-grid">
         <label class="span2"><span>Your review <em>(optional)</em></span><textarea name="text" rows="4" maxlength="1000" placeholder="How's the fit, fabric and print?"></textarea></label>
+        <div class="span2 photo-field">
+          <span class="photo-label">Photos <em>(optional, up to 3)</em></span>
+          <div class="photo-row" id="photo-row">
+            <label class="photo-add" id="photo-add"><input type="file" accept="image/*" multiple id="photo-input"><span aria-hidden="true">+</span><span class="visually-hidden">Add photos</span></label>
+          </div>
+          <p class="photo-note">Show us how it looks on you. Photos appear on the store after a quick check.</p>
+        </div>
         <label class="span2"><span>Name shown <em>(first name only)</em></span><input name="name" maxlength="40" autocomplete="given-name"></label>
         <input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
       </div>
@@ -130,6 +137,11 @@
       <p class="rate-thanks">Thank you! Your rating is live.</p>
       <div class="rate-btns"><button type="button" class="add" data-close>Done</button></div>
     </div>
+  </dialog>
+
+  <dialog class="photo-view" id="photo-view" aria-label="Buyer photo">
+    <img id="photo-view-img" alt="">
+    <form method="dialog"><button class="photo-close" aria-label="Close">×</button></form>
   </dialog>
 
   <section class="more">
@@ -199,6 +211,6 @@
   </footer>
 </main>
 <script src="/env.js?v=7"></script>
-<script src="/shop.js?v=31"></script>
+<script src="/shop.js?v=32"></script>
 </body>
 </html>

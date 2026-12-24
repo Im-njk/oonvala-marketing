@@ -589,15 +589,17 @@
     const { reviews } = await load("reviews", fresh);
     const live = reviews.filter(r => r.status === "Live");
     const avg = live.length ? live.reduce((a, r) => a + r.stars, 0) / live.length : 0;
-    let show = "all", prod = "";
+    let show = reviews.some(r => r.photoStatus === "Pending") ? "photos" : "all", prod = "";
     const box = h("div", { class: "stack" });
     const seg = h("div", { class: "seg", role: "group", "aria-label": "Filter reviews" });
     const names = [...new Map(reviews.map(r => [r.product, r.productName])).entries()].sort((a, b) => a[1].localeCompare(b[1]));
     const pick = h("select", { class: "input", "aria-label": "Product", on: { change: e => { prod = e.target.value; paint(); } } },
       h("option", { value: "", text: "All products" }), names.map(([v, n]) => h("option", { value: v, text: n })));
     const paint = () => {
-      const list = reviews.filter(r => (show === "all" || (show === "low" ? r.stars <= 2 && r.status === "Live" : r.status === "Hidden")) && (!prod || r.product === prod));
-      seg.replaceChildren(...[["all", `All (${reviews.length})`], ["low", `1–2 ★ (${reviews.filter(r => r.stars <= 2 && r.status === "Live").length})`], ["hidden", `Hidden (${reviews.filter(r => r.status === "Hidden").length})`]].map(([k, l]) =>
+      const want = r => show === "all" || (show === "photos" ? r.photoStatus === "Pending" : show === "low" ? r.stars <= 2 && r.status === "Live" : r.status === "Hidden");
+      const list = reviews.filter(r => want(r) && (!prod || r.product === prod));
+      const pending = reviews.filter(r => r.photoStatus === "Pending").length;
+      seg.replaceChildren(...[["all", `All (${reviews.length})`], ...(pending || show === "photos" ? [["photos", `Photos to check (${pending})`]] : []), ["low", `1–2 ★ (${reviews.filter(r => r.stars <= 2 && r.status === "Live").length})`], ["hidden", `Hidden (${reviews.filter(r => r.status === "Hidden").length})`]].map(([k, l]) =>
         h("button", { type: "button", "aria-pressed": String(k === show), text: l, on: { click: () => { show = k; paint(); } } })));
       box.replaceChildren(...(list.length ? list.map(reviewCard) : [h("div", { class: "card" }, h("p", { class: "empty", text: reviews.length ? "Nothing here." : "No ratings yet. Buyers rate from the product page or the Track page once their order is delivered." }))]));
     };
@@ -613,6 +615,12 @@
       try { await api("setReview", { review: r.no, show: showIt }); cache.delete("reviews"); toast(showIt ? "Shown on the store again" : "Hidden from the store"); render(true); }
       catch (ex) { toast(ex.message, true); btn.disabled = false; }
     };
+    const photosSet = async (btn, approve) => {
+      if (!approve && !confirm("Remove these photos? They are deleted and can't be shown again.")) return;
+      btn.disabled = true;
+      try { await api("reviewPhotos", { review: r.no, approve }); cache.delete("reviews"); toast(approve ? "Photos are on the store" : "Photos removed"); render(true); }
+      catch (ex) { toast(ex.message, true); btn.disabled = false; }
+    };
     return h("article", { class: "card ticket" + (r.status === "Hidden" ? " dim" : "") },
       h("div", { class: "top" }, h("b", { class: "stars-txt", text: "★".repeat(r.stars) + "☆".repeat(5 - r.stars) }),
         r.status === "Hidden" ? chip("muted", "Hidden") : chip(r.stars >= 4 ? "delivered" : r.stars === 3 ? "printing" : "rto", r.stars + " ★"),
@@ -621,7 +629,16 @@
         [r.colour, r.size].filter(Boolean).length ? " · " + [r.colour, r.size].filter(Boolean).join(" · ") : "",
         " · ", h("b", { text: r.name }), " · order ", h("a", { href: "#order/" + encodeURIComponent(r.order), text: r.order }), " · " + r.no),
       r.text ? h("p", { text: r.text }) : h("p", { class: "empty", text: "No written review, stars only." }),
-      h("div", { class: "btns" }, r.status === "Hidden"
+      r.photos && r.photos.length ? h("div", { class: "rv-photos" },
+        r.photos.map(([sm, big], i) => h("a", { href: big, target: "_blank", rel: "noopener noreferrer", "aria-label": "Open photo " + (i + 1) },
+          h("img", { src: sm, alt: "", loading: "lazy", referrerpolicy: "no-referrer" }))),
+        h("span", { class: "rv-photo-state" }, r.photoStatus === "Pending" ? chip("printing", "Photos waiting for you") : r.photoStatus === "Approved" ? chip("delivered", "Photos on store") : null)) : null,
+      h("div", { class: "btns" },
+        r.photoStatus === "Pending" ? [
+          h("button", { type: "button", class: "btn primary small", text: "Approve photos", on: { click: e => photosSet(e.currentTarget, true) } }),
+          h("button", { type: "button", class: "btn small", text: "Reject photos", on: { click: e => photosSet(e.currentTarget, false) } })] : null,
+        r.photoStatus === "Approved" ? h("button", { type: "button", class: "btn ghost small", text: "Remove photos", on: { click: e => photosSet(e.currentTarget, false) } }) : null,
+        r.status === "Hidden"
         ? h("button", { type: "button", class: "btn small", text: "Show on store", on: { click: e => set(e.currentTarget, true) } })
         : h("button", { type: "button", class: "btn ghost small", text: "Hide from store", title: "For spam, abuse or personal details", on: { click: e => set(e.currentTarget, false) } }),
         h("a", { class: "btn ghost small", href: `${STORE}/shop/${encodeURIComponent(r.product)}/#reviews`, target: "_blank", rel: "noopener noreferrer", text: "See on store" })));

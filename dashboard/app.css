@@ -379,3 +379,6 @@ table.views .show-s { display: none; }
 .stars-txt { color: #C7892B; letter-spacing: 1px; font-weight: 500; }
 .ticket .btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
 .filters select.input { width: auto; min-width: 180px; }
+.rv-photos { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+.rv-photos img { width: 88px; height: 88px; object-fit: cover; border-radius: 8px; display: block; background: #eee; }
+.rv-photo-state { margin-left: 4px; }

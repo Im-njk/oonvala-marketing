@@ -7,7 +7,7 @@ import json, os, html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CAT = json.load(open(f"{ROOT}/data/catalog.json", encoding="utf-8"))
-V = "31"  # cache-busting version for css/js
+V = "32"  # cache-busting version for css/js
 EMAIL = "kumawatneeraj2@gmail.com"
 IG = "https://www.instagram.com/oonvale.in/"
 SITE = "https://oonvale.in"
@@ -323,6 +323,13 @@ def build_products():
       </div>
       <div class="form-grid">
         <label class="span2"><span>Your review <em>(optional)</em></span><textarea name="text" rows="4" maxlength="1000" placeholder="How's the fit, fabric and print?"></textarea></label>
+        <div class="span2 photo-field">
+          <span class="photo-label">Photos <em>(optional, up to 3)</em></span>
+          <div class="photo-row" id="photo-row">
+            <label class="photo-add" id="photo-add"><input type="file" accept="image/*" multiple id="photo-input"><span aria-hidden="true">+</span><span class="visually-hidden">Add photos</span></label>
+          </div>
+          <p class="photo-note">Show us how it looks on you. Photos appear on the store after a quick check.</p>
+        </div>
         <label class="span2"><span>Name shown <em>(first name only)</em></span><input name="name" maxlength="40" autocomplete="given-name"></label>
         <input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
       </div>
@@ -333,6 +340,11 @@ def build_products():
       <p class="rate-thanks">Thank you! Your rating is live.</p>
       <div class="rate-btns"><button type="button" class="add" data-close>Done</button></div>
     </div>
+  </dialog>
+
+  <dialog class="photo-view" id="photo-view" aria-label="Buyer photo">
+    <img id="photo-view-img" alt="">
+    <form method="dialog"><button class="photo-close" aria-label="Close">×</button></form>
   </dialog>
 
   <section class="more">

@@ -759,6 +759,7 @@ function initReviews(p) {
       const list = j.reviews.map(v => `<li class="review">
           <div class="review-top">${starsHtml(v.stars)}<b>${esc(v.name)}</b><span class="verified">✓ Verified buyer</span></div>
           ${v.text ? `<p>${esc(v.text).replace(/\n/g, "<br>")}</p>` : ""}
+          ${v.photos && v.photos.length ? `<div class="review-photos">${v.photos.map(([sm, big], i) => `<button type="button" class="review-photo" data-big="${esc(big)}" aria-label="Photo ${i + 1} from ${esc(v.name)}"><img src="${esc(sm)}" alt="" loading="lazy" referrerpolicy="no-referrer"></button>`).join("")}</div>` : ""}
           <p class="review-meta">${[v.colour, v.size ? "Size " + v.size : "", v.time ? new Date(v.time).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : ""].filter(Boolean).map(esc).join(" · ")}</p>
         </li>`).join("");
       box.innerHTML = `<div class="reviews-summary">
@@ -769,9 +770,53 @@ function initReviews(p) {
     } catch (e) {}
   }
 
+  const viewer = $("#photo-view");
+  box.addEventListener("click", e => {
+    const b = e.target.closest(".review-photo"); if (!b || !viewer) return;
+    const img = $("#photo-view-img"); img.src = b.dataset.big; img.referrerPolicy = "no-referrer";
+    viewer.showModal ? viewer.showModal() : viewer.setAttribute("open", "");
+    ph("review_photo_opened", { product: p.slug });
+  });
+  if (viewer) viewer.addEventListener("click", e => { if (e.target === viewer) viewer.close(); });
+
   const check = $("#rate-check"), form = $("#rate-form"), done = $("#rate-done");
   const checkErr = $("#rate-check-error"), err = $("#rate-error");
-  let stars = 0, verified = null;
+  let stars = 0, verified = null, photos = [];   // photos: [{data: base64 JPEG, url: preview}]
+  const photoRow = $("#photo-row"), photoAdd = $("#photo-add"), photoInput = $("#photo-input");
+  function paintPhotos() {
+    $$(".photo-thumb", photoRow).forEach(x => x.remove());
+    photos.forEach((ph0, i) => {
+      const d = document.createElement("div"); d.className = "photo-thumb";
+      d.innerHTML = `<img src="${ph0.url}" alt="Your photo ${i + 1}"><button type="button" aria-label="Remove photo ${i + 1}">×</button>`;
+      $("button", d).addEventListener("click", () => { URL.revokeObjectURL(ph0.url); photos.splice(i, 1); paintPhotos(); });
+      photoRow.insertBefore(d, photoAdd);
+    });
+    if (photoAdd) photoAdd.hidden = photos.length >= 3;
+  }
+  // shrink to at most 1280 px on the long side, as JPEG, so uploads stay small on mobile data
+  async function shrink(file) {
+    const url = URL.createObjectURL(file);
+    try {
+      const img = await new Promise((ok, bad) => { const i = new Image(); i.onload = () => ok(i); i.onerror = bad; i.src = url; });
+      const k = Math.min(1, 1280 / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement("canvas"); c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      const blob = await new Promise(ok => c.toBlob(ok, "image/jpeg", 0.82));
+      const data = await new Promise(ok => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1]); r.readAsDataURL(blob); });
+      return { data, url: URL.createObjectURL(blob) };
+    } finally { URL.revokeObjectURL(url); }
+  }
+  if (photoInput) photoInput.addEventListener("change", async () => {
+    err.hidden = true;
+    const files = [...photoInput.files].filter(f => /^image\//.test(f.type) || /\.(jpe?g|png|webp|heic|heif)$/i.test(f.name));
+    photoInput.value = "";
+    for (const f of files) {
+      if (photos.length >= 3) { err.textContent = "You can add up to 3 photos."; err.hidden = false; break; }
+      try { photos.push(await shrink(f)); }
+      catch (e) { err.textContent = "That photo couldn't be read. Try a JPEG or PNG photo."; err.hidden = false; }
+    }
+    paintPhotos();
+  });
   const paintStars = () => {
     $$("[data-star]", form).forEach(b => {
       const n = Number(b.dataset.star);
@@ -782,6 +827,7 @@ function initReviews(p) {
   function open(prefill) {
     check.hidden = false; form.hidden = true; done.hidden = true; checkErr.hidden = true; err.hidden = true;
     stars = 0; verified = null; form.reset(); paintStars();
+    photos.forEach(x => URL.revokeObjectURL(x.url)); photos = []; paintPhotos();
     if (prefill) check.elements.order.value = prefill;
     dlg.showModal ? dlg.showModal() : dlg.setAttribute("open", "");
     ph("review_started", { product: p.slug, name: p.name });
@@ -822,12 +868,14 @@ function initReviews(p) {
   form.addEventListener("submit", async e => {
     e.preventDefault(); err.hidden = true;
     if (!stars) { err.textContent = "Tap the stars to give a rating."; err.hidden = false; return; }
-    const btn = $("button[type=submit]", form); btn.disabled = true; btn.textContent = "Posting…";
+    const btn = $("button[type=submit]", form); btn.disabled = true; btn.textContent = photos.length ? "Uploading photos…" : "Posting…";
     try {
       const j = await fetch(API_URL, { method: "POST", body: JSON.stringify({ action: "review", order: verified.order, phone: verified.phone,
-        product: p.slug, stars, text: form.elements.text.value, name: form.elements.name.value, company: form.elements.company.value }) }).then(r => r.json());
+        product: p.slug, stars, text: form.elements.text.value, name: form.elements.name.value, company: form.elements.company.value,
+        photos: photos.map(x => x.data) }) }).then(r => r.json());
       if (!j.ok) throw new Error(j.error);
-      ph("review_submitted", { product: p.slug, name: p.name, stars, has_text: !!form.elements.text.value.trim() });
+      ph("review_submitted", { product: p.slug, name: p.name, stars, has_text: !!form.elements.text.value.trim(), photos: photos.length });
+      $(".rate-thanks", done).textContent = photos.length ? "Thank you! Your rating is live. Your photos will show after a quick check." : "Thank you! Your rating is live.";
       form.hidden = true; done.hidden = false;
       try { sessionStorage.removeItem("oonvale-ratings"); } catch (e2) {}
       loadList();
