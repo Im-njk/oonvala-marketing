@@ -773,7 +773,8 @@ function reviewLite_(v) {
   var p = productBySlug_(String(v["Product"]));
   return { no: String(v["Review no"]), time: iso_(v["Time"]), status: String(v["Status"]), product: String(v["Product"]),
     productName: p ? p.name : String(v["Product"]), stars: Number(v["Stars"]) || 0, text: plain_(v["Review"]), name: plain_(v["Name"]),
-    order: String(v["Order no"]), colour: String(v["Colour"] || ""), size: String(v["Size"] || "") };
+    order: String(v["Order no"]), size: String(v["Size"] || ""),
+    colour: (p && (p.colours.filter(function (c) { return c.code === String(v["Colour"]); })[0] || {}).name) || String(v["Colour"] || "") };
 }
 
 /** Hide (spam, abuse, personal details) or show again a review. */
