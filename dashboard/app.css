@@ -359,3 +359,17 @@ table.data th.sortable button { all: unset; cursor: pointer; }
 table.data th.sortable button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 4px; }
 .filters .select { min-height: 36px; border: 1px solid var(--line); border-radius: 999px; padding: 0 12px; background: var(--card, #fff); color: inherit; font: inherit; font-size: 14px; }
 @media (max-width: 640px) { table.data .hide-s { display: none; } table.products .prod { min-width: 0; } }
+
+/* product detail */
+.prod-head { display: flex; gap: 16px; align-items: center; }
+.prod-head img { border-radius: 8px; object-fit: cover; background: var(--wash); }
+.prod-head h2 { margin: 0; }
+.card.flush h2.pad { padding: 16px 16px 4px; margin: 0; }
+table.data tr.click { cursor: pointer; }
+table.data tr.click:hover td { background: var(--wash); }
+table.views .block { display: block; font-size: 12px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips a { text-decoration: none; }
+table.views td.when { white-space: nowrap; }
+table.views .show-s { display: none; }
+@media (max-width: 640px) { table.views .show-s { display: block; font-size: 13px; color: var(--ink-1, inherit); margin-top: 2px; } table.views .chips { flex-direction: column; align-items: flex-start; } }

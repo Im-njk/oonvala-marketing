@@ -87,6 +87,38 @@ function visitorId() {
     return v;
   } catch (e) { return "anon" + Math.random().toString(36).slice(2, 12); }
 }
+/* Where this visitor came from (UTM tags, ad click ids or the referring site). A new campaign link
+   replaces it; otherwise it lasts 30 days. Sent with every product event and with the order. */
+let ATTR = null;
+function attribution() {
+  if (ATTR) return ATTR;
+  const KEY = "oonvale-src", DAYS = 30;
+  const clean = v => String(v || "").toLowerCase().replace(/[^a-z0-9_.\- ]/g, "").trim().slice(0, 60);
+  const q = new URLSearchParams(location.search);
+  let ref = "";
+  try { ref = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, "") : ""; } catch (e) {}
+  const site = h => /instagram/.test(h) ? "instagram" : /(^|\.)(facebook|fb)\.|^fb\.me|messenger/.test(h) ? "facebook"
+    : /google\./.test(h) ? "google" : /youtube|youtu\.be/.test(h) ? "youtube" : /whatsapp|wa\.me/.test(h) ? "whatsapp"
+    : /^(t\.co|x\.com|twitter\.com)$/.test(h) ? "x" : h;
+  let fresh = null;
+  if (q.get("utm_source")) fresh = { src: clean(q.get("utm_source")), med: clean(q.get("utm_medium")), cmp: clean(q.get("utm_campaign")) };
+  else if (q.get("fbclid")) fresh = { src: ref && site(ref) === "instagram" ? "instagram" : "facebook", med: "social", cmp: "" };
+  else if (q.get("gclid")) fresh = { src: "google", med: "cpc", cmp: "" };
+  else if (ref && !/(^|\.)oonvale\.in$/.test(ref) && ref !== location.hostname) {
+    const s0 = site(ref);
+    fresh = { src: clean(s0), med: s0 === "google" ? "organic" : ["instagram", "facebook", "youtube", "whatsapp", "x"].includes(s0) ? "social" : "referral", cmp: "" };
+  }
+  try {
+    if (fresh && fresh.src) { fresh.t = Date.now(); localStorage.setItem(KEY, JSON.stringify(fresh)); ATTR = fresh; }
+    else {
+      const old = JSON.parse(localStorage.getItem(KEY) || "null");
+      ATTR = old && Date.now() - old.t < DAYS * 86400000 ? old : { src: "direct", med: "", cmp: "" };
+    }
+  } catch (e) { ATTR = fresh && fresh.src ? fresh : { src: "direct", med: "", cmp: "" }; }
+  return ATTR;
+}
+const attrFields = () => { const a = attribution(); return { src: a.src, med: a.med || "", cmp: a.cmp || "" }; };
+
 function pixel(event, params, eventId) {
   if (window.oonvalePixel) window.oonvalePixel(event, params, eventId);
 }
@@ -96,7 +128,7 @@ function ph(event, props) {
 
 function trackEvent(event, data) {
   if (/^(localhost|127\.)/.test(location.hostname)) return;
-  const body = JSON.stringify({ action: "event", event, visitor: visitorId(), ...data });
+  const body = JSON.stringify({ action: "event", event, visitor: visitorId(), ...attrFields(), ...data });
   try {
     if (navigator.sendBeacon && navigator.sendBeacon(API_URL, new Blob([body], { type: "text/plain" }))) return;
   } catch (e) {}
@@ -268,7 +300,7 @@ async function initBag() {
     try {
       // text/plain body so the browser skips the CORS preflight
       const res = await fetch(API_URL, { method: "POST",
-        body: JSON.stringify({ action: "order", items: readBag(), address, company: f.company || "" }) });
+        body: JSON.stringify({ action: "order", items: readBag(), address, company: f.company || "", visitor: visitorId(), ...attrFields() }) });
       const json = await res.json();
       if (!json.ok) throw new Error(json.error || "Something went wrong.");
       if (!json.pay) { showPlaced(json.order, address.email, false); return; } // payment by link
@@ -662,6 +694,7 @@ function initFilters(bar) {
 }
 
 /* ---------------- boot ---------------- */
+attribution();          // remember where this visit came from, on every page
 updateCount();
 initOffer();
 const pdp = $(".pdp[data-product]");

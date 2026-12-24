@@ -142,7 +142,7 @@
   const VIEWS = {
     overview: ["Overview", viewOverview], orders: ["Orders", viewOrders], order: ["Order", viewOrder],
     shipping: ["Shipping", viewShipping], claims: ["Claims", viewClaims], messages: ["Messages", viewMessages],
-    products: ["Products", viewProducts], waitlist: ["Waitlist", viewWaitlist], settings: ["Settings", viewSettings], more: ["More", viewMore]
+    products: ["Products", viewProducts], product: ["Product", viewProduct], waitlist: ["Waitlist", viewWaitlist], settings: ["Settings", viewSettings], more: ["More", viewMore]
   };
   let current = null, renderSeq = 0;
   function route(fresh) {
@@ -152,8 +152,8 @@
     current = { name: v, arg: arg ? decodeURIComponent(arg) : "" };
     $("#page-title").textContent = v === "order" ? "Order " + current.arg : VIEWS[v][0];
     document.title = (v === "order" ? current.arg : VIEWS[v][0]) + " · OONVALE Dashboard";
-    $("#back").hidden = v !== "order";
-    const navName = v === "order" ? "orders" : v;
+    $("#back").hidden = v !== "order" && v !== "product";
+    const navName = v === "order" ? "orders" : v === "product" ? "products" : v;
     $$("[data-nav]").forEach(a => a.classList.toggle("on", a.dataset.nav === navName));
     render(fresh);
   }
@@ -164,7 +164,7 @@
       const node = await VIEWS[current.name][1](current.arg, fresh);
       if (seq !== renderSeq) return;
       view.replaceChildren(node);
-      const at = cache.get((current.name === "order" ? "orders" : current.name === "shipping" ? "orders" : current.name) + ":at");
+      const at = cache.get((current.name === "order" ? "orders" : current.name === "shipping" ? "orders" : current.name === "product" ? "products" : current.name) + ":at");
       $("#updated").textContent = at ? "Updated " + ago(at) : "";
     } catch (ex) {
       if (seq !== renderSeq) return;
@@ -653,7 +653,7 @@
         h("section", { class: "card flush mt" }, h("div", { class: "table-scroll" }, h("table", { class: "data products" },
           h("thead", {}, h("tr", {}, h("th", { text: "Product" }), th("views", "Views"), th("adds", "Added"), th("rate", "Add rate", "hide-s"), th("sold", "Sold"), th("revenue", "Revenue", "hide-s"))),
           h("tbody", {}, rows.map(s => h("tr", {},
-            h("td", {}, h("a", { class: "prod", href: STORE + "/shop/" + s.p.slug + "/", target: "_blank", rel: "noopener noreferrer" },
+            h("td", {}, h("a", { class: "prod", href: "#product/" + encodeURIComponent(s.p.slug), title: "See every view, where it came from, and what happened next" },
               h("img", { src: STORE + s.p.img, alt: "", width: "40", height: "50", loading: "lazy" }),
               h("span", {}, h("b", { text: s.p.name }), h("span", { class: "sub", text: `${s.p.no} · ${s.p.style} · ${inr(s.p.price)}` })))),
             h("td", { class: "r", text: num(s.views) }),
@@ -661,7 +661,103 @@
             h("td", { class: "r hide-s", text: pct(s.adders.size, s.viewers.size) }),
             h("td", { class: "r", text: num(s.sold) }),
             h("td", { class: "r hide-s", text: s.revenue ? inr(s.revenue) : "–" }))))))),
-        h("p", { class: "sub mt", text: "A view is counted once per visitor per product every 30 minutes. Add rate = visitors who added it ÷ visitors who opened it. Your own visits count too." })
+        h("p", { class: "sub mt", text: "Tap a product to see every view, where it came from (UTM source), and which views led to add to bag or a purchase. A view is counted once per visitor per product every 30 minutes. Add rate = visitors who added it ÷ visitors who opened it. Your own visits count too." })
+      );
+    };
+    paint();
+    return wrap;
+  }
+
+  /* ---------------- one product: every view, its source, and what it led to ---------------- */
+  const SRC_LABEL = { direct: "Direct", "": "Not recorded" };
+  const srcName = (src, med) => (SRC_LABEL[src] !== undefined ? SRC_LABEL[src] : src) + (med ? " · " + med : "");
+  async function viewProduct(slug, fresh) {
+    const d = await load("products", fresh);
+    const p = d.products.find(x => x.slug === slug);
+    if (!p) return h("div", { class: "card" }, h("p", { text: "This product isn't in the catalogue any more." }), h("a", { class: "btn small mt", href: "#products", text: "All products" }));
+    let range = store.get("oonvale-dash-range") || "30";
+    let srcFilter = "all";
+    const wrap = h("div", {});
+    const WINDOW = 7 * 86400000;                 // a view gets credit for an add or a purchase up to 7 days later
+    const pct = (a, b) => b ? Math.round(a / b * 100) + "%" : "–";
+    const colourName = code => { const c = (p.colours || []).find(x => x.code === code); return c ? c.name : code; };
+
+    // views of this product, each with what the same visitor did next (before their next view, within 7 days)
+    const views = [], adds = [], sales = d.sales.filter(x => x[1] === slug);
+    d.events.filter(e => e[2] === slug).forEach(([t, isAdd, , v, src, med, cmp, col, size]) =>
+      (isAdd ? adds : views).push({ t, v, src, med, cmp, col, size }));
+    views.sort((a, b) => a.t - b.t);
+    const byVisitor = new Map();
+    views.forEach(x => { if (!byVisitor.has(x.v)) byVisitor.set(x.v, []); byVisitor.get(x.v).push(x); });
+    byVisitor.forEach(list => list.forEach((x, i) => { x.until = Math.min(list[i + 1] ? list[i + 1].t : Infinity, x.t + WINDOW); }));
+    views.forEach(x => {
+      x.add = adds.filter(a => a.v === x.v && a.t >= x.t && a.t < x.until).sort((a, b) => a.t - b.t)[0] || null;
+      x.sale = sales.filter(sl => sl[4] && sl[4] === x.v && sl[0] >= x.t && sl[0] < x.until).sort((a, b) => a[0] - b[0])[0] || null;
+    });
+
+    const paint = () => {
+      const now = new Date(), day = 86400000;
+      const startToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+      const from = range === "all" ? 0 : range === "1" ? startToday : startToday - (Number(range) - 1) * day;
+      const inRange = views.filter(x => x.t >= from);
+      const addsIn = adds.filter(a => a.t >= from), salesIn = sales.filter(x => x[0] >= from);
+
+      // by source: views, visitors, adds and purchases (an add or a sale is credited to its own source)
+      const src = new Map();
+      const row = (s0, m0) => { const k = s0 + "|" + m0; if (!src.has(k)) src.set(k, { src: s0, med: m0, views: 0, visitors: new Set(), adds: 0, bought: 0, revenue: 0 }); return src.get(k); };
+      inRange.forEach(x => { const r = row(x.src, x.med); r.views++; r.visitors.add(x.v); });
+      addsIn.forEach(a => { row(a.src, a.med).adds++; });
+      salesIn.forEach(x => { const r = row(x[6], x[7]); r.bought += x[2]; r.revenue += x[3]; });
+      const srcRows = [...src.values()].sort((a, b) => b.views - a.views || b.adds - a.adds);
+
+      const shown = inRange.filter(x => srcFilter === "all" || (x.src + "|" + x.med) === srcFilter).slice().reverse();
+      const visitors = new Set(inRange.map(x => x.v)), adders = new Set(addsIn.map(a => a.v));
+
+      const segBtns = RANGES.map(([k, l]) => h("button", { type: "button", "aria-pressed": String(k === range), text: l, on: { click: () => { range = k; store.set("oonvale-dash-range", k); srcFilter = "all"; paint(); } } }));
+      const srcSel = h("select", { class: "select", "aria-label": "Source", on: { change: e => { srcFilter = e.target.value; paint(); } } },
+        [h("option", { value: "all", text: "All sources" })].concat(srcRows.filter(r => r.views).map(r => {
+          const k = r.src + "|" + r.med; return h("option", { value: k, text: srcName(r.src, r.med) + " (" + r.views + ")", ...(k === srcFilter ? { selected: "" } : {}) });
+        })));
+
+      const outcome = x => {
+        const bits = [];
+        if (x.sale) bits.push(h("a", { href: "#order/" + encodeURIComponent(x.sale[5]) }, chip("done", "Bought · " + x.sale[5])));
+        if (x.add) bits.push(chip("paid", "Added to bag" + (x.add.col ? " · " + colourName(x.add.col) : "") + (x.add.size ? " · " + x.add.size : "")));
+        if (!bits.length) bits.push(chip("muted", "Only viewed"));
+        return bits;
+      };
+
+      wrap.replaceChildren(
+        h("section", { class: "card prod-head" },
+          h("img", { src: STORE + p.img, alt: "", width: "64", height: "80" }),
+          h("div", {}, h("h2", { text: p.name }), h("p", { class: "sub", text: `${p.no} · ${p.style} · ${inr(p.price)}` }),
+            h("a", { class: "btn small mt", href: STORE + "/shop/" + p.slug + "/", target: "_blank", rel: "noopener noreferrer" }, "Open on store ", icon("i-ext", 14)))),
+        h("div", { class: "filters mt" }, h("div", { class: "seg", role: "group", "aria-label": "Date range" }, segBtns), srcSel),
+        h("div", { class: "tiles" },
+          tile("Views", num(inRange.length), `${num(visitors.size)} visitor${visitors.size === 1 ? "" : "s"}`),
+          tile("Added to bag", num(addsIn.length), pct(adders.size, visitors.size) + " of visitors"),
+          tile("Bought", num(salesIn.reduce((a, x) => a + x[2], 0)), inr(salesIn.reduce((a, x) => a + x[3], 0))),
+          tile("Top source", srcRows[0] ? srcName(srcRows[0].src, srcRows[0].med) : "–", srcRows[0] ? num(srcRows[0].views) + " views" : "")),
+        h("section", { class: "card flush mt" }, h("h2", { class: "pad", text: "Where views came from" }),
+          srcRows.length ? h("div", { class: "table-scroll" }, h("table", { class: "data" },
+            h("thead", {}, h("tr", {}, h("th", { text: "Source · medium" }), h("th", { class: "r", text: "Views" }), h("th", { class: "r hide-s", text: "Visitors" }),
+              h("th", { class: "r", text: "Added" }), h("th", { class: "r", text: "Bought" }), h("th", { class: "r hide-s", text: "Revenue" }))),
+            h("tbody", {}, srcRows.map(r => h("tr", { class: "click", on: { click: () => { srcFilter = r.src + "|" + r.med; paint(); } } },
+              h("td", { text: srcName(r.src, r.med) }), h("td", { class: "r", text: num(r.views) }), h("td", { class: "r hide-s", text: num(r.visitors.size) }),
+              h("td", { class: "r", text: num(r.adds) }), h("td", { class: "r", text: num(r.bought) }), h("td", { class: "r hide-s", text: r.revenue ? inr(r.revenue) : "–" })))))) :
+            h("p", { class: "empty", text: "No views in this period." })),
+        h("section", { class: "card flush mt" }, h("h2", { class: "pad", text: srcFilter === "all" ? "Every view" : "Views from " + srcName(...srcFilter.split("|")) }),
+          shown.length ? h("div", { class: "table-scroll" }, h("table", { class: "data views" },
+            h("thead", {}, h("tr", {}, h("th", { text: "When" }), h("th", { class: "hide-s", text: "Source" }), h("th", { class: "hide-s", text: "Campaign" }), h("th", { text: "What happened" }))),
+            h("tbody", {}, shown.slice(0, 300).map(x => h("tr", {},
+              h("td", { class: "when" }, h("span", { text: fmtTime(x.t) }), h("span", { class: "show-s src", text: srcName(x.src, x.med) }),
+                h("span", { class: "sub block", text: "Visitor " + x.v.slice(0, 6) })),
+              h("td", { class: "hide-s", text: srcName(x.src, x.med) }),
+              h("td", { class: "hide-s sub", text: x.cmp || "–" }),
+              h("td", {}, h("div", { class: "chips" }, outcome(x)))))))) :
+            h("p", { class: "empty", text: "No views in this period." })),
+        h("p", { class: "sub mt", text: "Source is where the visitor came from: the link's utm_source and utm_medium, else the site that sent them, else Direct. It is kept for 30 days, so a visitor who came from an ad and comes back later still shows the ad. A view gets credit for an add to bag or a purchase by the same visitor before their next view of this product, up to 7 days later. Views before 24 Dec 2026 show 'Not recorded'." }),
+        ...(shown.length > 300 ? [h("p", { class: "sub", text: "Showing the latest 300 views." })] : [])
       );
     };
     paint();

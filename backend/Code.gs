@@ -64,7 +64,8 @@ var STATES = ["Andaman and Nicobar Islands", "Andhra Pradesh", "Arunachal Prades
 // Orders tab columns (1-based positions are looked up by name, so columns can be moved)
 var COLS = ["Time", "Order no", "Status", "Name", "Email", "Phone", "Address 1", "Address 2", "City", "State",
   "Pincode", "Items", "Total (₹)", "Items JSON", "Qikink order id", "Qikink status", "AWB", "Tracking link",
-  "Courier", "Last sync", "Notes", "Razorpay order id", "Payment id", "Delivered on", "Invoice no", "Invoice date"];
+  "Courier", "Last sync", "Notes", "Razorpay order id", "Payment id", "Delivered on", "Invoice no", "Invoice date",
+  "Visitor", "Source", "Medium", "Campaign"];
 var CLAIMS_SHEET = "Claims";
 var CLAIM_COLS = ["Time", "Claim no", "Order no", "Status", "Reason", "Details", "Received instead",
   "Video link", "Photos link", "Wants", "Name", "Email", "Phone", "Decision note"];
@@ -198,6 +199,8 @@ function createOrder_(data) {
     row["Address 1"] = safe_(addr.address1); row["Address 2"] = safe_(addr.address2);
     row["City"] = safe_(addr.city); row["State"] = addr.state; row["Pincode"] = "'" + addr.pin;
     row["Items"] = summary; row["Total (₹)"] = total; row["Items JSON"] = JSON.stringify(lines);
+    if (/^[a-z0-9]{8,32}$/.test(String(data.visitor || ""))) row["Visitor"] = String(data.visitor);
+    row["Source"] = attr_(data.src) || "direct"; row["Medium"] = attr_(data.med); row["Campaign"] = attr_(data.cmp);
     appendRow_(sheet, row);
     return no;
   });
@@ -603,8 +606,10 @@ function syncTracking() {
 
 /* ---------------- product analytics: who opened a product, who added it to the bag ---------------- */
 var EVENTS_SHEET = "Product events";
-var EVENT_COLS = ["Time", "Event", "Product", "Colour", "Size", "Visitor"];
-function eventsSheet_() { return sheet_(EVENTS_SHEET, EVENT_COLS); }
+var EVENT_COLS = ["Time", "Event", "Product", "Colour", "Size", "Visitor", "Source", "Medium", "Campaign"];
+function eventsSheet_() { return sheetWithCols_(EVENTS_SHEET, EVENT_COLS); }
+/** utm_source / medium / campaign as the store sends them: lower case, letters, digits and . _ - only. */
+function attr_(v) { return String(v || "").toLowerCase().replace(/[^a-z0-9_.\- ]/g, "").trim().slice(0, 60); }
 
 /** POST {action:"event", event:"view"|"add", slug, colour?, size?, visitor}. Sent by the store with sendBeacon. */
 function trackEvent_(d) {
@@ -622,7 +627,8 @@ function trackEvent_(d) {
   var p = productBySlug_(slug);
   var colour = p.colours.some(function (c) { return c.code === d.colour; }) ? d.colour : "";
   var size = sizesOf_(p).indexOf(d.size) >= 0 ? d.size : "";
-  eventsSheet_().appendRow([new Date(), ev, slug, colour, size, visitor]);
+  appendRow_(eventsSheet_(), { "Time": new Date(), "Event": ev, "Product": slug, "Colour": colour, "Size": size, "Visitor": visitor,
+    "Source": attr_(d.src) || "direct", "Medium": attr_(d.med), "Campaign": attr_(d.cmp) });
   return { ok: true };
 }
 
@@ -631,15 +637,21 @@ function adminProducts_() {
   var products = CATALOG.products.map(function (p) {
     var st = (CATALOG.styles && CATALOG.styles[p.style]) || {};
     return { slug: p.slug, name: p.name, no: p.no, style: st.name || "Oversized Hoodie", category: p.category || "oversized-hoodies",
-             img: p.colours[0].img, price: p.price };
+             img: p.colours[0].img, price: p.price, colours: p.colours.map(function (c) { return { code: c.code, name: c.name }; }) };
   });
+  // [time, isAdd, slug, visitor, source, medium, campaign, colour, size]; source is "" for events saved before 24 Dec 2026
   var events = readRows_(eventsSheet_()).map(function (r) {
-    return [new Date(r["Time"]).getTime(), r["Event"] === "add" ? 1 : 0, String(r["Product"]), String(r["Visitor"])];
+    return [new Date(r["Time"]).getTime(), r["Event"] === "add" ? 1 : 0, String(r["Product"]), String(r["Visitor"]),
+            String(r["Source"] || ""), String(r["Medium"] || ""), String(r["Campaign"] || ""), String(r["Colour"] || ""), String(r["Size"] || "")];
   });
+  // [time, slug, qty, amount, visitor, order no, source, medium, campaign, colour, size]
   var sales = [];
   readRows_(ordersSheet_()).filter(isPaid_).forEach(function (r) {
     var t = new Date(r["Time"]).getTime();
-    try { JSON.parse(r["Items JSON"]).forEach(function (l) { sales.push([t, l.slug, l.qty, l.unit * l.qty]); }); } catch (e) {}
+    try { JSON.parse(r["Items JSON"]).forEach(function (l) {
+      sales.push([t, l.slug, l.qty, l.unit * l.qty, String(r["Visitor"] || ""), String(r["Order no"]),
+                  String(r["Source"] || ""), String(r["Medium"] || ""), String(r["Campaign"] || ""), l.colour || "", l.size || ""]);
+    }); } catch (e) {}
   });
   return { ok: true, products: products, categories: CATALOG.categories || [], events: events, sales: sales };
 }
@@ -1328,10 +1340,13 @@ function productBySlug_(slug) {
   return CATALOG.products.filter(function (p) { return p.slug === slug; })[0];
 }
 
-function ordersSheet_() {
-  var sheet = sheet_(ORDERS_SHEET, COLS);
+function ordersSheet_() { return sheetWithCols_(ORDERS_SHEET, COLS); }
+
+/** A sheet with these columns; any that an older sheet lacks are added at its right end. */
+function sheetWithCols_(name, cols) {
+  var sheet = sheet_(name, cols);
   var have = headers_(sheet);
-  COLS.forEach(function (c) {
+  cols.forEach(function (c) {
     if (have.indexOf(c) === -1) { sheet.getRange(1, have.length + 1).setValue(c).setFontWeight("bold"); have.push(c); }
   });
   return sheet;
