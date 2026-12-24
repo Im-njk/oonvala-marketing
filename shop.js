@@ -202,6 +202,7 @@ async function initProduct(root) {
   });
 
   render();
+  initReviews(p);
 }
 
 /* ---------------- bag + checkout page ---------------- */
@@ -455,6 +456,16 @@ function initTrack(form) {
         b.addEventListener("click", () => downloadInvoice(j.order, phone, b));
         p.appendChild(b); out.appendChild(p);
       }
+      if (j.rate && j.rate.length) {
+        const rate = document.createElement("div"); rate.className = "rate-links";
+        const t = document.createElement("p"); t.className = "rate-links-t"; t.textContent = "Liked it? Rate what you bought:"; rate.appendChild(t);
+        j.rate.forEach(x => {
+          const a = document.createElement("a"); a.className = "cta ghost";
+          a.href = `/shop/${encodeURIComponent(x.slug)}/?rate=1&order=${encodeURIComponent(j.order)}#reviews`;
+          a.textContent = "★ Rate the " + x.name; rate.appendChild(a);
+        });
+        out.appendChild(rate);
+      }
       const help = document.createElement("p");
       help.innerHTML = `Problem with your order? <a href="/claim/?order=${encodeURIComponent(j.order)}">Report it here</a>.`;
       out.appendChild(help);
@@ -669,7 +680,7 @@ function initFilters(bar) {
     const active = state.type.size || state.price.size || state.feat.size || state.sort;
     if (results) {                                 // shop page: one grid of results instead of the category sections
       results.hidden = !active; sections.forEach(sec => { sec.hidden = !!active; });
-      if (active) resultsGrid.replaceChildren(...list.map(x => x.li.cloneNode(true)));
+      if (active) { resultsGrid.replaceChildren(...list.map(x => x.li.cloneNode(true))); paintRatings(resultsGrid); }
     } else if (pageGrid) {                         // category page: filter and order the one grid in place
       info.forEach(x => { x.li.hidden = !list.includes(x); });
       (state.sort ? list : info).forEach(x => pageGrid.appendChild(x.li));
@@ -693,6 +704,143 @@ function initFilters(bar) {
   apply(false);
 }
 
+/* ---------------- ratings: stars on every product card, reviews + rating form on the product page ---------------- */
+let RATINGS = null;
+const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const starsHtml = r => `<span class="stars" style="--r:${Number(r) || 0}" aria-hidden="true">★★★★★</span>`;
+const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+async function loadRatings(fresh) {
+  const KEY = "oonvale-ratings";
+  if (!fresh) try {
+    const c = JSON.parse(sessionStorage.getItem(KEY) || "null");
+    if (c && Date.now() - c.t < 10 * 60 * 1000) { RATINGS = c.r; paintRatings(); return RATINGS; }
+  } catch (e) {}
+  try {
+    const j = await fetch(`${API_URL}?action=ratings`).then(r => r.json());
+    if (!j.ok) return RATINGS;
+    RATINGS = j.ratings || {};
+    try { sessionStorage.setItem(KEY, JSON.stringify({ t: Date.now(), r: RATINGS })); } catch (e) {}
+    paintRatings();
+  } catch (e) {}
+  return RATINGS;
+}
+/** Adds "★★★★☆ 4.3 (12)" to each product card that has ratings. Cards without ratings stay as they are. */
+function paintRatings(root = document) {
+  if (!RATINGS) return;
+  $$(".card", root).forEach(li => {
+    const a = $("a[href^='/shop/']", li), slug = li.dataset.slug || (a && (a.getAttribute("href").match(/^\/shop\/([a-z0-9-]+)\/?$/) || [])[1]);
+    const r = slug && RATINGS[slug], meta = $(".card-meta", li);
+    const old = $(".rating", li); if (old) old.remove();
+    if (!r || !r[1] || !meta) return;
+    const s = document.createElement("span");
+    s.className = "rating";
+    s.setAttribute("aria-label", `Rated ${r[0]} out of 5 by ${plural(r[1], "buyer")}`);
+    s.innerHTML = `${starsHtml(r[0])}<span class="rating-n">${r[0].toFixed(1)}</span><span class="rating-c">(${r[1]})</span>`;
+    meta.insertBefore(s, $(".row", meta));
+  });
+}
+
+function initReviews(p) {
+  const box = $("#reviews-body"), top = $("#pdp-rating"), dlg = $("#rate-dialog");
+  if (!box || !dlg) return;
+  const WORDS = ["", "Poor", "Not great", "Okay", "Good", "Love it"];
+  async function loadList() {
+    try {
+      const j = await fetch(`${API_URL}?action=reviews&product=${encodeURIComponent(p.slug)}`).then(r => r.json());
+      if (!j.ok || !j.count) return;
+      top.innerHTML = `${starsHtml(j.average)}<span>${j.average.toFixed(1)}</span><span class="muted">· ${plural(j.count, "rating")}</span>`;
+      top.setAttribute("aria-label", `Rated ${j.average} out of 5 by ${plural(j.count, "buyer")}. See reviews`);
+      top.hidden = false;
+      const bars = [5, 4, 3, 2, 1].map(n => {
+        const c = j.counts[n - 1], w = j.count ? Math.round(c / j.count * 100) : 0;
+        return `<li><span>${n} ★</span><span class="bar"><i style="width:${w}%"></i></span><span class="muted">${c}</span></li>`;
+      }).join("");
+      const list = j.reviews.map(v => `<li class="review">
+          <div class="review-top">${starsHtml(v.stars)}<b>${esc(v.name)}</b><span class="verified">✓ Verified buyer</span></div>
+          ${v.text ? `<p>${esc(v.text).replace(/\n/g, "<br>")}</p>` : ""}
+          <p class="review-meta">${[v.colour, v.size ? "Size " + v.size : "", v.time ? new Date(v.time).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : ""].filter(Boolean).map(esc).join(" · ")}</p>
+        </li>`).join("");
+      box.innerHTML = `<div class="reviews-summary">
+          <div class="big"><span class="avg">${j.average.toFixed(1)}</span>${starsHtml(j.average)}<span class="muted">${plural(j.count, "rating")}</span></div>
+          <ul class="bars">${bars}</ul>
+        </div>
+        <ul class="review-list">${list}</ul>`;
+    } catch (e) {}
+  }
+
+  const check = $("#rate-check"), form = $("#rate-form"), done = $("#rate-done");
+  const checkErr = $("#rate-check-error"), err = $("#rate-error");
+  let stars = 0, verified = null;
+  const paintStars = () => {
+    $$("[data-star]", form).forEach(b => {
+      const n = Number(b.dataset.star);
+      b.classList.toggle("on", n <= stars); b.setAttribute("aria-checked", String(n === stars));
+    });
+    $("#star-word").textContent = WORDS[stars] || "";
+  };
+  function open(prefill) {
+    check.hidden = false; form.hidden = true; done.hidden = true; checkErr.hidden = true; err.hidden = true;
+    stars = 0; verified = null; form.reset(); paintStars();
+    if (prefill) check.elements.order.value = prefill;
+    dlg.showModal ? dlg.showModal() : dlg.setAttribute("open", "");
+    ph("review_started", { product: p.slug, name: p.name });
+  }
+  const close = () => (dlg.close ? dlg.close() : dlg.removeAttribute("open"));
+  $("#rate-open").addEventListener("click", () => open());
+  $$("[data-close]", dlg).forEach(b => b.addEventListener("click", close));
+  $$("[data-star]", form).forEach(b => {
+    b.addEventListener("click", () => { stars = Number(b.dataset.star); err.hidden = true; paintStars(); });
+    b.addEventListener("keydown", e => {
+      const d = e.key === "ArrowRight" || e.key === "ArrowUp" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowDown" ? -1 : 0;
+      if (!d) return; e.preventDefault();
+      stars = Math.max(1, Math.min(5, (stars || 0) + d)); paintStars(); $(`[data-star="${stars}"]`, form).focus();
+    });
+  });
+
+  check.addEventListener("submit", async e => {
+    e.preventDefault(); checkErr.hidden = true;
+    const order = check.elements.order.value.trim().toUpperCase(), phone = check.elements.phone.value.replace(/\D/g, "");
+    if (!/^O[A-Z]\d{4,8}$/.test(order) || phone.length < 10) {
+      checkErr.textContent = "Enter your order number (like OV1001) and your 10-digit mobile number."; checkErr.hidden = false; return;
+    }
+    const btn = $("button[type=submit]", check); btn.disabled = true; btn.textContent = "Checking…";
+    try {
+      const j = await fetch(`${API_URL}?action=reviewcheck&order=${encodeURIComponent(order)}&phone=${encodeURIComponent(phone)}&product=${encodeURIComponent(p.slug)}`).then(r => r.json());
+      if (!j.ok) throw new Error(j.error);
+      verified = { order, phone };
+      $("#rate-hi").textContent = `Hi${j.name ? " " + j.name : ""}! How do you like your ${p.name}?`;
+      if (j.name) form.elements.name.value = j.name;
+      check.hidden = true; form.hidden = false;
+      $("[data-star]", form).focus();
+    } catch (ex) {
+      checkErr.textContent = ex.message && ex.message !== "Failed to fetch" ? ex.message : "Couldn't check right now. Please try again.";
+      checkErr.hidden = false;
+    } finally { btn.disabled = false; btn.textContent = "Continue"; }
+  });
+
+  form.addEventListener("submit", async e => {
+    e.preventDefault(); err.hidden = true;
+    if (!stars) { err.textContent = "Tap the stars to give a rating."; err.hidden = false; return; }
+    const btn = $("button[type=submit]", form); btn.disabled = true; btn.textContent = "Posting…";
+    try {
+      const j = await fetch(API_URL, { method: "POST", body: JSON.stringify({ action: "review", order: verified.order, phone: verified.phone,
+        product: p.slug, stars, text: form.elements.text.value, name: form.elements.name.value, company: form.elements.company.value }) }).then(r => r.json());
+      if (!j.ok) throw new Error(j.error);
+      ph("review_submitted", { product: p.slug, name: p.name, stars, has_text: !!form.elements.text.value.trim() });
+      form.hidden = true; done.hidden = false;
+      try { sessionStorage.removeItem("oonvale-ratings"); } catch (e2) {}
+      loadList();
+    } catch (ex) {
+      err.textContent = ex.message && ex.message !== "Failed to fetch" ? ex.message : "Couldn't post right now. Please try again.";
+      err.hidden = false;
+    } finally { btn.disabled = false; btn.textContent = "Post rating"; }
+  });
+
+  loadList();
+  const q = new URLSearchParams(location.search);
+  if (q.get("rate") === "1") open((q.get("order") || "").toUpperCase());
+}
+
 /* ---------------- boot ---------------- */
 attribution();          // remember where this visit came from, on every page
 updateCount();
@@ -708,3 +856,4 @@ const contactForm = $("#contact-form");
 if (contactForm) initContact(contactForm);
 const filtersBar = $("#filters");
 if (filtersBar) initFilters(filtersBar);
+if ($(".card .card-meta")) loadRatings();

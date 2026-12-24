@@ -12,6 +12,10 @@
  *   POST {action:"query", …}    → contact-form message → "Queries" tab
  *   POST {action:"admin", op, token, …} → the owner dashboard (login, orders, analytics, claims, queries)
  *   POST {action:"claim", …}    → damage / misprint / wrong / missing item claim → "Claims" tab
+ *   GET  ?action=ratings         → average stars and count per product (for the shop's cards)
+ *   GET  ?action=reviews&product=… → a product's live reviews
+ *   GET  ?action=reviewcheck&order=…&phone=…&product=… → can this buyer rate this product?
+ *   POST {action:"review", …}   → a verified buyer's rating → "Reviews" tab
  *
  * Qikink (sheet menu "Oonvale"):
  *   - Mark selected order as Paid
@@ -36,6 +40,8 @@
  *   ADMIN_EMAIL           optional; the only account that can sign in to the dashboard
  *                         (default kumawatneeraj2@gmail.com). The password is set from the sheet
  *                         menu (Oonvale → Set dashboard password) and only its salted hash is kept.
+ *   REVIEWS_ALLOW_UNDELIVERED test backend only: "on" lets paid orders be rated before delivery
+ *                         (CLAIMS_ALLOW_UNDELIVERED "on" does the same)
  *   CLAIMS_ALLOW_UNDELIVERED  test backend only: "on" lets paid orders raise a claim before they
  *                         show as delivered (sandbox orders never get delivered)
  *   OWNER_EMAIL           optional; where new-order alerts go (default: your Google account)
@@ -92,6 +98,7 @@ function doPost(e) {
     if (data.action === "claim") return json_(createClaim_(data));
     if (data.action === "query") return json_(createQuery_(data));
     if (data.action === "event") return json_(trackEvent_(data));
+    if (data.action === "review") return json_(createReview_(data));
     if (data.action === "admin") return json_(admin_(data));
     return json_(waitlist_(data));
   } catch (err) {
@@ -105,6 +112,12 @@ function doGet(e) {
   try {
     if (p.action === "track") return json_(track_(p.order, p.phone));
     if (p.action === "invoice") return json_(invoiceDownload_(p.order, p.phone));
+    if (p.action === "ratings") return json_(ratings_());
+    if (p.action === "reviews") return json_(publicReviews_(p.product));
+    if (p.action === "reviewcheck") {
+      var rc = reviewCheck_(p.order, p.phone, p.product);
+      return json_(rc.ok ? { ok: true, order: rc.order, product: rc.slug, name: rc.name } : rc);
+    }
     if (p.action === "claimcheck") {
       var c = claimCheck_(p.order, p.phone);
       return json_(c.ok ? { ok: true, order: c.order, items: c.items, until: c.until } : c);
@@ -414,7 +427,7 @@ function track_(orderNo, phone) {
   return {
     ok: true, order: orderNo, status: publicStatus_(r), items: String(r["Items"]),
     total: r["Total (₹)"], awb: String(r["AWB"] || ""), tracking: String(r["Tracking link"] || ""),
-    courier: String(r["Courier"] || ""), invoice: isPaid_(r)
+    courier: String(r["Courier"] || ""), invoice: isPaid_(r), rate: rateList_(r)
   };
 }
 
@@ -656,6 +669,128 @@ function adminProducts_() {
   return { ok: true, products: products, categories: CATALOG.categories || [], events: events, sales: sales };
 }
 
+/* ---------------- ratings and reviews: only buyers of a paid, delivered order can rate what they bought ---------------- */
+var REVIEWS_SHEET = "Reviews";
+var REVIEW_COLS = ["Time", "Review no", "Status", "Product", "Stars", "Review", "Name", "Order no", "Phone", "Colour", "Size"];
+function reviewsSheet_() { return sheetWithCols_(REVIEWS_SHEET, REVIEW_COLS); }
+
+/** Checks the order number and phone, that the order is paid and delivered, that it holds this product,
+ *  and that this order hasn't rated it yet. */
+function reviewCheck_(orderNo, phone, slug) {
+  orderNo = String(orderNo || "").trim().toUpperCase();
+  var digits = String(phone || "").replace(/\D/g, "").slice(-10);
+  var p = productBySlug_(String(slug || ""));
+  if (!p) return { ok: false, error: "We couldn't find this product." };
+  if (!/^O[A-Z]\d{4,8}$/.test(orderNo) || digits.length !== 10)
+    return { ok: false, error: "Enter your order number (like OV1001) and the mobile number you ordered with." };
+  var f = findOrder_(orderNo);
+  if (!f || String(f.row["Phone"]).replace(/\D/g, "").slice(-10) !== digits)
+    return { ok: false, error: "We couldn't find that order. Check the order number and mobile number." };
+  var r = f.row;
+  if (!isPaid_(r)) return { ok: false, error: "Only paid orders can be rated." };
+  var early = prop_("REVIEWS_ALLOW_UNDELIVERED") === "on" || prop_("CLAIMS_ALLOW_UNDELIVERED") === "on";
+  if (!r["Delivered on"] && !early) return { ok: false, error: "You can rate your hoodie once it's delivered. Come back after it arrives." };
+  var lines = [];
+  try { lines = JSON.parse(r["Items JSON"]) || []; } catch (e) {}
+  var line = lines.filter(function (l) { return l.slug === p.slug; })[0];
+  if (!line) return { ok: false, error: "This order doesn't have the " + p.name + ". Open the product you bought to rate it." };
+  var done = readRows_(reviewsSheet_()).some(function (v) { return String(v["Order no"]) === orderNo && String(v["Product"]) === p.slug; });
+  if (done) return { ok: false, error: "You've already rated the " + p.name + " from this order. Thank you!" };
+  return { ok: true, order: orderNo, slug: p.slug, name: plain_(r["Name"]).split(" ")[0], line: line, row: r };
+}
+
+/** POST {action:"review", order, phone, product, stars 1–5, text?, name?} */
+function createReview_(d) {
+  if (d.company) return { ok: true, review: "R0000" }; // honeypot
+  var stars = Math.round(Number(d.stars));
+  if (!(stars >= 1 && stars <= 5)) return { ok: false, error: "Tap the stars to give a rating." };
+  var text = String(d.text || "").replace(/\s+\n/g, "\n").trim().slice(0, 1000);
+  var name = clean_(d.name, 40);
+  return withLock_(function () {
+    var chk = reviewCheck_(d.order, d.phone, d.product);
+    if (!chk.ok) return chk;
+    var sheet = reviewsSheet_(), max = 1000;
+    readRows_(sheet).forEach(function (v) { var n = parseInt(String(v["Review no"]).replace(/^[A-Z]+/, ""), 10); if (n > max) max = n; });
+    var no = "R" + (max + 1);
+    appendRow_(sheet, { "Time": new Date(), "Review no": no, "Status": "Live", "Product": chk.slug, "Stars": stars,
+      "Review": safe_(text), "Name": safe_(name || chk.name || "Buyer"), "Order no": chk.order,
+      "Phone": "'" + String(d.phone || "").replace(/\D/g, "").slice(-10), "Colour": chk.line.colour || "", "Size": chk.line.size || "" });
+    clearRatingsCache_();
+    try {
+      MailApp.sendEmail(ownerEmail_(), "New rating " + no + ": " + stars + "★ · " + productBySlug_(chk.slug).name,
+        (name || chk.name) + " · order " + chk.order + "\n\n" + (text || "(no written review)") + "\n\nYou can hide it from the dashboard → Reviews.");
+    } catch (err) { console.error(err); }
+    return { ok: true, review: no };
+  });
+}
+
+/** Products of a delivered (or, on test, paid) order that haven't been rated from it yet: [{slug, name}] for the Track page. */
+function rateList_(r) {
+  var early = prop_("REVIEWS_ALLOW_UNDELIVERED") === "on" || prop_("CLAIMS_ALLOW_UNDELIVERED") === "on";
+  if (!isPaid_(r) || (!r["Delivered on"] && !early)) return [];
+  var no = String(r["Order no"]), done = {}, out = [], seen = {};
+  readRows_(reviewsSheet_()).forEach(function (v) { if (String(v["Order no"]) === no) done[String(v["Product"])] = 1; });
+  try { JSON.parse(r["Items JSON"]).forEach(function (l) {
+    var p = productBySlug_(l.slug);
+    if (p && !done[p.slug] && !seen[p.slug]) { seen[p.slug] = 1; out.push({ slug: p.slug, name: p.name }); }
+  }); } catch (e) {}
+  return out;
+}
+
+function liveReviews_() { return readRows_(reviewsSheet_()).filter(function (v) { return String(v["Status"]) === "Live" && Number(v["Stars"]) >= 1; }); }
+function clearRatingsCache_() { CacheService.getScriptCache().removeAll(["ratings"]); }
+
+/** {slug: [average to one decimal, count]} for every product with at least one live rating. Cached 10 minutes. */
+function ratings_() {
+  var cache = CacheService.getScriptCache(), hit = cache.get("ratings");
+  if (hit) return { ok: true, ratings: JSON.parse(hit) };
+  var sum = {};
+  liveReviews_().forEach(function (v) {
+    var k = String(v["Product"]); sum[k] = sum[k] || [0, 0]; sum[k][0] += Number(v["Stars"]); sum[k][1]++;
+  });
+  var out = {};
+  Object.keys(sum).forEach(function (k) { out[k] = [Math.round(sum[k][0] / sum[k][1] * 10) / 10, sum[k][1]]; });
+  cache.put("ratings", JSON.stringify(out), 600);
+  return { ok: true, ratings: out };
+}
+
+/** A product's live reviews, newest first, with the buyer's first name only. */
+function publicReviews_(slug) {
+  var p = productBySlug_(String(slug || ""));
+  if (!p) return { ok: false, error: "Unknown product." };
+  var list = liveReviews_().filter(function (v) { return String(v["Product"]) === p.slug; });
+  var counts = [0, 0, 0, 0, 0], total = 0;
+  list.forEach(function (v) { counts[Number(v["Stars"]) - 1]++; total += Number(v["Stars"]); });
+  var colours = {}; p.colours.forEach(function (c) { colours[c.code] = c.name; });
+  return { ok: true, product: p.slug, count: list.length, average: list.length ? Math.round(total / list.length * 10) / 10 : 0,
+    counts: counts, reviews: list.reverse().slice(0, 50).map(function (v) {
+      return { stars: Number(v["Stars"]), text: plain_(v["Review"]), name: plain_(v["Name"]).split(" ")[0] || "Buyer",
+               time: iso_(v["Time"]), colour: colours[v["Colour"]] || "", size: String(v["Size"] || "") };
+    }) };
+}
+
+function reviewLite_(v) {
+  var p = productBySlug_(String(v["Product"]));
+  return { no: String(v["Review no"]), time: iso_(v["Time"]), status: String(v["Status"]), product: String(v["Product"]),
+    productName: p ? p.name : String(v["Product"]), stars: Number(v["Stars"]) || 0, text: plain_(v["Review"]), name: plain_(v["Name"]),
+    order: String(v["Order no"]), colour: String(v["Colour"] || ""), size: String(v["Size"] || "") };
+}
+
+/** Hide (spam, abuse, personal details) or show again a review. */
+function adminSetReview_(no, show) {
+  return withLock_(function () {
+    var sheet = reviewsSheet_(), rows = readRows_(sheet);
+    for (var i = 0; i < rows.length; i++) {
+      if (String(rows[i]["Review no"]) === String(no)) {
+        setCell_(sheet, i + 2, "Status", show ? "Live" : "Hidden");
+        clearRatingsCache_();
+        return { ok: true };
+      }
+    }
+    return { ok: false, error: "Review not found." };
+  });
+}
+
 var QUERIES_SHEET = "Queries";
 var QUERY_COLS = ["Time", "Query no", "Status", "Topic", "Name", "Email", "Phone", "Order no", "Message", "Reply", "Replied at"];
 var QUERY_TOPICS = ["Order status", "Size help", "Payment", "Damaged or wrong item", "Bulk or collab", "Something else"];
@@ -791,6 +926,8 @@ function admin_(d) {
       return { ok: true, filename: pdf.getName(), pdf: Utilities.base64Encode(pdf.getBytes()) };
     case "health": return adminHealth_();
     case "products": return adminProducts_();
+    case "reviews": return { ok: true, reviews: readRows_(reviewsSheet_()).map(reviewLite_).reverse() };
+    case "setReview": return adminSetReview_(d.review, d.show);
   }
   return { ok: false, error: "Unknown action." };
 }

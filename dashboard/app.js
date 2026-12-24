@@ -142,7 +142,7 @@
   const VIEWS = {
     overview: ["Overview", viewOverview], orders: ["Orders", viewOrders], order: ["Order", viewOrder],
     shipping: ["Shipping", viewShipping], claims: ["Claims", viewClaims], messages: ["Messages", viewMessages],
-    products: ["Products", viewProducts], product: ["Product", viewProduct], waitlist: ["Waitlist", viewWaitlist], settings: ["Settings", viewSettings], more: ["More", viewMore]
+    products: ["Products", viewProducts], product: ["Product", viewProduct], reviews: ["Reviews", viewReviews], waitlist: ["Waitlist", viewWaitlist], settings: ["Settings", viewSettings], more: ["More", viewMore]
   };
   let current = null, renderSeq = 0;
   function route(fresh) {
@@ -584,6 +584,49 @@
         h("button", { type: "button", class: "btn ghost small", text: "Close without reply", on: { click: e => closeOnly(e.currentTarget) } }))) : null);
   }
 
+  /* ---------------- ratings & reviews ---------------- */
+  async function viewReviews(_, fresh) {
+    const { reviews } = await load("reviews", fresh);
+    const live = reviews.filter(r => r.status === "Live");
+    const avg = live.length ? live.reduce((a, r) => a + r.stars, 0) / live.length : 0;
+    let show = "all", prod = "";
+    const box = h("div", { class: "stack" });
+    const seg = h("div", { class: "seg", role: "group", "aria-label": "Filter reviews" });
+    const names = [...new Map(reviews.map(r => [r.product, r.productName])).entries()].sort((a, b) => a[1].localeCompare(b[1]));
+    const pick = h("select", { class: "input", "aria-label": "Product", on: { change: e => { prod = e.target.value; paint(); } } },
+      h("option", { value: "", text: "All products" }), names.map(([v, n]) => h("option", { value: v, text: n })));
+    const paint = () => {
+      const list = reviews.filter(r => (show === "all" || (show === "low" ? r.stars <= 2 && r.status === "Live" : r.status === "Hidden")) && (!prod || r.product === prod));
+      seg.replaceChildren(...[["all", `All (${reviews.length})`], ["low", `1–2 ★ (${reviews.filter(r => r.stars <= 2 && r.status === "Live").length})`], ["hidden", `Hidden (${reviews.filter(r => r.status === "Hidden").length})`]].map(([k, l]) =>
+        h("button", { type: "button", "aria-pressed": String(k === show), text: l, on: { click: () => { show = k; paint(); } } })));
+      box.replaceChildren(...(list.length ? list.map(reviewCard) : [h("div", { class: "card" }, h("p", { class: "empty", text: reviews.length ? "Nothing here." : "No ratings yet. Buyers rate from the product page or the Track page once their order is delivered." }))]));
+    };
+    paint();
+    return h("div", {},
+      h("div", { class: "tiles" }, tile("Average", live.length ? avg.toFixed(1) + " ★" : "–", "live ratings"), tile("Ratings", num(live.length)),
+        tile("With a review", num(live.filter(r => r.text).length)), tile("Last 7 days", num(reviews.filter(r => Date.now() - D(r.time).getTime() < 7 * 86400000).length))),
+      h("div", { class: "filters" }, seg, names.length > 1 ? pick : null), box);
+  }
+  function reviewCard(r) {
+    const set = async (btn, showIt) => {
+      btn.disabled = true;
+      try { await api("setReview", { review: r.no, show: showIt }); cache.delete("reviews"); toast(showIt ? "Shown on the store again" : "Hidden from the store"); render(true); }
+      catch (ex) { toast(ex.message, true); btn.disabled = false; }
+    };
+    return h("article", { class: "card ticket" + (r.status === "Hidden" ? " dim" : "") },
+      h("div", { class: "top" }, h("b", { class: "stars-txt", text: "★".repeat(r.stars) + "☆".repeat(5 - r.stars) }),
+        r.status === "Hidden" ? chip("muted", "Hidden") : chip(r.stars >= 4 ? "delivered" : r.stars === 3 ? "printing" : "rto", r.stars + " ★"),
+        h("span", { class: "when", text: ago(r.time) })),
+      h("p", { class: "meta" }, h("a", { href: "#product/" + encodeURIComponent(r.product), text: r.productName }),
+        [r.colour, r.size].filter(Boolean).length ? " · " + [r.colour, r.size].filter(Boolean).join(" · ") : "",
+        " · ", h("b", { text: r.name }), " · order ", h("a", { href: "#order/" + encodeURIComponent(r.order), text: r.order }), " · " + r.no),
+      r.text ? h("p", { text: r.text }) : h("p", { class: "empty", text: "No written review, stars only." }),
+      h("div", { class: "btns" }, r.status === "Hidden"
+        ? h("button", { type: "button", class: "btn small", text: "Show on store", on: { click: e => set(e.currentTarget, true) } })
+        : h("button", { type: "button", class: "btn ghost small", text: "Hide from store", title: "For spam, abuse or personal details", on: { click: e => set(e.currentTarget, false) } }),
+        h("a", { class: "btn ghost small", href: `${STORE}/shop/${encodeURIComponent(r.product)}/#reviews`, target: "_blank", rel: "noopener noreferrer", text: "See on store" })));
+  }
+
   /* ---------------- waitlist ---------------- */
   async function viewWaitlist(_, fresh) {
     const { waitlist } = await load("waitlist", fresh);
@@ -794,6 +837,7 @@
     return h("div", { class: "card" }, h("ul", { class: "more-list" },
       h("li", {}, h("a", { href: "#shipping" }, icon("i-truck", 22), "Shipping")),
       h("li", {}, h("a", { href: "#products" }, icon("i-chart", 22), "Products")),
+      h("li", {}, h("a", { href: "#reviews" }, icon("i-star", 22), "Reviews")),
       h("li", {}, h("a", { href: "#waitlist" }, icon("i-users", 22), "Waitlist")),
       h("li", {}, h("a", { href: "#settings" }, icon("i-gear", 22), "Settings")),
       h("li", {}, h("a", { href: STORE, target: "_blank", rel: "noopener noreferrer" }, icon("i-ext", 22), "Open store")),
@@ -808,7 +852,7 @@
     clearInterval(autoTimer);
     autoTimer = setInterval(() => {
       const typing = /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || "");
-      if (document.visibilityState === "visible" && $("#modal").hidden && !typing && ["overview", "orders", "claims", "messages", "shipping", "products"].includes(current.name)) { cache.clear(); render(true); }
+      if (document.visibilityState === "visible" && $("#modal").hidden && !typing && ["overview", "orders", "claims", "messages", "shipping", "products", "reviews"].includes(current.name)) { cache.clear(); render(true); }
     }, 180000);
   }
   document.addEventListener("click", e => { if (e.target.closest("[data-signout]")) { e.preventDefault(); signOut(false); } });

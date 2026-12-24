@@ -17,8 +17,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/style.css?v=29">
-  <link rel="stylesheet" href="/shop.css?v=29">
+  <link rel="stylesheet" href="/style.css?v=30">
+  <link rel="stylesheet" href="/shop.css?v=30">
   
 </head>
 <body>
@@ -48,6 +48,7 @@
       <p class="no">41 · Oversized Hoodie · Front print</p>
       <h1 class="title">Stay Soft Oversized Hoodie</h1>
       <p class="price" id="price"><s class="was">₹1,499</s> <span class="now">₹1,259</span> <span class="off">16% off</span></p>
+      <a class="pdp-rating" id="pdp-rating" href="#reviews" hidden></a>
       <p class="offer-tip" id="offer-tip" hidden></p>
       <p class="desc">Two lines in a quiet italic serif across the chest: stay soft, the world is hard enough.</p>
 
@@ -88,6 +89,47 @@
     <p>Garment measurements in inches, laid flat. Chest is measured all the way around.</p>
     <table class="sizes-table"><thead><tr><th>Size</th><th>Chest (in)</th><th>Length (in)</th></tr></thead><tbody><tr><th>S</th><td>40</td><td>27</td></tr><tr><th>M</th><td>42</td><td>28</td></tr><tr><th>L</th><td>44</td><td>29</td></tr><tr><th>XL</th><td>46</td><td>30</td></tr><tr><th>XXL</th><td>48</td><td>31</td></tr><tr><th>3XL</th><td>50</td><td>32</td></tr></tbody></table>
     <form method="dialog"><button class="add">Close</button></form>
+  </dialog>
+
+  <section class="reviews" id="reviews" aria-labelledby="reviews-title">
+    <div class="reviews-head">
+      <h2 id="reviews-title">Ratings &amp; reviews</h2>
+      <button type="button" class="cta ghost" id="rate-open">Rate this piece</button>
+    </div>
+    <div class="reviews-body" id="reviews-body">
+      <p class="reviews-empty" id="reviews-empty">No ratings yet. Bought it? Be the first to rate it.</p>
+    </div>
+  </section>
+
+  <dialog class="sheet rate-sheet" id="rate-dialog" aria-labelledby="rate-title">
+    <h2 id="rate-title">Rate the Stay Soft Oversized Hoodie</h2>
+    <form id="rate-check" novalidate>
+      <p>Only buyers can rate. Enter the order number from your email and the mobile number you ordered with.</p>
+      <div class="form-grid">
+        <label><span>Order number</span><input name="order" placeholder="OV1001" autocapitalize="characters" maxlength="12" required></label>
+        <label><span>Mobile number</span><input name="phone" type="tel" inputmode="numeric" maxlength="14" required></label>
+      </div>
+      <p class="error" id="rate-check-error" role="alert" hidden></p>
+      <div class="rate-btns"><button type="button" class="link" data-close>Cancel</button><button type="submit" class="add">Continue</button></div>
+    </form>
+    <form id="rate-form" novalidate hidden>
+      <p class="rate-hi" id="rate-hi"></p>
+      <div class="star-pick" role="radiogroup" aria-label="Your rating">
+        <button type="button" role="radio" aria-checked="false" data-star="1" aria-label="1 star">★</button><button type="button" role="radio" aria-checked="false" data-star="2" aria-label="2 stars">★</button><button type="button" role="radio" aria-checked="false" data-star="3" aria-label="3 stars">★</button><button type="button" role="radio" aria-checked="false" data-star="4" aria-label="4 stars">★</button><button type="button" role="radio" aria-checked="false" data-star="5" aria-label="5 stars">★</button>
+        <span class="star-word" id="star-word"></span>
+      </div>
+      <div class="form-grid">
+        <label class="span2"><span>Your review <em>(optional)</em></span><textarea name="text" rows="4" maxlength="1000" placeholder="How's the fit, fabric and print?"></textarea></label>
+        <label class="span2"><span>Name shown <em>(first name only)</em></span><input name="name" maxlength="40" autocomplete="given-name"></label>
+        <input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+      </div>
+      <p class="error" id="rate-error" role="alert" hidden></p>
+      <div class="rate-btns"><button type="button" class="link" data-close>Cancel</button><button type="submit" class="add">Post rating</button></div>
+    </form>
+    <div id="rate-done" hidden>
+      <p class="rate-thanks">Thank you! Your rating is live.</p>
+      <div class="rate-btns"><button type="button" class="add" data-close>Done</button></div>
+    </div>
   </dialog>
 
   <section class="more">
@@ -157,6 +199,6 @@
   </footer>
 </main>
 <script src="/env.js?v=7"></script>
-<script src="/shop.js?v=29"></script>
+<script src="/shop.js?v=30"></script>
 </body>
 </html>

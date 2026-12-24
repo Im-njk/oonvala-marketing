@@ -7,7 +7,7 @@ import json, os, html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CAT = json.load(open(f"{ROOT}/data/catalog.json", encoding="utf-8"))
-V = "29"  # cache-busting version for css/js
+V = "30"  # cache-busting version for css/js
 EMAIL = "kumawatneeraj2@gmail.com"
 IG = "https://www.instagram.com/oonvale.in/"
 SITE = "https://oonvale.in"
@@ -251,6 +251,7 @@ def build_products():
       <p class="no">{esc(label(p))}</p>
       <h1 class="title">{esc(p['name'])}</h1>
       <p class="price" id="price">{price_html(p)}</p>
+      <a class="pdp-rating" id="pdp-rating" href="#reviews" hidden></a>
       <p class="offer-tip" id="offer-tip" hidden></p>
       <p class="desc">{esc(p['long'])}</p>
 
@@ -291,6 +292,47 @@ def build_products():
     <p>Garment measurements in inches, laid flat. Chest is measured all the way around.</p>
     {size_table(st)}
     <form method="dialog"><button class="add">Close</button></form>
+  </dialog>
+
+  <section class="reviews" id="reviews" aria-labelledby="reviews-title">
+    <div class="reviews-head">
+      <h2 id="reviews-title">Ratings &amp; reviews</h2>
+      <button type="button" class="cta ghost" id="rate-open">Rate this piece</button>
+    </div>
+    <div class="reviews-body" id="reviews-body">
+      <p class="reviews-empty" id="reviews-empty">No ratings yet. Bought it? Be the first to rate it.</p>
+    </div>
+  </section>
+
+  <dialog class="sheet rate-sheet" id="rate-dialog" aria-labelledby="rate-title">
+    <h2 id="rate-title">Rate the {esc(p['name'])}</h2>
+    <form id="rate-check" novalidate>
+      <p>Only buyers can rate. Enter the order number from your email and the mobile number you ordered with.</p>
+      <div class="form-grid">
+        <label><span>Order number</span><input name="order" placeholder="OV1001" autocapitalize="characters" maxlength="12" required></label>
+        <label><span>Mobile number</span><input name="phone" type="tel" inputmode="numeric" maxlength="14" required></label>
+      </div>
+      <p class="error" id="rate-check-error" role="alert" hidden></p>
+      <div class="rate-btns"><button type="button" class="link" data-close>Cancel</button><button type="submit" class="add">Continue</button></div>
+    </form>
+    <form id="rate-form" novalidate hidden>
+      <p class="rate-hi" id="rate-hi"></p>
+      <div class="star-pick" role="radiogroup" aria-label="Your rating">
+        {''.join(f'<button type="button" role="radio" aria-checked="false" data-star="{n}" aria-label="{n} star{"s" if n > 1 else ""}">★</button>' for n in range(1, 6))}
+        <span class="star-word" id="star-word"></span>
+      </div>
+      <div class="form-grid">
+        <label class="span2"><span>Your review <em>(optional)</em></span><textarea name="text" rows="4" maxlength="1000" placeholder="How's the fit, fabric and print?"></textarea></label>
+        <label class="span2"><span>Name shown <em>(first name only)</em></span><input name="name" maxlength="40" autocomplete="given-name"></label>
+        <input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+      </div>
+      <p class="error" id="rate-error" role="alert" hidden></p>
+      <div class="rate-btns"><button type="button" class="link" data-close>Cancel</button><button type="submit" class="add">Post rating</button></div>
+    </form>
+    <div id="rate-done" hidden>
+      <p class="rate-thanks">Thank you! Your rating is live.</p>
+      <div class="rate-btns"><button type="button" class="add" data-close>Done</button></div>
+    </div>
   </dialog>
 
   <section class="more">

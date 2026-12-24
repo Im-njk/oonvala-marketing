@@ -273,3 +273,54 @@
   .flt-panel { position: fixed; left: 16px; right: 16px; top: auto; bottom: 16px; min-width: 0; max-height: 60vh; }
   .flt-total { width: 100%; margin-left: 0; }
 }
+
+/* ---------- ratings & reviews ---------- */
+.stars { --r: 0; display: inline-block; font-size: 14px; letter-spacing: 1px; line-height: 1;
+  background: linear-gradient(90deg, #C7892B calc(var(--r) / 5 * 100%), #D9D3C7 calc(var(--r) / 5 * 100%));
+  -webkit-background-clip: text; background-clip: text; color: transparent; }
+@media (forced-colors: active) { .stars { color: CanvasText; background: none; } }
+.card .rating { display: flex; align-items: center; gap: 5px; font-size: 13px; color: var(--ink-soft); }
+.card .rating .rating-n { font-weight: 500; color: var(--charcoal); }
+.card .rating .rating-c { color: var(--muted); }
+.pdp-rating { display: inline-flex; align-items: center; gap: 6px; margin: 8px 0 0; font-size: 15px; color: var(--charcoal); text-decoration: none; }
+.pdp-rating .stars { font-size: 16px; }
+.pdp-rating span:nth-child(2) { font-weight: 500; }
+.pdp-rating .muted { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+.reviews { margin: 56px 0 8px; padding-top: 32px; border-top: 1px solid var(--line); scroll-margin-top: 16px; }
+.reviews-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+.reviews-head h2 { margin: 0; font-size: 28px; }
+.reviews-head .cta { padding: 10px 20px; border-radius: 999px; }
+.reviews-empty { color: var(--muted); margin: 0; }
+.reviews-summary { display: flex; gap: 40px; align-items: center; flex-wrap: wrap; padding: 20px 24px; background: var(--oat); border-radius: 14px; }
+.reviews-summary .big { display: flex; flex-direction: column; gap: 6px; min-width: 120px; }
+.reviews-summary .avg { font-size: 44px; line-height: 1; }
+.reviews-summary .big .stars { font-size: 20px; }
+.reviews-summary .muted, .review .muted { color: var(--muted); font-size: 14px; }
+.bars { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 200px; max-width: 360px; font-size: 14px; }
+.bars li { display: grid; grid-template-columns: 34px 1fr 28px; gap: 10px; align-items: center; }
+.bars .bar { height: 8px; border-radius: 4px; background: #E6DFD3; overflow: hidden; }
+.bars .bar i { display: block; height: 100%; background: #C7892B; border-radius: 4px; }
+.bars li > span:last-child { text-align: right; }
+.review-list { list-style: none; margin: 8px 0 0; padding: 0; }
+.review { padding: 18px 0; border-bottom: 1px solid var(--line); }
+.review-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.review-top b { font-weight: 500; }
+.review .verified { font-size: 12px; color: var(--olive); }
+.review p { margin: 8px 0 0; line-height: 1.55; }
+.review .review-meta { font-size: 13px; color: var(--muted); }
+.rate-sheet { max-width: 520px; }
+.rate-sheet form { display: flex; flex-direction: column; gap: 16px; margin-top: 8px; }
+.rate-sheet .form-grid { grid-template-columns: 1fr 1fr; }
+.rate-btns { display: flex; justify-content: flex-end; align-items: center; gap: 16px; }
+.rate-btns .add { flex: 0 0 auto; padding: 0 28px; }
+.rate-hi { color: var(--charcoal) !important; font-size: 17px !important; margin: 0 !important; }
+.star-pick { display: flex; align-items: center; gap: 4px; }
+.star-pick button { border: 0; background: none; padding: 2px; font-size: 38px; line-height: 1; color: #D9D3C7; cursor: pointer; border-radius: 6px; }
+.star-pick button.on { color: #C7892B; }
+.star-pick button:focus-visible { outline: 2px solid var(--charcoal); outline-offset: 2px; }
+.star-word { margin-left: 10px; font-size: 15px; color: var(--ink-soft); }
+.rate-thanks { color: var(--charcoal) !important; font-size: 18px !important; }
+.rate-links { margin-top: 18px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.rate-links-t { margin: 0; }
+.rate-links .cta { padding: 10px 18px; border-radius: 999px; text-decoration: none; }
+@media (max-width: 640px) { .rate-sheet .form-grid { grid-template-columns: 1fr; } .reviews-summary { gap: 20px; } }
