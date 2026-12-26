@@ -17,8 +17,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/style.css?v=33">
-  <link rel="stylesheet" href="/shop.css?v=33">
+  <link rel="stylesheet" href="/style.css?v=34">
+  <link rel="stylesheet" href="/shop.css?v=34">
   
 </head>
 <body>
@@ -58,7 +58,7 @@
       </div>
 
       <div class="field">
-        <div class="field-head"><span>Size</span><button type="button" class="link" id="open-sizes">Size chart</button></div>
+        <div class="field-head"><span>Size</span><span class="size-links"><button type="button" class="link" id="open-sizes">Size chart</button></span></div>
         <div class="size-row"><button type="button" class="size" data-size="XS" aria-pressed="false">XS</button><button type="button" class="size" data-size="S" aria-pressed="false">S</button><button type="button" class="size" data-size="M" aria-pressed="false">M</button><button type="button" class="size" data-size="L" aria-pressed="false">L</button><button type="button" class="size" data-size="XL" aria-pressed="false">XL</button><button type="button" class="size" data-size="XXL" aria-pressed="false">XXL</button></div>
         <p class="hint">Cropped fit that sits at the waist. Take your usual size.</p>
       </div>
@@ -72,6 +72,13 @@
       <p class="error" id="add-error" role="alert" hidden></p>
       <a class="go-bag" id="go-bag" href="/bag/">Go to bag <span class="go-bag-n" data-bag-count hidden>0</span></a>
       <p class="added" id="added" role="status" hidden>Added to your bag.</p>
+
+      <ul class="trust" aria-label="Why shop with us">
+        <li><span class="ti" aria-hidden="true">🚚</span> Free delivery across Rajasthan</li>
+        <li><span class="ti" aria-hidden="true">🔒</span> Secure prepaid checkout by Razorpay: UPI, cards, net banking</li>
+        <li><span class="ti" aria-hidden="true">↺</span> Free replacement if it arrives damaged or misprinted</li>
+        <li><span class="ti" aria-hidden="true">💬</span> Unsure about size? <a href="/contact/">Message us</a> before you order</li>
+      </ul>
 
       <ul class="facts">
         <li><strong>Fit</strong> Women&#x27;s cropped fit, sits at the waist, ribbed cuffs and hem</li>
@@ -90,6 +97,7 @@
     <table class="sizes-table"><thead><tr><th>Size</th><th>Chest (in)</th><th>Length (in)</th></tr></thead><tbody><tr><th>XS</th><td>32</td><td>16</td></tr><tr><th>S</th><td>34</td><td>16.5</td></tr><tr><th>M</th><td>36</td><td>17</td></tr><tr><th>L</th><td>38</td><td>17.5</td></tr><tr><th>XL</th><td>40</td><td>18</td></tr><tr><th>XXL</th><td>42</td><td>18.5</td></tr></tbody></table>
     <form method="dialog"><button class="add">Close</button></form>
   </dialog>
+
 
   <section class="reviews" id="reviews" aria-labelledby="reviews-title">
     <div class="reviews-head">
@@ -211,6 +219,6 @@
   </footer>
 </main>
 <script src="/env.js?v=7"></script>
-<script src="/shop.js?v=33"></script>
+<script src="/shop.js?v=34"></script>
 </body>
 </html>

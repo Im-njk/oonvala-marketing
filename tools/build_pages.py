@@ -7,7 +7,7 @@ import json, os, html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CAT = json.load(open(f"{ROOT}/data/catalog.json", encoding="utf-8"))
-V = "33"  # cache-busting version for css/js
+V = "34"  # cache-busting version for css/js
 EMAIL = "kumawatneeraj2@gmail.com"
 IG = "https://www.instagram.com/oonvale.in/"
 SITE = "https://oonvale.in"
@@ -206,9 +206,38 @@ def size_table(st):
     note = f'<p class="hint">{esc(st["chart_note"])}</p>' if st.get("chart_note") else ""
     return f"""<table class="sizes-table"><thead><tr><th>Size</th><th>Chest (in)</th><th>Length (in)</th></tr></thead><tbody>{rows}</tbody></table>{note}"""
 
+def fit_of(p, st):
+    return st["fit"] if p.get("vale") != "01" else "Unisex oversized, dropped shoulders, kangaroo pocket"
+
+def finder_html(st, oversized):
+    chart = json.dumps({s: st["size_chart_in"][s] for s in st["sizes"]})
+    heights = "".join(f'<option value="{f*12+i}"{" selected" if (f, i) == (5, 7) else ""}>{f}\'{i}"</option>' for f in (4, 5, 6) for i in range(12) if 58 <= f*12+i <= 78)
+    fitq = ('''<fieldset class="finder-fit"><legend>How do you like it?</legend>
+        <label><input type="radio" name="fit" value="0" checked> Relaxed and roomy, as designed</label>
+        <label><input type="radio" name="fit" value="-1"> A bit closer to the body</label>
+      </fieldset>''' if oversized else "")
+    return f"""
+  <dialog class="sheet finder-sheet" id="finder-dialog" aria-labelledby="finder-title" data-chart='{esc(chart)}' data-oversized="{'1' if oversized else '0'}">
+    <h2 id="finder-title">Find my size</h2>
+    <form id="finder-form" novalidate>
+      <div class="form-grid">
+        <label><span>Height</span><select name="height">{heights}</select></label>
+        <label><span>Weight (kg)</span><input name="weight" type="number" inputmode="numeric" min="30" max="160" placeholder="e.g. 68" required></label>
+      </div>
+      {fitq}
+      <p class="error" id="finder-error" role="alert" hidden></p>
+      <div class="rate-btns"><button type="button" class="link" data-close>Close</button><button type="submit" class="add">Show my size</button></div>
+    </form>
+    <div class="finder-result" id="finder-result" hidden>
+      <p class="finder-size">We suggest <strong id="finder-pick"></strong></p>
+      <p class="hint" id="finder-why"></p>
+      <div class="rate-btns"><button type="button" class="link" id="finder-again">Change answers</button><button type="button" class="add" id="finder-choose">Choose this size</button></div>
+    </div>
+  </dialog>"""
+
 FIT_HINT = {
-    "UH32": "Oversized fit. Take your usual size for a relaxed look, one size down for a closer fit.",
-    "UH35": "Oversized fit. Take your usual size for a relaxed look, one size down for a closer fit.",
+    "UH32": "Oversized fit. Take your usual T-shirt size for the relaxed look, or one size down for a closer fit.",
+    "UH35": "Oversized fit. Take your usual T-shirt size for the relaxed look, or one size down for a closer fit.",
     "FC32": "Cropped fit that sits at the waist. Take your usual size.",
     "FA30": "Cropped bomber that sits at the waist. Take your usual size.",
 }
@@ -221,6 +250,8 @@ def build_products():
         thumbs = "".join(f'<button type="button" class="thumb" data-view="{k}" aria-pressed="{"true" if j == 0 else "false"}"><img src="{c0[k]}" alt="{lab} view" width="784" height="980"></button>'
                          for j, (k, lab) in enumerate(views))
         has3 = "3XL" in st["sizes"] and p["price_3xl"] != p["price"]
+        oversized = "oversized" in (fit_of(p, st)).lower()
+        finder = not (fit_of(p, st)).lower().startswith("women")
         hint = FIT_HINT.get(p["style"], "Regular fit. Take your usual size.") + (" 3XL is ₹100 more." if has3 else "")
         where = p.get("print_desc") or {"pocket": "Small, on the left chest", "a4": "Centre chest, about 8 × 11 in", "a3": "Across the upper back, about 13 × 18 in"}[p["area"]]
         method = "printed edge to edge (sublimation)" if p["print_type_id"] == "2" else "direct-to-garment"
@@ -261,7 +292,7 @@ def build_products():
       </div>
 
       <div class="field">
-        <div class="field-head"><span>Size</span><button type="button" class="link" id="open-sizes">Size chart</button></div>
+        <div class="field-head"><span>Size</span><span class="size-links">{'<button type="button" class="link" id="open-finder">Find my size</button>' if finder else ''}<button type="button" class="link" id="open-sizes">Size chart</button></span></div>
         <div class="size-row">{sizes}</div>
         <p class="hint">{esc(hint)}</p>
       </div>
@@ -275,6 +306,13 @@ def build_products():
       <p class="error" id="add-error" role="alert" hidden></p>
       <a class="go-bag" id="go-bag" href="/bag/">Go to bag <span class="go-bag-n" data-bag-count hidden>0</span></a>
       <p class="added" id="added" role="status" hidden>Added to your bag.</p>
+
+      <ul class="trust" aria-label="Why shop with us">
+        <li><span class="ti" aria-hidden="true">🚚</span> Free delivery across {AREA}</li>
+        <li><span class="ti" aria-hidden="true">🔒</span> Secure prepaid checkout by Razorpay: UPI, cards, net banking</li>
+        <li><span class="ti" aria-hidden="true">↺</span> Free replacement if it arrives damaged or misprinted</li>
+        <li><span class="ti" aria-hidden="true">💬</span> Unsure about size? <a href="/contact/">Message us</a> before you order</li>
+      </ul>
 
       <ul class="facts">
         <li><strong>Fit</strong> {esc(fit)}</li>
@@ -293,6 +331,7 @@ def build_products():
     {size_table(st)}
     <form method="dialog"><button class="add">Close</button></form>
   </dialog>
+{finder_html(st, oversized) if finder else ''}
 
   <section class="reviews" id="reviews" aria-labelledby="reviews-title">
     <div class="reviews-head">

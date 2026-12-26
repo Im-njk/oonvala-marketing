@@ -189,6 +189,46 @@ async function initProduct(root) {
   const dlg = $("#sizes-dialog");
   $("#open-sizes").addEventListener("click", () => (dlg.showModal ? dlg.showModal() : dlg.setAttribute("open", "")));
 
+  const fd = $("#finder-dialog");
+  if (fd) {
+    const chart = JSON.parse(fd.dataset.chart), order = Object.keys(chart);
+    const form = $("#finder-form"), res = $("#finder-result"), ferr = $("#finder-error");
+    let pick = null;
+    const open = () => { form.hidden = false; res.hidden = true; ferr.hidden = true; fd.showModal ? fd.showModal() : fd.setAttribute("open", ""); ph("size_finder_opened", { product: p.slug }); };
+    $("#open-finder").addEventListener("click", open);
+    $$("[data-close]", fd).forEach(b => b.addEventListener("click", () => fd.close()));
+    $("#finder-again").addEventListener("click", () => { form.hidden = false; res.hidden = true; });
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      const h = Number(form.elements.height.value), w = Number(form.elements.weight.value);
+      if (!w || w < 30 || w > 160) { ferr.textContent = "Please enter your weight in kg."; ferr.hidden = false; return; }
+      // usual T-shirt size from weight, one up for tall builds
+      const BANDS = [["S", 58], ["M", 67], ["L", 77], ["XL", 87], ["XXL", 98], ["3XL", 999]];
+      const ALL = BANDS.map(b => b[0]);
+      let i = BANDS.findIndex(b => w <= b[1]);
+      if (h >= 72 && i < ALL.length - 1) i++;                       // 6'0" and up: longer body
+      if (h <= 62 && w <= 62 && i > 0) i--;                          // 5'2" and under, light build
+      const fitAdj = Number((form.elements.fit && form.elements.fit.value) || 0);
+      i = Math.max(0, Math.min(ALL.length - 1, i + fitAdj));
+      let s = ALL[i];
+      if (!order.includes(s)) s = ALL.slice(0, i + 1).reverse().find(x => order.includes(x)) || order[order.length - 1];
+      pick = s;
+      const [chest, len] = chart[s];
+      $("#finder-pick").textContent = s;
+      $("#finder-why").textContent = `This ${s} measures ${chest} in around the chest and ${len} in long. ` +
+        (fd.dataset.oversized === "1" ? (fitAdj ? "You picked a closer fit, so we went one size down from your usual. " : "It's cut roomy on purpose, so it should feel relaxed. ") : "") +
+        "This is a guide from your height and weight. If you're between sizes, lay your favourite hoodie flat and compare with the size chart.";
+      form.hidden = true; res.hidden = false;
+      ph("size_finder_result", { product: p.slug, height_in: h, weight_kg: w, closer: !!fitAdj, size: s });
+    });
+    $("#finder-choose").addEventListener("click", () => {
+      const b = $$(".size").find(x => x.dataset.size === pick);
+      if (b) b.click();
+      fd.close();
+      ph("size_finder_chosen", { product: p.slug, size: pick });
+    });
+  }
+
   $("#add").addEventListener("click", () => {
     if (!size) { err.textContent = "Please choose a size."; err.hidden = false; return; }
     addToBag({ slug: p.slug, colour, size, qty });

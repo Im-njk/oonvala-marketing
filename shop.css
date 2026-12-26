@@ -347,3 +347,18 @@
 .photo-view img { display: block; max-width: min(92vw, 900px); max-height: 86vh; border-radius: 10px; }
 .photo-view form { position: absolute; top: 8px; right: 8px; }
 .photo-close { width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(0,0,0,.55); color: #fff; font-size: 24px; cursor: pointer; }
+
+/* size finder + trust strip */
+.size-links { display: inline-flex; gap: 14px; }
+.finder-sheet select { width: 100%; min-height: 48px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); font: inherit; color: var(--charcoal); }
+.finder-fit { border: 0; padding: 0; margin: 14px 0 0; display: flex; flex-direction: column; gap: 10px; }
+.finder-fit legend { font-size: 14px; font-weight: 500; margin-bottom: 8px; color: var(--charcoal); }
+.finder-fit label { display: flex; align-items: center; gap: 10px; font-size: 15px; color: var(--ink-soft); }
+.finder-fit input { width: 18px; height: 18px; accent-color: var(--charcoal); }
+.finder-size { font-size: 20px; margin: 4px 0 8px; }
+.finder-size strong { font-size: 28px; font-weight: 600; margin-left: 4px; }
+.finder-result .hint { margin-bottom: 16px; }
+.trust { list-style: none; margin: 16px 0 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; display: flex; flex-direction: column; gap: 9px; font-size: 14px; color: var(--ink-soft); }
+.trust li { display: flex; gap: 10px; align-items: baseline; }
+.trust .ti { width: 18px; flex: none; text-align: center; }
+.trust a { color: var(--charcoal); text-decoration: underline; text-underline-offset: 2px; }
