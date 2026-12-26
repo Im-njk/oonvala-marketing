@@ -350,8 +350,15 @@
 
 /* size finder + trust strip */
 .size-links { display: inline-flex; gap: 14px; }
-.finder-sheet select { width: 100%; min-height: 48px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); font: inherit; color: var(--charcoal); }
-.finder-fit { border: 0; padding: 0; margin: 14px 0 0; display: flex; flex-direction: column; gap: 10px; }
+.finder-sheet { max-width: 440px; }
+.finder-sheet form { display: flex; flex-direction: column; gap: 18px; margin-top: 14px; }
+.finder-sheet .form-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+.finder-sheet .form-grid label { min-width: 0; }
+.finder-sheet select, .finder-sheet input[type=number] { width: 100%; min-width: 0; min-height: 48px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; font: inherit; font-size: 16px; color: var(--charcoal); box-sizing: border-box; }
+.finder-sheet select { appearance: auto; }
+.finder-sheet .rate-btns { margin-top: 4px; }
+.finder-sheet .error { margin: 0; }
+.finder-fit { border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
 .finder-fit legend { font-size: 14px; font-weight: 500; margin-bottom: 8px; color: var(--charcoal); }
 .finder-fit label { display: flex; align-items: center; gap: 10px; font-size: 15px; color: var(--ink-soft); }
 .finder-fit input { width: 18px; height: 18px; accent-color: var(--charcoal); }
