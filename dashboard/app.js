@@ -679,9 +679,13 @@
       const startToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
       const from = range === "all" ? 0 : range === "1" ? startToday : startToday - (Number(range) - 1) * day;
       const stats = new Map(d.products.map(p => [p.slug, { p, views: 0, adds: 0, viewers: new Set(), adders: new Set(), sold: 0, revenue: 0 }]));
-      d.events.forEach(([t, isAdd, slug, v]) => {
+      const places = new Map(), states = new Map();
+      d.events.forEach(([t, isAdd, slug, v, , , , , , city, state, country]) => {
         const s = stats.get(slug); if (!s || t < from) return;
+        if (cat !== "all" && s.p.category !== cat) return;
         if (isAdd) { s.adds++; s.adders.add(v); } else { s.views++; s.viewers.add(v); }
+        addPlace(places, city, state, country, isAdd ? "add" : "view", v);
+        addPlace(states, "", state, country, isAdd ? "add" : "view", v);
       });
       d.sales.forEach(([t, slug, q, amt]) => { const s = stats.get(slug); if (s && t >= from) { s.sold += q; s.revenue += amt; } });
       let rows = [...stats.values()].filter(s => cat === "all" || s.p.category === cat);
@@ -721,6 +725,7 @@
             h("td", { class: "r hide-s", text: pct(s.adders.size, s.viewers.size) }),
             h("td", { class: "r", text: num(s.sold) }),
             h("td", { class: "r hide-s", text: s.revenue ? inr(s.revenue) : "–" }))))))),
+        h("div", { class: "grid g-2" }, placesCard("Views by state", states), placesCard("Views by city", places, PLACE_NOTE)),
         h("p", { class: "sub mt", text: "Tap a product to see every view, where it came from (UTM source), and which views led to add to bag or a purchase. A view is counted once per visitor per product every 30 minutes. Add rate = visitors who added it ÷ visitors who opened it. Your own visits count too." })
       );
     };
@@ -729,6 +734,28 @@
   }
 
   /* ---------------- one product: every view, its source, and what it led to ---------------- */
+  const placeName = (city, state, country) => {
+    if (!city && !state) return country && country !== "India" ? country : "Not recorded";
+    return [city, state].filter(Boolean).join(", ") + (country && country !== "India" ? " · " + country : "");
+  };
+  // places table: rows of { label, views, visitors:Set, adds }
+  const placesCard = (title, list, note) => {
+    const rows = [...list.values()].sort((a, b) => b.views - a.views || b.adds - a.adds);
+    return h("section", { class: "card flush mt" }, h("h2", { class: "pad", text: title }),
+      rows.length ? h("div", { class: "table-scroll" }, h("table", { class: "data" },
+        h("thead", {}, h("tr", {}, h("th", { text: "Place" }), h("th", { class: "r", text: "Views" }), h("th", { class: "r hide-s", text: "Visitors" }), h("th", { class: "r", text: "Added" }))),
+        h("tbody", {}, rows.slice(0, 50).map(r => h("tr", {},
+          h("td", { text: r.label }), h("td", { class: "r", text: num(r.views) }), h("td", { class: "r hide-s", text: num(r.visitors.size) }), h("td", { class: "r", text: num(r.adds) })))))) :
+        h("p", { class: "empty", text: "No views in this period." }),
+      note ? h("p", { class: "sub pad", text: note }) : null);
+  };
+  const PLACE_NOTE = "Place is worked out from the visitor's internet address, so it's approximate: mobile data often shows a nearby big city (for example Jaipur or Delhi). Views before 26 Dec 2026 show 'Not recorded'.";
+  const addPlace = (map, city, state, country, kind, v) => {
+    const label = placeName(city, state, country);
+    if (!map.has(label)) map.set(label, { label, views: 0, visitors: new Set(), adds: 0 });
+    const r = map.get(label);
+    if (kind === "add") r.adds++; else { r.views++; r.visitors.add(v); }
+  };
   const SRC_LABEL = { direct: "Direct", "": "Not recorded" };
   const srcName = (src, med) => (SRC_LABEL[src] !== undefined ? SRC_LABEL[src] : src) + (med ? " · " + med : "");
   async function viewProduct(slug, fresh) {
@@ -744,8 +771,8 @@
 
     // views of this product, each with what the same visitor did next (before their next view, within 7 days)
     const views = [], adds = [], sales = d.sales.filter(x => x[1] === slug);
-    d.events.filter(e => e[2] === slug).forEach(([t, isAdd, , v, src, med, cmp, col, size]) =>
-      (isAdd ? adds : views).push({ t, v, src, med, cmp, col, size }));
+    d.events.filter(e => e[2] === slug).forEach(([t, isAdd, , v, src, med, cmp, col, size, city, state, country]) =>
+      (isAdd ? adds : views).push({ t, v, src, med, cmp, col, size, place: placeName(city || "", state || "", country || "") }));
     views.sort((a, b) => a.t - b.t);
     const byVisitor = new Map();
     views.forEach(x => { if (!byVisitor.has(x.v)) byVisitor.set(x.v, []); byVisitor.get(x.v).push(x); });
@@ -769,6 +796,9 @@
       addsIn.forEach(a => { row(a.src, a.med).adds++; });
       salesIn.forEach(x => { const r = row(x[6], x[7]); r.bought += x[2]; r.revenue += x[3]; });
       const srcRows = [...src.values()].sort((a, b) => b.views - a.views || b.adds - a.adds);
+      const pl = new Map();
+      inRange.forEach(x => { if (!pl.has(x.place)) pl.set(x.place, { label: x.place, views: 0, visitors: new Set(), adds: 0 }); const r = pl.get(x.place); r.views++; r.visitors.add(x.v); });
+      addsIn.forEach(a => { if (!pl.has(a.place)) pl.set(a.place, { label: a.place, views: 0, visitors: new Set(), adds: 0 }); pl.get(a.place).adds++; });
 
       const shown = inRange.filter(x => srcFilter === "all" || (x.src + "|" + x.med) === srcFilter).slice().reverse();
       const visitors = new Set(inRange.map(x => x.v)), adders = new Set(addsIn.map(a => a.v));
@@ -806,14 +836,16 @@
               h("td", { text: srcName(r.src, r.med) }), h("td", { class: "r", text: num(r.views) }), h("td", { class: "r hide-s", text: num(r.visitors.size) }),
               h("td", { class: "r", text: num(r.adds) }), h("td", { class: "r", text: num(r.bought) }), h("td", { class: "r hide-s", text: r.revenue ? inr(r.revenue) : "–" })))))) :
             h("p", { class: "empty", text: "No views in this period." })),
+        placesCard("Where viewers are", pl, PLACE_NOTE),
         h("section", { class: "card flush mt" }, h("h2", { class: "pad", text: srcFilter === "all" ? "Every view" : "Views from " + srcName(...srcFilter.split("|")) }),
           shown.length ? h("div", { class: "table-scroll" }, h("table", { class: "data views" },
-            h("thead", {}, h("tr", {}, h("th", { text: "When" }), h("th", { class: "hide-s", text: "Source" }), h("th", { class: "hide-s", text: "Campaign" }), h("th", { text: "What happened" }))),
+            h("thead", {}, h("tr", {}, h("th", { text: "When" }), h("th", { class: "hide-s", text: "Source" }), h("th", { class: "hide-s", text: "Campaign" }), h("th", { class: "hide-s", text: "Place" }), h("th", { text: "What happened" }))),
             h("tbody", {}, shown.slice(0, 300).map(x => h("tr", {},
               h("td", { class: "when" }, h("span", { text: fmtTime(x.t) }), h("span", { class: "show-s src", text: srcName(x.src, x.med) }),
-                h("span", { class: "sub block", text: "Visitor " + x.v.slice(0, 6) })),
+                h("span", { class: "sub block", text: "Visitor " + x.v.slice(0, 6) }), h("span", { class: "show-s sub block", text: x.place })),
               h("td", { class: "hide-s", text: srcName(x.src, x.med) }),
               h("td", { class: "hide-s sub", text: x.cmp || "–" }),
+              h("td", { class: "hide-s", text: x.place }),
               h("td", {}, h("div", { class: "chips" }, outcome(x)))))))) :
             h("p", { class: "empty", text: "No views in this period." })),
         h("p", { class: "sub mt", text: "Source is where the visitor came from: the link's utm_source and utm_medium, else the site that sent them, else Direct. It is kept for 30 days, so a visitor who came from an ad and comes back later still shows the ad. A view gets credit for an add to bag or a purchase by the same visitor before their next view of this product, up to 7 days later. Views before 24 Dec 2026 show 'Not recorded'." }),

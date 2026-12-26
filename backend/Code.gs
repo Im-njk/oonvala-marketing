@@ -624,7 +624,9 @@ function syncTracking() {
 
 /* ---------------- product analytics: who opened a product, who added it to the bag ---------------- */
 var EVENTS_SHEET = "Product events";
-var EVENT_COLS = ["Time", "Event", "Product", "Colour", "Size", "Visitor", "Source", "Medium", "Campaign"];
+var EVENT_COLS = ["Time", "Event", "Product", "Colour", "Size", "Visitor", "Source", "Medium", "Campaign", "City", "State", "Country"];
+/** A place name as the store sends it: no markup, at most 40 characters. */
+function place_(v) { return String(v || "").replace(/[<>"=\\]/g, "").replace(/^[\s=+\-@]+/, "").trim().slice(0, 40); }
 function eventsSheet_() { return sheetWithCols_(EVENTS_SHEET, EVENT_COLS); }
 /** utm_source / medium / campaign as the store sends them: lower case, letters, digits and . _ - only. */
 function attr_(v) { return String(v || "").toLowerCase().replace(/[^a-z0-9_.\- ]/g, "").trim().slice(0, 60); }
@@ -646,7 +648,8 @@ function trackEvent_(d) {
   var colour = p.colours.some(function (c) { return c.code === d.colour; }) ? d.colour : "";
   var size = sizesOf_(p).indexOf(d.size) >= 0 ? d.size : "";
   appendRow_(eventsSheet_(), { "Time": new Date(), "Event": ev, "Product": slug, "Colour": colour, "Size": size, "Visitor": visitor,
-    "Source": attr_(d.src) || "direct", "Medium": attr_(d.med), "Campaign": attr_(d.cmp) });
+    "Source": attr_(d.src) || "direct", "Medium": attr_(d.med), "Campaign": attr_(d.cmp),
+    "City": place_(d.city), "State": place_(d.region), "Country": place_(d.country) });
   return { ok: true };
 }
 
@@ -657,10 +660,11 @@ function adminProducts_() {
     return { slug: p.slug, name: p.name, no: p.no, style: st.name || "Oversized Hoodie", category: p.category || "oversized-hoodies",
              img: p.colours[0].img, price: p.price, colours: p.colours.map(function (c) { return { code: c.code, name: c.name }; }) };
   });
-  // [time, isAdd, slug, visitor, source, medium, campaign, colour, size]; source is "" for events saved before 24 Dec 2026
+  // [time, isAdd, slug, visitor, source, medium, campaign, colour, size, city, state, country]; source is "" before 24 Dec 2026, place "" before 26 Dec 2026
   var events = readRows_(eventsSheet_()).map(function (r) {
     return [new Date(r["Time"]).getTime(), r["Event"] === "add" ? 1 : 0, String(r["Product"]), String(r["Visitor"]),
-            String(r["Source"] || ""), String(r["Medium"] || ""), String(r["Campaign"] || ""), String(r["Colour"] || ""), String(r["Size"] || "")];
+            String(r["Source"] || ""), String(r["Medium"] || ""), String(r["Campaign"] || ""), String(r["Colour"] || ""), String(r["Size"] || ""),
+            String(r["City"] || ""), String(r["State"] || ""), String(r["Country"] || "")];
   });
   // [time, slug, qty, amount, visitor, order no, source, medium, campaign, colour, size]
   var sales = [];

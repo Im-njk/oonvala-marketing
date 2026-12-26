@@ -7,7 +7,7 @@ import json, os, html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CAT = json.load(open(f"{ROOT}/data/catalog.json", encoding="utf-8"))
-V = "36"  # cache-busting version for css/js
+V = "37"  # cache-busting version for css/js
 EMAIL = "kumawatneeraj2@gmail.com"
 IG = "https://www.instagram.com/oonvale.in/"
 SITE = "https://oonvale.in"
@@ -628,6 +628,7 @@ POLICIES = {
   <li><strong>PostHog</strong>, to understand how the site is used and fix problems. It doesn't build a profile with your name or contact details.</li>
   <li><strong>Meta Pixel</strong>, to measure our Facebook and Instagram ads. When you place an order, Meta also receives a scrambled (hashed) copy of your contact details so it can match the sale to an ad.</li>
 </ul>
+<p>To see which towns and states our visitors come from, the shop also looks up your approximate location (city, state and country) from your internet address using GeoJS. We save only the place name with the pages you view, never your exact address or internet address, and keep it in your browser for 12 hours so we don't look it up again.</p>
 <p>You can block or clear these cookies in your browser settings; the shop still works without them.</p>
 <h2>How we use it</h2>
 <ul>
@@ -639,7 +640,7 @@ POLICIES = {
   <li>Our print and fulfilment partner, Qikink, and the courier delivering your order, only what they need to deliver it.</li>
   <li>Our payment provider, Razorpay, when you pay. Card and bank details go straight to Razorpay; we never see or store them.</li>
   <li>Google, which stores our order records (Google Sheets and Gmail).</li>
-  <li>PostHog and Meta, for the analytics described above.</li>
+  <li>PostHog, Meta and GeoJS, for the analytics described above.</li>
 </ul>
 <p>We never sell your information.</p>
 <h2>How long we keep it</h2>

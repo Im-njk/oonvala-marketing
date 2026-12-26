@@ -126,9 +126,25 @@ function ph(event, props) {
   if (window.oonvaleTrack) window.oonvaleTrack(event, props);
 }
 
-function trackEvent(event, data) {
+/* approximate place from the visitor's IP (city, state, country), looked up once and kept for 12 hours */
+const GEO_KEY = "oonvale-geo";
+let geoPromise = null;
+function geo() {
+  if (geoPromise) return geoPromise;
+  try { const g = JSON.parse(localStorage.getItem(GEO_KEY) || "null"); if (g && Date.now() - g.t < 12 * 3600e3) return (geoPromise = Promise.resolve(g)); } catch (e) {}
+  geoPromise = fetch("https://get.geojs.io/v1/ip/geo.json", { cache: "no-store" }).then(r => r.json()).then(j => {
+    const g = { city: j.city || "", region: j.region || "", country: j.country || "", t: Date.now() };
+    try { localStorage.setItem(GEO_KEY, JSON.stringify(g)); } catch (e) {}
+    return g;
+  }).catch(() => ({ city: "", region: "", country: "" }));
+  return geoPromise;
+}
+const geoSoon = () => Promise.race([geo(), new Promise(r => setTimeout(() => r({ city: "", region: "", country: "" }), 1500))]);
+
+async function trackEvent(event, data) {
   if (/^(localhost|127\.)/.test(location.hostname)) return;
-  const body = JSON.stringify({ action: "event", event, visitor: visitorId(), ...attrFields(), ...data });
+  const g = await geoSoon();
+  const body = JSON.stringify({ action: "event", event, visitor: visitorId(), ...attrFields(), city: g.city, region: g.region, country: g.country, ...data });
   try {
     if (navigator.sendBeacon && navigator.sendBeacon(API_URL, new Blob([body], { type: "text/plain" }))) return;
   } catch (e) {}
