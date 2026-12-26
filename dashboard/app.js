@@ -260,7 +260,15 @@
   }
 
   /* ---------------- overview ---------------- */
-  const RANGES = [["1", "Today"], ["7", "7 days"], ["30", "30 days"], ["90", "90 days"], ["all", "All time"]];
+  const RANGES = [["h1", "Last hour"], ["h6", "6 hours"], ["h12", "12 hours"], ["1", "Today"], ["7", "7 days"], ["30", "30 days"], ["90", "90 days"], ["all", "All time"]];
+  /** Start of a date range in ms: "hN" = the last N hours, "1" = since midnight, "N" = the last N calendar days, "all" = everything. */
+  const rangeFrom = (range, now = new Date()) => {
+    if (range === "all") return 0;
+    if (/^h\d+$/.test(range)) return now.getTime() - Number(range.slice(1)) * 3600000;
+    const startToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    return range === "1" ? startToday : startToday - (Number(range) - 1) * 86400000;
+  };
+  const isHours = range => /^h\d+$/.test(range);
   async function viewOverview(_, fresh) {
     const o = await load("overview", fresh);
     let range = store.get("oonvale-dash-range") || "30";
@@ -268,7 +276,7 @@
     const paint = () => {
       const now = new Date(), day = 86400000;
       const startToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
-      const from = range === "all" ? 0 : range === "1" ? startToday : startToday - (Number(range) - 1) * day;
+      const from = rangeFrom(range, now);
       const span = range === "all" ? null : now.getTime() - from;
       const paid = o.orders.filter(x => !["unpaid", "cancelled"].includes(x.stage));
       const inR = paid.filter(x => D(x.time).getTime() >= from);
@@ -278,11 +286,19 @@
       const unpaid = o.orders.filter(x => x.stage === "unpaid" && D(x.time).getTime() >= from);
       const lines = o.lines.filter(l => D(l.time).getTime() >= from);
       const wl7 = o.waitlist.filter(t => D(t).getTime() >= now.getTime() - 7 * day).length;
-      const delta = (a, b) => !span ? "" : b ? `${a >= b ? "▲" : "▼"} ${Math.abs(Math.round((a - b) / b * 100))}% vs previous ${RANGES.find(r => r[0] === range)[1].toLowerCase()}` : a ? "New this period" : "";
+      const delta = (a, b) => !span ? "" : b ? `${a >= b ? "▲" : "▼"} ${Math.abs(Math.round((a - b) / b * 100))}% vs previous ${({ h1: "hour", h6: "6 hours", h12: "12 hours", "1": "day" })[range] || RANGES.find(r => r[0] === range)[1].toLowerCase()}` : a ? "New this period" : "";
 
       // buckets
       let buckets = [];
-      if (range === "1") {
+      if (isHours(range)) {
+        const hrs = Number(range.slice(1)), n = hrs === 1 ? 6 : hrs, size = hrs * 3600000 / n;
+        for (let i = 0; i < n; i++) {
+          const t = from + i * size, d0 = new Date(t), d1 = new Date(t + size);
+          const hm = d => d.toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" });
+          buckets.push({ t, label: `${hm(d0)}–${hm(d1)}`, short: i % Math.max(1, Math.round(n / 4)) === 0 ? hm(d0) : "", value: 0, count: 0 });
+        }
+        inR.forEach(x => { const i = Math.min(n - 1, Math.floor((D(x.time).getTime() - from) / size)); if (i >= 0) { buckets[i].value += x.total; buckets[i].count++; } });
+      } else if (range === "1") {
         for (let hr = 0; hr < 24; hr++) buckets.push({ key: hr, label: `${hr}:00–${hr + 1}:00`, short: hr % 6 === 0 ? `${hr}:00` : "", value: 0, count: 0 });
         inR.forEach(x => { const b = buckets[D(x.time).getHours()]; b.value += x.total; b.count++; });
       } else {
@@ -298,7 +314,7 @@
           for (let i = buckets.length - 1; i >= 0; i--) if (t >= buckets[i].t) { buckets[i].value += x.total; buckets[i].count++; break; }
         });
       }
-      const chart = barChart(buckets, "Revenue by " + (range === "1" ? "hour" : "period"));
+      const chart = barChart(buckets, "Revenue by " + (range === "1" || range === "h6" || range === "h12" ? "hour" : range === "h1" ? "10 minutes" : "period"));
 
       const group = (arr, key, val) => {
         const m = new Map(); arr.forEach(a => m.set(key(a), (m.get(key(a)) || 0) + val(a)));
@@ -677,7 +693,7 @@
     const paint = () => {
       const now = new Date(), day = 86400000;
       const startToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
-      const from = range === "all" ? 0 : range === "1" ? startToday : startToday - (Number(range) - 1) * day;
+      const from = rangeFrom(range, now);
       const stats = new Map(d.products.map(p => [p.slug, { p, views: 0, adds: 0, viewers: new Set(), adders: new Set(), sold: 0, revenue: 0 }]));
       const places = new Map(), states = new Map();
       d.events.forEach(([t, isAdd, slug, v, , , , , , city, state, country]) => {
@@ -785,7 +801,7 @@
     const paint = () => {
       const now = new Date(), day = 86400000;
       const startToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
-      const from = range === "all" ? 0 : range === "1" ? startToday : startToday - (Number(range) - 1) * day;
+      const from = rangeFrom(range, now);
       const inRange = views.filter(x => x.t >= from);
       const addsIn = adds.filter(a => a.t >= from), salesIn = sales.filter(x => x[0] >= from);
 
