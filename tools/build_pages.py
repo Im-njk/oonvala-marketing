@@ -318,7 +318,6 @@ def build_products():
         <li><strong>Fit</strong> {esc(fit)}</li>
         <li><strong>Fabric</strong> {esc(fabric)}</li>
         <li><strong>Print</strong> {esc(where)}, {method}</li>
-        <li><strong>Made to order</strong> Printed in India and shipped in 2–3 working days</li>
         <li><strong>Delivery</strong> Free within {AREA}, usually 3–5 working days after dispatch</li>
         <li><strong>Care</strong> Wash inside out in cold water. Don't iron on the print</li>
       </ul>
