@@ -382,3 +382,7 @@ table.views .show-s { display: none; }
 .rv-photos { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
 .rv-photos img { width: 88px; height: 88px; object-fit: cover; border-radius: 8px; display: block; background: #eee; }
 .rv-photo-state { margin-left: 4px; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.4; }
+.check input { margin-top: 3px; width: 18px; height: 18px; flex: none; }
+.hint { font-size: 13px; color: var(--muted, #666); margin: 0; }

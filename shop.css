@@ -329,6 +329,7 @@
 .review-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .review-top b { font-weight: 500; }
 .review .verified { font-size: 12px; color: var(--olive); }
+.review .verified.in-person { color: var(--muted, #6b6b6b); }
 .review p { margin: 8px 0 0; line-height: 1.55; }
 .review .review-meta { font-size: 13px; color: var(--muted); }
 .rate-sheet { max-width: 520px; }

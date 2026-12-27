@@ -692,7 +692,7 @@ function adminProducts_() {
 
 /* ---------------- ratings and reviews: only buyers of a paid, delivered order can rate what they bought ---------------- */
 var REVIEWS_SHEET = "Reviews";
-var REVIEW_COLS = ["Time", "Review no", "Status", "Product", "Stars", "Review", "Name", "Order no", "Phone", "Colour", "Size", "Photos", "Photo status"];
+var REVIEW_COLS = ["Time", "Review no", "Status", "Product", "Stars", "Review", "Name", "Order no", "Phone", "Colour", "Size", "Photos", "Photo status", "Source"];
 var REVIEW_MAX_PHOTOS = 3, REVIEW_PHOTO_BYTES = 2 * 1024 * 1024;
 function reviewsSheet_() { return sheetWithCols_(REVIEWS_SHEET, REVIEW_COLS); }
 
@@ -760,7 +760,7 @@ function createReview_(d) {
     appendRow_(sheet, { "Time": new Date(), "Review no": no, "Status": "Live", "Product": chk.slug, "Stars": stars,
       "Review": safe_(text), "Name": safe_(name || chk.name || "Buyer"), "Order no": chk.order,
       "Phone": "'" + String(d.phone || "").replace(/\D/g, "").slice(-10), "Colour": chk.line.colour || "", "Size": chk.line.size || "",
-      "Photos": photoIds.join(","), "Photo status": photoIds.length ? "Pending" : "" });
+      "Photos": photoIds.join(","), "Photo status": photoIds.length ? "Pending" : "", "Source": "Order" });
     clearRatingsCache_();
     try { reviewThanksEmail_(chk.row, productBySlug_(chk.slug), stars, text, photoIds.length); } catch (err) { console.error(err); }
     try {
@@ -828,7 +828,8 @@ function publicReviews_(slug) {
     counts: counts, reviews: list.reverse().slice(0, 50).map(function (v) {
       return { stars: Number(v["Stars"]), text: plain_(v["Review"]), name: plain_(v["Name"]).split(" ")[0] || "Buyer",
                photos: String(v["Photo status"]) === "Approved" ? photoIds_(v).map(function (id) { return [photoUrl_(id, 400), photoUrl_(id, 1600)]; }) : [],
-               time: iso_(v["Time"]), colour: colours[v["Colour"]] || "", size: String(v["Size"] || "") };
+               time: iso_(v["Time"]), colour: colours[v["Colour"]] || "", size: String(v["Size"] || ""),
+               verified: !!String(v["Order no"] || "").trim() };
     }) };
 }
 
@@ -836,9 +837,34 @@ function reviewLite_(v) {
   var p = productBySlug_(String(v["Product"]));
   return { no: String(v["Review no"]), time: iso_(v["Time"]), status: String(v["Status"]), product: String(v["Product"]),
     productName: p ? p.name : String(v["Product"]), stars: Number(v["Stars"]) || 0, text: plain_(v["Review"]), name: plain_(v["Name"]),
-    order: String(v["Order no"]), size: String(v["Size"] || ""), photoStatus: String(v["Photo status"] || ""),
+    order: String(v["Order no"] || ""), source: String(v["Source"] || (String(v["Order no"] || "") ? "Order" : "In person")), size: String(v["Size"] || ""), photoStatus: String(v["Photo status"] || ""),
     photos: String(v["Photo status"]) === "Rejected" ? [] : photoIds_(v).map(function (id) { return [photoUrl_(id, 400), photoUrl_(id, 1600)]; }),
     colour: (p && (p.colours.filter(function (c) { return c.code === String(v["Colour"]); })[0] || {}).name) || String(v["Colour"] || "") };
+}
+
+/** A review a customer gave the owner in person (no order number). It shows on the store without the
+ *  "Verified buyer" mark and earns no thank-you code. {product, stars 1–5, name, text?, colour?, size?, confirm:true} */
+function adminAddReview_(d) {
+  if (d.confirm !== true) return { ok: false, error: "Tick the box to confirm this customer gave you this review." };
+  var p = productBySlug_(String(d.product || ""));
+  if (!p) return { ok: false, error: "Pick the product." };
+  var stars = Math.round(Number(d.stars));
+  if (!(stars >= 1 && stars <= 5)) return { ok: false, error: "Pick the stars." };
+  var name = clean_(d.name, 40);
+  if (!name) return { ok: false, error: "Add the customer's name." };
+  var text = String(d.text || "").replace(/\s+\n/g, "\n").trim().slice(0, 1000);
+  var colour = p.colours.some(function (c) { return c.code === String(d.colour || ""); }) ? String(d.colour) : "";
+  var size = ["XS", "S", "M", "L", "XL", "XXL", "3XL"].indexOf(String(d.size || "")) > -1 ? String(d.size) : "";
+  return withLock_(function () {
+    var sheet = reviewsSheet_(), max = 1000;
+    readRows_(sheet).forEach(function (v) { var n = parseInt(String(v["Review no"]).replace(/^[A-Z]+/, ""), 10); if (n > max) max = n; });
+    var no = "R" + (max + 1);
+    appendRow_(sheet, { "Time": new Date(), "Review no": no, "Status": "Live", "Product": p.slug, "Stars": stars,
+      "Review": safe_(text), "Name": safe_(name), "Order no": "", "Phone": "", "Colour": colour, "Size": size,
+      "Photos": "", "Photo status": "", "Source": "In person" });
+    clearRatingsCache_();
+    return { ok: true, review: no };
+  });
 }
 
 /** Approve a review's photos (they then show on the store) or reject them (they stay off the store and leave Drive). */
@@ -1070,6 +1096,7 @@ function admin_(d) {
     case "reviews": return { ok: true, reviews: readRows_(reviewsSheet_()).map(reviewLite_).reverse() };
     case "setReview": return adminSetReview_(d.review, d.show);
     case "reviewPhotos": return adminReviewPhotos_(d.review, d.approve);
+    case "addReview": return adminAddReview_(d);
   }
   return { ok: false, error: "Unknown action." };
 }

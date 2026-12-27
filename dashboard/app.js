@@ -623,7 +623,38 @@
     return h("div", {},
       h("div", { class: "tiles" }, tile("Average", live.length ? avg.toFixed(1) + " ★" : "–", "live ratings"), tile("Ratings", num(live.length)),
         tile("With a review", num(live.filter(r => r.text).length)), tile("Last 7 days", num(reviews.filter(r => Date.now() - D(r.time).getTime() < 7 * 86400000).length))),
-      h("div", { class: "filters" }, seg, names.length > 1 ? pick : null), box);
+      h("div", { class: "filters" }, seg, names.length > 1 ? pick : null,
+        h("button", { type: "button", class: "btn primary small", text: "+ Add a review", on: { click: addReview } })), box);
+  }
+  // A review a customer gave in person: no order number, shown on the store as "Reviewed in person", no ₹100 code
+  async function addReview() {
+    let products;
+    try { products = (await load("products")).products; } catch (ex) { return toast(ex.message, true); }
+    products = products.slice().sort((a, b) => a.name.localeCompare(b.name));
+    const lab = (t, el) => h("label", { class: "field" }, h("span", { text: t }), el);
+    const prod = h("select", { class: "input", required: true }, h("option", { value: "", text: "Pick the product" }), products.map(p => h("option", { value: p.slug, text: p.name })));
+    const colour = h("select", { class: "input" }, h("option", { value: "", text: "Not sure" }));
+    prod.addEventListener("change", () => {
+      const p = products.find(x => x.slug === prod.value);
+      colour.replaceChildren(h("option", { value: "", text: "Not sure" }), ...(p ? p.colours.map(c => h("option", { value: c.code, text: c.name })) : []));
+    });
+    const size = h("select", { class: "input" }, h("option", { value: "", text: "Not sure" }), ["S", "M", "L", "XL", "XXL", "3XL"].map(z => h("option", { value: z, text: z })));
+    const stars = h("select", { class: "input" }, [5, 4, 3, 2, 1].map(n => h("option", { value: String(n), text: "★".repeat(n) + "☆".repeat(5 - n) + "  (" + n + ")" })));
+    const name = h("input", { class: "input", maxlength: "40", placeholder: "First name is enough", autocomplete: "off" });
+    const text = h("textarea", { class: "input", rows: "4", maxlength: "1000", placeholder: "What they said, in their words" });
+    const ok = h("input", { type: "checkbox" });
+    const body = h("div", { class: "stack" },
+      lab("Product", prod), h("div", { class: "form-grid" }, lab("Colour", colour), lab("Size", size)),
+      lab("Stars", stars), lab("Customer's name", name), lab("Review (optional)", text),
+      h("label", { class: "check" }, ok, h("span", { text: "This customer bought and wore it, and gave me this review themselves. I'm writing down what they said." })),
+      h("p", { class: "hint", text: "It shows on the store as \"Reviewed in person\", not \"Verified buyer\", and earns no ₹100 code." }));
+    const res = await modal({ title: "Add a review given in person", body, ok: "Add review", onOk: async () => {
+      if (!prod.value) throw new Error("Pick the product.");
+      if (!name.value.trim()) throw new Error("Add the customer's name.");
+      if (!ok.checked) throw new Error("Tick the box to confirm the customer gave you this review.");
+      return api("addReview", { product: prod.value, colour: colour.value, size: size.value, stars: Number(stars.value), name: name.value.trim(), text: text.value, confirm: true });
+    } });
+    if (res && res.review) { cache.delete("reviews"); toast("Review " + res.review + " is on the store"); render(true); }
   }
   function reviewCard(r) {
     const set = async (btn, showIt) => {
@@ -644,7 +675,7 @@
         h("span", { class: "when", text: ago(r.time) })),
       h("p", { class: "meta" }, h("a", { href: "#product/" + encodeURIComponent(r.product), text: r.productName }),
         [r.colour, r.size].filter(Boolean).length ? " · " + [r.colour, r.size].filter(Boolean).join(" · ") : "",
-        " · ", h("b", { text: r.name }), " · order ", h("a", { href: "#order/" + encodeURIComponent(r.order), text: r.order }), " · " + r.no),
+        " · ", h("b", { text: r.name }), r.order ? [" · order ", h("a", { href: "#order/" + encodeURIComponent(r.order), text: r.order })] : [" · ", chip("muted", "In person")], " · " + r.no),
       r.text ? h("p", { text: r.text }) : h("p", { class: "empty", text: "No written review, stars only." }),
       r.photos && r.photos.length ? h("div", { class: "rv-photos" },
         r.photos.map(([sm, big], i) => h("a", { href: big, target: "_blank", rel: "noopener noreferrer", "aria-label": "Open photo " + (i + 1) },

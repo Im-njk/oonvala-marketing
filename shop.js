@@ -865,7 +865,7 @@ function initReviews(p) {
         return `<li><span>${n} ★</span><span class="bar"><i style="width:${w}%"></i></span><span class="muted">${c}</span></li>`;
       }).join("");
       const list = j.reviews.map(v => `<li class="review">
-          <div class="review-top">${starsHtml(v.stars)}<b>${esc(v.name)}</b><span class="verified">✓ Verified buyer</span></div>
+          <div class="review-top">${starsHtml(v.stars)}<b>${esc(v.name)}</b>${v.verified === false ? `<span class="verified in-person">Reviewed in person</span>` : `<span class="verified">✓ Verified buyer</span>`}</div>
           ${v.text ? `<p>${esc(v.text).replace(/\n/g, "<br>")}</p>` : ""}
           ${v.photos && v.photos.length ? `<div class="review-photos">${v.photos.map(([sm, big], i) => `<button type="button" class="review-photo" data-big="${esc(big)}" aria-label="Photo ${i + 1} from ${esc(v.name)}"><img src="${esc(sm)}" alt="" loading="lazy" referrerpolicy="no-referrer"></button>`).join("")}</div>` : ""}
           <p class="review-meta">${[v.colour, v.size ? "Size " + v.size : "", v.time ? new Date(v.time).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : ""].filter(Boolean).map(esc).join(" · ")}</p>
