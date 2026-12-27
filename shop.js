@@ -307,7 +307,10 @@ async function initBag() {
       list.appendChild(li);
     });
     $("#sum-sub").textContent = inr(mrp);
-    $("#sum-total").textContent = inr(sub);
+    const off = code ? Math.min(code.amount, sub - 1) : 0;
+    $("#sum-code-row").hidden = !off;
+    if (off) { $("#sum-code-label").textContent = "Code " + code.code; $("#sum-code").textContent = "−" + inr(off); }
+    $("#sum-total").textContent = inr(sub - off);
     const offRow = $("#sum-offer-row");
     if (offRow) {
       offRow.hidden = !(mrp > sub);
@@ -321,6 +324,32 @@ async function initBag() {
     }
     saveBag(bag);
   }
+
+  // ---- thank-you code (checked again by the server when the order is placed)
+  let code = null;
+  try { code = JSON.parse(sessionStorage.getItem("oonvale-code") || "null"); } catch (e) {}
+  const codeBox = $("#code-box"), codeIn = $("#code-input"), codeMsg = $("#code-msg"), codeBtn = $("#code-apply");
+  const showCode = (msg, bad) => { codeMsg.hidden = !msg; codeMsg.textContent = msg || ""; codeMsg.classList.toggle("bad", !!bad); };
+  const setCode = c => { code = c; try { c ? sessionStorage.setItem("oonvale-code", JSON.stringify(c)) : sessionStorage.removeItem("oonvale-code"); } catch (e) {} render(); };
+  function codeUi() {
+    if (code) { codeBox.open = true; codeIn.value = code.code; codeIn.disabled = true; codeBtn.textContent = "Remove"; showCode(`₹${code.amount} off applied.`); }
+    else { codeIn.disabled = false; codeBtn.textContent = "Apply"; }
+  }
+  codeBtn.addEventListener("click", async () => {
+    if (code) { setCode(null); codeIn.value = ""; showCode(""); codeUi(); return; }
+    const v = codeIn.value.trim();
+    if (!v) { showCode("Enter your code.", true); return; }
+    codeBtn.disabled = true; codeBtn.textContent = "Checking…";
+    try {
+      const j = await fetch(`${API_URL}?action=codecheck&code=${encodeURIComponent(v)}`).then(r => r.json());
+      if (!j.ok || !j.code) { showCode(j.error || "That code didn't work.", true); ph("code_rejected", {}); }
+      else { setCode({ code: j.code, amount: j.amount }); ph("code_applied", { amount: j.amount }); }
+    } catch (e) { showCode("Couldn't check the code. Try again.", true); }
+    codeBtn.disabled = false; codeUi();
+  });
+  codeIn.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); codeBtn.click(); } });
+  codeUi();
+  render();
 
   const form = $("#checkout"), err = $("#checkout-error"), btn = $("#place");
   // remember delivery details in this browser for next time
@@ -363,9 +392,12 @@ async function initBag() {
     try {
       // text/plain body so the browser skips the CORS preflight
       const res = await fetch(API_URL, { method: "POST",
-        body: JSON.stringify({ action: "order", items: readBag(), address, company: f.company || "", visitor: visitorId(), ...attrFields() }) });
+        body: JSON.stringify({ action: "order", items: readBag(), address, company: f.company || "", visitor: visitorId(), ...attrFields(), code: code ? code.code : "" }) });
       const json = await res.json();
-      if (!json.ok) throw new Error(json.error || "Something went wrong.");
+      if (!json.ok) {
+        if (code && /code/i.test(json.error || "")) { setCode(null); codeUi(); showCode(json.error, true); }
+        throw new Error(json.error || "Something went wrong.");
+      }
       if (!json.pay) { showPlaced(json.order, address.email, false); return; } // payment by link
       pending = { order: json.order, pay: json.pay, email: address.email, phone: address.phone, total: json.total,
                   ids: bagNow.map(i => i.slug + "-" + i.colour), pieces: bagNow.reduce((n, i) => n + i.qty, 0) };

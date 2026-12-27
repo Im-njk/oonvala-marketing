@@ -73,7 +73,7 @@ var STATES = ["Andaman and Nicobar Islands", "Andhra Pradesh", "Arunachal Prades
 var COLS = ["Time", "Order no", "Status", "Name", "Email", "Phone", "Address 1", "Address 2", "City", "State",
   "Pincode", "Items", "Total (₹)", "Items JSON", "Qikink order id", "Qikink status", "AWB", "Tracking link",
   "Courier", "Last sync", "Notes", "Razorpay order id", "Payment id", "Delivered on", "Invoice no", "Invoice date",
-  "Visitor", "Source", "Medium", "Campaign"];
+  "Visitor", "Source", "Medium", "Campaign", "Code", "Code discount (₹)"];
 var CLAIMS_SHEET = "Claims";
 var CLAIM_COLS = ["Time", "Claim no", "Order no", "Status", "Reason", "Details", "Received instead",
   "Video link", "Photos link", "Wants", "Name", "Email", "Phone", "Decision note"];
@@ -115,6 +115,7 @@ function doGet(e) {
     if (p.action === "track") return json_(track_(p.order, p.phone));
     if (p.action === "invoice") return json_(invoiceDownload_(p.order, p.phone));
     if (p.action === "ratings") return json_(ratings_());
+    if (p.action === "codecheck") return json_(codeCheck_(p.code));
     if (p.action === "reviews") return json_(publicReviews_(p.product));
     if (p.action === "reviewcheck") {
       var rc = reviewCheck_(p.order, p.phone, p.product);
@@ -184,6 +185,14 @@ function createOrder_(data) {
     lines.forEach(function (l) { l.mrp = l.mrp || l.unit; l.unit = offerPrice_(l.unit, pct); l.offer = pct; total += l.unit * l.qty; });
   }
 
+  // thank-you code: a fixed amount off, checked here so the browser can't change it
+  var code = null, codeOff = 0;
+  if (data.code) {
+    var cc = codeCheck_(data.code);
+    if (!cc.ok) return { ok: false, error: cc.error };
+    code = cc.code; codeOff = Math.min(cc.amount, total - 1); total -= codeOff;
+  }
+
   // 2) address
   var a = data.address || {};
   var addr = {
@@ -216,9 +225,11 @@ function createOrder_(data) {
     row["Items"] = summary; row["Total (₹)"] = total; row["Items JSON"] = JSON.stringify(lines);
     if (/^[a-z0-9]{8,32}$/.test(String(data.visitor || ""))) row["Visitor"] = String(data.visitor);
     row["Source"] = attr_(data.src) || "direct"; row["Medium"] = attr_(data.med); row["Campaign"] = attr_(data.cmp);
+    if (code) { row["Code"] = code; row["Code discount (₹)"] = codeOff; }
     appendRow_(sheet, row);
     return no;
   });
+  if (code) { try { reserveCode_(code, orderNo); } catch (err) { console.error("reserve code", err); } }
 
   // 4) online payment: a Razorpay order for the exact total. Emails go out once it's paid.
   if (razorpayOn_()) {
@@ -313,6 +324,7 @@ function settlePayment_(no, payId) {
     state: r["State"], pin: plain_(r["Pincode"])
   };
   var total = r["Total (₹)"];
+  if (r["Code"]) { try { useCode_(String(r["Code"]), no); } catch (err) { console.error("use code", err); } }
 
   // auto-send paid orders to Qikink, but only on the live account
   var pushed = "";
@@ -831,17 +843,80 @@ function reviewLite_(v) {
 
 /** Approve a review's photos (they then show on the store) or reject them (they stay off the store and leave Drive). */
 function adminReviewPhotos_(no, approve) {
-  return withLock_(function () {
+  var res = withLock_(function () {
     var sheet = reviewsSheet_(), rows = readRows_(sheet);
     for (var i = 0; i < rows.length; i++) {
       if (String(rows[i]["Review no"]) !== String(no)) continue;
       if (!photoIds_(rows[i]).length) return { ok: false, error: "This review has no photos." };
       if (!approve) trashPhotos_(photoIds_(rows[i]));
       setCell_(sheet, i + 2, "Photo status", approve ? "Approved" : "Rejected");
-      return { ok: true };
+      return { ok: true, row: rows[i] };
     }
     return { ok: false, error: "Review not found." };
   });
+  if (!res.ok || !approve) return { ok: res.ok, error: res.error };
+  var sent = "";
+  try { sent = rewardPhotoReview_(res.row); } catch (err) { console.error("review reward", err); sent = "error"; }
+  return { ok: true, code: sent };
+}
+
+/* ---------------- thank-you codes: ₹100 off the next order for an approved photo review ---------------- */
+var CODES_SHEET = "Codes";
+var CODE_COLS = ["Time", "Code", "Amount (₹)", "Status", "Reason", "Review no", "Name", "Email", "Phone", "Expires", "Order", "Used at"];
+var REVIEW_REWARD = 100, CODE_DAYS = 90;
+function codesSheet_() { return sheetWithCols_(CODES_SHEET, CODE_COLS); }
+function codeNorm_(c) { return String(c || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 20); }
+
+/** Is this code good for a new order? {ok, code, amount} or {ok:false, error}. A code held by an unpaid order frees up after 2 hours. */
+function codeCheck_(raw) {
+  var c = codeNorm_(raw);
+  if (c.length < 6) return { ok: false, error: "That code doesn't look right. Check it and try again." };
+  var cache = CacheService.getScriptCache(), k = "cc:" + c, tries = Number(cache.get("cct") || 0);
+  if (tries > 300) return { ok: false, error: "Too many tries. Please wait a few minutes." };
+  cache.put("cct", String(tries + 1), 600);
+  var row = readRows_(codesSheet_()).filter(function (r) { return codeNorm_(r["Code"]) === c; })[0];
+  if (!row) return { ok: false, error: "We couldn't find that code." };
+  var st = String(row["Status"]);
+  if (st === "Used") return { ok: false, error: "This code has already been used." };
+  if (st === "Cancelled") return { ok: false, error: "This code is no longer valid." };
+  if (row["Expires"] && new Date(row["Expires"]).getTime() < Date.now()) return { ok: false, error: "This code expired on " + day_(new Date(row["Expires"])) + "." };
+  if (st === "Reserved") {
+    var o = findOrder_(String(row["Order"]));
+    var fresh = o && Date.now() - new Date(o.row["Time"]).getTime() < 2 * 3600 * 1000 && o.row["Status"] === "Awaiting payment";
+    if (fresh) return { ok: false, error: "This code is being used on order " + row["Order"] + ". Finish paying for that order, or try again in 2 hours." };
+  }
+  return { ok: true, code: String(row["Code"]), amount: Number(row["Amount (₹)"]) || 0 };
+}
+function setCode_(code, fields) {
+  return withLock_(function () {
+    var sheet = codesSheet_(), rows = readRows_(sheet);
+    for (var i = 0; i < rows.length; i++) if (codeNorm_(rows[i]["Code"]) === codeNorm_(code)) {
+      Object.keys(fields).forEach(function (f) { setCell_(sheet, i + 2, f, fields[f]); });
+      return true;
+    }
+    return false;
+  });
+}
+function reserveCode_(code, orderNo) { setCode_(code, { "Status": "Reserved", "Order": orderNo }); }
+function useCode_(code, orderNo) { setCode_(code, { "Status": "Used", "Order": orderNo, "Used at": new Date() }); }
+
+/** One ₹100 code per approved photo review, emailed to the buyer. Returns the code, or "" if one was already sent. */
+function rewardPhotoReview_(v) {
+  var reviewNo = String(v["Review no"]);
+  var made = withLock_(function () {
+    var sheet = codesSheet_();
+    if (readRows_(sheet).some(function (r) { return String(r["Review no"]) === reviewNo; })) return null;
+    var abc = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", c = "THANKS";
+    for (var j = 0; j < 6; j++) c += abc.charAt(Math.floor(Math.random() * abc.length));
+    var o = findOrder_(String(v["Order no"])), r = o ? o.row : {};
+    var exp = new Date(Date.now() + CODE_DAYS * 86400000);
+    appendRow_(sheet, { "Time": new Date(), "Code": c, "Amount (₹)": REVIEW_REWARD, "Status": "Active", "Reason": "Photo review " + reviewNo,
+      "Review no": reviewNo, "Name": safe_(plain_(r["Name"])), "Email": safe_(plain_(r["Email"])), "Phone": r["Phone"] || "", "Expires": exp });
+    return { code: c, exp: exp, r: r };
+  });
+  if (!made) return "";
+  if (made.r && made.r["Email"]) reviewCodeEmail_(made.r, made.code, made.exp);
+  return made.code;
 }
 
 /** Hide (spam, abuse, personal details) or show again a review. */
@@ -1286,7 +1361,8 @@ function invoiceHtml_(r) {
     "<table class=items><tr><th>#</th><th>Item</th><th class=r>Qty</th><th class=r>Price</th><th class=r>Amount</th></tr>" + rows + "</table>" +
     "<table class=tot>" + (saved ? "<tr><td>" + (offerPct ? "Discount + " + esc_(((CATALOG.offer && CATALOG.offer.name) || "offer").toLowerCase()) + " (" +
       (CATALOG.offer && CATALOG.offer.kind === "flat" ? money_(offerPct) + " off each" : offerPct + "% off") + ")" : "Discount") + "</td><td class=r>−" + money_(saved) + "</td></tr>" : "") +
-    "<tr><td>Subtotal</td><td class=r>" + money_(total) + "</td></tr><tr><td>Shipping</td><td class=r>Free</td></tr>" +
+    (Number(r["Code discount (₹)"]) > 0 ? "<tr><td>Subtotal</td><td class=r>" + money_(total + Number(r["Code discount (₹)"])) + "</td></tr><tr><td>Code " + esc_(r["Code"]) + "</td><td class=r>−" + money_(Number(r["Code discount (₹)"])) + "</td></tr>" :
+    "<tr><td>Subtotal</td><td class=r>" + money_(total) + "</td></tr>") + "<tr><td>Shipping</td><td class=r>Free</td></tr>" +
     "<tr class=g><td>Total paid</td><td class=r>" + money_(total) + "</td></tr></table>" +
     "<div class=note>" + (gstin
       ? "Prices include GST."
@@ -1485,8 +1561,10 @@ function mailItems_(lines) {
       '<td align="right" style="padding:12px 0;border-bottom:1px solid ' + MAIL.line + ';vertical-align:top;font-size:15px;white-space:nowrap;">' + inr_(l.unit * l.qty) + '</td></tr>';
   }).join("") + '</table>';
 }
-function mailTotal_(label, total) {
+function mailTotal_(label, total, lines) {
+  var sum = (lines || []).reduce(function (a, l) { return a + l.unit * l.qty; }, 0), off = lines ? sum - total : 0;
   return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:6px;">' +
+    (off > 0 ? '<tr><td style="padding:6px 0;color:' + MAIL.muted + ';">Thank-you code</td><td align="right" style="padding:6px 0;color:' + MAIL.olive + ';">−' + inr_(off) + '</td></tr>' : '') +
     '<tr><td style="padding:6px 0;color:' + MAIL.muted + ';">Delivery</td><td align="right" style="padding:6px 0;color:' + MAIL.olive + ';">Free</td></tr>' +
     '<tr><td style="padding:6px 0;font-size:17px;font-weight:600;color:' + MAIL.ink + ';">' + h_(label) + '</td><td align="right" style="padding:6px 0;font-size:17px;font-weight:600;color:' + MAIL.ink + ';">' + inr_(total) + '</td></tr></table>';
 }
@@ -1507,7 +1585,7 @@ function confirmCustomer_(no, a, lines, total) {
   sendMail_({ to: a.email, subject: "We've got your order " + no, preheader: "No payment taken yet. We'll send you a payment link within 24 hours.",
     title: "Thanks, " + first_(a.name) + ". We've got your order.",
     intro: "<p style='margin:0'>Order <b>" + h_(no) + "</b> is saved. <b>No payment has been taken yet.</b> We'll send you a payment link within 24 hours, and your hoodie goes to print as soon as payment is in.</p>",
-    body: mailLabel_("Your order") + mailItems_(lines) + mailTotal_("Total", total) + mailButton_("View your order", SITE + "/track/?order=" + no),
+    body: mailLabel_("Your order") + mailItems_(lines) + mailTotal_("Total", total, lines) + mailButton_("View your order", SITE + "/track/?order=" + no),
     text: "Hi " + first_(a.name) + ",\n\nThanks for ordering from OONVALE.\n\nOrder " + no + "\n" + itemsText_(lines) + "\nTotal: ₹" + total +
       " (free delivery)\n\nNo payment has been taken yet. We'll send you a payment link within 24 hours.\n\nTrack your order: " + SITE + "/track/?order=" + no });
 }
@@ -1529,7 +1607,7 @@ function paidCustomer_(no, a, lines, total, pdf) {
     title: "Payment received. Your hoodie is going to print.",
     intro: "<p style='margin:0'>Thanks, " + h_(first_(a.name)) + ". We've received " + inr_(total) + " for order <b>" + h_(no) + "</b>. " +
       "Each piece is printed just for you and dispatched within 2–3 working days. We'll email the tracking link when it ships.</p>" + mailSteps_(1),
-    body: mailLabel_("Your order") + mailItems_(lines) + mailTotal_("Total paid", total) +
+    body: mailLabel_("Your order") + mailItems_(lines) + mailTotal_("Total paid", total, lines) +
       mailLabel_("Delivering to") + "<div>" + h_(a.name) + "<br>" + h_(a.address1) + (a.address2 ? ", " + h_(a.address2) : "") + "<br>" + h_(a.city) + ", " + h_(a.state) + " " + h_(a.pin) + "</div>" +
       mailButton_("Track your order", SITE + "/track/?order=" + no) +
       "<p style='margin:10px 0 0;font-size:14px;color:" + MAIL.muted + ";'>" + (pdf ? "Your invoice is attached, and you" : "You") + " can download it any time from the Track page.</p>",
@@ -1564,7 +1642,7 @@ function deliveredEmail_(r) {
   }).join("");
   sendMail_({ to: plain_(r["Email"]), subject: "Delivered! How do you like it?", preheader: "Tap a star to rate your OONVALE piece. It takes 30 seconds.",
     title: "Delivered. We hope you love it.", intro: "<p style='margin:0'>Hi " + h_(first_(r["Name"])) + ", order <b>" + h_(no) + "</b> has been delivered." +
-      " Wear it, wash it once, and tell us how it feels. <b>Tap a star</b> to rate. You can add a photo too.</p>" + mailSteps_(4),
+      " Wear it, wash it once, and tell us how it feels. <b>Tap a star</b> to rate. Add a photo of you wearing it and we'll send you <b>₹" + REVIEW_REWARD + " off your next order</b>.</p>" + mailSteps_(4),
     body: '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid ' + MAIL.line + ';">' + rows + '</table>' +
       "<p style='margin:16px 0 0;font-size:14px;color:" + MAIL.muted + ";'>Your rating helps other people in " + (SHIP_ONLY || "India") + " pick the right piece. You'll need your order number (" + h_(no) + ") and the mobile number you ordered with.</p>" +
       "<p style='margin:10px 0 0;font-size:14px;color:" + MAIL.muted + ";'>Something not right? <a href='" + SITE + "/claim/?order=" + encodeURIComponent(no) + "' style='color:" + MAIL.ink + ";'>Report it within 7 days</a>.</p>",
@@ -1579,11 +1657,24 @@ function reviewThanksEmail_(r, p, stars, text, photos) {
     title: "Thank you for your rating.",
     intro: "<p style='margin:0'>Hi " + h_(first_(r["Name"])) + ", your rating for the <b>" + h_(p.name) + "</b> is now live.</p>",
     body: mailBox_(mailStars_(stars) + (text ? "<div style='margin-top:8px;color:#3a3833;'>“" + h_(text) + "”</div>" : "")) +
-      (photos ? "<p style='margin:0 0 4px;'>Your " + (photos > 1 ? photos + " photos" : "photo") + " will show next to your review after a quick check.</p>" : "") +
+      (photos ? "<p style='margin:0 0 4px;'>Your " + (photos > 1 ? photos + " photos" : "photo") + " will show next to your review after a quick check. Once it's live, we'll email you a <b>₹" + REVIEW_REWARD + " thank-you code</b> for your next order.</p>" : "") +
       mailButton_("See your review", SITE + "/shop/" + p.slug + "/#reviews") +
       "<p style='margin:10px 0 0;font-size:14px;color:" + MAIL.muted + ";'>Tag us on Instagram <a href='https://instagram.com/oonvale.in' style='color:" + MAIL.ink + ";'>@oonvale.in</a> when you wear it. We share our favourites.</p>",
     text: "Hi " + first_(r["Name"]) + ",\n\nThanks for rating the " + p.name + " (" + stars + "/5). Your rating is live." +
       (photos ? " Your photos will show after a quick check." : "") + "\n\n" + SITE + "/shop/" + p.slug + "/#reviews" });
+}
+
+/* 5b) photo review approved: a thank-you code */
+function reviewCodeEmail_(r, code, exp) {
+  sendMail_({ to: plain_(r["Email"]), subject: "Your ₹" + REVIEW_REWARD + " thank-you code", preheader: "Thanks for the photo. Here's ₹" + REVIEW_REWARD + " off your next OONVALE piece.",
+    title: "Thanks for the photo, " + first_(r["Name"]) + ".",
+    intro: "<p style='margin:0'>Your photo is now live next to your review. It really helps other people see how the hoodie looks on a real person. As a thank-you, here's <b>₹" + REVIEW_REWARD + " off</b> your next order.</p>",
+    body: mailBox_("<div style='font-size:13px;color:" + MAIL.muted + ";'>Your code</div><div style='font-size:24px;font-weight:700;letter-spacing:.08em;'>" + h_(code) + "</div>" +
+      "<div style='font-size:13px;color:" + MAIL.muted + ";margin-top:4px;'>₹" + REVIEW_REWARD + " off one order · valid till " + h_(day_(exp)) + "</div>") +
+      "<p style='margin:0;'>Enter it in your bag under <b>Have a code?</b> before you pay. It works once, on any design, and you can also give it to a friend.</p>" +
+      mailButton_("Shop now", SITE + "/shop/"),
+    text: "Hi " + first_(r["Name"]) + ",\n\nThanks for the photo review. Here's ₹" + REVIEW_REWARD + " off your next order.\n\nCode: " + code +
+      "\nValid till " + day_(exp) + ", one order. Enter it in your bag under 'Have a code?'.\n\n" + SITE + "/shop/" });
 }
 
 /* 6) contact form: we've got your message */

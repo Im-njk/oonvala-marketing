@@ -634,7 +634,8 @@
     const photosSet = async (btn, approve) => {
       if (!approve && !confirm("Remove these photos? They are deleted and can't be shown again.")) return;
       btn.disabled = true;
-      try { await api("reviewPhotos", { review: r.no, approve }); cache.delete("reviews"); toast(approve ? "Photos are on the store" : "Photos removed"); render(true); }
+      try { const res = await api("reviewPhotos", { review: r.no, approve }); cache.delete("reviews");
+        toast(approve ? "Photos are on the store" + (res && res.code && res.code !== "error" ? " · ₹100 code " + res.code + " emailed to the buyer" : "") : "Photos removed"); render(true); }
       catch (ex) { toast(ex.message, true); btn.disabled = false; }
     };
     return h("article", { class: "card ticket" + (r.status === "Hidden" ? " dim" : "") },

@@ -392,3 +392,17 @@
 .trust li { position: relative; padding-left: 28px; }
 .trust .ti { position: absolute; left: 0; width: 18px; text-align: center; }
 .trust a { color: var(--charcoal); text-decoration: underline; text-underline-offset: 2px; }
+
+/* have a code? */
+.code-box { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 12px; }
+.code-box summary { cursor: pointer; font-size: 15px; font-weight: 500; color: var(--charcoal); list-style: none; }
+.code-box summary::-webkit-details-marker { display: none; }
+.code-box summary::after { content: "+"; float: right; color: var(--muted); }
+.code-box[open] summary::after { content: "−"; }
+.code-row { display: flex; gap: 8px; margin-top: 10px; }
+.code-row input { flex: 1; min-width: 0; min-height: 46px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; font: inherit; font-size: 16px; letter-spacing: .04em; text-transform: uppercase; }
+.code-row input:disabled { background: var(--paper); color: var(--charcoal); }
+.code-apply { min-height: 46px; padding: 0 18px; border: 1.5px solid var(--charcoal); border-radius: 999px; background: transparent; font: inherit; font-weight: 500; cursor: pointer; color: var(--charcoal); }
+.code-apply:hover { background: var(--charcoal); color: var(--paper); }
+.code-msg { margin: 8px 0 0; font-size: 14px; color: var(--olive); }
+.code-msg.bad { color: #a33a1c; }

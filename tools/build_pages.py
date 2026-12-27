@@ -7,7 +7,7 @@ import json, os, html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CAT = json.load(open(f"{ROOT}/data/catalog.json", encoding="utf-8"))
-V = "38"  # cache-busting version for css/js
+V = "39"  # cache-busting version for css/js
 EMAIL = "kumawatneeraj2@gmail.com"
 IG = "https://www.instagram.com/oonvale.in/"
 SITE = "https://oonvale.in"
@@ -341,7 +341,7 @@ def build_products():
       <button type="button" class="cta ghost" id="rate-open">Rate this piece</button>
     </div>
     <div class="reviews-body" id="reviews-body">
-      <p class="reviews-empty" id="reviews-empty">No ratings yet. Bought it? Be the first to rate it.</p>
+      <p class="reviews-empty" id="reviews-empty">No ratings yet. Bought it? Be the first to rate it, and add a photo of you wearing it to get <b>₹100 off</b> your next order.</p>
     </div>
   </section>
 
@@ -369,7 +369,7 @@ def build_products():
           <div class="photo-row" id="photo-row">
             <label class="photo-add" id="photo-add"><input type="file" accept="image/*" multiple id="photo-input"><span aria-hidden="true">+</span><span class="visually-hidden">Add photos</span></label>
           </div>
-          <p class="photo-note">Show us how it looks on you. Photos appear on the store after a quick check.</p>
+          <p class="photo-note">Show us how it looks on you. Photos appear on the store after a quick check, and once yours is live we'll email you a <b>₹100 code</b> for your next order.</p>
         </div>
         <label class="span2"><span>Name shown <em>(first name only)</em></span><input name="name" maxlength="40" autocomplete="given-name"></label>
         <input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -452,9 +452,18 @@ def build_bag():
         <dl>
           <div><dt>Subtotal</dt><dd id="sum-sub">₹0</dd></div>
           <div id="sum-offer-row" class="offer-row" hidden><dt id="sum-offer-label">Launch offer</dt><dd id="sum-offer">−₹0</dd></div>
+          <div id="sum-code-row" class="offer-row" hidden><dt id="sum-code-label">Code</dt><dd id="sum-code">−₹0</dd></div>
           <div><dt>Shipping</dt><dd>Free</dd></div>
           <div class="total"><dt>Total</dt><dd id="sum-total">₹0</dd></div>
         </dl>
+        <details class="code-box" id="code-box">
+          <summary>Have a code?</summary>
+          <div class="code-row">
+            <input id="code-input" aria-label="Code" placeholder="e.g. THANKS7K2M9Q" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="20">
+            <button type="button" class="code-apply" id="code-apply">Apply</button>
+          </div>
+          <p class="code-msg" id="code-msg" role="status" hidden></p>
+        </details>
         <p class="offer-nudge" id="offer-nudge" hidden></p>
         <ul class="ticks">
           <li>Made to order in India</li>
@@ -663,6 +672,12 @@ POLICIES = {
   <li>Prices are in Indian rupees and shipping within India is free.</li>
   <li>All orders are prepaid. An order is confirmed only after we receive payment.</li>
   <li>If we can't fulfil an order, for example because a colour or size is out of stock or a price was shown in error, we'll tell you and refund anything you paid in full.</li>
+</ul>
+<h2>Photo review thank-you codes</h2>
+<ul>
+  <li>When a verified buyer's review photo is approved and shown on the store, we email them a code for ₹100 off one future order.</li>
+  <li>Each code works once, is valid for 90 days, can be shared with someone else, and can't be exchanged for cash. One code per order.</li>
+  <li>We approve photos that show the product as received. We may decline photos that are unclear, not of the product, or not suitable to show publicly.</li>
 </ul>
 <h2>Shipping, returns and privacy</h2>
 <p>See our <a href="/policies/shipping/">shipping policy</a>, <a href="/policies/returns/">returns policy</a> and <a href="/policies/privacy/">privacy policy</a>.</p>
