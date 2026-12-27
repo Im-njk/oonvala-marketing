@@ -168,6 +168,11 @@ async function initProduct(root) {
     price: offerPrice(unitPrice(p, "M"), offerPct(cat, 1)) });
 
   const mainImg = $("#main-img"), thumbs = $$(".thumb"), err = $("#add-error"), added = $("#added");
+  { // the AI model photo is the first picture; it shows one colour only
+    const m = thumbs.find(t => t.classList.contains("model"));
+    if (m && !params.get("c")) colour = m.dataset.colour;
+    if (m && m.dataset.colour === colour) view = "real:" + m.dataset.src;
+  }
 
   function render() {
     const c = colourOf(p, colour);
