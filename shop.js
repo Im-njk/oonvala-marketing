@@ -192,11 +192,11 @@ async function initProduct(root) {
   }
 
   $$(".swatch").forEach(b => b.addEventListener("click", () => {
-    colour = b.dataset.colour; added.hidden = true;
+    colour = b.dataset.colour;
     history.replaceState(null, "", "?c=" + colour);
     render();
   }));
-  $$(".size").forEach(b => b.addEventListener("click", () => { size = b.dataset.size; err.hidden = true; added.hidden = true; render(); }));
+  $$(".size").forEach(b => b.addEventListener("click", () => { size = b.dataset.size; err.hidden = true; render(); }));
   thumbs.forEach(t => t.addEventListener("click", () => { view = t.dataset.view || "real:" + t.dataset.src; render(); }));
   $$(".qty button").forEach(b => b.addEventListener("click", () => {
     qty = Math.max(1, Math.min(MAX_QTY, qty + Number(b.dataset.step))); render();
@@ -253,7 +253,13 @@ async function initProduct(root) {
       value: offerPrice(unitPrice(p, size), offerPct(cat, 1)) * qty, currency: "INR" });
     ph("product_added_to_cart", { product: p.slug, name: p.name, colour, size, qty, category: p.category, vale: p.vale,
       value: offerPrice(unitPrice(p, size), offerPct(cat, 1)) * qty });
-    added.hidden = false;
+    // show the added panel with its animation, flash the button, bump the header bag
+    const addBtn = $("#add"), cname = (colourOf(p, colour) || {}).name || "";
+    $("#added-what").textContent = `${p.name} · ${cname} · ${size}${qty > 1 ? " × " + qty : ""}`;
+    added.hidden = false; added.classList.remove("show"); void added.offsetWidth; added.classList.add("show");
+    addBtn.classList.add("done"); addBtn.textContent = "✓ Added";
+    clearTimeout(addBtn._t); addBtn._t = setTimeout(() => { addBtn.classList.remove("done"); addBtn.textContent = "Add to bag"; }, 1600);
+    $$(".bag-link").forEach(a => { a.classList.remove("bump"); void a.offsetWidth; a.classList.add("bump"); });
     qty = 1; render();
   });
 

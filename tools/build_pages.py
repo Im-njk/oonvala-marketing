@@ -7,7 +7,7 @@ import json, os, html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CAT = json.load(open(f"{ROOT}/data/catalog.json", encoding="utf-8"))
-V = "37"  # cache-busting version for css/js
+V = "38"  # cache-busting version for css/js
 EMAIL = "kumawatneeraj2@gmail.com"
 IG = "https://www.instagram.com/oonvale.in/"
 SITE = "https://oonvale.in"
@@ -304,8 +304,11 @@ def build_products():
         <button type="button" class="add" id="add">Add to bag</button>
       </div>
       <p class="error" id="add-error" role="alert" hidden></p>
-      <a class="go-bag" id="go-bag" href="/bag/">Go to bag <span class="go-bag-n" data-bag-count hidden>0</span></a>
-      <p class="added" id="added" role="status" hidden>Added to your bag.</p>
+      <div class="added-panel" id="added" role="status" aria-live="polite" hidden>
+        <svg class="tick" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M7.2 12.4l3.2 3.2 6.4-6.6"/></svg>
+        <p class="added-text"><b>Added to your bag</b><span id="added-what"></span></p>
+        <a class="go-bag" id="go-bag" href="/bag/">View bag <span class="go-bag-n" data-bag-count hidden>0</span><span class="go-arrow" aria-hidden="true">→</span></a>
+      </div>
 
       <ul class="trust" aria-label="Why shop with us">
         <li><span class="ti" aria-hidden="true">🚚</span> Free delivery across {AREA}</li>
