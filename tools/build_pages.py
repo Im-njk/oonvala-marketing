@@ -7,7 +7,7 @@ import json, os, html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CAT = json.load(open(f"{ROOT}/data/catalog.json", encoding="utf-8"))
-V = "39"  # cache-busting version for css/js
+V = "40"  # cache-busting version for css/js
 EMAIL = "kumawatneeraj2@gmail.com"
 IG = "https://www.instagram.com/oonvale.in/"
 SITE = "https://oonvale.in"
@@ -242,6 +242,14 @@ FIT_HINT = {
     "FA30": "Cropped bomber that sits at the waist. Take your usual size.",
 }
 
+# AI model photos: assets/m/<slug>-<colour>-model.jpg (made with Google Flow, always labelled as AI on the page)
+MODEL = {}
+import glob as _glob
+for _f in sorted(_glob.glob(os.path.join(ROOT, "assets", "m", "*-model.jpg"))):
+    _name = os.path.basename(_f)
+    _slug, _code = _name[:-len("-model.jpg")].rsplit("-", 1)
+    MODEL[_slug] = (_code, "/assets/m/" + _name)
+
 def build_products():
     for i, p in enumerate(CAT["products"]):
         c0 = p["colours"][0]
@@ -261,6 +269,11 @@ def build_products():
         others = same + [q for q in PRODUCTS if q["slug"] != p["slug"] and q["category"] != p["category"]]
         catname = next(c["name"] for c in CATS if c["slug"] == p["category"])
         real = REAL.get(p["style"], []) if p.get("vale") != "01" else []
+        model = MODEL.get(p["slug"])   # (colour code, path) of an AI model photo, if there is one
+        if model:
+            mcol = next((c for c in p["colours"] if c["code"] == model[0]), c0)
+            first, rest = thumbs.split("</button>", 1)
+            thumbs = first + "</button>" + f'<button type="button" class="thumb real model" data-src="{model[1]}" data-colour="{mcol["code"]}" aria-pressed="false"><img src="{model[1]}" alt="AI model photo: a man wearing the {esc(p["name"])} in {esc(mcol["name"])}" width="784" height="980" loading="lazy"><span class="ai-tag" aria-hidden="true">AI</span></button>' + rest
         if real:
             thumbs += "".join(f'<button type="button" class="thumb real" data-src="{r["src"]}" aria-pressed="false"><img src="{r["src"]}" alt="Plain {esc(st["name"].lower())}: {esc(r["caption"].lower())}" width="784" height="980" loading="lazy"></button>' for r in real)
         swatches = "".join(
@@ -273,9 +286,10 @@ def build_products():
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/shop/">Shop</a><span>/</span><a href="/shop/{p['category']}/">{esc(catname)}</a><span>/</span><span>{esc(p['name'])}</span></nav>
   <section class="pdp" data-product='{esc(data)}'>
     <div class="gallery">
-      <div class="main-img"><img id="main-img" src="{c0['img']}" alt="{esc(p['name'])} in {esc(c0['name'])}" width="784" height="980"></div>
+      <div class="main-img"><img id="main-img" src="{c0['img']}" alt="{esc(p['name'])} in {esc(c0['name'])}" width="784" height="980"><span class="ai-badge" id="ai-badge" hidden>AI model photo</span></div>
       <div class="thumbs">{thumbs}</div>
       {'<p class="real-note" id="real-note" hidden>Real photo of the plain ' + esc(st['name'].lower()) + ' from our maker, shown without the OONVALE print. Colour may differ.</p>' if real else ''}
+      {'<p class="real-note" id="model-note" hidden>AI model photo: made with AI to show how this piece looks when worn. It isn\'t a real person, and the fit and print may look slightly different in real life.</p>' if model else ''}
     </div>
 
     <div class="buy">

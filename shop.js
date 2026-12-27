@@ -173,7 +173,10 @@ async function initProduct(root) {
     const c = colourOf(p, colour);
     const realBtn = view.startsWith("real:") ? thumbs.find(t => t.dataset.src === view.slice(5)) : null;
     mainImg.src = realBtn ? realBtn.dataset.src : (c[view] || c.img);
-    const note = $("#real-note"); if (note) note.hidden = !realBtn;
+    const isModel = !!(realBtn && realBtn.classList.contains("model"));
+    const note = $("#real-note"); if (note) note.hidden = !realBtn || isModel;
+    const mnote = $("#model-note"); if (mnote) mnote.hidden = !isModel;
+    const badge = $("#ai-badge"); if (badge) badge.hidden = !isModel;
     mainImg.alt = `${p.name} in ${c.name}`;
     thumbs.forEach(t => { if (t.dataset.view && c[t.dataset.view]) t.querySelector("img").src = c[t.dataset.view]; });
     thumbs.forEach(t => t.setAttribute("aria-pressed", String((t.dataset.view || "real:" + t.dataset.src) === view)));
@@ -193,11 +196,17 @@ async function initProduct(root) {
 
   $$(".swatch").forEach(b => b.addEventListener("click", () => {
     colour = b.dataset.colour;
+    if ($$(".thumb.model").some(t => "real:" + t.dataset.src === view && t.dataset.colour !== colour)) view = "img"; // the model photo shows one colour only
     history.replaceState(null, "", "?c=" + colour);
     render();
   }));
   $$(".size").forEach(b => b.addEventListener("click", () => { size = b.dataset.size; err.hidden = true; render(); }));
-  thumbs.forEach(t => t.addEventListener("click", () => { view = t.dataset.view || "real:" + t.dataset.src; render(); }));
+  thumbs.forEach(t => t.addEventListener("click", () => {
+    view = t.dataset.view || "real:" + t.dataset.src;
+    if (t.dataset.colour && colourOf(p, t.dataset.colour)) { colour = t.dataset.colour; history.replaceState(null, "", "?c=" + colour); }
+    if (t.classList.contains("model")) ph("model_photo_viewed", { product: p.slug });
+    render();
+  }));
   $$(".qty button").forEach(b => b.addEventListener("click", () => {
     qty = Math.max(1, Math.min(MAX_QTY, qty + Number(b.dataset.step))); render();
   }));

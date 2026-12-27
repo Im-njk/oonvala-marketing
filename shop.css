@@ -406,3 +406,10 @@
 .code-apply:hover { background: var(--charcoal); color: var(--paper); }
 .code-msg { margin: 8px 0 0; font-size: 14px; color: var(--olive); }
 .code-msg.bad { color: #a33a1c; }
+
+/* AI model photo */
+.main-img { position: relative; }
+.ai-badge { position: absolute; left: 12px; top: 12px; padding: 5px 10px; border-radius: 999px; background: rgba(26,26,26,.78); color: #fff; font-size: 12.5px; font-weight: 500; letter-spacing: .02em; }
+.ai-badge[hidden] { display: none; }
+.thumb.model { position: relative; }
+.ai-tag { position: absolute; left: 5px; top: 5px; padding: 1px 6px; border-radius: 6px; background: rgba(26,26,26,.8); color: #fff; font-size: 10.5px; font-weight: 600; }
