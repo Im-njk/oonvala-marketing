@@ -1,0 +1,97 @@
+/**
+ * OONVALE store MCP server (Cloudflare Worker, free plan).
+ *
+ * Claude connects to   https://<worker>.workers.dev/mcp/<KEY>
+ * The Worker keeps no secret of its own: it passes <KEY> on to the store's Google Apps Script backend,
+ * which checks it against Script properties → MCP_KEY (make one from the sheet: Oonvale → "Make a new Claude (MCP) key").
+ * Read-only tools. Streamable HTTP transport, stateless, JSON responses (MCP 2025-06-18).
+ */
+const BACKEND = "https://script.google.com/macros/s/AKfycby4xE3SVf3R2bwMXBhmrq_06sBjystb1hC3DxqSJK8J8KfzIjZyJtuhZH5aTt4Unw0/exec";
+const PROTOCOL = "2025-06-18";
+
+const days = { type: "number", description: "Only the last N days (1–400). Leave out for all time." };
+const TOOLS = [
+  { name: "store_overview", op: "overview", title: "Store overview",
+    description: "Orders by stage, paid line items (product, colour, size, qty, amount), waitlist sign-ups, and what needs attention now (paid orders not sent to Qikink, late shipments, RTOs, open claims and messages).",
+    inputSchema: { type: "object", properties: { days } } },
+  { name: "list_orders", op: "orders", title: "List orders",
+    description: "Recent orders, newest first. Customer shown by first name, city and last 4 phone digits.",
+    inputSchema: { type: "object", properties: { days,
+      stage: { type: "string", enum: ["unpaid", "paid", "printing", "shipped", "delivered", "rto", "cancelled"], description: "Only orders at this stage." },
+      limit: { type: "number", description: "Most orders to return (default 50, max 200)." } } } },
+  { name: "get_order", op: "order", title: "Get one order",
+    description: "Everything about one order by its number (like OV1001): items, payment, address, Qikink and courier status, history. Includes the customer's contact details.",
+    inputSchema: { type: "object", properties: { no: { type: "string", description: "Order number, like OV1001." } }, required: ["no"] } },
+  { name: "product_stats", op: "products", title: "Product stats",
+    description: "Per product: page views, unique viewers, adds to bag, pieces sold, revenue and top viewer cities (approximate, from IP).",
+    inputSchema: { type: "object", properties: { days } } },
+  { name: "list_reviews", op: "reviews", title: "List reviews",
+    description: "Ratings and reviews with status (Live/Hidden), stars, text, source (order or in person) and photo status (Pending/Approved/Rejected).",
+    inputSchema: { type: "object", properties: { days } } },
+  { name: "list_messages", op: "queries", title: "Customer messages",
+    description: "Messages from the contact form, with topic, status and any reply. Contact details shortened.",
+    inputSchema: { type: "object", properties: { days, open: { type: "boolean", description: "Only unanswered messages." } } } },
+  { name: "list_claims", op: "claims", title: "Claims",
+    description: "Damage, misprint, wrong or missing item claims and their decision status. Contact details shortened.",
+    inputSchema: { type: "object", properties: { days } } },
+  { name: "thank_you_codes", op: "codes", title: "Thank-you codes",
+    description: "₹100 photo-review thank-you codes: how many are active, reserved, used or cancelled, and the latest ones (codes shortened).",
+    inputSchema: { type: "object", properties: {} } },
+  { name: "waitlist_count", op: "waitlist", title: "Waitlist", description: "Waitlist sign-ups in total and in the last 30 days.",
+    inputSchema: { type: "object", properties: {} } },
+  { name: "store_health", op: "health", title: "Store health",
+    description: "Whether Razorpay and Qikink are set up in live or test mode, the automatic sync triggers, and the last tracking sync.",
+    inputSchema: { type: "object", properties: {} } },
+].map(t => ({ ...t, annotations: { readOnlyHint: true, openWorldHint: false } }));
+
+const json = (body, status = 200, extra = {}) =>
+  new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": "no-store", ...extra } });
+const rpc = (id, result) => ({ jsonrpc: "2.0", id, result });
+const rpcErr = (id, code, message) => ({ jsonrpc: "2.0", id, error: { code, message } });
+
+async function callBackend(key, op, args) {
+  const res = await fetch(BACKEND, { method: "POST", redirect: "follow",
+    headers: { "content-type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({ action: "mcp", key, op, ...args }) });
+  const text = await res.text();
+  try { return JSON.parse(text); } catch { return { ok: false, error: "The store backend did not answer with JSON (HTTP " + res.status + ")." }; }
+}
+
+async function handle(msg, key) {
+  const { id, method, params } = msg || {};
+  if (method === "initialize")
+    return rpc(id, { protocolVersion: params?.protocolVersion || PROTOCOL, capabilities: { tools: { listChanged: false } },
+      serverInfo: { name: "oonvale-store", title: "OONVALE store", version: "1.0.0" },
+      instructions: "Read-only data from the OONVALE hoodie store (oonvale.in): orders, products, reviews, customer messages, claims and codes. Amounts are in Indian rupees. Times are UTC ISO strings; the owner is in IST (UTC+5:30)." });
+  if (method === "ping") return rpc(id, {});
+  if (method === "tools/list") return rpc(id, { tools: TOOLS.map(({ op, ...t }) => t) });
+  if (method === "tools/call") {
+    const tool = TOOLS.find(t => t.name === params?.name);
+    if (!tool) return rpcErr(id, -32602, "Unknown tool: " + params?.name);
+    const data = await callBackend(key, tool.op, params?.arguments || {});
+    if (data.auth === false) return rpcErr(id, -32001, data.error || "Wrong connector key.");
+    return rpc(id, { content: [{ type: "text", text: JSON.stringify(data) }], isError: data.ok === false });
+  }
+  if (id === undefined) return null; // a notification, such as notifications/initialized
+  return rpcErr(id, -32601, "Method not found: " + method);
+}
+
+export default {
+  async fetch(request) {
+    const url = new URL(request.url);
+    const m = url.pathname.match(/^\/mcp\/(ov_[a-z0-9]{40})\/?$/);
+    if (url.pathname === "/" ) return new Response("OONVALE store MCP server. Connect Claude to /mcp/<key>.", { status: 200 });
+    if (!m) return json({ error: "Not found" }, 404);
+    if (request.method === "GET") return new Response(null, { status: 405, headers: { allow: "POST" } });
+    if (request.method === "DELETE") return new Response(null, { status: 405 });
+    if (request.method !== "POST") return new Response(null, { status: 405, headers: { allow: "POST" } });
+    let body;
+    try { body = await request.json(); } catch { return json(rpcErr(null, -32700, "Parse error"), 400); }
+    if (Array.isArray(body)) {
+      const out = (await Promise.all(body.map(b => handle(b, m[1])))).filter(Boolean);
+      return out.length ? json(out) : new Response(null, { status: 202 });
+    }
+    const out = await handle(body, m[1]);
+    return out ? json(out, 200, { "mcp-protocol-version": PROTOCOL }) : new Response(null, { status: 202 });
+  },
+};

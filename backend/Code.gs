@@ -102,6 +102,7 @@ function doPost(e) {
     if (data.action === "event") return json_(trackEvent_(data));
     if (data.action === "review") return json_(createReview_(data));
     if (data.action === "admin") return json_(admin_(data));
+    if (data.action === "mcp") return json_(mcp_(data));
     return json_(waitlist_(data));
   } catch (err) {
     console.error(err);
@@ -478,6 +479,7 @@ function onOpen() {
     .addItem("Set dashboard password", "menuSetDashboardPassword")
     .addItem("Sign out of the dashboard everywhere", "menuSignOutEverywhere")
     .addItem("Unlock dashboard sign-in", "menuUnlockDashboard")
+    .addItem("Make a new Claude (MCP) key", "menuMakeMcpKey")
     .addSeparator()
     .addItem("Test Qikink connection", "menuTestQikink")
     .addToUi();
@@ -1961,4 +1963,74 @@ function checkLastOrderOnQikink() {
   var res = qikink_("get", "/api/order/list?order_reference_no=" + encodeURIComponent(r["Order no"]));
   console.log(r["Order no"] + " (Qikink id " + r["Qikink order id"] + ", " + (prop_("QIKINK_ENV") || "sandbox") + ") → HTTP " +
     (res && res.code) + " " + JSON.stringify(res && res.body).slice(0, 1500));
+}
+
+
+/* ---------------- Claude connector (MCP): read-only store data for the owner ----------------
+ * The Cloudflare Worker "oonvale-mcp" forwards {action:"mcp", key, op, ...} here. The key lives only in
+ * Script properties (MCP_KEY); Oonvale → "Make a new Claude (MCP) key" makes a new one and the old one stops working.
+ * Read only. Customer phone numbers and emails are shortened, except for one order asked for by its number. */
+var MCP_TRIES = 30, MCP_LOCK_MIN = 15;
+function menuMakeMcpKey() {
+  var abc = "abcdefghijkmnpqrstuvwxyz23456789", k = "ov_";
+  for (var i = 0; i < 40; i++) k += abc.charAt(Math.floor(Math.random() * abc.length));
+  PropertiesService.getScriptProperties().setProperty("MCP_KEY", k);
+  alert_("New Claude connector key (the old one no longer works):\n\n" + k +
+         "\n\nConnector URL: https://oonvale-mcp.<your-subdomain>.workers.dev/mcp/" + k +
+         "\n\nKeep it private: anyone with this URL can read your store data.");
+}
+function mask_(v, keep) { v = String(v || ""); return v.length <= keep ? v : "•••" + v.slice(-keep); }
+function maskEmail_(e) { e = String(e || ""); var at = e.indexOf("@"); return at < 1 ? "" : e.charAt(0) + "•••" + e.slice(at); }
+function firstName_(n) { return plain_(n).split(" ")[0]; }
+
+function mcp_(d) {
+  var cache = CacheService.getScriptCache(), fails = Number(cache.get("mcp_fails") || 0);
+  if (fails >= MCP_TRIES) return { ok: false, error: "Too many wrong keys. Try again in " + MCP_LOCK_MIN + " minutes." };
+  var key = prop_("MCP_KEY");
+  if (!key || !sameText_(String(d.key || ""), key)) { cache.put("mcp_fails", String(fails + 1), MCP_LOCK_MIN * 60); return { ok: false, auth: false, error: "Wrong or old connector key." }; }
+  var since = d.days ? Date.now() - Math.min(Number(d.days) || 30, 400) * 86400000 : 0;
+  var inRange = function (t) { return !since || new Date(t).getTime() >= since; };
+  switch (d.op) {
+    case "overview": {
+      var o = adminOverview_(); o.lines = o.lines.filter(function (l) { return inRange(l.time); }); return o;
+    }
+    case "orders": {
+      var list = readRows_(ordersSheet_()).map(orderLite_).filter(function (o) { return inRange(o.time) && (!d.stage || o.stage === d.stage); }).reverse();
+      return { ok: true, count: list.length, orders: list.slice(0, Math.min(Number(d.limit) || 50, 200)).map(function (o) {
+        return { no: o.no, time: o.time, stage: o.stage, status: o.public, total: o.total, units: o.units, items: o.items,
+                 name: firstName_(o.name), city: o.city, state: o.state, phone: mask_(o.phone, 4), courier: o.courier, delivered: o.delivered };
+      }) };
+    }
+    case "order": return adminOrder_(d.no);
+    case "products": {
+      var a = adminProducts_(), by = {};
+      a.products.forEach(function (p) { by[p.slug] = { slug: p.slug, name: p.name, style: p.style, price: p.price, views: 0, adds: 0, sold: 0, revenue: 0, visitors: {}, cities: {} }; });
+      a.events.forEach(function (e) {
+        var p = by[e[2]]; if (!p || (since && e[0] < since)) return;
+        if (e[1]) p.adds++; else { p.views++; p.visitors[e[3]] = 1; if (e[9]) p.cities[e[9]] = (p.cities[e[9]] || 0) + 1; }
+      });
+      a.sales.forEach(function (x) { var p = by[x[1]]; if (!p || (since && x[0] < since)) return; p.sold += Number(x[2]) || 0; p.revenue += Number(x[3]) || 0; });
+      var out = Object.keys(by).map(function (k) {
+        var p = by[k], c = Object.keys(p.cities).sort(function (x, y) { return p.cities[y] - p.cities[x]; }).slice(0, 5);
+        return { slug: p.slug, name: p.name, style: p.style, price: p.price, views: p.views, uniqueViewers: Object.keys(p.visitors).length,
+                 addsToBag: p.adds, sold: p.sold, revenue: p.revenue, topCities: c.map(function (x) { return x + " (" + p.cities[x] + ")"; }) };
+      }).filter(function (p) { return p.views || p.addsToBag || p.sold; }).sort(function (x, y) { return y.views - x.views; });
+      return { ok: true, days: d.days || "all", products: out };
+    }
+    case "reviews": return { ok: true, reviews: readRows_(reviewsSheet_()).map(reviewLite_).filter(function (r) { return inRange(r.time); }).reverse().map(function (r) { delete r.photos; r.name = firstName_(r.name); return r; }) };
+    case "queries": return { ok: true, queries: readRows_(queriesSheet_()).map(queryLite_).filter(function (q) { return inRange(q.time) && (!d.open || q.status === "Open"); }).reverse().map(function (q) {
+      q.name = firstName_(q.name); q.email = maskEmail_(q.email); q.phone = mask_(q.phone, 4); return q; }) };
+    case "claims": return { ok: true, claims: readRows_(claimsSheet_()).map(claimLite_).filter(function (c) { return inRange(c.time); }).reverse().map(function (c) {
+      c.name = firstName_(c.name); c.email = maskEmail_(c.email); c.phone = mask_(c.phone, 4); return c; }) };
+    case "codes": {
+      var rows = readRows_(codesSheet_()), n = { Active: 0, Reserved: 0, Used: 0, Cancelled: 0 };
+      rows.forEach(function (r) { var st = String(r["Status"]); n[st] = (n[st] || 0) + 1; });
+      return { ok: true, total: rows.length, byStatus: n, recent: rows.slice(-20).reverse().map(function (r) {
+        return { time: iso_(r["Time"]), code: mask_(r["Code"], 4), amount: Number(r["Amount (₹)"]) || 0, status: String(r["Status"]), review: String(r["Review no"] || ""), order: String(r["Order"] || "") };
+      }) };
+    }
+    case "waitlist": { var w = readRows_(sheet_(WAITLIST_SHEET, ["Time", "Name", "Contact", "Type", "Source"])); return { ok: true, total: w.length, last30days: w.filter(function (x) { return Date.now() - new Date(x["Time"]).getTime() < 30 * 86400000; }).length }; }
+    case "health": return adminHealth_();
+  }
+  return { ok: false, error: "Unknown op." };
 }
