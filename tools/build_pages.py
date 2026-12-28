@@ -7,7 +7,7 @@ import json, os, html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CAT = json.load(open(f"{ROOT}/data/catalog.json", encoding="utf-8"))
-V = "49"  # cache-busting version for css/js
+V = "50"  # cache-busting version for css/js
 EMAIL = "info@oonvale.in"
 IG = "https://www.instagram.com/oonvale.in/"
 SITE = "https://oonvale.in"
@@ -135,8 +135,15 @@ def card(p):
         c = next((x for x in p["colours"] if x["code"] == m[0]), c)
     pic = (f'<img src="{m[1]}" alt="AI model photo: {"a woman" if p["style"] == "FC32" else "a man"} wearing the {esc(p["name"])} in {esc(c["name"])}" loading="lazy" width="784" height="980">'
            if m else f'<img src="{c["img"]}" alt="{esc(p["name"])} in {esc(c["name"])}" loading="lazy" width="784" height="980">')
+    cut = CUT.get(f"{p['slug']}-{m[0]}") if m else None
+    pop = ""
+    if cut:   # model "steps out" of the card: background removed, head and shoulders above the card's top edge
+        t1, t2 = card_tint(cut["rgb"])
+        pic = (f'<span class="pop-panel" style="--c1:{t1};--c2:{t2}"></span>'
+               f'<img class="pop-img" src="/assets/m/{p["slug"]}-{m[0]}-cut.webp" alt="AI model photo: {"a woman" if p["style"] == "FC32" else "a man"} wearing the {esc(p["name"])} in {esc(c["name"])}" loading="lazy" width="{cut["w"]}" height="{cut["h"]}">')
+        pop = " pop"
     dots = "".join(f'<span class="dot" style="--c:{x["hex"]}" title="{esc(x["name"])}"></span>' for x in p["colours"])
-    return f"""<li class="card" data-slug="{p['slug']}" data-type="{esc(st['name'])}" data-cost="{p['price']}" data-feat="{feats}">
+    return f"""<li class="card{pop}" data-slug="{p['slug']}" data-type="{esc(st['name'])}" data-cost="{p['price']}" data-feat="{feats}">
       <a href="/shop/{p['slug']}/">
         <div class="card-img">{pic}</div>
         <div class="card-meta">
@@ -259,6 +266,23 @@ for _f in sorted(_glob.glob(os.path.join(ROOT, "assets", "m", "*-model.jpg"))):
     if not os.path.exists(_webp) or os.path.getmtime(_webp) < os.path.getmtime(_f):
         _Image.open(_f).convert("RGB").resize((784, 980), _Image.LANCZOS).save(_webp, "WEBP", quality=80, method=6)
     MODEL[_slug] = (_code, "/assets/m/" + _name[:-4] + ".webp")
+
+# cut-out model photos (background removed) for the "pop-out" shop cards: assets/m/<slug>-<colour>-cut.webp + cut.json
+CUT = {}
+_cutmeta = os.path.join(ROOT, "assets", "m", "cut.json")
+if os.path.exists(_cutmeta):
+    for _k, _v in json.load(open(_cutmeta)).items():
+        if os.path.exists(os.path.join(ROOT, "assets", "m", _k + "-cut.webp")):
+            CUT[_k] = _v
+
+
+def card_tint(rgb):
+    """Two soft tones for the card behind a cut-out model, taken from the hoodie's own colour."""
+    r, g, b = rgb
+    if 0.299 * r + 0.587 * g + 0.114 * b > 200:      # white / very light pieces: warm sand instead of grey-white
+        return "#EDE6D8", "#DDD2BC"
+    mix = lambda t: "#%02X%02X%02X" % tuple(int(c + (255 - c) * t) for c in (r, g, b))
+    return mix(0.80), mix(0.66)
 
 def build_products():
     for i, p in enumerate(CAT["products"]):

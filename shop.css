@@ -450,3 +450,13 @@
 body.sheet-open { overflow: hidden; }
 
 .see-more-reviews { display: block; width: 100%; margin-top: 14px; }
+
+/* rounder cards */
+.card-img { border-radius: 22px; }
+/* pop-out cards: the model steps out over the card's top edge (cut-out photo, background removed) */
+.card .card-img { margin-top: 15%; }   /* same top space on every card, so pop-out and plain cards line up */
+.card.pop .card-img { overflow: visible; background: none; }
+.card.pop .pop-panel { position: absolute; inset: 0; border-radius: 22px; background: linear-gradient(160deg, var(--c1), var(--c2)); box-shadow: 0 10px 26px rgba(0,0,0,.08); }
+.card.pop .card-img img.pop-img { position: absolute; left: 50%; bottom: 0; top: auto; width: auto; height: 118%; max-width: 104%; object-fit: contain;
+  transform: translateX(-50%); transform-origin: 50% 100%; filter: drop-shadow(0 10px 14px rgba(0,0,0,.22)); transition: transform .4s ease; }
+.card.pop a:hover .card-img img.pop-img { transform: translateX(-50%) translateY(-4px) scale(1.03); }
