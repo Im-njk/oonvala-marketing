@@ -92,7 +92,8 @@
     return j;
   }
   function signOut(expired) {
-    store.del(KEY); cache.clear();
+    store.del(KEY); cache.clear(); chatLog.length = 0;
+    if (chatPanel) { chatPanel.remove(); chatFab.remove(); chatPanel = chatFab = null; document.body.classList.remove("chat-open"); }
     $("#app").hidden = true; $("#login").hidden = false;
     if (expired) { const e = $("#login-error"); e.textContent = "Your session ended. Please sign in again."; e.hidden = false; }
     $("#login-form").elements.password.value = "";
@@ -143,12 +144,13 @@
   const VIEWS = {
     overview: ["Overview", viewOverview], orders: ["Orders", viewOrders], order: ["Order", viewOrder],
     shipping: ["Shipping", viewShipping], claims: ["Claims", viewClaims], messages: ["Messages", viewMessages],
-    products: ["Products", viewProducts], product: ["Product", viewProduct], reviews: ["Reviews", viewReviews], assistant: ["Assistant", viewAssistant], waitlist: ["Waitlist", viewWaitlist], settings: ["Settings", viewSettings], more: ["More", viewMore]
+    products: ["Products", viewProducts], product: ["Product", viewProduct], reviews: ["Reviews", viewReviews], waitlist: ["Waitlist", viewWaitlist], settings: ["Settings", viewSettings], more: ["More", viewMore]
   };
   let current = null, renderSeq = 0;
   function route(fresh) {
     const [rawName, arg] = (location.hash.replace(/^#/, "") || "overview").split("/");
     const name = rawName.split("?")[0];
+    if (name === "assistant") { openChat(); history.replaceState(null, "", "#overview"); }
     const v = VIEWS[name] ? name : "overview";
     current = { name: v, arg: arg ? decodeURIComponent(arg) : "" };
     $("#page-title").textContent = v === "order" ? "Order " + current.arg : VIEWS[v][0];
@@ -693,9 +695,21 @@
         h("a", { class: "btn ghost small", href: `${STORE}/shop/${encodeURIComponent(r.product)}/#reviews`, target: "_blank", rel: "noopener noreferrer", text: "See on store" })));
   }
 
-  /* ---------------- assistant: ask about the store in plain words ---------------- */
+  /* ---------------- assistant: a chat panel on every page (button in the corner) ---------------- */
   const chatLog = [];   // [{role, content}] for this tab only
-  function viewAssistant() {
+  let chatPanel, chatFab;
+  function mountChat() {
+    if (chatPanel) return;
+    chatFab = h("button", { type: "button", class: "chat-fab", "aria-label": "Open assistant", title: "Assistant", on: { click: openChat } }, icon("i-chat", 24));
+    const close = h("button", { type: "button", class: "icon-btn", "aria-label": "Close assistant", on: { click: closeChat } }, h("span", { "aria-hidden": "true", text: "✕" }));
+    chatPanel = h("aside", { class: "chat-panel", role: "dialog", "aria-label": "Assistant", hidden: true },
+      h("div", { class: "chat-head" }, h("b", { text: "Assistant" }), close), buildChat());
+    document.body.append(chatFab, chatPanel);
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && chatPanel && !chatPanel.hidden) closeChat(); });
+  }
+  function openChat() { mountChat(); chatPanel.hidden = false; chatFab.hidden = true; document.body.classList.add("chat-open"); setTimeout(() => ($("textarea", chatPanel) || chatPanel).focus(), 30); }
+  function closeChat() { if (!chatPanel) return; chatPanel.hidden = true; chatFab.hidden = false; document.body.classList.remove("chat-open"); }
+  function buildChat() {
     const list = h("div", { class: "chat-log", role: "log", "aria-live": "polite" });
     const input = h("textarea", { class: "input", rows: "2", maxlength: "1000", placeholder: "Poochhiye… jaise “aaj kitne orders aaye?”", "aria-label": "Message" });
     const send = h("button", { type: "submit", class: "btn primary", text: "Send" });
@@ -717,7 +731,7 @@
       no.onclick = () => { chatLog.push({ role: "assistant", content: "Theek hai, kuch nahi badla." }); paint(); };
       yes.onclick = async () => {
         yes.disabled = no.disabled = true;
-        try { const r = await post("/confirm", { tool: p.tool, args: p.args }); cache.clear();
+        try { const r = await post("/confirm", { tool: p.tool, args: p.args }); cache.clear(); if (r.ok) render(true);
           chatLog.push({ role: "assistant", content: r.ok ? "Ho gaya: " + (p.title || p.tool) + (r.code ? " · ₹100 code " + r.code + " buyer ko email hua" : "") + "." : "Nahi hua: " + (r.error || "error") }); }
         catch (ex) { chatLog.push({ role: "assistant", content: "Nahi hua: " + ex.message }); }
         paint();
@@ -745,7 +759,7 @@
     const chips = h("div", { class: "quick" }, ["Aaj ka overview", "Pichhle 7 din ke top products", "Kaunse review photos pending hain?", "Kaunse messages ka jawab baaki hai?"].map(t =>
       h("button", { type: "button", class: "btn small", text: t, on: { click: () => ask(t) } })));
     paint();
-    return h("div", { class: "card chat" }, chips, list, form,
+    return h("div", { class: "chat" }, chips, list, form,
       h("p", { class: "sub", text: "Free AI (Cloudflare Workers AI, din ki limit ke saath). Jawab galat ho sakte hain: zaroori baat order/page par check kar lein." }));
   }
 
@@ -992,7 +1006,6 @@
       h("li", {}, h("a", { href: "#shipping" }, icon("i-truck", 22), "Shipping")),
       h("li", {}, h("a", { href: "#products" }, icon("i-chart", 22), "Products")),
       h("li", {}, h("a", { href: "#reviews" }, icon("i-star", 22), "Reviews")),
-      h("li", {}, h("a", { href: "#assistant" }, icon("i-chat", 22), "Assistant")),
       h("li", {}, h("a", { href: "#waitlist" }, icon("i-users", 22), "Waitlist")),
       h("li", {}, h("a", { href: "#settings" }, icon("i-gear", 22), "Settings")),
       h("li", {}, h("a", { href: STORE, target: "_blank", rel: "noopener noreferrer" }, icon("i-ext", 22), "Open store")),
@@ -1003,6 +1016,7 @@
   let autoTimer;
   function start() {
     $("#login").hidden = true; $("#app").hidden = false; $("#login-error").hidden = true;
+    mountChat();
     route(true);
     clearInterval(autoTimer);
     autoTimer = setInterval(() => {
