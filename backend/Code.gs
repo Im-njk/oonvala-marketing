@@ -1545,6 +1545,8 @@ function claimsSheet_() {
 }
 
 function ownerEmail_() { return prop_("OWNER_EMAIL") || Session.getEffectiveUser().getEmail(); }
+/** The store's public address: customers' replies go here. */
+var STORE_EMAIL = "info@oonvale.in";
 function day_(d) { return Utilities.formatDate(d, "Asia/Kolkata", "d MMM yyyy"); }
 
 /* ------------------------------------------------------------------ emails */
@@ -1567,7 +1569,7 @@ function first_(name) { return String(plain_(name) || "").trim().split(" ")[0] |
 
 /** Sends one customer email in the OONVALE layout. o: {to, subject, preheader, title, intro (html), body (html), text, attachments, replyTo} */
 function sendMail_(o) {
-  MailApp.sendEmail({ to: o.to, name: "OONVALE", replyTo: o.replyTo || ownerEmail_(), subject: (isTest_() ? "[TEST] " : "") + o.subject,
+  MailApp.sendEmail({ to: o.to, name: "OONVALE", replyTo: o.replyTo || STORE_EMAIL, subject: (isTest_() ? "[TEST] " : "") + o.subject,
     htmlBody: mailHtml_(o), body: o.text + "\n\nWarmth, made simple.\nOONVALE · " + SITE.replace(/^https?:\/\//, ""), attachments: o.attachments || [] });
 }
 
