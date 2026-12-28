@@ -292,7 +292,7 @@ async function initProduct(root) {
         const j = await fetch(API_URL, { method: "POST", body: JSON.stringify({ action: "savecart", phone, items: readBag().map(i => ({ slug: i.slug, colour: i.colour, size: i.size, qty: i.qty })), visitor: visitorId(), source: (attribution() || {}).src || "" }) }).then(r => r.json());
         if (!j.ok) throw new Error(j.error || "Couldn't save. Try again.");
         try { localStorage.setItem("oonvale-phone", phone); } catch (e2) {}
-        msg.textContent = "✓ Bag saved. Come back anytime and enter this number on the bag page."; msg.className = "save-msg ok";
+        msg.textContent = "✓ Saved. Enter this number on the bag page anytime."; msg.className = "save-msg ok";
         ph("bag_saved", { product: p.slug, items: readBag().length });
       } catch (ex) { msg.textContent = ex.message; msg.className = "save-msg bad"; }
       btn.disabled = false;
