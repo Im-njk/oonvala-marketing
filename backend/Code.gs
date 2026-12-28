@@ -808,11 +808,11 @@ function liveReviews_() { return readRows_(reviewsSheet_()).filter(function (v) 
 /** Live reviews that have written text: the only ones listed on the store. The stars, average and
  *  bars still count every live rating, star-only ones included. */
 function shownReviews_() { return liveReviews_().filter(function (v) { return plain_(v["Review"]).trim().length > 0; }); }
-function clearRatingsCache_() { CacheService.getScriptCache().removeAll(["ratings", "ratings2"]); }
+function clearRatingsCache_() { CacheService.getScriptCache().removeAll(["ratings", "ratings2", "ratings3"]); }
 
 /** {slug: [average to one decimal, count]} for every product with at least one live rating. Cached 10 minutes. */
 function ratings_() {
-  var cache = CacheService.getScriptCache(), hit = cache.get("ratings2");
+  var cache = CacheService.getScriptCache(), hit = cache.get("ratings3");
   if (hit) return { ok: true, ratings: JSON.parse(hit) };
   var sum = {};
   liveReviews_().forEach(function (v) {
@@ -820,7 +820,7 @@ function ratings_() {
   });
   var out = {};
   Object.keys(sum).forEach(function (k) { out[k] = [Math.round(sum[k][0] / sum[k][1] * 10) / 10, sum[k][1]]; });
-  cache.put("ratings2", JSON.stringify(out), 600);
+  cache.put("ratings3", JSON.stringify(out), 600);
   return { ok: true, ratings: out };
 }
 
