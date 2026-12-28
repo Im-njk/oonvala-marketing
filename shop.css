@@ -429,3 +429,14 @@
 .save-msg.ok { color: var(--olive); }
 .save-msg.bad { color: #b3261e; }
 .bag-empty .restore { max-width: 360px; margin: 22px auto 0; text-align: left; }
+
+/* mobile field above Add, and the second "add + save" option */
+.save-field { display: flex; flex-direction: column; gap: 6px; margin: 4px 0 14px; }
+.save-field label { font-size: 15px; color: var(--charcoal); }
+.save-field label span { color: var(--muted); }
+.save-field input { height: 48px; padding: 0 14px; border: 1px solid var(--line); border-radius: 12px; font: inherit; font-size: 16px; background: #fff; }
+.save-field input.bad { border-color: #b3261e; }
+.save-hint { margin: 0; font-size: 13px; color: var(--muted); }
+.add-save { width: 100%; margin-top: 10px; min-height: 48px; border: 1.5px solid var(--charcoal); border-radius: 999px; background: transparent; color: var(--charcoal); font: inherit; font-weight: 500; cursor: pointer; }
+.add-save:disabled { opacity: .6; }
+#save-msg { margin-top: 8px; }

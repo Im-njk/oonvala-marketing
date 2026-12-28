@@ -7,7 +7,7 @@ import json, os, html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CAT = json.load(open(f"{ROOT}/data/catalog.json", encoding="utf-8"))
-V = "44"  # cache-busting version for css/js
+V = "45"  # cache-busting version for css/js
 EMAIL = "kumawatneeraj2@gmail.com"
 IG = "https://www.instagram.com/oonvale.in/"
 SITE = "https://oonvale.in"
@@ -323,22 +323,24 @@ def build_products():
         <p class="hint">{esc(hint)}</p>
       </div>
 
+      <div class="save-field">
+        <label for="save-phone">Mobile number <span>(optional)</span></label>
+        <input id="save-phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="10-digit mobile">
+        <p class="save-hint">Add with your number and your bag stays saved, so you can buy it later.</p>
+      </div>
       <div class="qty-row">
         <div class="qty" aria-label="Quantity">
           <button type="button" data-step="-1" aria-label="Fewer">−</button><output id="qty">1</output><button type="button" data-step="1" aria-label="More">+</button>
         </div>
         <button type="button" class="add" id="add">Add to bag</button>
       </div>
+      <button type="button" class="add-save" id="add-save">Add to bag + save with mobile</button>
+      <p class="save-msg" id="save-msg" role="status"></p>
       <p class="error" id="add-error" role="alert" hidden></p>
       <div class="added-panel" id="added" role="status" aria-live="polite" hidden>
         <svg class="tick" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M7.2 12.4l3.2 3.2 6.4-6.6"/></svg>
         <p class="added-text"><b>Added to your bag</b><span id="added-what"></span></p>
         <a class="go-bag" id="go-bag" href="/bag/">View bag <span class="go-bag-n" data-bag-count hidden>0</span><span class="go-arrow" aria-hidden="true">→</span></a>
-        <form class="save-bag" id="save-bag" novalidate>
-          <label for="save-phone">Optional: add your mobile to save this bag and buy it later.</label>
-          <div class="save-row"><input id="save-phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="10-digit mobile"><button type="submit">Save</button></div>
-          <p class="save-msg" id="save-msg" role="status"></p>
-        </form>
       </div>
 
       <ul class="trust" aria-label="Why shop with us">

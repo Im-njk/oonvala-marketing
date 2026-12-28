@@ -259,8 +259,8 @@ async function initProduct(root) {
     });
   }
 
-  $("#add").addEventListener("click", () => {
-    if (!size) { err.textContent = "Please choose a size."; err.hidden = false; return; }
+  function addNow() {
+    if (!size) { err.textContent = "Please choose a size."; err.hidden = false; return false; }
     addToBag({ slug: p.slug, colour, size, qty });
     trackEvent("add", { slug: p.slug, colour, size });
     pixel("AddToCart", { content_ids: [p.slug + "-" + colour], content_type: "product", content_name: p.name, num_items: qty,
@@ -275,27 +275,29 @@ async function initProduct(root) {
     clearTimeout(addBtn._t); addBtn._t = setTimeout(() => { addBtn.classList.remove("done"); addBtn.textContent = "Add to bag"; }, 1600);
     $$(".bag-link").forEach(a => { a.classList.remove("bump"); void a.offsetWidth; a.classList.add("bump"); });
     qty = 1; render();
-  });
+    return true;
+  }
+  $("#add").addEventListener("click", addNow);
 
   // optional: save the bag against a mobile number, to buy it later on any phone
-  const saveForm = $("#save-bag");
-  if (saveForm) {
+  const inp = $("#save-phone"), msg = $("#save-msg"), addSave = $("#add-save");
+  if (inp && addSave) {
     const ph10 = v => { const d = String(v || "").replace(/\D/g, "").replace(/^(91|0)(?=\d{10}$)/, ""); return /^[6-9]\d{9}$/.test(d) ? d : ""; };
-    const inp = $("#save-phone"), msg = $("#save-msg");
     try { const known = localStorage.getItem("oonvale-phone"); if (known) inp.value = known; } catch (e) {}
-    saveForm.addEventListener("submit", async e => {
-      e.preventDefault();
+    inp.addEventListener("input", () => { msg.textContent = ""; inp.classList.remove("bad"); });
+    addSave.addEventListener("click", async () => {
       const phone = ph10(inp.value);
-      if (!phone) { msg.textContent = "Enter a 10-digit mobile number."; msg.className = "save-msg bad"; return; }
-      const btn = saveForm.querySelector("button"); btn.disabled = true; msg.textContent = "Saving…"; msg.className = "save-msg";
+      if (!phone) { msg.textContent = "Enter a 10-digit mobile number, or just tap Add to bag."; msg.className = "save-msg bad"; inp.classList.add("bad"); inp.focus(); return; }
+      if (!addNow()) return;
+      addSave.disabled = true; msg.textContent = "Saving your bag…"; msg.className = "save-msg";
       try {
         const j = await fetch(API_URL, { method: "POST", body: JSON.stringify({ action: "savecart", phone, items: readBag().map(i => ({ slug: i.slug, colour: i.colour, size: i.size, qty: i.qty })), visitor: visitorId(), source: (attribution() || {}).src || "" }) }).then(r => r.json());
-        if (!j.ok) throw new Error(j.error || "Couldn't save. Try again.");
+        if (!j.ok) throw new Error(j.error || "Added to bag, but couldn't save it. Try again.");
         try { localStorage.setItem("oonvale-phone", phone); } catch (e2) {}
-        msg.textContent = "✓ Saved. Enter this number on the bag page anytime."; msg.className = "save-msg ok";
+        msg.textContent = "✓ Added and saved. Enter this number on the bag page anytime."; msg.className = "save-msg ok";
         ph("bag_saved", { product: p.slug, items: readBag().length });
       } catch (ex) { msg.textContent = ex.message; msg.className = "save-msg bad"; }
-      btn.disabled = false;
+      addSave.disabled = false;
     });
   }
 
