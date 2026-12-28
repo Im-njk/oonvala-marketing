@@ -805,8 +805,8 @@ function photoIds_(v) { return String(v["Photos"] || "").split(",").filter(funct
 function authorizeDrive() { reviewPhotosFolder_(); console.log("Drive is ready for review photos."); }
 
 function liveReviews_() { return readRows_(reviewsSheet_()).filter(function (v) { return String(v["Status"]) === "Live" && Number(v["Stars"]) >= 1; }); }
-/** What the store shows: live reviews that have written text. Star-only ratings stay in the sheet and the
- *  dashboard but are left out of the stars and counts on the site, whatever their star count. */
+/** Live reviews that have written text: the only ones listed on the store. The stars, average and
+ *  bars still count every live rating, star-only ones included. */
 function shownReviews_() { return liveReviews_().filter(function (v) { return plain_(v["Review"]).trim().length > 0; }); }
 function clearRatingsCache_() { CacheService.getScriptCache().removeAll(["ratings", "ratings2"]); }
 
@@ -815,7 +815,7 @@ function ratings_() {
   var cache = CacheService.getScriptCache(), hit = cache.get("ratings2");
   if (hit) return { ok: true, ratings: JSON.parse(hit) };
   var sum = {};
-  shownReviews_().forEach(function (v) {
+  liveReviews_().forEach(function (v) {
     var k = String(v["Product"]); sum[k] = sum[k] || [0, 0]; sum[k][0] += Number(v["Stars"]); sum[k][1]++;
   });
   var out = {};
@@ -828,12 +828,12 @@ function ratings_() {
 function publicReviews_(slug) {
   var p = productBySlug_(String(slug || ""));
   if (!p) return { ok: false, error: "Unknown product." };
-  var list = shownReviews_().filter(function (v) { return String(v["Product"]) === p.slug; });
+  var list = liveReviews_().filter(function (v) { return String(v["Product"]) === p.slug; });
   var counts = [0, 0, 0, 0, 0], total = 0;
   list.forEach(function (v) { counts[Number(v["Stars"]) - 1]++; total += Number(v["Stars"]); });
   var colours = {}; p.colours.forEach(function (c) { colours[c.code] = c.name; });
   return { ok: true, product: p.slug, count: list.length, average: list.length ? Math.round(total / list.length * 10) / 10 : 0,
-    counts: counts, reviews: list.reverse().slice(0, 50).map(function (v) {
+    counts: counts, reviews: list.filter(function (v) { return plain_(v["Review"]).trim().length > 0; }).reverse().slice(0, 50).map(function (v) {
       return { stars: Number(v["Stars"]), text: plain_(v["Review"]), name: plain_(v["Name"]).split(" ")[0] || "Buyer",
                photos: String(v["Photo status"]) === "Approved" ? photoIds_(v).map(function (id) { return [photoUrl_(id, 400), photoUrl_(id, 1600)]; }) : [],
                time: iso_(v["Time"]), colour: colours[v["Colour"]] || "", size: String(v["Size"] || ""),
