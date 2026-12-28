@@ -1114,6 +1114,7 @@ function admin_(d) {
     case "setReview": return adminSetReview_(d.review, d.show);
     case "reviewPhotos": return adminReviewPhotos_(d.review, d.approve);
     case "addReview": return adminAddReview_(d);
+    case "tool": return mcpRun_(String(d.tool || ""), d.args || {});
   }
   return { ok: false, error: "Unknown action." };
 }
@@ -2005,9 +2006,15 @@ function mcp_(d) {
   if (fails >= MCP_TRIES) return { ok: false, error: "Too many wrong keys. Try again in " + MCP_LOCK_MIN + " minutes." };
   var key = prop_("MCP_KEY");
   if (!key || !sameText_(String(d.key || ""), key)) { cache.put("mcp_fails", String(fails + 1), MCP_LOCK_MIN * 60); return { ok: false, auth: false, error: "Wrong or old connector key." }; }
+  return mcpRun_(d.op, d);
+}
+
+/** The connector's operations, for the MCP key (mcp_) or a signed-in dashboard session (admin op "tool", used by the dashboard assistant). */
+function mcpRun_(op, d) {
+  d = d || {};
   var since = d.days ? Date.now() - Math.min(Number(d.days) || 30, 400) * 86400000 : 0;
   var inRange = function (t) { return !since || new Date(t).getTime() >= since; };
-  switch (d.op) {
+  switch (op) {
     case "overview": {
       var o = adminOverview_(); o.lines = o.lines.filter(function (l) { return inRange(l.time); }); return o;
     }

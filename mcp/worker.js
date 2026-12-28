@@ -8,6 +8,9 @@
  * Adding reviews is not offered here on purpose. Streamable HTTP transport, stateless, JSON responses (MCP 2025-06-18).
  */
 const BACKEND = "https://script.google.com/macros/s/AKfycby4xE3SVf3R2bwMXBhmrq_06sBjystb1hC3DxqSJK8J8KfzIjZyJtuhZH5aTt4Unw0/exec";
+const TEST_BACKEND = "https://script.google.com/macros/s/AKfycby2RsFZkEiOAYiUxpjIQRFl9XfmeTq7EW3MerebLbnHUmjAioOLr86g_1z8bSvbC5wMsg/exec";
+const ORIGINS = { "https://oonvale.in": BACKEND, "https://test.oonvale.in": TEST_BACKEND };
+const MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";   // Workers AI, free daily allowance
 const PROTOCOL = "2025-06-18";
 
 const days = { type: "number", description: "Only the last N days (1–400). Leave out for all time." };
@@ -81,10 +84,10 @@ const json = (body, status = 200, extra = {}) =>
 const rpc = (id, result) => ({ jsonrpc: "2.0", id, result });
 const rpcErr = (id, code, message) => ({ jsonrpc: "2.0", id, error: { code, message } });
 
-async function callBackend(key, op, args) {
-  const res = await fetch(BACKEND, { method: "POST", redirect: "follow",
+async function callBackend(key, op, args, url = BACKEND, body = null) {
+  const res = await fetch(url, { method: "POST", redirect: "follow",
     headers: { "content-type": "text/plain;charset=utf-8" },
-    body: JSON.stringify({ action: "mcp", key, op, ...args }) });
+    body: JSON.stringify(body || { action: "mcp", key, op, ...args }) });
   const text = await res.text();
   try { return JSON.parse(text); } catch { return { ok: false, error: "The store backend did not answer with JSON (HTTP " + res.status + ")." }; }
 }
@@ -108,9 +111,79 @@ async function handle(msg, key) {
   return rpcErr(id, -32601, "Method not found: " + method);
 }
 
+
+/* ---------------- dashboard assistant: POST /chat, POST /chat/confirm ----------------
+ * The dashboard sends its own signed-in session token; the backend checks it on every tool call (admin op "tool").
+ * Reading tools run straight away. A tool that changes something is never run here: it comes back as "pending",
+ * the owner presses Confirm in the dashboard, and only then /chat/confirm runs it. */
+const cors = origin => ({ "access-control-allow-origin": origin, "access-control-allow-methods": "POST, OPTIONS",
+  "access-control-allow-headers": "content-type", "access-control-max-age": "86400", vary: "origin" });
+const asTool = t => ({ name: t.name, description: (t.description || t.title || "").slice(0, 400),
+  parameters: { type: "object", properties: t.inputSchema.properties || {}, required: t.inputSchema.required || [] } });
+const adminTool = (url, token, tool, args) => callBackend(null, null, null, url, { action: "admin", op: "tool", token, tool, args });
+
+function systemPrompt() {
+  const now = new Date(Date.now() + 5.5 * 3600 * 1000).toISOString().slice(0, 16).replace("T", " ");
+  return `You are the assistant inside the OONVALE owner dashboard (a print-on-demand hoodie store at oonvale.in, Rajasthan only, prepaid via Razorpay, printed by Qikink).
+It is now ${now} IST. The owner writes in Hinglish or English; answer in the same language, short and clear, with ₹ amounts.
+Use the tools for every fact about orders, products, reviews, messages, claims or codes. Never guess or invent numbers, names or orders; if a tool fails, say so.
+Tool times are UTC; show them in IST. "days" means the last N days.
+For a change (hide/show/delete review, approve/reject review photos, reply to or close a message, decide a claim, add an order note), call that tool with exact arguments: the owner will see a Confirm button before anything happens.
+You cannot add or write reviews; if asked, say that reviews come from buyers or from the owner's "+ Add a review" button on the Reviews page.`;
+}
+
+async function chat(env, url, token, history) {
+  const tools = TOOLS.map(asTool);
+  const messages = [{ role: "system", content: systemPrompt() },
+    ...history.slice(-12).map(m => ({ role: m.role === "assistant" ? "assistant" : "user", content: String(m.content || "").slice(0, 2000) }))];
+  const used = [];
+  for (let round = 0; round < 4; round++) {
+    const out = await env.AI.run(MODEL, { messages, tools, max_tokens: 700 });
+    const calls = (out && out.tool_calls) || [];
+    if (!calls.length) return { ok: true, reply: String((out && out.response) || "").trim() || "Maaf kijiye, jawab nahi ban paaya. Dobara poochhiye.", used };
+    for (const c of calls.slice(0, 3)) {
+      const tool = TOOLS.find(t => t.name === c.name);
+      let args = c.arguments || {};
+      if (typeof args === "string") { try { args = JSON.parse(args); } catch { args = {}; } }
+      if (!tool) { messages.push({ role: "tool", name: String(c.name), content: "Unknown tool." }); continue; }
+      if (!tool.annotations.readOnlyHint) return { ok: true, reply: "", pending: { tool: tool.name, title: tool.title, args }, used };
+      const data = await adminTool(url, token, tool.op, args);
+      if (data.auth === false) return { ok: false, auth: false, error: data.error || "Please sign in again." };
+      used.push(tool.title);
+      messages.push({ role: "assistant", content: JSON.stringify({ tool_call: tool.name, arguments: args }) });
+      messages.push({ role: "tool", name: tool.name, content: JSON.stringify(data).slice(0, 7000) });
+    }
+  }
+  return { ok: true, reply: "Is sawal ke liye bahut saare steps lag rahe hain. Thoda seedha poochhiye.", used };
+}
+
+async function handleChat(request, env, path) {
+  const origin = request.headers.get("origin") || "";
+  const url = ORIGINS[origin];
+  if (!url) return json({ ok: false, error: "Not allowed." }, 403);
+  if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(origin) });
+  if (request.method !== "POST") return new Response(null, { status: 405, headers: cors(origin) });
+  let b; try { b = await request.json(); } catch { return json({ ok: false, error: "Bad request." }, 400, cors(origin)); }
+  const token = String(b.token || "");
+  if (!token) return json({ ok: false, auth: false, error: "Please sign in again." }, 200, cors(origin));
+  try {
+    if (path === "/chat/confirm") {
+      const tool = TOOLS.find(t => t.name === b.tool && !t.annotations.readOnlyHint);
+      if (!tool) return json({ ok: false, error: "Unknown change." }, 200, cors(origin));
+      return json(await adminTool(url, token, tool.op, b.args || {}), 200, cors(origin));
+    }
+    if (!env.AI) return json({ ok: false, error: "Workers AI is not bound to this Worker." }, 200, cors(origin));
+    const history = Array.isArray(b.messages) ? b.messages : [];
+    return json(await chat(env, url, token, history), 200, cors(origin));
+  } catch (err) {
+    return json({ ok: false, error: /neuron|limit|quota|429/i.test(String(err)) ? "Aaj ki free AI limit khatam ho gayi. Kal phir try kijiye." : "Assistant error: " + String(err).slice(0, 200) }, 200, cors(origin));
+  }
+}
+
 export default {
-  async fetch(request) {
+  async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === "/chat" || url.pathname === "/chat/confirm") return handleChat(request, env, url.pathname);
     const m = url.pathname.match(/^\/mcp\/(ov_[a-z0-9]{40})\/?$/);
     if (url.pathname === "/" ) return new Response("OONVALE store MCP server. Connect Claude to /mcp/<key>.", { status: 200 });
     if (!m) return json({ error: "Not found" }, 404);
