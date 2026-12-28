@@ -101,6 +101,7 @@ function doPost(e) {
     if (data.action === "query") return json_(createQuery_(data));
     if (data.action === "event") return json_(trackEvent_(data));
     if (data.action === "review") return json_(createReview_(data));
+    if (data.action === "savecart") return json_(saveCart_(data));
     if (data.action === "admin") return json_(admin_(data));
     if (data.action === "mcp") return json_(mcp_(data));
     return json_(waitlist_(data));
@@ -117,6 +118,7 @@ function doGet(e) {
     if (p.action === "invoice") return json_(invoiceDownload_(p.order, p.phone));
     if (p.action === "ratings") return json_(ratings_());
     if (p.action === "codecheck") return json_(codeCheck_(p.code));
+    if (p.action === "loadcart") return json_(loadCart_(p.phone));
     if (p.action === "reviews") return json_(publicReviews_(p.product));
     if (p.action === "reviewcheck") {
       var rc = reviewCheck_(p.order, p.phone, p.product);
@@ -231,6 +233,7 @@ function createOrder_(data) {
     return no;
   });
   if (code) { try { reserveCode_(code, orderNo); } catch (err) { console.error("reserve code", err); } }
+  try { cartOrdered_(data.phone, orderNo); } catch (err) { console.error("saved cart", err); }
 
   // 4) online payment: a Razorpay order for the exact total. Emails go out once it's paid.
   if (razorpayOn_()) {
@@ -1114,6 +1117,7 @@ function admin_(d) {
     case "setReview": return adminSetReview_(d.review, d.show);
     case "reviewPhotos": return adminReviewPhotos_(d.review, d.approve);
     case "addReview": return adminAddReview_(d);
+    case "carts": return { ok: true, carts: readRows_(cartsSheet_()).map(cartLite_).reverse() };
     case "tool": return mcpRun_(String(d.tool || ""), d.args || {});
   }
   return { ok: false, error: "Unknown action." };
@@ -2055,6 +2059,7 @@ function mcpRun_(op, d) {
     }
     case "waitlist": { var w = readRows_(sheet_(WAITLIST_SHEET, ["Time", "Name", "Contact", "Type", "Source"])); return { ok: true, total: w.length, last30days: w.filter(function (x) { return Date.now() - new Date(x["Time"]).getTime() < 30 * 86400000; }).length }; }
     case "health": return adminHealth_();
+    case "savedCarts": return { ok: true, carts: readRows_(cartsSheet_()).map(cartLite_).filter(function (c) { return inRange(c.time); }).reverse().map(function (c) { c.phone = mask_(c.phone, 4); return c; }) };
     // changes (the Claude app asks the owner before each one)
     case "hideReview": return adminSetReview_(d.review, false);
     case "showReview": return adminSetReview_(d.review, true);
@@ -2066,4 +2071,76 @@ function mcpRun_(op, d) {
     case "orderNote": return adminNote_(d.no, d.text);
   }
   return { ok: false, error: "Unknown op." };
+}
+
+
+/* ---------------- saved bags: a shopper may leave a mobile number after adding to bag (optional) ----------------
+ * POST {action:"savecart", phone, items:[{slug,colour,size,qty}], visitor} saves or updates that number's bag.
+ * GET ?action=loadcart&phone=… gives back only the items, so the shopper can buy later on any phone. */
+var CARTS_SHEET = "Saved carts";
+var CART_COLS = ["Time", "Phone", "Items", "Items JSON", "Value (₹)", "Status", "Visitor", "Source", "Updated", "Order"];
+function cartsSheet_() { return sheetWithCols_(CARTS_SHEET, CART_COLS); }
+function cartPhone_(v) { var d = String(v || "").replace(/\D/g, "").replace(/^(91|0)(?=\d{10}$)/, ""); return /^[6-9]\d{9}$/.test(d) ? d : ""; }
+function cartItems_(raw) {
+  var out = [];
+  (Array.isArray(raw) ? raw.slice(0, 20) : []).forEach(function (it) {
+    var p = productBySlug_(String((it || {}).slug || "")), c = p && p.colours.filter(function (x) { return x.code === String(it.colour); })[0];
+    var size = String(it.size || ""), qty = Math.floor(Number(it.qty));
+    if (p && c && sizesOf_(p).indexOf(size) > -1 && qty >= 1 && qty <= MAX_QTY)
+      out.push({ slug: p.slug, colour: c.code, size: size, qty: qty, name: p.name, colourName: c.name, unit: size === "3XL" ? p.price_3xl : p.price });
+  });
+  return out;
+}
+function saveCart_(d) {
+  if (d.company) return { ok: true };
+  var phone = cartPhone_(d.phone);
+  if (!phone) return { ok: false, error: "Enter a 10-digit mobile number." };
+  var items = cartItems_(d.items);
+  if (!items.length) return { ok: false, error: "Your bag is empty." };
+  var cache = CacheService.getScriptCache(), n = Number(cache.get("cart_" + phone) || 0);
+  if (n >= 20) return { ok: false, error: "Please try again in a little while." };
+  cache.put("cart_" + phone, String(n + 1), 3600);
+  var text = items.map(function (l) { return l.qty + " × " + l.name + " · " + l.colourName + " · " + l.size; }).join("\n");
+  var value = items.reduce(function (a, l) { return a + l.unit * l.qty; }, 0);
+  var json = JSON.stringify(items.map(function (l) { return { slug: l.slug, colour: l.colour, size: l.size, qty: l.qty }; }));
+  return withLock_(function () {
+    var sheet = cartsSheet_(), rows = readRows_(sheet);
+    for (var i = rows.length - 1; i >= 0; i--) {
+      if (String(rows[i]["Phone"]).replace(/\D/g, "").slice(-10) === phone && String(rows[i]["Status"]) === "Saved") {
+        setCell_(sheet, i + 2, "Items", safe_(text)); setCell_(sheet, i + 2, "Items JSON", json);
+        setCell_(sheet, i + 2, "Value (₹)", value); setCell_(sheet, i + 2, "Updated", new Date());
+        return { ok: true };
+      }
+    }
+    appendRow_(sheet, { "Time": new Date(), "Phone": "'" + phone, "Items": safe_(text), "Items JSON": json, "Value (₹)": value, "Status": "Saved",
+      "Visitor": /^[a-z0-9]{8,32}$/.test(String(d.visitor || "")) ? String(d.visitor) : "", "Source": clean_(d.source, 40), "Updated": new Date() });
+    return { ok: true };
+  });
+}
+function loadCart_(phoneRaw) {
+  var phone = cartPhone_(phoneRaw);
+  if (!phone) return { ok: false, error: "Enter the 10-digit mobile number you saved your bag with." };
+  var cache = CacheService.getScriptCache(), n = Number(cache.get("cartload") || 0);
+  if (n >= 200) return { ok: false, error: "Please try again in a little while." };
+  cache.put("cartload", String(n + 1), 600);
+  var rows = readRows_(cartsSheet_());
+  for (var i = rows.length - 1; i >= 0; i--) {
+    if (String(rows[i]["Phone"]).replace(/\D/g, "").slice(-10) !== phone || String(rows[i]["Status"]) !== "Saved") continue;
+    var items = []; try { items = cartItems_(JSON.parse(rows[i]["Items JSON"])); } catch (e) {}
+    if (items.length) return { ok: true, items: items.map(function (l) { return { slug: l.slug, colour: l.colour, size: l.size, qty: l.qty }; }) };
+  }
+  return { ok: false, error: "No saved bag for this number." };
+}
+function cartOrdered_(phoneCell, orderNo) {
+  var phone = cartPhone_(phoneCell); if (!phone) return;
+  var sheet = cartsSheet_(), rows = readRows_(sheet);
+  rows.forEach(function (r, i) {
+    if (String(r["Phone"]).replace(/\D/g, "").slice(-10) === phone && String(r["Status"]) === "Saved") {
+      setCell_(sheet, i + 2, "Status", "Ordered"); setCell_(sheet, i + 2, "Order", orderNo);
+    }
+  });
+}
+function cartLite_(r) {
+  return { time: iso_(r["Time"]), updated: iso_(r["Updated"]), phone: String(r["Phone"] || "").replace(/\D/g, "").slice(-10), items: plain_(r["Items"]),
+           value: Number(r["Value (₹)"]) || 0, status: String(r["Status"]), order: String(r["Order"] || "") };
 }

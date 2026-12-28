@@ -416,3 +416,16 @@
 .ai-tag { position: absolute; left: 5px; top: 5px; padding: 1px 6px; border-radius: 6px; background: rgba(26,26,26,.8); color: #fff; font-size: 10.5px; font-weight: 600; }
 
 .card-img .ai-tag { left: 8px; top: 8px; font-size: 11px; padding: 2px 7px; }
+
+/* optional "save your bag" with a mobile number */
+.save-bag { grid-column: 1 / -1; margin: 2px 0 0; display: flex; flex-direction: column; gap: 6px; }
+.save-bag label { font-size: 13px; color: var(--muted); }
+.save-row { display: flex; gap: 8px; }
+.save-row input { flex: 1; min-width: 0; height: 42px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; font: inherit; font-size: 15px; background: #fff; }
+.save-row button { height: 42px; padding: 0 16px; border: 0; border-radius: 10px; background: var(--charcoal); color: #fff; font: inherit; font-weight: 500; cursor: pointer; }
+.save-row button:disabled { opacity: .6; }
+.save-msg { margin: 0; font-size: 13px; min-height: 0; }
+.save-msg:empty { display: none; }
+.save-msg.ok { color: var(--olive); }
+.save-msg.bad { color: #b3261e; }
+.bag-empty .restore { max-width: 360px; margin: 22px auto 0; text-align: left; }

@@ -7,7 +7,7 @@ import json, os, html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CAT = json.load(open(f"{ROOT}/data/catalog.json", encoding="utf-8"))
-V = "43"  # cache-busting version for css/js
+V = "44"  # cache-busting version for css/js
 EMAIL = "kumawatneeraj2@gmail.com"
 IG = "https://www.instagram.com/oonvale.in/"
 SITE = "https://oonvale.in"
@@ -334,6 +334,11 @@ def build_products():
         <svg class="tick" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M7.2 12.4l3.2 3.2 6.4-6.6"/></svg>
         <p class="added-text"><b>Added to your bag</b><span id="added-what"></span></p>
         <a class="go-bag" id="go-bag" href="/bag/">View bag <span class="go-bag-n" data-bag-count hidden>0</span><span class="go-arrow" aria-hidden="true">→</span></a>
+        <form class="save-bag" id="save-bag" novalidate>
+          <label for="save-phone">Optional: add your mobile to save this bag and buy it later.</label>
+          <div class="save-row"><input id="save-phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="10-digit mobile"><button type="submit">Save</button></div>
+          <p class="save-msg" id="save-msg" role="status"></p>
+        </form>
       </div>
 
       <ul class="trust" aria-label="Why shop with us">
@@ -445,6 +450,11 @@ def build_bag():
     <div class="bag-empty" id="bag-empty" hidden>
       <p>Your bag is empty.</p>
       <a class="cta" href="/shop/">Go to the shop</a>
+      <form class="save-bag restore" id="restore-bag" novalidate>
+        <label for="restore-phone">Saved a bag before? Enter that mobile number.</label>
+        <div class="save-row"><input id="restore-phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="10-digit mobile"><button type="submit">Get my bag</button></div>
+        <p class="save-msg" id="restore-msg" role="status"></p>
+      </form>
     </div>
 
     <div class="bag-layout" id="bag-layout" hidden>
@@ -668,6 +678,7 @@ POLICIES = {
   <li><strong>Meta Pixel</strong>, to measure our Facebook and Instagram ads. When you place an order, Meta also receives a scrambled (hashed) copy of your contact details so it can match the sale to an ad.</li>
 </ul>
 <p>To see which towns and states our visitors come from, the shop also looks up your approximate location (city, state and country) from your internet address using GeoJS. We save only the place name with the pages you view, never your exact address or internet address, and keep it in your browser for 12 hours so we don't look it up again.</p>
+<p>If you choose to save your bag with your mobile number (the optional box after Add to bag), we keep that number with the items in your bag so you can get the bag back on any phone. We may send you one message about that bag. We don't share the number or use it for ads. Write to us to have it deleted.</p>
 <p>You can block or clear these cookies in your browser settings; the shop still works without them.</p>
 <h2>How we use it</h2>
 <ul>

@@ -277,6 +277,28 @@ async function initProduct(root) {
     qty = 1; render();
   });
 
+  // optional: save the bag against a mobile number, to buy it later on any phone
+  const saveForm = $("#save-bag");
+  if (saveForm) {
+    const ph10 = v => { const d = String(v || "").replace(/\D/g, "").replace(/^(91|0)(?=\d{10}$)/, ""); return /^[6-9]\d{9}$/.test(d) ? d : ""; };
+    const inp = $("#save-phone"), msg = $("#save-msg");
+    try { const known = localStorage.getItem("oonvale-phone"); if (known) inp.value = known; } catch (e) {}
+    saveForm.addEventListener("submit", async e => {
+      e.preventDefault();
+      const phone = ph10(inp.value);
+      if (!phone) { msg.textContent = "Enter a 10-digit mobile number."; msg.className = "save-msg bad"; return; }
+      const btn = saveForm.querySelector("button"); btn.disabled = true; msg.textContent = "Saving…"; msg.className = "save-msg";
+      try {
+        const j = await fetch(API_URL, { method: "POST", body: JSON.stringify({ action: "savecart", phone, items: readBag().map(i => ({ slug: i.slug, colour: i.colour, size: i.size, qty: i.qty })), visitor: visitorId(), source: (attribution() || {}).src || "" }) }).then(r => r.json());
+        if (!j.ok) throw new Error(j.error || "Couldn't save. Try again.");
+        try { localStorage.setItem("oonvale-phone", phone); } catch (e2) {}
+        msg.textContent = "✓ Bag saved. Come back anytime and enter this number on the bag page."; msg.className = "save-msg ok";
+        ph("bag_saved", { product: p.slug, items: readBag().length });
+      } catch (ex) { msg.textContent = ex.message; msg.className = "save-msg bad"; }
+      btn.disabled = false;
+    });
+  }
+
   render();
   initReviews(p);
 }
@@ -285,6 +307,21 @@ async function initProduct(root) {
 async function initBag() {
   const cat = await catalog();
   const list = $("#bag-items"), layout = $("#bag-layout"), empty = $("#bag-empty");
+  const restore = $("#restore-bag");
+  if (restore) restore.addEventListener("submit", async e => {
+    e.preventDefault();
+    const msg = $("#restore-msg"), d = String($("#restore-phone").value || "").replace(/\D/g, "").slice(-10);
+    if (!/^[6-9]\d{9}$/.test(d)) { msg.textContent = "Enter a 10-digit mobile number."; msg.className = "save-msg bad"; return; }
+    msg.textContent = "Looking…"; msg.className = "save-msg";
+    try {
+      const j = await fetch(`${API_URL}?action=loadcart&phone=${d}`).then(r => r.json());
+      if (!j.ok) throw new Error(j.error || "No saved bag for this number.");
+      j.items.forEach(i => addToBag(i));
+      try { localStorage.setItem("oonvale-phone", d); } catch (e2) {}
+      ph("bag_restored", { items: j.items.length });
+      render();
+    } catch (ex) { msg.textContent = ex.message; msg.className = "save-msg bad"; }
+  });
 
   function render() {
     // drop anything no longer in the catalogue
@@ -371,6 +408,7 @@ async function initBag() {
     const saved = JSON.parse(localStorage.getItem("oonvale-address") || "{}");
     Object.entries(saved).forEach(([k, v]) => { if (form.elements[k]) form.elements[k].value = v; });
   } catch { /* ignore */ }
+  try { const sp = localStorage.getItem("oonvale-phone"); if (sp && form.elements.phone && !form.elements.phone.value) form.elements.phone.value = sp; } catch { /* ignore */ }
 
   form.addEventListener("submit", async e => {
     e.preventDefault();

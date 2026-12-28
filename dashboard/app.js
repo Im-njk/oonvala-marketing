@@ -144,7 +144,7 @@
   const VIEWS = {
     overview: ["Overview", viewOverview], orders: ["Orders", viewOrders], order: ["Order", viewOrder],
     shipping: ["Shipping", viewShipping], claims: ["Claims", viewClaims], messages: ["Messages", viewMessages],
-    products: ["Products", viewProducts], product: ["Product", viewProduct], reviews: ["Reviews", viewReviews], waitlist: ["Waitlist", viewWaitlist], settings: ["Settings", viewSettings], more: ["More", viewMore]
+    products: ["Products", viewProducts], product: ["Product", viewProduct], reviews: ["Reviews", viewReviews], carts: ["Saved bags", viewCarts], waitlist: ["Waitlist", viewWaitlist], settings: ["Settings", viewSettings], more: ["More", viewMore]
   };
   let current = null, renderSeq = 0;
   function route(fresh) {
@@ -763,6 +763,23 @@
       h("p", { class: "sub", text: "Free AI (Cloudflare Workers AI, din ki limit ke saath). Jawab galat ho sakte hain: zaroori baat order/page par check kar lein." }));
   }
 
+  /* ---------------- saved bags: shoppers who left a mobile number after adding to bag ---------------- */
+  async function viewCarts(_, fresh) {
+    const { carts } = await load("carts", fresh);
+    const open = carts.filter(c => c.status === "Saved");
+    const wa = c => "https://wa.me/91" + c.phone + "?text=" + encodeURIComponent("Hi! Aapka OONVALE bag save hai. Jab chahein yahan se order kar sakte hain: " + STORE + "/bag/ (is number se bag wapas aa jayega).");
+    const card = c => h("article", { class: "card ticket" },
+      h("div", { class: "top" }, h("b", { text: "+91 " + c.phone }), c.status === "Ordered" ? chip("delivered", "Ordered " + c.order) : chip("printing", "Not ordered yet"),
+        h("span", { class: "when", text: ago(c.updated || c.time) })),
+      h("p", { text: c.items }), h("p", { class: "meta", text: "Bag value " + inr(c.value) }),
+      c.status === "Saved" ? h("div", { class: "btns" }, h("a", { class: "btn small", href: wa(c), target: "_blank", rel: "noopener noreferrer", text: "WhatsApp" }),
+        h("a", { class: "btn ghost small", href: "tel:+91" + c.phone, text: "Call" })) : null);
+    return h("div", {},
+      h("div", { class: "tiles" }, tile("Saved bags", num(carts.length)), tile("Not ordered yet", num(open.length)), tile("Value waiting", inrShort(open.reduce((a, c) => a + c.value, 0)))),
+      h("p", { class: "sub", text: "Shoppers who chose to save their bag with their mobile number. Message them once, politely; don't add them to lists or ads." }),
+      h("div", { class: "stack" }, carts.length ? carts.map(card) : h("div", { class: "card" }, h("p", { class: "empty", text: "No saved bags yet." }))));
+  }
+
   /* ---------------- waitlist ---------------- */
   async function viewWaitlist(_, fresh) {
     const { waitlist } = await load("waitlist", fresh);
@@ -1006,6 +1023,7 @@
       h("li", {}, h("a", { href: "#shipping" }, icon("i-truck", 22), "Shipping")),
       h("li", {}, h("a", { href: "#products" }, icon("i-chart", 22), "Products")),
       h("li", {}, h("a", { href: "#reviews" }, icon("i-star", 22), "Reviews")),
+      h("li", {}, h("a", { href: "#carts" }, icon("i-bag", 22), "Saved bags")),
       h("li", {}, h("a", { href: "#waitlist" }, icon("i-users", 22), "Waitlist")),
       h("li", {}, h("a", { href: "#settings" }, icon("i-gear", 22), "Settings")),
       h("li", {}, h("a", { href: STORE, target: "_blank", rel: "noopener noreferrer" }, icon("i-ext", 22), "Open store")),
