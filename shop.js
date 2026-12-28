@@ -857,6 +857,7 @@ function initReviews(p) {
     try {
       const j = await fetch(`${API_URL}?action=reviews&product=${encodeURIComponent(p.slug)}`).then(r => r.json());
       if (!j.ok || !j.count) return;
+      $("#reviews").hidden = false;   // the section stays hidden until the first live review
       top.innerHTML = `${starsHtml(j.average)}<span>${j.average.toFixed(1)}</span><span class="muted">· ${plural(j.count, "rating")}</span>`;
       top.setAttribute("aria-label", `Rated ${j.average} out of 5 by ${plural(j.count, "buyer")}. See reviews`);
       top.hidden = false;
@@ -996,6 +997,7 @@ function initReviews(p) {
 
   loadList();
   const q = new URLSearchParams(location.search);
+  if (q.get("rate") === "1") $("#reviews").hidden = false;
   if (q.get("rate") === "1") open((q.get("order") || "").toUpperCase());
   const pre = Number(q.get("stars")); if (pre >= 1 && pre <= 5) preStars = pre;
 }

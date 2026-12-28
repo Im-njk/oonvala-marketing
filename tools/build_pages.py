@@ -7,7 +7,7 @@ import json, os, html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CAT = json.load(open(f"{ROOT}/data/catalog.json", encoding="utf-8"))
-V = "42"  # cache-busting version for css/js
+V = "43"  # cache-busting version for css/js
 EMAIL = "kumawatneeraj2@gmail.com"
 IG = "https://www.instagram.com/oonvale.in/"
 SITE = "https://oonvale.in"
@@ -250,10 +250,15 @@ FIT_HINT = {
 # AI model photos: assets/m/<slug>-<colour>-model.jpg (made with Google Flow, always labelled as AI on the page)
 MODEL = {}
 import glob as _glob
+from PIL import Image as _Image
 for _f in sorted(_glob.glob(os.path.join(ROOT, "assets", "m", "*-model.jpg"))):
     _name = os.path.basename(_f)
     _slug, _code = _name[:-len("-model.jpg")].rsplit("-", 1)
-    MODEL[_slug] = (_code, "/assets/m/" + _name)
+    # a small WebP copy (784x980, ~25 KB) is what the pages load, so the first picture shows fast on phones
+    _webp = _f[:-4] + ".webp"
+    if not os.path.exists(_webp) or os.path.getmtime(_webp) < os.path.getmtime(_f):
+        _Image.open(_f).convert("RGB").resize((784, 980), _Image.LANCZOS).save(_webp, "WEBP", quality=80, method=6)
+    MODEL[_slug] = (_code, "/assets/m/" + _name[:-4] + ".webp")
 
 def build_products():
     for i, p in enumerate(CAT["products"]):
@@ -293,7 +298,7 @@ def build_products():
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/shop/">Shop</a><span>/</span><a href="/shop/{p['category']}/">{esc(catname)}</a><span>/</span><span>{esc(p['name'])}</span></nav>
   <section class="pdp" data-product='{esc(data)}'>
     <div class="gallery">
-      <div class="main-img"><img id="main-img" src="{model[1] if model else c0['img']}" alt="{('AI model photo: ' if model else '') + esc(p['name'])} in {esc(mcol['name'])}" width="784" height="980"><span class="ai-badge" id="ai-badge"{'' if model else ' hidden'}>AI model photo</span></div>
+      <div class="main-img"><img id="main-img" fetchpriority="high" decoding="async" src="{model[1] if model else c0['img']}" alt="{('AI model photo: ' if model else '') + esc(p['name'])} in {esc(mcol['name'])}" width="784" height="980"><span class="ai-badge" id="ai-badge"{'' if model else ' hidden'}>AI model photo</span></div>
       <div class="thumbs">{thumbs}</div>
       {'<p class="real-note" id="real-note" hidden>Real photo of the plain ' + esc(st['name'].lower()) + ' from our maker, shown without the OONVALE print. Colour may differ.</p>' if real else ''}
       {'<p class="real-note" id="model-note">AI model photo: made with AI to show how this piece looks when worn. It isn\'t a real person, and the fit and print may look slightly different in real life.</p>' if model else ''}
@@ -356,7 +361,7 @@ def build_products():
   </dialog>
 {finder_html(st, oversized) if finder else ''}
 
-  <section class="reviews" id="reviews" aria-labelledby="reviews-title">
+  <section class="reviews" id="reviews" aria-labelledby="reviews-title" hidden>
     <div class="reviews-head">
       <h2 id="reviews-title">Ratings &amp; reviews</h2>
       <button type="button" class="cta ghost" id="rate-open">Rate this piece</button>
@@ -417,7 +422,8 @@ def build_products():
   </section>
 """
         write(f"/shop/{p['slug']}/", head(f"{p['name']}{'' if p.get('vale') != '01' else ' hoodie'} — Oonvale", f"{p['short']} {st['name'] if p.get('vale') != '01' else 'Oversized heavyweight hoodie'}, {inr(p['price'])}. Free shipping across {AREA}.",
-                                         f"/shop/{p['slug']}/", c0["img"]) + body + FOOT)
+                                         f"/shop/{p['slug']}/", c0["img"],
+                                         extra=f'<link rel="preload" as="image" href="{MODEL[p["slug"]][1] if p["slug"] in MODEL else c0["img"]}" fetchpriority="high">') + body + FOOT)
 
 # ---------------------------------------------------------------- bag + checkout
 # Delivery area. Without a GSTIN we sell only inside Rajasthan; set to None to ship across India again.
