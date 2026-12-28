@@ -7,7 +7,7 @@ import json, os, html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CAT = json.load(open(f"{ROOT}/data/catalog.json", encoding="utf-8"))
-V = "48"  # cache-busting version for css/js
+V = "49"  # cache-busting version for css/js
 EMAIL = "info@oonvale.in"
 IG = "https://www.instagram.com/oonvale.in/"
 SITE = "https://oonvale.in"
@@ -133,7 +133,7 @@ def card(p):
     m = MODEL.get(p["slug"])
     if m:   # show the AI model photo on the card, labelled
         c = next((x for x in p["colours"] if x["code"] == m[0]), c)
-    pic = (f'<img src="{m[1]}" alt="AI model photo: {"a woman" if p["style"] == "FC32" else "a man"} wearing the {esc(p["name"])} in {esc(c["name"])}" loading="lazy" width="784" height="980"><span class="ai-tag" title="AI model photo">AI</span>'
+    pic = (f'<img src="{m[1]}" alt="AI model photo: {"a woman" if p["style"] == "FC32" else "a man"} wearing the {esc(p["name"])} in {esc(c["name"])}" loading="lazy" width="784" height="980">'
            if m else f'<img src="{c["img"]}" alt="{esc(p["name"])} in {esc(c["name"])}" loading="lazy" width="784" height="980">')
     dots = "".join(f'<span class="dot" style="--c:{x["hex"]}" title="{esc(x["name"])}"></span>' for x in p["colours"])
     return f"""<li class="card" data-slug="{p['slug']}" data-type="{esc(st['name'])}" data-cost="{p['price']}" data-feat="{feats}">
@@ -285,7 +285,7 @@ def build_products():
             mcol = next((c for c in p["colours"] if c["code"] == model[0]), c0)
             who = "a woman" if p["style"] == "FC32" else "a man"
             thumbs = thumbs.replace(' aria-pressed="true"', ' aria-pressed="false"', 1).replace(f'src="{c0["img"]}"', f'src="{mcol["img"]}"', 1)
-            thumbs = f'<button type="button" class="thumb real model" data-src="{model[1]}" data-colour="{mcol["code"]}" aria-pressed="true"><img src="{model[1]}" alt="AI model photo: {who} wearing the {esc(p["name"])} in {esc(mcol["name"])}" width="784" height="980"><span class="ai-tag" aria-hidden="true">AI</span></button>' + thumbs
+            thumbs = f'<button type="button" class="thumb real model" data-src="{model[1]}" data-colour="{mcol["code"]}" aria-pressed="true"><img src="{model[1]}" alt="AI model photo: {who} wearing the {esc(p["name"])} in {esc(mcol["name"])}" width="784" height="980"></button>' + thumbs
         if real:
             thumbs += "".join(f'<button type="button" class="thumb real" data-src="{r["src"]}" aria-pressed="false"><img src="{r["src"]}" alt="Plain {esc(st["name"].lower())}: {esc(r["caption"].lower())}" width="784" height="980" loading="lazy"></button>' for r in real)
         swatches = "".join(
@@ -298,10 +298,9 @@ def build_products():
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/shop/">Shop</a><span>/</span><a href="/shop/{p['category']}/">{esc(catname)}</a><span>/</span><span>{esc(p['name'])}</span></nav>
   <section class="pdp" data-product='{esc(data)}'>
     <div class="gallery">
-      <div class="main-img"><img id="main-img" fetchpriority="high" decoding="async" src="{model[1] if model else c0['img']}" alt="{('AI model photo: ' if model else '') + esc(p['name'])} in {esc(mcol['name'])}" width="784" height="980"><span class="ai-badge" id="ai-badge"{'' if model else ' hidden'}>AI model photo</span></div>
+      <div class="main-img"><img id="main-img" fetchpriority="high" decoding="async" src="{model[1] if model else c0['img']}" alt="{('AI model photo: ' if model else '') + esc(p['name'])} in {esc(mcol['name'])}" width="784" height="980"></div>
       <div class="thumbs">{thumbs}</div>
       {'<p class="real-note" id="real-note" hidden>Real photo of the plain ' + esc(st['name'].lower()) + ' from our maker, shown without the OONVALE print. Colour may differ.</p>' if real else ''}
-      {'<p class="real-note" id="model-note">AI model photo: made with AI to show how this piece looks when worn. It isn\'t a real person, and the fit and print may look slightly different in real life.</p>' if model else ''}
     </div>
 
     <div class="buy">
