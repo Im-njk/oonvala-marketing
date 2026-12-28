@@ -1976,7 +1976,7 @@ function menuMakeMcpKey() {
   for (var i = 0; i < 40; i++) k += abc.charAt(Math.floor(Math.random() * abc.length));
   PropertiesService.getScriptProperties().setProperty("MCP_KEY", k);
   alert_("New Claude connector key (the old one no longer works):\n\n" + k +
-         "\n\nConnector URL: https://oonvale-mcp.<your-subdomain>.workers.dev/mcp/" + k +
+         "\n\nConnector URL: https://oonvale-mcp.oonvale80.workers.dev/mcp/" + k +
          "\n\nKeep it private: anyone with this URL can read your store data.");
 }
 function mask_(v, keep) { v = String(v || ""); return v.length <= keep ? v : "•••" + v.slice(-keep); }
