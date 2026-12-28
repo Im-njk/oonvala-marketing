@@ -92,7 +92,7 @@ async function callBackend(key, op, args, url = BACKEND, body = null) {
   try { return JSON.parse(text); } catch { return { ok: false, error: "The store backend did not answer with JSON (HTTP " + res.status + ")." }; }
 }
 
-async function handle(msg, key) {
+async function handle(msg, key, backend = BACKEND) {
   const { id, method, params } = msg || {};
   if (method === "initialize")
     return rpc(id, { protocolVersion: params?.protocolVersion || PROTOCOL, capabilities: { tools: { listChanged: false } },
@@ -103,7 +103,7 @@ async function handle(msg, key) {
   if (method === "tools/call") {
     const tool = TOOLS.find(t => t.name === params?.name);
     if (!tool) return rpcErr(id, -32602, "Unknown tool: " + params?.name);
-    const data = await callBackend(key, tool.op, params?.arguments || {});
+    const data = await callBackend(key, tool.op, params?.arguments || {}, backend);
     if (data.auth === false) return rpcErr(id, -32001, data.error || "Wrong connector key.");
     return rpc(id, { content: [{ type: "text", text: JSON.stringify(data) }], isError: data.ok === false });
   }
@@ -184,7 +184,8 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === "/chat" || url.pathname === "/chat/confirm") return handleChat(request, env, url.pathname);
-    const m = url.pathname.match(/^\/mcp\/(ov_[a-z0-9]{40})\/?$/);
+    // /mcp/<key> → live store; /test/mcp/<key> → test store (test.oonvale.in)
+    const m = url.pathname.match(/^(\/test)?\/mcp\/(ov_[a-z0-9]{40})\/?$/);
     if (url.pathname === "/" ) return new Response("OONVALE store MCP server. Connect Claude to /mcp/<key>.", { status: 200 });
     if (!m) return json({ error: "Not found" }, 404);
     if (request.method === "GET") return new Response(null, { status: 405, headers: { allow: "POST" } });
@@ -193,10 +194,10 @@ export default {
     let body;
     try { body = await request.json(); } catch { return json(rpcErr(null, -32700, "Parse error"), 400); }
     if (Array.isArray(body)) {
-      const out = (await Promise.all(body.map(b => handle(b, m[1])))).filter(Boolean);
+      const out = (await Promise.all(body.map(b => handle(b, m[2], m[1] ? TEST_BACKEND : BACKEND)))).filter(Boolean);
       return out.length ? json(out) : new Response(null, { status: 202 });
     }
-    const out = await handle(body, m[1]);
+    const out = await handle(body, m[2], m[1] ? TEST_BACKEND : BACKEND);
     return out ? json(out, 200, { "mcp-protocol-version": PROTOCOL }) : new Response(null, { status: 202 });
   },
 };
