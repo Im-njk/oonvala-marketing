@@ -4,7 +4,8 @@
  * Claude connects to   https://<worker>.workers.dev/mcp/<KEY>
  * The Worker keeps no secret of its own: it passes <KEY> on to the store's Google Apps Script backend,
  * which checks it against Script properties → MCP_KEY (make one from the sheet: Oonvale → "Make a new Claude (MCP) key").
- * Read-only tools. Streamable HTTP transport, stateless, JSON responses (MCP 2025-06-18).
+ * Reading tools, plus tools that hide/show/delete reviews, approve review photos, answer messages, decide claims and add order notes.
+ * Adding reviews is not offered here on purpose. Streamable HTTP transport, stateless, JSON responses (MCP 2025-06-18).
  */
 const BACKEND = "https://script.google.com/macros/s/AKfycby4xE3SVf3R2bwMXBhmrq_06sBjystb1hC3DxqSJK8J8KfzIjZyJtuhZH5aTt4Unw0/exec";
 const PROTOCOL = "2025-06-18";
@@ -44,6 +45,37 @@ const TOOLS = [
     inputSchema: { type: "object", properties: {} } },
 ].map(t => ({ ...t, annotations: { readOnlyHint: true, openWorldHint: false } }));
 
+const review = { type: "string", description: "Review number, like R1019 (from list_reviews)." };
+const WRITE_TOOLS = [
+  { name: "hide_review", op: "hideReview", title: "Hide a review",
+    description: "Takes a review off the store. It stays in the sheet and can be shown again.",
+    inputSchema: { type: "object", properties: { review }, required: ["review"] }, destructive: false },
+  { name: "show_review", op: "showReview", title: "Show a review again",
+    description: "Puts a hidden review back on the store.",
+    inputSchema: { type: "object", properties: { review }, required: ["review"] }, destructive: false },
+  { name: "delete_review", op: "deleteReview", title: "Delete a review for good",
+    description: "Deletes a review row and trashes its photos. This can't be undone; use hide_review to just take it off the store.",
+    inputSchema: { type: "object", properties: { review }, required: ["review"] }, destructive: true },
+  { name: "review_photos", op: "reviewPhotos", title: "Approve or reject review photos",
+    description: "Approve puts a review's photos on the store and emails the buyer a ₹100 thank-you code. Reject removes the photos from Drive.",
+    inputSchema: { type: "object", properties: { review, approve: { type: "boolean" } }, required: ["review", "approve"] }, destructive: true },
+  { name: "reply_message", op: "replyMessage", title: "Reply to a customer message",
+    description: "Emails the reply to the customer and saves it on the message. Closes the message unless close is false.",
+    inputSchema: { type: "object", properties: { query: { type: "string", description: "Message number, from list_messages." },
+      text: { type: "string", description: "The reply, as the owner approved it." }, close: { type: "boolean" } }, required: ["query", "text"] }, destructive: true },
+  { name: "close_message", op: "closeMessage", title: "Close a message without replying",
+    inputSchema: { type: "object", properties: { query: { type: "string" } }, required: ["query"] }, destructive: false,
+    description: "Marks a customer message as closed. No email is sent." },
+  { name: "decide_claim", op: "decideClaim", title: "Approve or reject a claim",
+    description: "Records the decision on a damage, misprint, wrong or missing item claim and emails the customer.",
+    inputSchema: { type: "object", properties: { claim: { type: "string" }, approve: { type: "boolean" },
+      note: { type: "string", description: "Optional note to the customer." } }, required: ["claim", "approve"] }, destructive: true },
+  { name: "add_order_note", op: "orderNote", title: "Add a note to an order",
+    description: "Adds a private note to an order (not shown to the customer).",
+    inputSchema: { type: "object", properties: { no: { type: "string" }, text: { type: "string" } }, required: ["no", "text"] }, destructive: false },
+].map(({ destructive, ...t }) => ({ ...t, annotations: { readOnlyHint: false, destructiveHint: destructive, idempotentHint: false, openWorldHint: destructive } }));
+TOOLS.push(...WRITE_TOOLS);
+
 const json = (body, status = 200, extra = {}) =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": "no-store", ...extra } });
 const rpc = (id, result) => ({ jsonrpc: "2.0", id, result });
@@ -62,7 +94,7 @@ async function handle(msg, key) {
   if (method === "initialize")
     return rpc(id, { protocolVersion: params?.protocolVersion || PROTOCOL, capabilities: { tools: { listChanged: false } },
       serverInfo: { name: "oonvale-store", title: "OONVALE store", version: "1.0.0" },
-      instructions: "Read-only data from the OONVALE hoodie store (oonvale.in): orders, products, reviews, customer messages, claims and codes. Amounts are in Indian rupees. Times are UTC ISO strings; the owner is in IST (UTC+5:30)." });
+      instructions: "Data from the OONVALE hoodie store (oonvale.in): orders, products, reviews, customer messages, claims and codes, plus tools to hide, show or delete reviews, approve review photos, reply to messages, decide claims and add order notes. Before any tool that changes something, say exactly what will change and get the owner's yes. Amounts are in Indian rupees. Times are UTC ISO strings; the owner is in IST (UTC+5:30)." });
   if (method === "ping") return rpc(id, {});
   if (method === "tools/list") return rpc(id, { tools: TOOLS.map(({ op, ...t }) => t) });
   if (method === "tools/call") {

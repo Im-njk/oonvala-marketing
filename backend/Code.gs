@@ -962,6 +962,21 @@ function adminSetReview_(no, show) {
   });
 }
 
+/** Deletes a review row for good (its photos go to Drive's trash). For spam, abuse, personal details or a test review. */
+function adminDeleteReview_(no) {
+  return withLock_(function () {
+    var sheet = reviewsSheet_(), rows = readRows_(sheet);
+    for (var i = rows.length - 1; i >= 0; i--) {
+      if (String(rows[i]["Review no"]) !== String(no)) continue;
+      trashPhotos_(photoIds_(rows[i]));
+      sheet.deleteRow(i + 2);
+      clearRatingsCache_();
+      return { ok: true, deleted: String(no), product: String(rows[i]["Product"]), stars: Number(rows[i]["Stars"]) || 0 };
+    }
+    return { ok: false, error: "Review not found." };
+  });
+}
+
 var QUERIES_SHEET = "Queries";
 var QUERY_COLS = ["Time", "Query no", "Status", "Topic", "Name", "Email", "Phone", "Order no", "Message", "Reply", "Replied at"];
 var QUERY_TOPICS = ["Order status", "Size help", "Payment", "Damaged or wrong item", "Bulk or collab", "Something else"];
@@ -1969,7 +1984,9 @@ function checkLastOrderOnQikink() {
 /* ---------------- Claude connector (MCP): read-only store data for the owner ----------------
  * The Cloudflare Worker "oonvale-mcp" forwards {action:"mcp", key, op, ...} here. The key lives only in
  * Script properties (MCP_KEY); Oonvale → "Make a new Claude (MCP) key" makes a new one and the old one stops working.
- * Read only. Customer phone numbers and emails are shortened, except for one order asked for by its number. */
+ * Reads are shortened (customer phone and email), except one order asked for by its number. Changes: hide, show or
+ * delete a review, approve or reject review photos, reply to or close a message, decide a claim, add an order note.
+ * Adding reviews is left to the dashboard (+ Add a review) or to the buyer, on purpose. */
 var MCP_TRIES = 30, MCP_LOCK_MIN = 15;
 function menuMakeMcpKey() {
   var abc = "abcdefghijkmnpqrstuvwxyz23456789", k = "ov_";
@@ -2031,6 +2048,15 @@ function mcp_(d) {
     }
     case "waitlist": { var w = readRows_(sheet_(WAITLIST_SHEET, ["Time", "Name", "Contact", "Type", "Source"])); return { ok: true, total: w.length, last30days: w.filter(function (x) { return Date.now() - new Date(x["Time"]).getTime() < 30 * 86400000; }).length }; }
     case "health": return adminHealth_();
+    // changes (the Claude app asks the owner before each one)
+    case "hideReview": return adminSetReview_(d.review, false);
+    case "showReview": return adminSetReview_(d.review, true);
+    case "deleteReview": return adminDeleteReview_(d.review);
+    case "reviewPhotos": return adminReviewPhotos_(d.review, d.approve === true);
+    case "replyMessage": return adminReplyQuery_(d.query, d.text, d.close !== false);
+    case "closeMessage": return adminSetQuery_(d.query, "Closed");
+    case "decideClaim": return adminDecideClaim_(d.claim, d.approve === true, d.note);
+    case "orderNote": return adminNote_(d.no, d.text);
   }
   return { ok: false, error: "Unknown op." };
 }
