@@ -280,24 +280,40 @@ async function initProduct(root) {
   $("#add").addEventListener("click", addNow);
 
   // optional: save the bag against a mobile number, to buy it later on any phone
-  const inp = $("#save-phone"), msg = $("#save-msg"), addSave = $("#add-save");
-  if (inp && addSave) {
+  // after Add to bag: ask once (optional) for a mobile number to save the bag. Skip closes it.
+  const sheet = $("#save-sheet"), inp = $("#save-phone"), msg = $("#save-msg");
+  if (sheet) {
     const ph10 = v => { const d = String(v || "").replace(/\D/g, "").replace(/^(91|0)(?=\d{10}$)/, ""); return /^[6-9]\d{9}$/.test(d) ? d : ""; };
-    try { const known = localStorage.getItem("oonvale-phone"); if (known) inp.value = known; } catch (e) {}
+    const known = () => { try { return localStorage.getItem("oonvale-phone") || ""; } catch (e) { return ""; } };
+    const skipped = () => { try { return sessionStorage.getItem("oonvale-save-skip") === "1"; } catch (e) { return false; } };
+    const items = () => readBag().map(i => ({ slug: i.slug, colour: i.colour, size: i.size, qty: i.qty }));
+    const save = phone => fetch(API_URL, { method: "POST", body: JSON.stringify({ action: "savecart", phone, items: items(), visitor: visitorId(), source: (attribution() || {}).src || "" }) }).then(r => r.json());
+    const close = () => { sheet.hidden = true; document.body.classList.remove("sheet-open"); };
+    const open = () => { msg.textContent = ""; inp.classList.remove("bad"); sheet.hidden = false; document.body.classList.add("sheet-open"); setTimeout(() => inp.focus(), 50); ph("save_bag_shown", { product: p.slug }); };
+    $("#add").addEventListener("click", () => {
+      if (!$("#add-error").hidden) return;            // no size chosen: nothing was added
+      const k = known();
+      if (k) { save(k).catch(() => {}); return; }        // already saved before: keep that bag up to date, no prompt
+      if (!skipped()) open();
+    });
+    $("#save-skip").addEventListener("click", () => { try { sessionStorage.setItem("oonvale-save-skip", "1"); } catch (e) {} close(); ph("save_bag_skipped", { product: p.slug }); });
+    sheet.addEventListener("click", e => { if (e.target === sheet) $("#save-skip").click(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && !sheet.hidden) $("#save-skip").click(); });
     inp.addEventListener("input", () => { msg.textContent = ""; inp.classList.remove("bad"); });
-    addSave.addEventListener("click", async () => {
+    $("#save-form").addEventListener("submit", async e => {
+      e.preventDefault();
       const phone = ph10(inp.value);
-      if (!phone) { msg.textContent = "Enter a 10-digit mobile number, or just tap Add to bag."; msg.className = "save-msg bad"; inp.classList.add("bad"); inp.focus(); return; }
-      if (!addNow()) return;
-      addSave.disabled = true; msg.textContent = "Saving your bag…"; msg.className = "save-msg";
+      if (!phone) { msg.textContent = "Enter a 10-digit mobile number, or tap Skip."; msg.className = "save-msg bad"; inp.classList.add("bad"); inp.focus(); return; }
+      const btn = sheet.querySelector(".save-go"); btn.disabled = true; msg.textContent = "Saving…"; msg.className = "save-msg";
       try {
-        const j = await fetch(API_URL, { method: "POST", body: JSON.stringify({ action: "savecart", phone, items: readBag().map(i => ({ slug: i.slug, colour: i.colour, size: i.size, qty: i.qty })), visitor: visitorId(), source: (attribution() || {}).src || "" }) }).then(r => r.json());
-        if (!j.ok) throw new Error(j.error || "Added to bag, but couldn't save it. Try again.");
+        const j = await save(phone);
+        if (!j.ok) throw new Error(j.error || "Couldn't save. Try again.");
         try { localStorage.setItem("oonvale-phone", phone); } catch (e2) {}
-        msg.textContent = "✓ Added and saved. Enter this number on the bag page anytime."; msg.className = "save-msg ok";
+        msg.textContent = "✓ Saved. Enter this number on the bag page anytime."; msg.className = "save-msg ok";
         ph("bag_saved", { product: p.slug, items: readBag().length });
+        setTimeout(close, 1400);
       } catch (ex) { msg.textContent = ex.message; msg.className = "save-msg bad"; }
-      addSave.disabled = false;
+      btn.disabled = false;
     });
   }
 

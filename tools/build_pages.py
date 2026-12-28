@@ -7,7 +7,7 @@ import json, os, html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CAT = json.load(open(f"{ROOT}/data/catalog.json", encoding="utf-8"))
-V = "45"  # cache-busting version for css/js
+V = "46"  # cache-busting version for css/js
 EMAIL = "kumawatneeraj2@gmail.com"
 IG = "https://www.instagram.com/oonvale.in/"
 SITE = "https://oonvale.in"
@@ -323,19 +323,21 @@ def build_products():
         <p class="hint">{esc(hint)}</p>
       </div>
 
-      <div class="save-field">
-        <label for="save-phone">Mobile number <span>(optional)</span></label>
-        <input id="save-phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="10-digit mobile">
-        <p class="save-hint">Add with your number and your bag stays saved, so you can buy it later.</p>
-      </div>
       <div class="qty-row">
         <div class="qty" aria-label="Quantity">
           <button type="button" data-step="-1" aria-label="Fewer">−</button><output id="qty">1</output><button type="button" data-step="1" aria-label="More">+</button>
         </div>
         <button type="button" class="add" id="add">Add to bag</button>
       </div>
-      <button type="button" class="add-save" id="add-save">Add to bag + save with mobile</button>
-      <p class="save-msg" id="save-msg" role="status"></p>
+      <div class="save-sheet" id="save-sheet" role="dialog" aria-modal="true" aria-labelledby="save-title" hidden>
+        <form class="save-card" id="save-form" novalidate>
+          <p class="save-title" id="save-title">Added to bag ✓ Save it with your mobile?</p>
+          <p class="save-hint">Your bag stays saved, so you can come back and buy it later.</p>
+          <input id="save-phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="10-digit mobile" aria-label="Mobile number">
+          <p class="save-msg" id="save-msg" role="status"></p>
+          <div class="save-btns"><button type="button" class="save-skip" id="save-skip">Skip</button><button type="submit" class="save-go">Save bag</button></div>
+        </form>
+      </div>
       <p class="error" id="add-error" role="alert" hidden></p>
       <div class="added-panel" id="added" role="status" aria-live="polite" hidden>
         <svg class="tick" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M7.2 12.4l3.2 3.2 6.4-6.6"/></svg>

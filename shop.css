@@ -430,13 +430,21 @@
 .save-msg.bad { color: #b3261e; }
 .bag-empty .restore { max-width: 360px; margin: 22px auto 0; text-align: left; }
 
-/* mobile field above Add, and the second "add + save" option */
-.save-field { display: flex; flex-direction: column; gap: 6px; margin: 4px 0 14px; }
-.save-field label { font-size: 15px; color: var(--charcoal); }
-.save-field label span { color: var(--muted); }
-.save-field input { height: 48px; padding: 0 14px; border: 1px solid var(--line); border-radius: 12px; font: inherit; font-size: 16px; background: #fff; }
-.save-field input.bad { border-color: #b3261e; }
-.save-hint { margin: 0; font-size: 13px; color: var(--muted); }
-.add-save { width: 100%; margin-top: 10px; min-height: 48px; border: 1.5px solid var(--charcoal); border-radius: 999px; background: transparent; color: var(--charcoal); font: inherit; font-weight: 500; cursor: pointer; }
-.add-save:disabled { opacity: .6; }
-#save-msg { margin-top: 8px; }
+/* optional "save your bag" sheet after Add to bag */
+.save-sheet { position: fixed; inset: 0; z-index: 10000; background: rgba(20,20,20,.38); display: flex; align-items: flex-end; justify-content: center; animation: sheet-fade .2s ease-out; }
+.save-sheet[hidden] { display: none; }
+.save-card { width: 100%; max-width: 440px; background: #fff; border-radius: 20px 20px 0 0; padding: 20px 20px calc(20px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 10px;
+  animation: sheet-up .28s cubic-bezier(.2,.9,.3,1) both; }
+@media (min-width: 700px) { .save-sheet { align-items: center; } .save-card { border-radius: 20px; } }
+@keyframes sheet-up { from { transform: translateY(30px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes sheet-fade { from { opacity: 0; } to { opacity: 1; } }
+.save-title { margin: 0; font-size: 17px; font-weight: 500; color: var(--charcoal); }
+.save-hint { margin: 0; font-size: 13.5px; color: var(--muted); }
+.save-card input { height: 48px; padding: 0 14px; border: 1px solid var(--line); border-radius: 12px; font: inherit; font-size: 16px; background: #fff; }
+.save-card input.bad { border-color: #b3261e; }
+.save-btns { display: grid; grid-template-columns: 1fr 1.4fr; gap: 10px; margin-top: 2px; }
+.save-skip, .save-go { min-height: 48px; border-radius: 999px; font: inherit; font-weight: 500; cursor: pointer; }
+.save-skip { border: 1.5px solid var(--line); background: transparent; color: var(--charcoal); }
+.save-go { border: 0; background: var(--charcoal); color: #fff; }
+.save-go:disabled { opacity: .6; }
+body.sheet-open { overflow: hidden; }
