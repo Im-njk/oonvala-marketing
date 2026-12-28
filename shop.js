@@ -262,7 +262,7 @@ async function initProduct(root) {
   function addNow() {
     if (!size) { err.textContent = "Please choose a size."; err.hidden = false; return false; }
     addToBag({ slug: p.slug, colour, size, qty });
-    trackEvent("add", { slug: p.slug, colour, size });
+    trackEvent("add", { slug: p.slug, colour, size, qty });
     pixel("AddToCart", { content_ids: [p.slug + "-" + colour], content_type: "product", content_name: p.name, num_items: qty,
       value: offerPrice(unitPrice(p, size), offerPct(cat, 1)) * qty, currency: "INR" });
     ph("product_added_to_cart", { product: p.slug, name: p.name, colour, size, qty, category: p.category, vale: p.vale,
@@ -287,7 +287,7 @@ async function initProduct(root) {
     const known = () => { try { return localStorage.getItem("oonvale-phone") || ""; } catch (e) { return ""; } };
     const skipped = () => { try { return sessionStorage.getItem("oonvale-save-skip") === "1"; } catch (e) { return false; } };
     const items = () => readBag().map(i => ({ slug: i.slug, colour: i.colour, size: i.size, qty: i.qty }));
-    const save = phone => fetch(API_URL, { method: "POST", body: JSON.stringify({ action: "savecart", phone, items: items(), visitor: visitorId(), source: (attribution() || {}).src || "" }) }).then(r => r.json());
+    const save = async phone => { const g = await geoSoon(); return fetch(API_URL, { method: "POST", body: JSON.stringify({ action: "savecart", phone, items: items(), visitor: visitorId(), source: (attribution() || {}).src || "", city: g.city, region: g.region, country: g.country }) }).then(r => r.json()); };
     const close = () => { sheet.hidden = true; document.body.classList.remove("sheet-open"); };
     const open = () => { msg.textContent = ""; inp.classList.remove("bad"); sheet.hidden = false; document.body.classList.add("sheet-open"); setTimeout(() => inp.focus(), 50); ph("save_bag_shown", { product: p.slug }); };
     $("#add").addEventListener("click", () => {

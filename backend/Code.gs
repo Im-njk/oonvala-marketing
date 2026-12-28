@@ -329,6 +329,7 @@ function settlePayment_(no, payId) {
   };
   var total = r["Total (₹)"];
   if (r["Code"]) { try { useCode_(String(r["Code"]), no); } catch (err) { console.error("use code", err); } }
+  try { waOrderPaid_(r, "Razorpay"); } catch (err) { console.error("wa order", err); }
 
   // auto-send paid orders to Qikink, but only on the live account
   var pushed = "";
@@ -667,6 +668,12 @@ function trackEvent_(d) {
   appendRow_(eventsSheet_(), { "Time": new Date(), "Event": ev, "Product": slug, "Colour": colour, "Size": size, "Visitor": visitor,
     "Source": attr_(d.src) || "direct", "Medium": attr_(d.med), "Campaign": attr_(d.cmp),
     "City": place_(d.city), "State": place_(d.region), "Country": place_(d.country) });
+  if (ev === "add") {
+    try {
+      wa_("🛒 *Add to bag*\n" + waItem_(p, colour, size, Number(d.qty) || 1) + "\n📍 " + waPlace_(d.city, d.region, d.country) +
+          "\n🔗 " + (attr_(d.src) || "direct") + (attr_(d.cmp) ? " / " + attr_(d.cmp) : ""));
+    } catch (err) { console.error("wa add", err); }
+  }
   return { ok: true };
 }
 
@@ -1171,6 +1178,7 @@ function adminMarkPaid_(no) {
   if (f.row["Status"] !== "Awaiting payment") return { ok: false, error: "This order is already " + f.row["Status"] + "." };
   setCell_(f.sheet, f.index, "Status", "Paid");
   note_(f, "Marked paid from dashboard " + stamp_());
+  try { waOrderPaid_(f.row, "marked paid in dashboard"); } catch (err) { console.error("wa order", err); }
   try { ensureInvoice_(String(f.row["Order no"])); } catch (err) { console.error(err); }
   return { ok: true };
 }
@@ -2110,9 +2118,11 @@ function saveCart_(d) {
       if (String(rows[i]["Phone"]).replace(/\D/g, "").slice(-10) === phone && String(rows[i]["Status"]) === "Saved") {
         setCell_(sheet, i + 2, "Items", safe_(text)); setCell_(sheet, i + 2, "Items JSON", json);
         setCell_(sheet, i + 2, "Value (₹)", value); setCell_(sheet, i + 2, "Updated", new Date());
+        try { waSaved_(phone, items, value, d, true); } catch (err) { console.error("wa saved", err); }
         return { ok: true };
       }
     }
+    try { waSaved_(phone, items, value, d, false); } catch (err) { console.error("wa saved", err); }
     appendRow_(sheet, { "Time": new Date(), "Phone": "'" + phone, "Items": safe_(text), "Items JSON": json, "Value (₹)": value, "Status": "Saved",
       "Visitor": /^[a-z0-9]{8,32}$/.test(String(d.visitor || "")) ? String(d.visitor) : "", "Source": clean_(d.source, 40), "Updated": new Date() });
     return { ok: true };
@@ -2145,3 +2155,47 @@ function cartLite_(r) {
   return { time: iso_(r["Time"]), updated: iso_(r["Updated"]), phone: String(r["Phone"] || "").replace(/\D/g, "").slice(-10), items: plain_(r["Items"]),
            value: Number(r["Value (₹)"]) || 0, status: String(r["Status"]), order: String(r["Order"] || "") };
 }
+
+
+/* ---------------- WhatsApp alerts to the owner's own number (CallMeBot, free, personal use) ----------------
+ * Script properties: CALLMEBOT_PHONE (e.g. +9198xxxxxxxx) and CALLMEBOT_KEY (the key the bot sent you).
+ * Without both, nothing is sent. Sends: add to bag, bag saved with a number, order paid. At most 60 a hour. */
+function wa_(text) {
+  var props = PropertiesService.getScriptProperties();
+  var phone = props.getProperty("CALLMEBOT_PHONE"), key = props.getProperty("CALLMEBOT_KEY");
+  if (!phone || !key) return false;
+  var cache = CacheService.getScriptCache(), n = Number(cache.get("wa_hour") || 0);
+  if (n >= 60) return false;
+  cache.put("wa_hour", String(n + 1), 3600);
+  if (/test\./.test(SITE)) text = "🧪 TEST SITE\n" + text;
+  var res = UrlFetchApp.fetch("https://api.callmebot.com/whatsapp.php?phone=" + encodeURIComponent(phone) +
+    "&text=" + encodeURIComponent(String(text).slice(0, 1500)) + "&apikey=" + encodeURIComponent(key), { muteHttpExceptions: true });
+  return res.getResponseCode() === 200;
+}
+function waPlace_(city, state, country) {
+  var parts = [place_(city), place_(state)].filter(String);
+  var c = place_(country);
+  if (c && !/^india$/i.test(c)) parts.push(c);
+  return parts.length ? parts.join(", ") : "place not known";
+}
+function waItem_(p, colourCode, size, qty) {
+  var st = (CATALOG.styles && CATALOG.styles[p.style]) || {};
+  var c = p.colours.filter(function (x) { return x.code === colourCode; })[0];
+  return (qty > 1 ? qty + " × " : "") + p.name + " (" + (st.name || "Oversized Hoodie") + ")" + (c ? " · " + c.name : "") + (size ? " · " + size : "");
+}
+function waMask_(phone) { phone = String(phone || "").replace(/\D/g, "").slice(-10); return phone.length === 10 ? phone.slice(0, 2) + "xxxxxx" + phone.slice(-2) : ""; }
+function waSaved_(phone, items, value, d, updated) {
+  wa_("📱 *Bag " + (updated ? "updated" : "saved") + " with number* " + waMask_(phone) + "\n" +
+      items.map(function (l) { return waItem_(productBySlug_(l.slug), l.colour, l.size, l.qty); }).join("\n") +
+      "\n💰 ₹" + value + "\n📍 " + waPlace_(d.city, d.region, d.country) + "\nFull number: dashboard → Saved bags");
+}
+function waOrderPaid_(r, how) {
+  var lines = []; try { lines = JSON.parse(r["Items JSON"]); } catch (e) {}
+  wa_("✅ *New order " + r["Order no"] + "* (" + how + ")\n" +
+      lines.map(function (l) { var p = productBySlug_(l.slug); return p ? waItem_(p, l.colour, l.size, l.qty) : l.slug; }).join("\n") +
+      "\n💰 ₹" + r["Total (₹)"] + "\n👤 " + String(plain_(r["Name"]) || "").split(" ")[0] +
+      "\n📍 " + [plain_(r["City"]), r["State"], plain_(r["Pincode"])].filter(String).join(", ") +
+      "\n🔗 " + (r["Source"] || "direct") + (r["Campaign"] ? " / " + r["Campaign"] : ""));
+}
+/** Run once from the editor after adding the two Script properties: sends a test message. */
+function testWhatsApp() { console.log(wa_("👋 Oonvale WhatsApp alerts are on.") ? "Sent" : "Not sent: check CALLMEBOT_PHONE and CALLMEBOT_KEY"); }
