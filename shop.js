@@ -317,6 +317,39 @@ async function initProduct(root) {
     });
   }
 
+  // delivery estimate: 5–8 working days (Mon–Sat) from today, as in the shipping policy
+  const etaDate = $("#eta-date");
+  if (etaDate) {
+    const d = new Date(); let n = 0;
+    while (n < 8) { d.setDate(d.getDate() + 1); if (d.getDay() !== 0) n++; }
+    etaDate.textContent = ` (by ${d.toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" })})`;
+  }
+
+  // phones: an Add to bag bar stays at the bottom once the main button scrolls away
+  const sb = $("#sticky-buy"), mainAdd = $("#add");
+  if (sb && mainAdd && "IntersectionObserver" in window) {
+    const sbPrice = $("#sb-price");
+    const sbAdd = $("#sb-add"), sbBag = $("#sb-bag");
+    const paint = () => {
+      const done = !added.hidden;                   // just added: the bar becomes "View bag"
+      sbAdd.hidden = done; sbBag.hidden = !done;
+      if (done) { sbPrice.textContent = "✓ " + ($("#added-what").textContent || "Added to your bag"); return; }
+      const pr = $("#price .now") || $("#price"); sbPrice.textContent = pr ? pr.textContent.trim().split(/\s+/).filter(t => /₹/.test(t)).pop() || "" : "";
+    };
+    new MutationObserver(paint).observe(added, { attributes: true, attributeFilter: ["hidden"] });
+    const io = new IntersectionObserver(([e]) => {
+      const below = e.boundingClientRect.top > 0;   // only once the shopper has scrolled past it, not before reaching it
+      sb.hidden = e.isIntersecting || below || matchMedia("(min-width: 761px)").matches;
+      paint();
+    });
+    io.observe(mainAdd);
+    $("#sb-add").addEventListener("click", () => {
+      if (!size) { $(".size-row").scrollIntoView({ behavior: "smooth", block: "center" }); err.textContent = "Please choose a size."; err.hidden = false; return; }
+      mainAdd.click(); paint();
+      ph("sticky_add_clicked", { product: p.slug });
+    });
+  }
+
   render();
   initReviews(p);
 }

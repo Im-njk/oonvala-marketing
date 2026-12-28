@@ -57,6 +57,7 @@
       b.setAttribute("style", "position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#E8B400;color:#1A1A1A;" +
         "font:500 13px/1.2 system-ui,sans-serif;text-align:center;padding:8px;letter-spacing:.02em");
       document.body.appendChild(b);
+      document.body.classList.add("test-site");
     });
   }
 })();

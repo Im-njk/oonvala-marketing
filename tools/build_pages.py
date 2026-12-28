@@ -7,7 +7,7 @@ import json, os, html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CAT = json.load(open(f"{ROOT}/data/catalog.json", encoding="utf-8"))
-V = "50"  # cache-busting version for css/js
+V = "51"  # cache-busting version for css/js
 EMAIL = "info@oonvale.in"
 IG = "https://www.instagram.com/oonvale.in/"
 SITE = "https://oonvale.in"
@@ -331,6 +331,7 @@ def build_products():
       <p class="no">{esc(label(p))}</p>
       <h1 class="title">{esc(p['name'])}</h1>
       <p class="price" id="price">{price_html(p)}</p>
+      <p class="eta" id="eta"><span aria-hidden="true">🚚</span> Free delivery · usually at your door in 5–8 working days<span id="eta-date"></span></p>
       <a class="pdp-rating" id="pdp-rating" href="#reviews" hidden></a>
       <p class="offer-tip" id="offer-tip" hidden></p>
       <p class="desc">{esc(p['long'])}</p>
@@ -368,6 +369,11 @@ def build_products():
         <a class="go-bag" id="go-bag" href="/bag/">View bag <span class="go-bag-n" data-bag-count hidden>0</span><span class="go-arrow" aria-hidden="true">→</span></a>
       </div>
 
+      <div class="sticky-buy" id="sticky-buy" hidden>
+        <div class="sb-info"><span class="sb-name">{esc(p['name'])}</span><span class="sb-price" id="sb-price"></span></div>
+        <button type="button" class="add" id="sb-add">Add to bag</button>
+        <a class="add sb-bag" id="sb-bag" href="/bag/" hidden>View bag <span class="go-bag-n" data-bag-count hidden>0</span> →</a>
+      </div>
       <ul class="trust" aria-label="Why shop with us">
         <li><span class="ti" aria-hidden="true">🚚</span> Free delivery across {AREA}</li>
         <li><span class="ti" aria-hidden="true">🔒</span> Secure prepaid checkout by Razorpay: UPI, cards, net banking</li>

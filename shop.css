@@ -460,3 +460,20 @@ body.sheet-open { overflow: hidden; }
 .card.pop .card-img img.pop-img { position: absolute; left: 50%; bottom: 0; top: auto; width: auto; height: 118%; max-width: 104%; object-fit: contain;
   transform: translateX(-50%); transform-origin: 50% 100%; filter: drop-shadow(0 10px 14px rgba(0,0,0,.22)); transition: transform .4s ease; }
 .card.pop a:hover .card-img img.pop-img { transform: translateX(-50%) translateY(-4px) scale(1.03); }
+
+/* delivery line under the price */
+.eta { margin: 6px 0 2px; font-size: 14px; color: var(--olive, #5c6b3c); }
+/* phones: Add to bag bar fixed at the bottom */
+.sticky-buy { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: flex; align-items: center; gap: 12px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  background: rgba(255,255,255,.97); box-shadow: 0 -6px 20px rgba(0,0,0,.08); }
+.sticky-buy[hidden] { display: none; }
+.sticky-buy .sb-info { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.sticky-buy .sb-name { font-size: 14px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sticky-buy .sb-price { font-size: 14px; color: var(--muted); }
+.sticky-buy .add { flex: 0 0 auto; min-width: 150px; height: 48px; }
+@media (min-width: 761px) { .sticky-buy { display: none !important; } }
+body.sheet-open .sticky-buy { display: none; }
+.sticky-buy .sb-bag { display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; background: var(--olive, #5c6b3c); }
+.sticky-buy .sb-bag[hidden] { display: none; }
+.sticky-buy .sb-price { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+body.test-site .sticky-buy { bottom: 31px; }

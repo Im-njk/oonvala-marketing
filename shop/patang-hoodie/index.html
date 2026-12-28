@@ -17,8 +17,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/style.css?v=50">
-  <link rel="stylesheet" href="/shop.css?v=50">
+  <link rel="stylesheet" href="/style.css?v=51">
+  <link rel="stylesheet" href="/shop.css?v=51">
   <link rel="preload" as="image" href="/assets/m/patang-hoodie-Mn-model.webp" fetchpriority="high">
 </head>
 <body>
@@ -48,6 +48,7 @@
       <p class="no">66 · Hoodie · Front print</p>
       <h1 class="title">Patang Hoodie</h1>
       <p class="price" id="price"><s class="was">₹1,149</s> <span class="now">₹1,039</span> <span class="off">10% off</span></p>
+      <p class="eta" id="eta"><span aria-hidden="true">🚚</span> Free delivery · usually at your door in 5–8 working days<span id="eta-date"></span></p>
       <a class="pdp-rating" id="pdp-rating" href="#reviews" hidden></a>
       <p class="offer-tip" id="offer-tip" hidden></p>
       <p class="desc">A single kite on a long dotted string, with उड़ते रहो (keep flying) beneath it.</p>
@@ -85,6 +86,11 @@
         <a class="go-bag" id="go-bag" href="/bag/">View bag <span class="go-bag-n" data-bag-count hidden>0</span><span class="go-arrow" aria-hidden="true">→</span></a>
       </div>
 
+      <div class="sticky-buy" id="sticky-buy" hidden>
+        <div class="sb-info"><span class="sb-name">Patang Hoodie</span><span class="sb-price" id="sb-price"></span></div>
+        <button type="button" class="add" id="sb-add">Add to bag</button>
+        <a class="add sb-bag" id="sb-bag" href="/bag/" hidden>View bag <span class="go-bag-n" data-bag-count hidden>0</span> →</a>
+      </div>
       <ul class="trust" aria-label="Why shop with us">
         <li><span class="ti" aria-hidden="true">🚚</span> Free delivery across Rajasthan</li>
         <li><span class="ti" aria-hidden="true">🔒</span> Secure prepaid checkout by Razorpay: UPI, cards, net banking</li>
@@ -247,6 +253,6 @@
   </footer>
 </main>
 <script src="/env.js?v=7"></script>
-<script src="/shop.js?v=50"></script>
+<script src="/shop.js?v=51"></script>
 </body>
 </html>
