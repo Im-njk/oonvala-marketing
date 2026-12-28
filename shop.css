@@ -448,3 +448,5 @@
 .save-go { border: 0; background: var(--charcoal); color: #fff; }
 .save-go:disabled { opacity: .6; }
 body.sheet-open { overflow: hidden; }
+
+.see-more-reviews { display: block; width: 100%; margin-top: 14px; }

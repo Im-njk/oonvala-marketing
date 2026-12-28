@@ -921,7 +921,7 @@ function initReviews(p) {
         const c = j.counts[n - 1], w = j.count ? Math.round(c / j.count * 100) : 0;
         return `<li><span>${n} ★</span><span class="bar"><i style="width:${w}%"></i></span><span class="muted">${c}</span></li>`;
       }).join("");
-      const list = j.reviews.map(v => `<li class="review">
+      const list = j.reviews.map((v, i) => `<li class="review"${i >= 2 ? " hidden" : ""}>
           <div class="review-top">${starsHtml(v.stars)}<b>${esc(v.name)}</b>${v.verified === false ? `<span class="verified in-person">Reviewed in person</span>` : `<span class="verified">✓ Verified buyer</span>`}</div>
           ${v.text ? `<p>${esc(v.text).replace(/\n/g, "<br>")}</p>` : ""}
           ${v.photos && v.photos.length ? `<div class="review-photos">${v.photos.map(([sm, big], i) => `<button type="button" class="review-photo" data-big="${esc(big)}" aria-label="Photo ${i + 1} from ${esc(v.name)}"><img src="${esc(sm)}" alt="" loading="lazy" referrerpolicy="no-referrer"></button>`).join("")}</div>` : ""}
@@ -931,7 +931,10 @@ function initReviews(p) {
           <div class="big"><span class="avg">${j.average.toFixed(1)}</span>${starsHtml(j.average)}<span class="muted">${plural(j.count, "rating")}</span></div>
           <ul class="bars">${bars}</ul>
         </div>
-        <ul class="review-list">${list}</ul>`;
+        <ul class="review-list">${list}</ul>
+        ${j.reviews.length > 2 ? `<button type="button" class="cta ghost see-more-reviews" id="see-more-reviews">See more reviews (${j.reviews.length - 2})</button>` : ""}`;
+      const more = $("#see-more-reviews");
+      if (more) more.addEventListener("click", () => { $$(".review-list .review[hidden]", box).forEach(li => li.hidden = false); more.remove(); ph("reviews_see_more", { product: p.slug }); });
     } catch (e) {}
   }
 
