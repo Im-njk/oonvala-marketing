@@ -805,19 +805,22 @@ function photoIds_(v) { return String(v["Photos"] || "").split(",").filter(funct
 function authorizeDrive() { reviewPhotosFolder_(); console.log("Drive is ready for review photos."); }
 
 function liveReviews_() { return readRows_(reviewsSheet_()).filter(function (v) { return String(v["Status"]) === "Live" && Number(v["Stars"]) >= 1; }); }
-function clearRatingsCache_() { CacheService.getScriptCache().removeAll(["ratings"]); }
+/** What the store shows: live reviews that have written text. Star-only ratings stay in the sheet and the
+ *  dashboard but are left out of the stars and counts on the site, whatever their star count. */
+function shownReviews_() { return liveReviews_().filter(function (v) { return plain_(v["Review"]).trim().length > 0; }); }
+function clearRatingsCache_() { CacheService.getScriptCache().removeAll(["ratings", "ratings2"]); }
 
 /** {slug: [average to one decimal, count]} for every product with at least one live rating. Cached 10 minutes. */
 function ratings_() {
-  var cache = CacheService.getScriptCache(), hit = cache.get("ratings");
+  var cache = CacheService.getScriptCache(), hit = cache.get("ratings2");
   if (hit) return { ok: true, ratings: JSON.parse(hit) };
   var sum = {};
-  liveReviews_().forEach(function (v) {
+  shownReviews_().forEach(function (v) {
     var k = String(v["Product"]); sum[k] = sum[k] || [0, 0]; sum[k][0] += Number(v["Stars"]); sum[k][1]++;
   });
   var out = {};
   Object.keys(sum).forEach(function (k) { out[k] = [Math.round(sum[k][0] / sum[k][1] * 10) / 10, sum[k][1]]; });
-  cache.put("ratings", JSON.stringify(out), 600);
+  cache.put("ratings2", JSON.stringify(out), 600);
   return { ok: true, ratings: out };
 }
 
@@ -825,7 +828,7 @@ function ratings_() {
 function publicReviews_(slug) {
   var p = productBySlug_(String(slug || ""));
   if (!p) return { ok: false, error: "Unknown product." };
-  var list = liveReviews_().filter(function (v) { return String(v["Product"]) === p.slug; });
+  var list = shownReviews_().filter(function (v) { return String(v["Product"]) === p.slug; });
   var counts = [0, 0, 0, 0, 0], total = 0;
   list.forEach(function (v) { counts[Number(v["Stars"]) - 1]++; total += Number(v["Stars"]); });
   var colours = {}; p.colours.forEach(function (c) { colours[c.code] = c.name; });
