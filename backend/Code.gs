@@ -2084,7 +2084,8 @@ function cartPhone_(v) { var d = String(v || "").replace(/\D/g, "").replace(/^(9
 function cartItems_(raw) {
   var out = [];
   (Array.isArray(raw) ? raw.slice(0, 20) : []).forEach(function (it) {
-    var p = productBySlug_(String((it || {}).slug || "")), c = p && p.colours.filter(function (x) { return x.code === String(it.colour); })[0];
+    it = it || {};
+    var p = productBySlug_(String(it.slug || "")), c = p && p.colours.filter(function (x) { return x.code === String(it.colour); })[0];
     var size = String(it.size || ""), qty = Math.floor(Number(it.qty));
     if (p && c && sizesOf_(p).indexOf(size) > -1 && qty >= 1 && qty <= MAX_QTY)
       out.push({ slug: p.slug, colour: c.code, size: size, qty: qty, name: p.name, colourName: c.name, unit: size === "3XL" ? p.price_3xl : p.price });
