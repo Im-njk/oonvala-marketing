@@ -335,7 +335,7 @@ def build_products():
         <p class="added-text"><b>Added to your bag</b><span id="added-what"></span></p>
         <a class="go-bag" id="go-bag" href="/bag/">View bag <span class="go-bag-n" data-bag-count hidden>0</span><span class="go-arrow" aria-hidden="true">→</span></a>
         <form class="save-bag" id="save-bag" novalidate>
-          <label for="save-phone">Optional: add your mobile to save this bag — buy it later in one tap.</label>
+          <label for="save-phone">Optional: add your mobile to save this bag and buy it later.</label>
           <div class="save-row"><input id="save-phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="10-digit mobile"><button type="submit">Save</button></div>
           <p class="save-msg" id="save-msg" role="status"></p>
         </form>
