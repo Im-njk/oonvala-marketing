@@ -234,6 +234,7 @@ function createOrder_(data) {
   });
   if (code) { try { reserveCode_(code, orderNo); } catch (err) { console.error("reserve code", err); } }
   try { cartOrdered_(data.phone, orderNo); } catch (err) { console.error("saved cart", err); }
+  try { var fo = findOrder_(orderNo); if (fo) tgOrder_(fo.row, "🧾 <b>Order details submitted</b> (waiting for payment)"); } catch (err) { console.error("tg order", err); }
 
   // 4) online payment: a Razorpay order for the exact total. Emails go out once it's paid.
   if (razorpayOn_()) {
@@ -329,6 +330,7 @@ function settlePayment_(no, payId) {
   };
   var total = r["Total (₹)"];
   if (r["Code"]) { try { useCode_(String(r["Code"]), no); } catch (err) { console.error("use code", err); } }
+  try { tgOrder_(r, "✅ <b>Payment successful</b>"); } catch (err) { console.error("tg paid", err); }
 
   // auto-send paid orders to Qikink, but only on the live account
   var pushed = "";
@@ -483,6 +485,7 @@ function onOpen() {
     .addItem("Sign out of the dashboard everywhere", "menuSignOutEverywhere")
     .addItem("Unlock dashboard sign-in", "menuUnlockDashboard")
     .addItem("Make a new Claude (MCP) key", "menuMakeMcpKey")
+    .addItem("Connect Telegram alerts", "menuConnectTelegram")
     .addSeparator()
     .addItem("Test Qikink connection", "menuTestQikink")
     .addToUi();
@@ -667,6 +670,12 @@ function trackEvent_(d) {
   appendRow_(eventsSheet_(), { "Time": new Date(), "Event": ev, "Product": slug, "Colour": colour, "Size": size, "Visitor": visitor,
     "Source": attr_(d.src) || "direct", "Medium": attr_(d.med), "Campaign": attr_(d.cmp),
     "City": place_(d.city), "State": place_(d.region), "Country": place_(d.country) });
+  if (ev === "add") {
+    try {
+      tg_("🛒 <b>Add to bag</b>\n" + tgItem_(p, colour, size, Number(d.qty) || 1) + "\n📍 " + tgPlace_(d.city, d.region, d.country) +
+          "\n🔗 " + tgEsc_(attr_(d.src) || "direct") + (attr_(d.cmp) ? " / " + tgEsc_(attr_(d.cmp)) : ""));
+    } catch (err) { console.error("tg add", err); }
+  }
   return { ok: true };
 }
 
@@ -1174,6 +1183,7 @@ function adminMarkPaid_(no) {
   if (f.row["Status"] !== "Awaiting payment") return { ok: false, error: "This order is already " + f.row["Status"] + "." };
   setCell_(f.sheet, f.index, "Status", "Paid");
   note_(f, "Marked paid from dashboard " + stamp_());
+  try { tgOrder_(f.row, "✅ <b>Marked paid in dashboard</b>"); } catch (err) { console.error("tg paid", err); }
   try { ensureInvoice_(String(f.row["Order no"])); } catch (err) { console.error(err); }
   return { ok: true };
 }
@@ -2151,3 +2161,57 @@ function cartLite_(r) {
            value: Number(r["Value (₹)"]) || 0, status: String(r["Status"]), order: String(r["Order"] || "") };
 }
 
+
+
+/* ---------------- Telegram alerts to the owner (official Bot API, free) ----------------
+ * Script property TELEGRAM_BOT_TOKEN: the token @BotFather gives. Then send /start to the bot and run
+ * Oonvale → "Connect Telegram alerts": it saves TELEGRAM_CHAT_ID and sends a test message.
+ * Alerts: add to bag, order details submitted, payment successful. At most 60 an hour. */
+function tgEsc_(t) { return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+function tg_(html) {
+  var props = PropertiesService.getScriptProperties();
+  var token = props.getProperty("TELEGRAM_BOT_TOKEN"), chat = props.getProperty("TELEGRAM_CHAT_ID");
+  if (!token || !chat) return false;
+  var cache = CacheService.getScriptCache(), n = Number(cache.get("tg_hour") || 0);
+  if (n >= 60) return false;
+  cache.put("tg_hour", String(n + 1), 3600);
+  if (/test\./.test(SITE)) html = "🧪 <i>TEST SITE</i>\n" + html;
+  var res = UrlFetchApp.fetch("https://api.telegram.org/bot" + token + "/sendMessage", {
+    method: "post", contentType: "application/json", muteHttpExceptions: true,
+    payload: JSON.stringify({ chat_id: chat, text: String(html).slice(0, 3500), parse_mode: "HTML", disable_web_page_preview: true }) });
+  return res.getResponseCode() === 200;
+}
+function tgPlace_(city, state, country) {
+  var parts = [place_(city), place_(state)].filter(String), c = place_(country);
+  if (c && !/^india$/i.test(c)) parts.push(c);
+  return tgEsc_(parts.length ? parts.join(", ") : "place not known");
+}
+function tgItem_(p, colourCode, size, qty) {
+  if (!p) return "";
+  var st = (CATALOG.styles && CATALOG.styles[p.style]) || {};
+  var c = p.colours.filter(function (x) { return x.code === colourCode; })[0];
+  return tgEsc_((qty > 1 ? qty + " × " : "") + p.name + " (" + (st.name || "Hoodie") + ")" + (c ? " · " + c.name : "") + (size ? " · " + size : ""));
+}
+function tgOrder_(r, head) {
+  var lines = []; try { lines = JSON.parse(r["Items JSON"]); } catch (e) {}
+  var ph = String(r["Phone"] || "").replace(/\D/g, "").slice(-10);
+  tg_(head + " · " + tgEsc_(r["Order no"]) + "\n" +
+      lines.map(function (l) { var p = productBySlug_(l.slug); return p ? tgItem_(p, l.colour, l.size, l.qty) : tgEsc_(l.slug); }).join("\n") +
+      "\n💰 ₹" + tgEsc_(r["Total (₹)"]) + "\n👤 " + tgEsc_(String(plain_(r["Name"]) || "").split(" ")[0]) + (ph ? " · " + ph.slice(0, 2) + "xxxxxx" + ph.slice(-2) : "") +
+      "\n📍 " + tgEsc_([plain_(r["City"]), r["State"], String(r["Pincode"] || "").replace(/^'/, "")].filter(String).join(", ")) +
+      "\n🔗 " + tgEsc_(r["Source"] || "direct") + (r["Campaign"] ? " / " + tgEsc_(r["Campaign"]) : ""));
+}
+/** Sheet menu: finds the chat that sent /start to the bot, saves it, and sends a test message. */
+function menuConnectTelegram() {
+  var props = PropertiesService.getScriptProperties(), token = props.getProperty("TELEGRAM_BOT_TOKEN");
+  if (!token) return alert_("Add the script property TELEGRAM_BOT_TOKEN first (Project Settings → Script properties).");
+  var res = UrlFetchApp.fetch("https://api.telegram.org/bot" + token + "/getUpdates", { muteHttpExceptions: true });
+  var body = {}; try { body = JSON.parse(res.getContentText()); } catch (e) {}
+  if (!body.ok) return alert_("Telegram didn't accept the token. Check TELEGRAM_BOT_TOKEN.");
+  var msgs = (body.result || []).map(function (u) { return u.message || u.channel_post; }).filter(Boolean);
+  if (!msgs.length) return alert_("Open your bot in Telegram, press Start (or send any message), then run this again.");
+  var chat = msgs[msgs.length - 1].chat;
+  props.setProperty("TELEGRAM_CHAT_ID", String(chat.id));
+  var ok = tg_("👋 <b>OONVALE alerts are on.</b>\nAdd to bag, order details and payments will show up here.");
+  alert_(ok ? "Connected to " + (chat.first_name || chat.title || "your chat") + ". A test message was sent." : "Saved the chat, but the test message didn't go through.");
+}
