@@ -179,7 +179,9 @@ async function initProduct(root) {
     const realBtn = view.startsWith("real:") ? thumbs.find(t => t.dataset.src === view.slice(5)) : null;
     mainImg.src = realBtn ? realBtn.dataset.src : (c[view] || c.img);
     const isModel = !!(realBtn && realBtn.classList.contains("model"));
-    const note = $("#real-note"); if (note) note.hidden = !realBtn || isModel;
+    const isWorn = !!(realBtn && realBtn.classList.contains("worn"));
+    const note = $("#real-note"); if (note) note.hidden = !realBtn || isModel || isWorn;
+    const wnote = $("#worn-note"); if (wnote) wnote.hidden = !isWorn;
     const mnote = $("#model-note"); if (mnote) mnote.hidden = !isModel;
     const badge = $("#ai-badge"); if (badge) badge.hidden = !isModel;
     mainImg.alt = `${p.name} in ${c.name}`;
@@ -201,7 +203,7 @@ async function initProduct(root) {
 
   $$(".swatch").forEach(b => b.addEventListener("click", () => {
     colour = b.dataset.colour;
-    if ($$(".thumb.model").some(t => "real:" + t.dataset.src === view && t.dataset.colour !== colour)) view = "img"; // the model photo shows one colour only
+    if ($$(".thumb.model, .thumb.worn").some(t => "real:" + t.dataset.src === view && t.dataset.colour !== colour)) view = "img"; // the model photo shows one colour only
     history.replaceState(null, "", "?c=" + colour);
     render();
   }));

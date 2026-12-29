@@ -7,7 +7,7 @@ import json, os, html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CAT = json.load(open(f"{ROOT}/data/catalog.json", encoding="utf-8"))
-V = "52"  # cache-busting version for css/js
+V = "53"  # cache-busting version for css/js
 EMAIL = "info@oonvale.in"
 IG = "https://www.instagram.com/oonvale.in/"
 SITE = "https://oonvale.in"
@@ -21,6 +21,7 @@ def inr(n):
     return "₹" + (head + "," + tail if head else tail)
 
 STYLES = CAT["styles"]
+WORN = json.load(open(os.path.join(ROOT, "data", "worn_photos.json"), encoding="utf-8")) if os.path.exists(os.path.join(ROOT, "data", "worn_photos.json")) else {}
 REAL = json.load(open(os.path.join(ROOT, "data", "real_photos.json"), encoding="utf-8")) if os.path.exists(os.path.join(ROOT, "data", "real_photos.json")) else {}
 CATS = CAT["categories"]
 # newest designs first (Vale 03, then 02, then 01); original order kept inside each vale
@@ -310,6 +311,11 @@ def build_products():
             who = "a woman" if p["style"] == "FC32" else "a man"
             thumbs = thumbs.replace(' aria-pressed="true"', ' aria-pressed="false"', 1).replace(f'src="{c0["img"]}"', f'src="{mcol["img"]}"', 1)
             thumbs = f'<button type="button" class="thumb real model" data-src="{model[1]}" data-colour="{mcol["code"]}" aria-pressed="true"><img src="{model[1]}" alt="AI model photo: {who} wearing the {esc(p["name"])} in {esc(mcol["name"])}" width="784" height="980"></button>' + thumbs
+        worn = WORN.get(p["slug"], [])
+        if worn:   # real photos of our own sample being worn: right after the first picture
+            wb = "".join(f'<button type="button" class="thumb real worn" data-src="{w["src"]}" data-colour="{w["colour"]}" aria-pressed="false"><img src="{w["src"]}" alt="Real photo of our {esc(p["name"])} sample: {esc(w["caption"])}" width="784" height="980" loading="lazy"></button>' for w in worn)
+            i = thumbs.find("</button>") + len("</button>")
+            thumbs = thumbs[:i] + wb + thumbs[i:]
         if real:
             thumbs += "".join(f'<button type="button" class="thumb real" data-src="{r["src"]}" aria-pressed="false"><img src="{r["src"]}" alt="Plain {esc(st["name"].lower())}: {esc(r["caption"].lower())}" width="784" height="980" loading="lazy"></button>' for r in real)
         swatches = "".join(
@@ -324,6 +330,7 @@ def build_products():
     <div class="gallery">
       <div class="main-img"><img id="main-img" fetchpriority="high" decoding="async" src="{model[1] if model else c0['img']}" alt="{('AI model photo: ' if model else '') + esc(p['name'])} in {esc(mcol['name'])}" width="784" height="980"></div>
       <div class="thumbs">{thumbs}</div>
+      {'<p class="real-note" id="worn-note" hidden>Real photo of our own sample, taken at home.</p>' if worn else ''}
       {'<p class="real-note" id="real-note" hidden>Real photo of the plain ' + esc(st['name'].lower()) + ' from our maker, shown without the OONVALE print. Colour may differ.</p>' if real else ''}
     </div>
 
