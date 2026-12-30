@@ -134,7 +134,7 @@ def card(p):
     m = MODEL.get(p["slug"])
     if m:   # show the AI model photo on the card, labelled
         c = next((x for x in p["colours"] if x["code"] == m[0]), c)
-    pic = (f'<img src="{m[1]}" alt="AI model photo: {"a woman" if p["style"] == "FC32" else "a man"} wearing the {esc(p["name"])} in {esc(c["name"])}" loading="lazy" width="784" height="980">'
+    pic = (f'<img src="{m[1]}" alt="AI model photo: {WHO.get(p['slug'] + '-' + m[0], 'a woman' if p['style'] == 'FC32' else 'a man')} wearing the {esc(p["name"])} in {esc(c["name"])}" loading="lazy" width="784" height="980">'
            if m else f'<img src="{c["img"]}" alt="{esc(p["name"])} in {esc(c["name"])}" loading="lazy" width="784" height="980">')
     cut = CUT.get(f"{p['slug']}-{m[0]}") if m else None
     pop = ""
@@ -268,6 +268,7 @@ FIT_HINT = {
 
 # AI model photos: assets/m/<slug>-<colour>-model.jpg (made with Google Flow, always labelled as AI on the page)
 MODEL = {}
+MODEL_MORE = {}
 import glob as _glob
 from PIL import Image as _Image
 for _f in sorted(_glob.glob(os.path.join(ROOT, "assets", "m", "*-model.jpg"))):
@@ -277,7 +278,13 @@ for _f in sorted(_glob.glob(os.path.join(ROOT, "assets", "m", "*-model.jpg"))):
     _webp = _f[:-4] + ".webp"
     if not os.path.exists(_webp) or os.path.getmtime(_webp) < os.path.getmtime(_f):
         _Image.open(_f).convert("RGB").resize((784, 980), _Image.LANCZOS).save(_webp, "WEBP", quality=80, method=6)
-    MODEL[_slug] = (_code, "/assets/m/" + _name[:-4] + ".webp")
+    if _slug in MODEL:   # a second AI photo of the same product, in another colour
+        MODEL_MORE.setdefault(_slug, []).append((_code, "/assets/m/" + _name[:-4] + ".webp"))
+    else:
+        MODEL[_slug] = (_code, "/assets/m/" + _name[:-4] + ".webp")
+# who is in each photo (default: a man), for the alt text
+_whof = os.path.join(ROOT, "assets", "m", "who.json")
+WHO = json.load(open(_whof)) if os.path.exists(_whof) else {}
 
 # cut-out model photos (background removed) for the "pop-out" shop cards: assets/m/<slug>-<colour>-cut.webp + cut.json
 CUT = {}
@@ -319,9 +326,17 @@ def build_products():
         mcol = c0
         if model:   # the AI model photo is the first, primary picture
             mcol = next((c for c in p["colours"] if c["code"] == model[0]), c0)
-            who = "a woman" if p["style"] == "FC32" else "a man"
+            who = WHO.get(f"{p['slug']}-{mcol['code']}", "a woman" if p["style"] == "FC32" else "a man")
             thumbs = thumbs.replace(' aria-pressed="true"', ' aria-pressed="false"', 1).replace(f'src="{c0["img"]}"', f'src="{mcol["img"]}"', 1)
             thumbs = f'<button type="button" class="thumb real model" data-src="{model[1]}" data-colour="{mcol["code"]}" aria-pressed="true"><img src="{model[1]}" alt="AI model photo: {who} wearing the {esc(p["name"])} in {esc(mcol["name"])}" width="784" height="980"></button>' + thumbs
+            for mc, mp in MODEL_MORE.get(p["slug"], []):   # more AI photos, right after the first
+                col2 = next((c for c in p["colours"] if c["code"] == mc), None)
+                if not col2:
+                    continue
+                who2 = WHO.get(f"{p['slug']}-{mc}", "a man")
+                extra = f'<button type="button" class="thumb real model" data-src="{mp}" data-colour="{mc}" aria-pressed="false"><img src="{mp}" alt="AI model photo: {who2} wearing the {esc(p["name"])} in {esc(col2["name"])}" width="784" height="980" loading="lazy"></button>'
+                i = thumbs.find("</button>") + len("</button>")
+                thumbs = thumbs[:i] + extra + thumbs[i:]
         worn = WORN.get(p["slug"], [])
         if worn:   # real photos of our own sample being worn: right after the first picture
             wb = "".join(f'<button type="button" class="thumb real worn" data-src="{w["src"]}" data-colour="{w["colour"]}" aria-pressed="false"><img src="{w["src"]}" alt="Real photo of our {esc(p["name"])} sample: {esc(w["caption"])}" width="784" height="980" loading="lazy"></button>' for w in worn)
