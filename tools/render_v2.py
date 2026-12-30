@@ -36,6 +36,9 @@ SPOTS = {
     "UH35": {"front": {"fr": (392, 232, 26), "lp": (470, 255, 24)}, "back": {"bk": (392, 212, 26)}},
     "UH32": {"front": {"fr": (392, 300, PPI), "lp": (462, 335, PPI)}, "back": {"bk": (392, 300, PPI)}},
     "UJ31": {"front": {"lp": (497, 292, PPI)}, "back": {"bk": (392, 232, PPI)}},
+    # oversized tees (blanks made by tools/tee_blanks.py): garment ~23 px per inch
+    "UC22": {"front": {"fr": (392, 275, 22)}, "back": {}},
+    "UC61": {"front": {"fr": (392, 275, 22)}, "back": {}},
 }
 AOP_TILE_PX = {"UA26": 300, "UA30": 300, "FA30": 280}  # size of one 10-inch pattern tile on the photo
 
@@ -53,6 +56,8 @@ def design(code, ppi):
         path = f"{PF}/../print-files-v3/{code}.png"
     if not os.path.exists(path):
         path = f"{PF}/../print-files-v4/{code}.png"
+    if not os.path.exists(path):
+        path = f"/home/claude/tees5/{code}.png"
     im = Image.open(path).convert("RGBA")
     s = ppi / 300.0
     im = im.resize((max(1, round(im.width * s)), max(1, round(im.height * s))), Image.LANCZOS)
@@ -132,8 +137,8 @@ def pattern(code, tile_px, shape):
 def render_dtg(p, c, view):
     st = p["style"]
     ink = c.get("way") or ("L" if c["ink"] == "light" else "D")
-    if st == "UH62":
-        img = load(f"{BL}/UH62-{c['code']}-{view}.png").copy()
+    if st in ("UH62", "UC61"):
+        img = load(f"{BL}/{st}-{c['code']}-{view}.png").copy()
         shade = shade_from(img, None)
     else:
         g, m, Sn = tint(st, view, c["hex"])
@@ -176,9 +181,9 @@ def main(only=None):
     n = 0
     for i, p in enumerate(cat["products"]):
         p["_bd"] = (i * 2 + len(p["slug"])) % len(BACKDROPS)
-        if p.get("vale") not in ("02", "03", "04") or (only and not any(o in p["slug"] for o in only)):
+        if p.get("vale") not in ("02", "03", "04", "05") or (only and not any(o in p["slug"] for o in only)):
             continue
-        if p["print_type_id"] != "2" and p["style"] != "UH62" and not os.path.exists(f"{BL}/{p['style']}-front.png"):
+        if p["print_type_id"] != "2" and p["style"] not in ("UH62", "UC61") and not os.path.exists(f"{BL}/{p['style']}-front.png"):
             print("skip (no blank yet):", p["slug"]); continue
         for c in p["colours"]:
             if p["print_type_id"] == "2":

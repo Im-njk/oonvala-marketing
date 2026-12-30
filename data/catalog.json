@@ -63,6 +63,11 @@
    "blurb": "Crew necks for every day, regular and oversized."
   },
   {
+   "slug": "t-shirts",
+   "name": "T-shirts",
+   "blurb": "Oversized tees, classic and acid wash, with one line on the chest."
+  },
+  {
    "slug": "jackets",
    "name": "Jackets",
    "blurb": "A varsity jacket and printed bombers."
@@ -574,6 +579,92 @@
    "chart_note": "",
    "fit": "Women's cropped bomber, full zip, black rib collar, cuffs and hem, side pockets",
    "fabric": "240 GSM polyester fleece, printed edge to edge"
+  },
+  "UC22": {
+   "code": "UC22",
+   "name": "Oversized Tee",
+   "category": "t-shirts",
+   "sku_prefix": "UOsMRnHs",
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "size_chart_in": {
+    "XS": [
+     40,
+     27
+    ],
+    "S": [
+     42,
+     28
+    ],
+    "M": [
+     44,
+     29
+    ],
+    "L": [
+     46,
+     30
+    ],
+    "XL": [
+     48,
+     31
+    ],
+    "XXL": [
+     50,
+     32
+    ]
+   },
+   "chart_note": "Approximate. Measurements can differ by about an inch.",
+   "fit": "Unisex oversized, dropped shoulders, half sleeves",
+   "fabric": "240 GSM heavyweight cotton"
+  },
+  "UC61": {
+   "code": "UC61",
+   "name": "Acid Wash Oversized Tee",
+   "category": "t-shirts",
+   "sku_prefix": "UAOsMrnhs",
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "size_chart_in": {
+    "XS": [
+     39,
+     27
+    ],
+    "S": [
+     41,
+     28
+    ],
+    "M": [
+     43,
+     29
+    ],
+    "L": [
+     45,
+     30
+    ],
+    "XL": [
+     47,
+     31
+    ],
+    "XXL": [
+     49,
+     32
+    ]
+   },
+   "chart_note": "Approximate. Every acid-wash piece is a little different.",
+   "fit": "Unisex oversized, dropped shoulders, half sleeves",
+   "fabric": "240 GSM cotton, acid washed"
   }
  },
  "products": [
@@ -10696,6 +10787,1146 @@
    ],
    "mrp": 1549,
    "mrp_3xl": 1649
+  },
+  {
+   "slug": "act-dont-attach-oversized-tee",
+   "no": "107",
+   "name": "Act Don't Attach Oversized Tee",
+   "design": "Act Don't Attach",
+   "vale": "05",
+   "style": "UC22",
+   "category": "t-shirts",
+   "short": "act. don't attach.",
+   "long": "Three words in a tall italic serif, with a small wave and bhagavad gita · 2.47 beneath. Do the work, let go of the result.",
+   "price": 779,
+   "price_3xl": 779,
+   "area": "a4",
+   "print_view": "front",
+   "print_desc": "Centre chest, A4 size",
+   "print_type_id": "1",
+   "prints": [
+    {
+     "placement_sku": "fr",
+     "width_in": 7.8,
+     "height_in": 11,
+     "stem": "OV501ActDontAttach{ink}_1"
+    }
+   ],
+   "colours": [
+    {
+     "code": "Nb",
+     "name": "Navy Blue",
+     "hex": "#1F2A44",
+     "ink": "light",
+     "img": "/assets/p/act-dont-attach-oversized-tee-Nb-front.jpg",
+     "img_alt": "/assets/p/act-dont-attach-oversized-tee-Nb-back.jpg",
+     "design_codes": [
+      "OV501ActDontAttachL_1"
+     ],
+     "img_detail": "/assets/p/act-dont-attach-oversized-tee-Nb-detail.jpg"
+    },
+    {
+     "code": "Bk",
+     "name": "Black",
+     "hex": "#1D1D1F",
+     "ink": "light",
+     "img": "/assets/p/act-dont-attach-oversized-tee-Bk-front.jpg",
+     "img_alt": "/assets/p/act-dont-attach-oversized-tee-Bk-back.jpg",
+     "design_codes": [
+      "OV501ActDontAttachL_1"
+     ],
+     "img_detail": "/assets/p/act-dont-attach-oversized-tee-Bk-detail.jpg"
+    },
+    {
+     "code": "Mn",
+     "name": "Maroon",
+     "hex": "#6B1F2A",
+     "ink": "light",
+     "img": "/assets/p/act-dont-attach-oversized-tee-Mn-front.jpg",
+     "img_alt": "/assets/p/act-dont-attach-oversized-tee-Mn-back.jpg",
+     "design_codes": [
+      "OV501ActDontAttachL_1"
+     ],
+     "img_detail": "/assets/p/act-dont-attach-oversized-tee-Mn-detail.jpg"
+    },
+    {
+     "code": "OG",
+     "name": "Olive Green",
+     "hex": "#4E5433",
+     "ink": "light",
+     "img": "/assets/p/act-dont-attach-oversized-tee-OG-front.jpg",
+     "img_alt": "/assets/p/act-dont-attach-oversized-tee-OG-back.jpg",
+     "design_codes": [
+      "OV501ActDontAttachL_1"
+     ],
+     "img_detail": "/assets/p/act-dont-attach-oversized-tee-OG-detail.jpg"
+    },
+    {
+     "code": "Wh",
+     "name": "White",
+     "hex": "#F2F2F0",
+     "ink": "dark",
+     "img": "/assets/p/act-dont-attach-oversized-tee-Wh-front.jpg",
+     "img_alt": "/assets/p/act-dont-attach-oversized-tee-Wh-back.jpg",
+     "design_codes": [
+      "OV501ActDontAttachD_1"
+     ],
+     "img_detail": "/assets/p/act-dont-attach-oversized-tee-Wh-detail.jpg"
+    },
+    {
+     "code": "OFw",
+     "name": "Off White",
+     "hex": "#EDE8DC",
+     "ink": "dark",
+     "img": "/assets/p/act-dont-attach-oversized-tee-OFw-front.jpg",
+     "img_alt": "/assets/p/act-dont-attach-oversized-tee-OFw-back.jpg",
+     "design_codes": [
+      "OV501ActDontAttachD_1"
+     ],
+     "img_detail": "/assets/p/act-dont-attach-oversized-tee-OFw-detail.jpg"
+    }
+   ],
+   "mrp": 799,
+   "mrp_3xl": 799
+  },
+  {
+   "slug": "karma-never-misses-oversized-tee",
+   "no": "108",
+   "name": "Karma Never Misses Oversized Tee",
+   "design": "Karma Never Misses",
+   "vale": "05",
+   "style": "UC22",
+   "category": "t-shirts",
+   "short": "A round karma seal.",
+   "long": "KARMA NEVER MISSES runs twice around a ring, with a four-point star in the middle and what goes around beneath.",
+   "price": 779,
+   "price_3xl": 779,
+   "area": "a4",
+   "print_view": "front",
+   "print_desc": "Centre chest, A4 size",
+   "print_type_id": "1",
+   "prints": [
+    {
+     "placement_sku": "fr",
+     "width_in": 7.8,
+     "height_in": 11,
+     "stem": "OV502KarmaNeverMisses{ink}_1"
+    }
+   ],
+   "colours": [
+    {
+     "code": "Mn",
+     "name": "Maroon",
+     "hex": "#6B1F2A",
+     "ink": "light",
+     "img": "/assets/p/karma-never-misses-oversized-tee-Mn-front.jpg",
+     "img_alt": "/assets/p/karma-never-misses-oversized-tee-Mn-back.jpg",
+     "design_codes": [
+      "OV502KarmaNeverMissesL_1"
+     ],
+     "img_detail": "/assets/p/karma-never-misses-oversized-tee-Mn-detail.jpg"
+    },
+    {
+     "code": "Bk",
+     "name": "Black",
+     "hex": "#1D1D1F",
+     "ink": "light",
+     "img": "/assets/p/karma-never-misses-oversized-tee-Bk-front.jpg",
+     "img_alt": "/assets/p/karma-never-misses-oversized-tee-Bk-back.jpg",
+     "design_codes": [
+      "OV502KarmaNeverMissesL_1"
+     ],
+     "img_detail": "/assets/p/karma-never-misses-oversized-tee-Bk-detail.jpg"
+    },
+    {
+     "code": "Nb",
+     "name": "Navy Blue",
+     "hex": "#1F2A44",
+     "ink": "light",
+     "img": "/assets/p/karma-never-misses-oversized-tee-Nb-front.jpg",
+     "img_alt": "/assets/p/karma-never-misses-oversized-tee-Nb-back.jpg",
+     "design_codes": [
+      "OV502KarmaNeverMissesL_1"
+     ],
+     "img_detail": "/assets/p/karma-never-misses-oversized-tee-Nb-detail.jpg"
+    },
+    {
+     "code": "OG",
+     "name": "Olive Green",
+     "hex": "#4E5433",
+     "ink": "light",
+     "img": "/assets/p/karma-never-misses-oversized-tee-OG-front.jpg",
+     "img_alt": "/assets/p/karma-never-misses-oversized-tee-OG-back.jpg",
+     "design_codes": [
+      "OV502KarmaNeverMissesL_1"
+     ],
+     "img_detail": "/assets/p/karma-never-misses-oversized-tee-OG-detail.jpg"
+    },
+    {
+     "code": "Wh",
+     "name": "White",
+     "hex": "#F2F2F0",
+     "ink": "dark",
+     "img": "/assets/p/karma-never-misses-oversized-tee-Wh-front.jpg",
+     "img_alt": "/assets/p/karma-never-misses-oversized-tee-Wh-back.jpg",
+     "design_codes": [
+      "OV502KarmaNeverMissesD_1"
+     ],
+     "img_detail": "/assets/p/karma-never-misses-oversized-tee-Wh-detail.jpg"
+    },
+    {
+     "code": "OFw",
+     "name": "Off White",
+     "hex": "#EDE8DC",
+     "ink": "dark",
+     "img": "/assets/p/karma-never-misses-oversized-tee-OFw-front.jpg",
+     "img_alt": "/assets/p/karma-never-misses-oversized-tee-OFw-back.jpg",
+     "design_codes": [
+      "OV502KarmaNeverMissesD_1"
+     ],
+     "img_detail": "/assets/p/karma-never-misses-oversized-tee-OFw-detail.jpg"
+    }
+   ],
+   "mrp": 799,
+   "mrp_3xl": 799
+  },
+  {
+   "slug": "chhota-shehar-oversized-tee",
+   "no": "109",
+   "name": "Chhota Shehar Oversized Tee",
+   "design": "Chhota Shehar",
+   "vale": "05",
+   "style": "UC22",
+   "category": "t-shirts",
+   "short": "छोटा शहर, बड़े सपने.",
+   "long": "छोटा शहर, बड़े सपने in Devanagari across the chest: small town, big dreams. For everyone who started somewhere small.",
+   "price": 779,
+   "price_3xl": 779,
+   "area": "a4",
+   "print_view": "front",
+   "print_desc": "Centre chest, A4 size",
+   "print_type_id": "1",
+   "prints": [
+    {
+     "placement_sku": "fr",
+     "width_in": 7.8,
+     "height_in": 11,
+     "stem": "OV503ChhotaShehar{ink}_1"
+    }
+   ],
+   "colours": [
+    {
+     "code": "Wh",
+     "name": "White",
+     "hex": "#F2F2F0",
+     "ink": "dark",
+     "img": "/assets/p/chhota-shehar-oversized-tee-Wh-front.jpg",
+     "img_alt": "/assets/p/chhota-shehar-oversized-tee-Wh-back.jpg",
+     "design_codes": [
+      "OV503ChhotaSheharD_1"
+     ],
+     "img_detail": "/assets/p/chhota-shehar-oversized-tee-Wh-detail.jpg"
+    },
+    {
+     "code": "Bk",
+     "name": "Black",
+     "hex": "#1D1D1F",
+     "ink": "light",
+     "img": "/assets/p/chhota-shehar-oversized-tee-Bk-front.jpg",
+     "img_alt": "/assets/p/chhota-shehar-oversized-tee-Bk-back.jpg",
+     "design_codes": [
+      "OV503ChhotaSheharL_1"
+     ],
+     "img_detail": "/assets/p/chhota-shehar-oversized-tee-Bk-detail.jpg"
+    },
+    {
+     "code": "Nb",
+     "name": "Navy Blue",
+     "hex": "#1F2A44",
+     "ink": "light",
+     "img": "/assets/p/chhota-shehar-oversized-tee-Nb-front.jpg",
+     "img_alt": "/assets/p/chhota-shehar-oversized-tee-Nb-back.jpg",
+     "design_codes": [
+      "OV503ChhotaSheharL_1"
+     ],
+     "img_detail": "/assets/p/chhota-shehar-oversized-tee-Nb-detail.jpg"
+    },
+    {
+     "code": "Mn",
+     "name": "Maroon",
+     "hex": "#6B1F2A",
+     "ink": "light",
+     "img": "/assets/p/chhota-shehar-oversized-tee-Mn-front.jpg",
+     "img_alt": "/assets/p/chhota-shehar-oversized-tee-Mn-back.jpg",
+     "design_codes": [
+      "OV503ChhotaSheharL_1"
+     ],
+     "img_detail": "/assets/p/chhota-shehar-oversized-tee-Mn-detail.jpg"
+    },
+    {
+     "code": "OG",
+     "name": "Olive Green",
+     "hex": "#4E5433",
+     "ink": "light",
+     "img": "/assets/p/chhota-shehar-oversized-tee-OG-front.jpg",
+     "img_alt": "/assets/p/chhota-shehar-oversized-tee-OG-back.jpg",
+     "design_codes": [
+      "OV503ChhotaSheharL_1"
+     ],
+     "img_detail": "/assets/p/chhota-shehar-oversized-tee-OG-detail.jpg"
+    },
+    {
+     "code": "OFw",
+     "name": "Off White",
+     "hex": "#EDE8DC",
+     "ink": "dark",
+     "img": "/assets/p/chhota-shehar-oversized-tee-OFw-front.jpg",
+     "img_alt": "/assets/p/chhota-shehar-oversized-tee-OFw-back.jpg",
+     "design_codes": [
+      "OV503ChhotaSheharD_1"
+     ],
+     "img_detail": "/assets/p/chhota-shehar-oversized-tee-OFw-detail.jpg"
+    }
+   ],
+   "mrp": 799,
+   "mrp_3xl": 799
+  },
+  {
+   "slug": "chai-over-coffee-oversized-tee",
+   "no": "110",
+   "name": "Chai Over Coffee Oversized Tee",
+   "design": "Chai Over Coffee",
+   "vale": "05",
+   "style": "UC22",
+   "category": "t-shirts",
+   "short": "CHAI > COFFEE.",
+   "long": "A steaming cup, a bold CHAI, and COFFEE struck out beneath it. Non-negotiable, kadak, from 4 pm.",
+   "price": 779,
+   "price_3xl": 779,
+   "area": "a4",
+   "print_view": "front",
+   "print_desc": "Centre chest, A4 size",
+   "print_type_id": "1",
+   "prints": [
+    {
+     "placement_sku": "fr",
+     "width_in": 7.8,
+     "height_in": 11,
+     "stem": "OV504ChaiCoffee{ink}_1"
+    }
+   ],
+   "colours": [
+    {
+     "code": "OG",
+     "name": "Olive Green",
+     "hex": "#4E5433",
+     "ink": "light",
+     "img": "/assets/p/chai-over-coffee-oversized-tee-OG-front.jpg",
+     "img_alt": "/assets/p/chai-over-coffee-oversized-tee-OG-back.jpg",
+     "design_codes": [
+      "OV504ChaiCoffeeL_1"
+     ],
+     "img_detail": "/assets/p/chai-over-coffee-oversized-tee-OG-detail.jpg"
+    },
+    {
+     "code": "Bk",
+     "name": "Black",
+     "hex": "#1D1D1F",
+     "ink": "light",
+     "img": "/assets/p/chai-over-coffee-oversized-tee-Bk-front.jpg",
+     "img_alt": "/assets/p/chai-over-coffee-oversized-tee-Bk-back.jpg",
+     "design_codes": [
+      "OV504ChaiCoffeeL_1"
+     ],
+     "img_detail": "/assets/p/chai-over-coffee-oversized-tee-Bk-detail.jpg"
+    },
+    {
+     "code": "Nb",
+     "name": "Navy Blue",
+     "hex": "#1F2A44",
+     "ink": "light",
+     "img": "/assets/p/chai-over-coffee-oversized-tee-Nb-front.jpg",
+     "img_alt": "/assets/p/chai-over-coffee-oversized-tee-Nb-back.jpg",
+     "design_codes": [
+      "OV504ChaiCoffeeL_1"
+     ],
+     "img_detail": "/assets/p/chai-over-coffee-oversized-tee-Nb-detail.jpg"
+    },
+    {
+     "code": "Mn",
+     "name": "Maroon",
+     "hex": "#6B1F2A",
+     "ink": "light",
+     "img": "/assets/p/chai-over-coffee-oversized-tee-Mn-front.jpg",
+     "img_alt": "/assets/p/chai-over-coffee-oversized-tee-Mn-back.jpg",
+     "design_codes": [
+      "OV504ChaiCoffeeL_1"
+     ],
+     "img_detail": "/assets/p/chai-over-coffee-oversized-tee-Mn-detail.jpg"
+    },
+    {
+     "code": "Wh",
+     "name": "White",
+     "hex": "#F2F2F0",
+     "ink": "dark",
+     "img": "/assets/p/chai-over-coffee-oversized-tee-Wh-front.jpg",
+     "img_alt": "/assets/p/chai-over-coffee-oversized-tee-Wh-back.jpg",
+     "design_codes": [
+      "OV504ChaiCoffeeD_1"
+     ],
+     "img_detail": "/assets/p/chai-over-coffee-oversized-tee-Wh-detail.jpg"
+    },
+    {
+     "code": "OFw",
+     "name": "Off White",
+     "hex": "#EDE8DC",
+     "ink": "dark",
+     "img": "/assets/p/chai-over-coffee-oversized-tee-OFw-front.jpg",
+     "img_alt": "/assets/p/chai-over-coffee-oversized-tee-OFw-back.jpg",
+     "design_codes": [
+      "OV504ChaiCoffeeD_1"
+     ],
+     "img_detail": "/assets/p/chai-over-coffee-oversized-tee-OFw-detail.jpg"
+    }
+   ],
+   "mrp": 799,
+   "mrp_3xl": 799
+  },
+  {
+   "slug": "overthinking-club-oversized-tee",
+   "no": "111",
+   "name": "Overthinking Club Oversized Tee",
+   "design": "Overthinking Club",
+   "vale": "05",
+   "style": "UC22",
+   "category": "t-shirts",
+   "short": "Overthinking Club, members only.",
+   "long": "A club badge with OC in the middle and Overthinking Club beneath it. Membership renews daily.",
+   "price": 779,
+   "price_3xl": 779,
+   "area": "a4",
+   "print_view": "front",
+   "print_desc": "Centre chest, A4 size",
+   "print_type_id": "1",
+   "prints": [
+    {
+     "placement_sku": "fr",
+     "width_in": 7.8,
+     "height_in": 11,
+     "stem": "OV505OverthinkingClub{ink}_1"
+    }
+   ],
+   "colours": [
+    {
+     "code": "Bk",
+     "name": "Black",
+     "hex": "#1D1D1F",
+     "ink": "light",
+     "img": "/assets/p/overthinking-club-oversized-tee-Bk-front.jpg",
+     "img_alt": "/assets/p/overthinking-club-oversized-tee-Bk-back.jpg",
+     "design_codes": [
+      "OV505OverthinkingClubL_1"
+     ],
+     "img_detail": "/assets/p/overthinking-club-oversized-tee-Bk-detail.jpg"
+    },
+    {
+     "code": "Nb",
+     "name": "Navy Blue",
+     "hex": "#1F2A44",
+     "ink": "light",
+     "img": "/assets/p/overthinking-club-oversized-tee-Nb-front.jpg",
+     "img_alt": "/assets/p/overthinking-club-oversized-tee-Nb-back.jpg",
+     "design_codes": [
+      "OV505OverthinkingClubL_1"
+     ],
+     "img_detail": "/assets/p/overthinking-club-oversized-tee-Nb-detail.jpg"
+    },
+    {
+     "code": "Mn",
+     "name": "Maroon",
+     "hex": "#6B1F2A",
+     "ink": "light",
+     "img": "/assets/p/overthinking-club-oversized-tee-Mn-front.jpg",
+     "img_alt": "/assets/p/overthinking-club-oversized-tee-Mn-back.jpg",
+     "design_codes": [
+      "OV505OverthinkingClubL_1"
+     ],
+     "img_detail": "/assets/p/overthinking-club-oversized-tee-Mn-detail.jpg"
+    },
+    {
+     "code": "OG",
+     "name": "Olive Green",
+     "hex": "#4E5433",
+     "ink": "light",
+     "img": "/assets/p/overthinking-club-oversized-tee-OG-front.jpg",
+     "img_alt": "/assets/p/overthinking-club-oversized-tee-OG-back.jpg",
+     "design_codes": [
+      "OV505OverthinkingClubL_1"
+     ],
+     "img_detail": "/assets/p/overthinking-club-oversized-tee-OG-detail.jpg"
+    },
+    {
+     "code": "Wh",
+     "name": "White",
+     "hex": "#F2F2F0",
+     "ink": "dark",
+     "img": "/assets/p/overthinking-club-oversized-tee-Wh-front.jpg",
+     "img_alt": "/assets/p/overthinking-club-oversized-tee-Wh-back.jpg",
+     "design_codes": [
+      "OV505OverthinkingClubD_1"
+     ],
+     "img_detail": "/assets/p/overthinking-club-oversized-tee-Wh-detail.jpg"
+    },
+    {
+     "code": "OFw",
+     "name": "Off White",
+     "hex": "#EDE8DC",
+     "ink": "dark",
+     "img": "/assets/p/overthinking-club-oversized-tee-OFw-front.jpg",
+     "img_alt": "/assets/p/overthinking-club-oversized-tee-OFw-back.jpg",
+     "design_codes": [
+      "OV505OverthinkingClubD_1"
+     ],
+     "img_detail": "/assets/p/overthinking-club-oversized-tee-OFw-detail.jpg"
+    }
+   ],
+   "mrp": 799,
+   "mrp_3xl": 799
+  },
+  {
+   "slug": "low-battery-oversized-tee",
+   "no": "112",
+   "name": "Low Battery Oversized Tee",
+   "design": "Low Battery",
+   "vale": "05",
+   "style": "UC22",
+   "category": "t-shirts",
+   "short": "LOW BATTERY, HIGH AMBITION.",
+   "long": "A battery at 7 percent, charging on chai, over LOW BATTERY, HIGH AMBITION in heavy worn letters.",
+   "price": 779,
+   "price_3xl": 779,
+   "area": "a4",
+   "print_view": "front",
+   "print_desc": "Centre chest, A4 size",
+   "print_type_id": "1",
+   "prints": [
+    {
+     "placement_sku": "fr",
+     "width_in": 7.8,
+     "height_in": 11,
+     "stem": "OV506LowBattery{ink}_1"
+    }
+   ],
+   "colours": [
+    {
+     "code": "OFw",
+     "name": "Off White",
+     "hex": "#EDE8DC",
+     "ink": "dark",
+     "img": "/assets/p/low-battery-oversized-tee-OFw-front.jpg",
+     "img_alt": "/assets/p/low-battery-oversized-tee-OFw-back.jpg",
+     "design_codes": [
+      "OV506LowBatteryD_1"
+     ],
+     "img_detail": "/assets/p/low-battery-oversized-tee-OFw-detail.jpg"
+    },
+    {
+     "code": "Bk",
+     "name": "Black",
+     "hex": "#1D1D1F",
+     "ink": "light",
+     "img": "/assets/p/low-battery-oversized-tee-Bk-front.jpg",
+     "img_alt": "/assets/p/low-battery-oversized-tee-Bk-back.jpg",
+     "design_codes": [
+      "OV506LowBatteryL_1"
+     ],
+     "img_detail": "/assets/p/low-battery-oversized-tee-Bk-detail.jpg"
+    },
+    {
+     "code": "Nb",
+     "name": "Navy Blue",
+     "hex": "#1F2A44",
+     "ink": "light",
+     "img": "/assets/p/low-battery-oversized-tee-Nb-front.jpg",
+     "img_alt": "/assets/p/low-battery-oversized-tee-Nb-back.jpg",
+     "design_codes": [
+      "OV506LowBatteryL_1"
+     ],
+     "img_detail": "/assets/p/low-battery-oversized-tee-Nb-detail.jpg"
+    },
+    {
+     "code": "Mn",
+     "name": "Maroon",
+     "hex": "#6B1F2A",
+     "ink": "light",
+     "img": "/assets/p/low-battery-oversized-tee-Mn-front.jpg",
+     "img_alt": "/assets/p/low-battery-oversized-tee-Mn-back.jpg",
+     "design_codes": [
+      "OV506LowBatteryL_1"
+     ],
+     "img_detail": "/assets/p/low-battery-oversized-tee-Mn-detail.jpg"
+    },
+    {
+     "code": "OG",
+     "name": "Olive Green",
+     "hex": "#4E5433",
+     "ink": "light",
+     "img": "/assets/p/low-battery-oversized-tee-OG-front.jpg",
+     "img_alt": "/assets/p/low-battery-oversized-tee-OG-back.jpg",
+     "design_codes": [
+      "OV506LowBatteryL_1"
+     ],
+     "img_detail": "/assets/p/low-battery-oversized-tee-OG-detail.jpg"
+    },
+    {
+     "code": "Wh",
+     "name": "White",
+     "hex": "#F2F2F0",
+     "ink": "dark",
+     "img": "/assets/p/low-battery-oversized-tee-Wh-front.jpg",
+     "img_alt": "/assets/p/low-battery-oversized-tee-Wh-back.jpg",
+     "design_codes": [
+      "OV506LowBatteryD_1"
+     ],
+     "img_detail": "/assets/p/low-battery-oversized-tee-Wh-detail.jpg"
+    }
+   ],
+   "mrp": 799,
+   "mrp_3xl": 799
+  },
+  {
+   "slug": "doubt-me-watch-acid-wash-oversized-tee",
+   "no": "113",
+   "name": "Doubt Me Watch Acid Wash Oversized Tee",
+   "design": "Doubt Me Watch",
+   "vale": "05",
+   "style": "UC61",
+   "category": "t-shirts",
+   "short": "DOUBT ME. WATCH.",
+   "long": "Three heavy words stacked across the chest, in worn print that suits the acid wash. Street issue, for the unbothered.",
+   "price": 949,
+   "price_3xl": 949,
+   "area": "a4",
+   "print_view": "front",
+   "print_desc": "Centre chest, A4 size",
+   "print_type_id": "1",
+   "prints": [
+    {
+     "placement_sku": "fr",
+     "width_in": 7.8,
+     "height_in": 11,
+     "stem": "OV507DoubtMeWatch{ink}_1"
+    }
+   ],
+   "colours": [
+    {
+     "code": "Nb",
+     "name": "Navy Blue",
+     "hex": "#1F2A44",
+     "ink": "light",
+     "img": "/assets/p/doubt-me-watch-acid-wash-oversized-tee-Nb-front.jpg",
+     "img_alt": "/assets/p/doubt-me-watch-acid-wash-oversized-tee-Nb-back.jpg",
+     "design_codes": [
+      "OV507DoubtMeWatchL_1"
+     ],
+     "img_detail": "/assets/p/doubt-me-watch-acid-wash-oversized-tee-Nb-detail.jpg"
+    },
+    {
+     "code": "Bk",
+     "name": "Black",
+     "hex": "#1D1D1F",
+     "ink": "light",
+     "img": "/assets/p/doubt-me-watch-acid-wash-oversized-tee-Bk-front.jpg",
+     "img_alt": "/assets/p/doubt-me-watch-acid-wash-oversized-tee-Bk-back.jpg",
+     "design_codes": [
+      "OV507DoubtMeWatchL_1"
+     ],
+     "img_detail": "/assets/p/doubt-me-watch-acid-wash-oversized-tee-Bk-detail.jpg"
+    },
+    {
+     "code": "Mn",
+     "name": "Maroon",
+     "hex": "#6B1F2A",
+     "ink": "light",
+     "img": "/assets/p/doubt-me-watch-acid-wash-oversized-tee-Mn-front.jpg",
+     "img_alt": "/assets/p/doubt-me-watch-acid-wash-oversized-tee-Mn-back.jpg",
+     "design_codes": [
+      "OV507DoubtMeWatchL_1"
+     ],
+     "img_detail": "/assets/p/doubt-me-watch-acid-wash-oversized-tee-Mn-detail.jpg"
+    },
+    {
+     "code": "OG",
+     "name": "Olive Green",
+     "hex": "#4E5433",
+     "ink": "light",
+     "img": "/assets/p/doubt-me-watch-acid-wash-oversized-tee-OG-front.jpg",
+     "img_alt": "/assets/p/doubt-me-watch-acid-wash-oversized-tee-OG-back.jpg",
+     "design_codes": [
+      "OV507DoubtMeWatchL_1"
+     ],
+     "img_detail": "/assets/p/doubt-me-watch-acid-wash-oversized-tee-OG-detail.jpg"
+    },
+    {
+     "code": "Gn",
+     "name": "Bottle Green",
+     "hex": "#1F4D3A",
+     "ink": "light",
+     "img": "/assets/p/doubt-me-watch-acid-wash-oversized-tee-Gn-front.jpg",
+     "img_alt": "/assets/p/doubt-me-watch-acid-wash-oversized-tee-Gn-back.jpg",
+     "design_codes": [
+      "OV507DoubtMeWatchL_1"
+     ],
+     "img_detail": "/assets/p/doubt-me-watch-acid-wash-oversized-tee-Gn-detail.jpg"
+    }
+   ],
+   "mrp": 1049,
+   "mrp_3xl": 1049
+  },
+  {
+   "slug": "earned-not-given-acid-wash-oversized-tee",
+   "no": "114",
+   "name": "Earned Not Given Acid Wash Oversized Tee",
+   "design": "Earned Not Given",
+   "vale": "05",
+   "style": "UC61",
+   "category": "t-shirts",
+   "short": "EARNED, NOT GIVEN.",
+   "long": "Inside a warning-label box with hazard stripes: EARNED, NOT GIVEN. Handle with ambition.",
+   "price": 949,
+   "price_3xl": 949,
+   "area": "a4",
+   "print_view": "front",
+   "print_desc": "Centre chest, A4 size",
+   "print_type_id": "1",
+   "prints": [
+    {
+     "placement_sku": "fr",
+     "width_in": 7.8,
+     "height_in": 11,
+     "stem": "OV508EarnedNotGiven{ink}_1"
+    }
+   ],
+   "colours": [
+    {
+     "code": "Gn",
+     "name": "Bottle Green",
+     "hex": "#1F4D3A",
+     "ink": "light",
+     "img": "/assets/p/earned-not-given-acid-wash-oversized-tee-Gn-front.jpg",
+     "img_alt": "/assets/p/earned-not-given-acid-wash-oversized-tee-Gn-back.jpg",
+     "design_codes": [
+      "OV508EarnedNotGivenL_1"
+     ],
+     "img_detail": "/assets/p/earned-not-given-acid-wash-oversized-tee-Gn-detail.jpg"
+    },
+    {
+     "code": "Bk",
+     "name": "Black",
+     "hex": "#1D1D1F",
+     "ink": "light",
+     "img": "/assets/p/earned-not-given-acid-wash-oversized-tee-Bk-front.jpg",
+     "img_alt": "/assets/p/earned-not-given-acid-wash-oversized-tee-Bk-back.jpg",
+     "design_codes": [
+      "OV508EarnedNotGivenL_1"
+     ],
+     "img_detail": "/assets/p/earned-not-given-acid-wash-oversized-tee-Bk-detail.jpg"
+    },
+    {
+     "code": "Nb",
+     "name": "Navy Blue",
+     "hex": "#1F2A44",
+     "ink": "light",
+     "img": "/assets/p/earned-not-given-acid-wash-oversized-tee-Nb-front.jpg",
+     "img_alt": "/assets/p/earned-not-given-acid-wash-oversized-tee-Nb-back.jpg",
+     "design_codes": [
+      "OV508EarnedNotGivenL_1"
+     ],
+     "img_detail": "/assets/p/earned-not-given-acid-wash-oversized-tee-Nb-detail.jpg"
+    },
+    {
+     "code": "Mn",
+     "name": "Maroon",
+     "hex": "#6B1F2A",
+     "ink": "light",
+     "img": "/assets/p/earned-not-given-acid-wash-oversized-tee-Mn-front.jpg",
+     "img_alt": "/assets/p/earned-not-given-acid-wash-oversized-tee-Mn-back.jpg",
+     "design_codes": [
+      "OV508EarnedNotGivenL_1"
+     ],
+     "img_detail": "/assets/p/earned-not-given-acid-wash-oversized-tee-Mn-detail.jpg"
+    },
+    {
+     "code": "OG",
+     "name": "Olive Green",
+     "hex": "#4E5433",
+     "ink": "light",
+     "img": "/assets/p/earned-not-given-acid-wash-oversized-tee-OG-front.jpg",
+     "img_alt": "/assets/p/earned-not-given-acid-wash-oversized-tee-OG-back.jpg",
+     "design_codes": [
+      "OV508EarnedNotGivenL_1"
+     ],
+     "img_detail": "/assets/p/earned-not-given-acid-wash-oversized-tee-OG-detail.jpg"
+    }
+   ],
+   "mrp": 1049,
+   "mrp_3xl": 1049
+  },
+  {
+   "slug": "kaam-bolega-acid-wash-oversized-tee",
+   "no": "115",
+   "name": "Kaam Bolega Acid Wash Oversized Tee",
+   "design": "Kaam Bolega",
+   "vale": "05",
+   "style": "UC61",
+   "category": "t-shirts",
+   "short": "काम बोलेगा, बस.",
+   "long": "काम बोलेगा, बस in Devanagari, with KAAM BOLEGA, BAS. beneath. Let the work do the talking.",
+   "price": 949,
+   "price_3xl": 949,
+   "area": "a4",
+   "print_view": "front",
+   "print_desc": "Centre chest, A4 size",
+   "print_type_id": "1",
+   "prints": [
+    {
+     "placement_sku": "fr",
+     "width_in": 7.8,
+     "height_in": 11,
+     "stem": "OV509KaamBolega{ink}_1"
+    }
+   ],
+   "colours": [
+    {
+     "code": "Mn",
+     "name": "Maroon",
+     "hex": "#6B1F2A",
+     "ink": "light",
+     "img": "/assets/p/kaam-bolega-acid-wash-oversized-tee-Mn-front.jpg",
+     "img_alt": "/assets/p/kaam-bolega-acid-wash-oversized-tee-Mn-back.jpg",
+     "design_codes": [
+      "OV509KaamBolegaL_1"
+     ],
+     "img_detail": "/assets/p/kaam-bolega-acid-wash-oversized-tee-Mn-detail.jpg"
+    },
+    {
+     "code": "Bk",
+     "name": "Black",
+     "hex": "#1D1D1F",
+     "ink": "light",
+     "img": "/assets/p/kaam-bolega-acid-wash-oversized-tee-Bk-front.jpg",
+     "img_alt": "/assets/p/kaam-bolega-acid-wash-oversized-tee-Bk-back.jpg",
+     "design_codes": [
+      "OV509KaamBolegaL_1"
+     ],
+     "img_detail": "/assets/p/kaam-bolega-acid-wash-oversized-tee-Bk-detail.jpg"
+    },
+    {
+     "code": "Nb",
+     "name": "Navy Blue",
+     "hex": "#1F2A44",
+     "ink": "light",
+     "img": "/assets/p/kaam-bolega-acid-wash-oversized-tee-Nb-front.jpg",
+     "img_alt": "/assets/p/kaam-bolega-acid-wash-oversized-tee-Nb-back.jpg",
+     "design_codes": [
+      "OV509KaamBolegaL_1"
+     ],
+     "img_detail": "/assets/p/kaam-bolega-acid-wash-oversized-tee-Nb-detail.jpg"
+    },
+    {
+     "code": "OG",
+     "name": "Olive Green",
+     "hex": "#4E5433",
+     "ink": "light",
+     "img": "/assets/p/kaam-bolega-acid-wash-oversized-tee-OG-front.jpg",
+     "img_alt": "/assets/p/kaam-bolega-acid-wash-oversized-tee-OG-back.jpg",
+     "design_codes": [
+      "OV509KaamBolegaL_1"
+     ],
+     "img_detail": "/assets/p/kaam-bolega-acid-wash-oversized-tee-OG-detail.jpg"
+    },
+    {
+     "code": "Gn",
+     "name": "Bottle Green",
+     "hex": "#1F4D3A",
+     "ink": "light",
+     "img": "/assets/p/kaam-bolega-acid-wash-oversized-tee-Gn-front.jpg",
+     "img_alt": "/assets/p/kaam-bolega-acid-wash-oversized-tee-Gn-back.jpg",
+     "design_codes": [
+      "OV509KaamBolegaL_1"
+     ],
+     "img_detail": "/assets/p/kaam-bolega-acid-wash-oversized-tee-Gn-detail.jpg"
+    }
+   ],
+   "mrp": 1049,
+   "mrp_3xl": 1049
+  },
+  {
+   "slug": "rajasthan-raised-acid-wash-oversized-tee",
+   "no": "116",
+   "name": "Rajasthan Raised Acid Wash Oversized Tee",
+   "design": "Rajasthan Raised",
+   "vale": "05",
+   "style": "UC61",
+   "category": "t-shirts",
+   "short": "Arched RAJASTHAN over a desert sun.",
+   "long": "RAJASTHAN in an arch over a setting sun and dunes, with RAISED beneath, like an old college tee.",
+   "price": 949,
+   "price_3xl": 949,
+   "area": "a4",
+   "print_view": "front",
+   "print_desc": "Centre chest, A4 size",
+   "print_type_id": "1",
+   "prints": [
+    {
+     "placement_sku": "fr",
+     "width_in": 7.8,
+     "height_in": 11,
+     "stem": "OV510RajasthanRaised{ink}_1"
+    }
+   ],
+   "colours": [
+    {
+     "code": "OG",
+     "name": "Olive Green",
+     "hex": "#4E5433",
+     "ink": "light",
+     "img": "/assets/p/rajasthan-raised-acid-wash-oversized-tee-OG-front.jpg",
+     "img_alt": "/assets/p/rajasthan-raised-acid-wash-oversized-tee-OG-back.jpg",
+     "design_codes": [
+      "OV510RajasthanRaisedL_1"
+     ],
+     "img_detail": "/assets/p/rajasthan-raised-acid-wash-oversized-tee-OG-detail.jpg"
+    },
+    {
+     "code": "Bk",
+     "name": "Black",
+     "hex": "#1D1D1F",
+     "ink": "light",
+     "img": "/assets/p/rajasthan-raised-acid-wash-oversized-tee-Bk-front.jpg",
+     "img_alt": "/assets/p/rajasthan-raised-acid-wash-oversized-tee-Bk-back.jpg",
+     "design_codes": [
+      "OV510RajasthanRaisedL_1"
+     ],
+     "img_detail": "/assets/p/rajasthan-raised-acid-wash-oversized-tee-Bk-detail.jpg"
+    },
+    {
+     "code": "Nb",
+     "name": "Navy Blue",
+     "hex": "#1F2A44",
+     "ink": "light",
+     "img": "/assets/p/rajasthan-raised-acid-wash-oversized-tee-Nb-front.jpg",
+     "img_alt": "/assets/p/rajasthan-raised-acid-wash-oversized-tee-Nb-back.jpg",
+     "design_codes": [
+      "OV510RajasthanRaisedL_1"
+     ],
+     "img_detail": "/assets/p/rajasthan-raised-acid-wash-oversized-tee-Nb-detail.jpg"
+    },
+    {
+     "code": "Mn",
+     "name": "Maroon",
+     "hex": "#6B1F2A",
+     "ink": "light",
+     "img": "/assets/p/rajasthan-raised-acid-wash-oversized-tee-Mn-front.jpg",
+     "img_alt": "/assets/p/rajasthan-raised-acid-wash-oversized-tee-Mn-back.jpg",
+     "design_codes": [
+      "OV510RajasthanRaisedL_1"
+     ],
+     "img_detail": "/assets/p/rajasthan-raised-acid-wash-oversized-tee-Mn-detail.jpg"
+    },
+    {
+     "code": "Gn",
+     "name": "Bottle Green",
+     "hex": "#1F4D3A",
+     "ink": "light",
+     "img": "/assets/p/rajasthan-raised-acid-wash-oversized-tee-Gn-front.jpg",
+     "img_alt": "/assets/p/rajasthan-raised-acid-wash-oversized-tee-Gn-back.jpg",
+     "design_codes": [
+      "OV510RajasthanRaisedL_1"
+     ],
+     "img_detail": "/assets/p/rajasthan-raised-acid-wash-oversized-tee-Gn-detail.jpg"
+    }
+   ],
+   "mrp": 1049,
+   "mrp_3xl": 1049
+  },
+  {
+   "slug": "desert-racing-club-acid-wash-oversized-tee",
+   "no": "117",
+   "name": "Desert Racing Club Acid Wash Oversized Tee",
+   "design": "Desert Racing Club",
+   "vale": "05",
+   "style": "UC61",
+   "category": "t-shirts",
+   "short": "Desert Racing Club, No. 27.",
+   "long": "Chequered flags, DESERT RACING CLUB and a big 27, with NH-48 and NH-68 in small type. No brakes on dreams.",
+   "price": 949,
+   "price_3xl": 949,
+   "area": "a4",
+   "print_view": "front",
+   "print_desc": "Centre chest, A4 size",
+   "print_type_id": "1",
+   "prints": [
+    {
+     "placement_sku": "fr",
+     "width_in": 7.8,
+     "height_in": 11,
+     "stem": "OV511DesertRacingClub{ink}_1"
+    }
+   ],
+   "colours": [
+    {
+     "code": "Bk",
+     "name": "Black",
+     "hex": "#1D1D1F",
+     "ink": "light",
+     "img": "/assets/p/desert-racing-club-acid-wash-oversized-tee-Bk-front.jpg",
+     "img_alt": "/assets/p/desert-racing-club-acid-wash-oversized-tee-Bk-back.jpg",
+     "design_codes": [
+      "OV511DesertRacingClubL_1"
+     ],
+     "img_detail": "/assets/p/desert-racing-club-acid-wash-oversized-tee-Bk-detail.jpg"
+    },
+    {
+     "code": "Nb",
+     "name": "Navy Blue",
+     "hex": "#1F2A44",
+     "ink": "light",
+     "img": "/assets/p/desert-racing-club-acid-wash-oversized-tee-Nb-front.jpg",
+     "img_alt": "/assets/p/desert-racing-club-acid-wash-oversized-tee-Nb-back.jpg",
+     "design_codes": [
+      "OV511DesertRacingClubL_1"
+     ],
+     "img_detail": "/assets/p/desert-racing-club-acid-wash-oversized-tee-Nb-detail.jpg"
+    },
+    {
+     "code": "Mn",
+     "name": "Maroon",
+     "hex": "#6B1F2A",
+     "ink": "light",
+     "img": "/assets/p/desert-racing-club-acid-wash-oversized-tee-Mn-front.jpg",
+     "img_alt": "/assets/p/desert-racing-club-acid-wash-oversized-tee-Mn-back.jpg",
+     "design_codes": [
+      "OV511DesertRacingClubL_1"
+     ],
+     "img_detail": "/assets/p/desert-racing-club-acid-wash-oversized-tee-Mn-detail.jpg"
+    },
+    {
+     "code": "OG",
+     "name": "Olive Green",
+     "hex": "#4E5433",
+     "ink": "light",
+     "img": "/assets/p/desert-racing-club-acid-wash-oversized-tee-OG-front.jpg",
+     "img_alt": "/assets/p/desert-racing-club-acid-wash-oversized-tee-OG-back.jpg",
+     "design_codes": [
+      "OV511DesertRacingClubL_1"
+     ],
+     "img_detail": "/assets/p/desert-racing-club-acid-wash-oversized-tee-OG-detail.jpg"
+    },
+    {
+     "code": "Gn",
+     "name": "Bottle Green",
+     "hex": "#1F4D3A",
+     "ink": "light",
+     "img": "/assets/p/desert-racing-club-acid-wash-oversized-tee-Gn-front.jpg",
+     "img_alt": "/assets/p/desert-racing-club-acid-wash-oversized-tee-Gn-back.jpg",
+     "design_codes": [
+      "OV511DesertRacingClubL_1"
+     ],
+     "img_detail": "/assets/p/desert-racing-club-acid-wash-oversized-tee-Gn-detail.jpg"
+    }
+   ],
+   "mrp": 1049,
+   "mrp_3xl": 1049
+  },
+  {
+   "slug": "main-character-acid-wash-oversized-tee",
+   "no": "118",
+   "name": "Main Character Acid Wash Oversized Tee",
+   "design": "Main Character",
+   "vale": "05",
+   "style": "UC61",
+   "category": "t-shirts",
+   "short": "MAIN CHARACTER ENERGY.",
+   "long": "MAIN CHARACTER ENERGY across the chest, outlined and solid, with a few sparkles around it.",
+   "price": 949,
+   "price_3xl": 949,
+   "area": "a4",
+   "print_view": "front",
+   "print_desc": "Centre chest, A4 size",
+   "print_type_id": "1",
+   "prints": [
+    {
+     "placement_sku": "fr",
+     "width_in": 7.8,
+     "height_in": 11,
+     "stem": "OV512MainCharacter{ink}_1"
+    }
+   ],
+   "colours": [
+    {
+     "code": "Nb",
+     "name": "Navy Blue",
+     "hex": "#1F2A44",
+     "ink": "light",
+     "img": "/assets/p/main-character-acid-wash-oversized-tee-Nb-front.jpg",
+     "img_alt": "/assets/p/main-character-acid-wash-oversized-tee-Nb-back.jpg",
+     "design_codes": [
+      "OV512MainCharacterL_1"
+     ],
+     "img_detail": "/assets/p/main-character-acid-wash-oversized-tee-Nb-detail.jpg"
+    },
+    {
+     "code": "Bk",
+     "name": "Black",
+     "hex": "#1D1D1F",
+     "ink": "light",
+     "img": "/assets/p/main-character-acid-wash-oversized-tee-Bk-front.jpg",
+     "img_alt": "/assets/p/main-character-acid-wash-oversized-tee-Bk-back.jpg",
+     "design_codes": [
+      "OV512MainCharacterL_1"
+     ],
+     "img_detail": "/assets/p/main-character-acid-wash-oversized-tee-Bk-detail.jpg"
+    },
+    {
+     "code": "Mn",
+     "name": "Maroon",
+     "hex": "#6B1F2A",
+     "ink": "light",
+     "img": "/assets/p/main-character-acid-wash-oversized-tee-Mn-front.jpg",
+     "img_alt": "/assets/p/main-character-acid-wash-oversized-tee-Mn-back.jpg",
+     "design_codes": [
+      "OV512MainCharacterL_1"
+     ],
+     "img_detail": "/assets/p/main-character-acid-wash-oversized-tee-Mn-detail.jpg"
+    },
+    {
+     "code": "OG",
+     "name": "Olive Green",
+     "hex": "#4E5433",
+     "ink": "light",
+     "img": "/assets/p/main-character-acid-wash-oversized-tee-OG-front.jpg",
+     "img_alt": "/assets/p/main-character-acid-wash-oversized-tee-OG-back.jpg",
+     "design_codes": [
+      "OV512MainCharacterL_1"
+     ],
+     "img_detail": "/assets/p/main-character-acid-wash-oversized-tee-OG-detail.jpg"
+    },
+    {
+     "code": "Gn",
+     "name": "Bottle Green",
+     "hex": "#1F4D3A",
+     "ink": "light",
+     "img": "/assets/p/main-character-acid-wash-oversized-tee-Gn-front.jpg",
+     "img_alt": "/assets/p/main-character-acid-wash-oversized-tee-Gn-back.jpg",
+     "design_codes": [
+      "OV512MainCharacterL_1"
+     ],
+     "img_detail": "/assets/p/main-character-acid-wash-oversized-tee-Gn-detail.jpg"
+    }
+   ],
+   "mrp": 1049,
+   "mrp_3xl": 1049
   }
  ]
 }

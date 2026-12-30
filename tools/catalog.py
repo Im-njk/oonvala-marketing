@@ -37,6 +37,7 @@ CATEGORIES = [
     ("hoodies", "Hoodies", "Regular, pullover, zip, acid wash and cropped."),
     ("oversized-hoodies", "Oversized hoodies", "Heavy 400 GSM, cut loose. Our first drop."),
     ("sweatshirts", "Sweatshirts", "Crew necks for every day, regular and oversized."),
+    ("t-shirts", "T-shirts", "Oversized tees, classic and acid wash, with one line on the chest."),
     ("jackets", "Jackets", "A varsity jacket and printed bombers."),
 ]
 
@@ -110,6 +111,18 @@ STYLES = {
                  panels={"fr": (22, 24), "bk": (22, 24), "ls": (15, 26), "rs": (15, 26), "ypn": (22, 7), "wp": (7, 7)}),
 }
 
+STYLES["UC22"] = dict(name="Oversized Tee", category="t-shirts", sku="UOsMRnHs", cost=260,
+                     sizes=["XS", "S", "M", "L", "XL", "XXL"],
+                     chart={"XS": (40, 27), "S": (42, 28), "M": (44, 29), "L": (46, 30), "XL": (48, 31), "XXL": (50, 32)},
+                     chart_note="Approximate. Measurements can differ by about an inch.",
+                     fit="Unisex oversized, dropped shoulders, half sleeves",
+                     fabric="240 GSM heavyweight cotton", sleeve=False)
+STYLES["UC61"] = dict(name="Acid Wash Oversized Tee", category="t-shirts", sku="UAOsMrnhs", cost=430,
+                     sizes=["XS", "S", "M", "L", "XL", "XXL"],
+                     chart={"XS": (39, 27), "S": (41, 28), "M": (43, 29), "L": (45, 30), "XL": (47, 31), "XXL": (49, 32)},
+                     chart_note="Approximate. Every acid-wash piece is a little different.",
+                     fit="Unisex oversized, dropped shoulders, half sleeves",
+                     fabric="240 GSM cotton, acid washed", sleeve=False, photos=True)
 # print areas: placement on Qikink, width, height (inches), and print-cost with GST
 AREAS = {
     "pocket": ("lp", 4, 4, 105),
@@ -303,6 +316,44 @@ VALE04_STYLES = {"UH38": (["Bk"], ["Wh"])}   # Qikink makes the zip hoodie in bl
 
 AOP3_STYLES = {"UA30": ["Ch", "Nvy", "Olv", "Rst", "Oat"], "FA30": ["Oat", "Rst", "Nvy", "Olv", "Ch"]}
 AOP3_WAY = {"Ch": "L", "Oat": "D", "Nvy": "N", "Olv": "O", "Rst": "R"}  # which tile colourway each ground uses
+
+# ---------------------------------------------------------------- Vale 05: oversized tees, one A4 print on the chest
+# key: (name, stem, short, long). Different designs on each tee.
+DESIGNS5 = {
+    "UC22": {
+        "act-dont-attach": ("Act Don't Attach", "OV501ActDontAttach", "act. don't attach.",
+                            "Three words in a tall italic serif, with a small wave and bhagavad gita · 2.47 beneath. Do the work, let go of the result."),
+        "karma-never-misses": ("Karma Never Misses", "OV502KarmaNeverMisses", "A round karma seal.",
+                               "KARMA NEVER MISSES runs twice around a ring, with a four-point star in the middle and what goes around beneath."),
+        "chhota-shehar": ("Chhota Shehar", "OV503ChhotaShehar", "छोटा शहर, बड़े सपने.",
+                          "छोटा शहर, बड़े सपने in Devanagari across the chest: small town, big dreams. For everyone who started somewhere small."),
+        "chai-over-coffee": ("Chai Over Coffee", "OV504ChaiCoffee", "CHAI > COFFEE.",
+                             "A steaming cup, a bold CHAI, and COFFEE struck out beneath it. Non-negotiable, kadak, from 4 pm."),
+        "overthinking-club": ("Overthinking Club", "OV505OverthinkingClub", "Overthinking Club, members only.",
+                              "A club badge with OC in the middle and Overthinking Club beneath it. Membership renews daily."),
+        "low-battery": ("Low Battery", "OV506LowBattery", "LOW BATTERY, HIGH AMBITION.",
+                        "A battery at 7 percent, charging on chai, over LOW BATTERY, HIGH AMBITION in heavy worn letters."),
+    },
+    "UC61": {
+        "doubt-me-watch": ("Doubt Me Watch", "OV507DoubtMeWatch", "DOUBT ME. WATCH.",
+                           "Three heavy words stacked across the chest, in worn print that suits the acid wash. Street issue, for the unbothered."),
+        "earned-not-given": ("Earned Not Given", "OV508EarnedNotGiven", "EARNED, NOT GIVEN.",
+                             "Inside a warning-label box with hazard stripes: EARNED, NOT GIVEN. Handle with ambition."),
+        "kaam-bolega": ("Kaam Bolega", "OV509KaamBolega", "काम बोलेगा, बस.",
+                        "काम बोलेगा, बस in Devanagari, with KAAM BOLEGA, BAS. beneath. Let the work do the talking."),
+        "rajasthan-raised": ("Rajasthan Raised", "OV510RajasthanRaised", "Arched RAJASTHAN over a desert sun.",
+                             "RAJASTHAN in an arch over a setting sun and dunes, with RAISED beneath, like an old college tee."),
+        "desert-racing-club": ("Desert Racing Club", "OV511DesertRacingClub", "Desert Racing Club, No. 27.",
+                               "Chequered flags, DESERT RACING CLUB and a big 27, with NH-48 and NH-68 in small type. No brakes on dreams."),
+        "main-character": ("Main Character", "OV512MainCharacter", "MAIN CHARACTER ENERGY.",
+                           "MAIN CHARACTER ENERGY across the chest, outlined and solid, with a few sparkles around it."),
+    },
+}
+VALE05_STYLES = {  # style -> (light-ink colours, dark-ink colours)
+    "UC22": (["Bk", "Nb", "Mn", "OG"], ["Wh", "OFw"]),
+    "UC61": (["Bk", "Nb", "Mn", "OG", "Gn"], []),
+}
+
 
 def round_price(x):
     """Round up to the next 50, minus 1: 1561 -> 1599, 1541 -> 1549."""
@@ -513,6 +564,29 @@ def build():
                 "style": style, "category": s["category"], "short": short, "long": long,
                 "price": price, "price_3xl": price + XXXL_EXTRA if "3XL" in s["sizes"] else price,
                 "area": "pocket", "print_view": "front", "print_desc": "Small on the left chest",
+                "print_type_id": "1", "prints": prints, "colours": cols,
+            })
+            n += 1
+
+    # Vale 05: oversized tees, one A4 print centre chest
+    for style, (light, dark) in VALE05_STYLES.items():
+        s = STYLES[style]
+        fp, fw, fh, fc = AREAS["a4"]
+        for key, (dname, stem, short, long) in DESIGNS5[style].items():
+            slug = f"{key}-{s['name'].lower().replace(' ', '-')}"
+            prints = [{"placement_sku": fp, "width_in": fw, "height_in": fh, "stem": stem + "{ink}_1"}]
+            price = price_for(style, "a4", False)
+            cols = []
+            for code in light + dark:
+                ink = "L" if code in light else "D"
+                c = colour(code, ink, f"/assets/p/{slug}", {"img": "front", "img_alt": "back"})
+                c["design_codes"] = [pr["stem"].replace("{ink}", ink) for pr in prints]
+                cols.append(c)
+            products.append({
+                "slug": slug, "no": f"{n:02d}", "name": f"{dname} {s['name']}", "design": dname, "vale": "05",
+                "style": style, "category": s["category"], "short": short, "long": long,
+                "price": price, "price_3xl": price,
+                "area": "a4", "print_view": "front", "print_desc": "Centre chest, A4 size",
                 "print_type_id": "1", "prints": prints, "colours": cols,
             })
             n += 1

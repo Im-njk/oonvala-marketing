@@ -193,14 +193,14 @@ def build_shop():
   <section class="shop-head">
     <p class="eyebrow">New: pocket quotes on zip hoodies · {n} pieces</p>
     <h1 class="title">The shop.</h1>
-    <p class="lede">Hoodies, sweatshirts and jackets, made to order in India. One idea per piece, nothing extra. Free shipping across {AREA}.</p>
+    <p class="lede">Hoodies, sweatshirts, tees and jackets, made to order in India. One idea per piece, nothing extra. Free shipping across {AREA}.</p>
     {chips("")}
     {FILTER_BAR}
   </section>
   <section class="results" id="results" hidden><ul class="grid"></ul><p class="no-results" hidden>Nothing matches these filters. <button type="button" class="link" data-clear>Clear filters</button></p></section>
 {"".join(sections)}
 """
-    write("/shop/", head("Shop — Oonvale", f"{n} hoodies, sweatshirts and jackets, made to order in India. Free shipping.", "/shop/",
+    write("/shop/", head("Shop — Oonvale", f"{n} hoodies, sweatshirts, tees and jackets, made to order in India. Free shipping.", "/shop/",
                          PRODUCTS[0]["colours"][0]["img"]) + body + FOOT)
     for c in CATS:
         ps = [p for p in PRODUCTS if p["category"] == c["slug"]]
@@ -262,6 +262,8 @@ FIT_HINT = {
     "UH35": "Oversized fit. Take your usual T-shirt size for the relaxed look, or one size down for a closer fit.",
     "FC32": "Cropped fit that sits at the waist. Take your usual size.",
     "FA30": "Cropped bomber that sits at the waist. Take your usual size.",
+    "UC22": "Oversized fit with dropped shoulders. Take your usual size for the relaxed look, or one size down for a closer fit.",
+    "UC61": "Oversized fit with dropped shoulders. Take your usual size for the relaxed look, or one size down for a closer fit.",
 }
 
 # AI model photos: assets/m/<slug>-<colour>-model.jpg (made with Google Flow, always labelled as AI on the page)
