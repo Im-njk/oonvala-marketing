@@ -477,3 +477,8 @@ body.sheet-open .sticky-buy { display: none; }
 .sticky-buy .sb-bag[hidden] { display: none; }
 .sticky-buy .sb-price { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 body.test-site .sticky-buy { bottom: 31px; }
+
+/* shop page: every category section shows the same 8 pieces, the rest open from "See all" */
+.cat .card.extra { display: none; }
+.cat-more { display: flex; justify-content: center; margin-top: 22px; }
+.cat-more .see-more { padding: 12px 26px; border-radius: 999px; text-decoration: none; }

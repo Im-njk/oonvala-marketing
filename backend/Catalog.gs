@@ -49,14 +49,14 @@ var CATALOG = {
  },
  "categories": [
   {
-   "slug": "oversized-hoodies",
-   "name": "Oversized hoodies",
-   "blurb": "Heavy 400 GSM, cut loose. Our first drop."
-  },
-  {
    "slug": "hoodies",
    "name": "Hoodies",
    "blurb": "Regular, pullover, zip, acid wash and cropped."
+  },
+  {
+   "slug": "oversized-hoodies",
+   "name": "Oversized hoodies",
+   "blurb": "Heavy 400 GSM, cut loose. Our first drop."
   },
   {
    "slug": "sweatshirts",

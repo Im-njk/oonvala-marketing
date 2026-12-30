@@ -34,8 +34,8 @@ COLOURS = {
 DARK_INK_ON = {"Wh", "LBp", "Lv", "OFw", "MYl", "Oat"}  # light garments get dark ink
 
 CATEGORIES = [
-    ("oversized-hoodies", "Oversized hoodies", "Heavy 400 GSM, cut loose. Our first drop."),
     ("hoodies", "Hoodies", "Regular, pullover, zip, acid wash and cropped."),
+    ("oversized-hoodies", "Oversized hoodies", "Heavy 400 GSM, cut loose. Our first drop."),
     ("sweatshirts", "Sweatshirts", "Crew necks for every day, regular and oversized."),
     ("jackets", "Jackets", "A varsity jacket and printed bombers."),
 ]

@@ -7,7 +7,7 @@ import json, os, html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CAT = json.load(open(f"{ROOT}/data/catalog.json", encoding="utf-8"))
-V = "54"  # cache-busting version for css/js
+V = "55"  # cache-busting version for css/js
 EMAIL = "info@oonvale.in"
 IG = "https://www.instagram.com/oonvale.in/"
 SITE = "https://oonvale.in"
@@ -166,11 +166,19 @@ def chips(active):
 FILTER_BAR = '<div class="filters-bar" id="filters" aria-label="Filter products"></div>'
 
 
+PER_SECTION = 8
+
 def build_shop():
     sections = []
     for c in CATS:
         ps = [p for p in PRODUCTS if p["category"] == c["slug"]]
-        cards = "\n".join(card(p) for p in ps)
+        if not ps:
+            continue
+        # every section shows the same number of pieces; the rest stay in the page (hidden) so the filters still see them
+        cards = "\n".join(card(p) if i < PER_SECTION else card(p).replace('<li class="card', '<li class="card extra', 1)
+                          for i, p in enumerate(ps))
+        more = (f'<a class="cta ghost see-more" href="/shop/{c["slug"]}/">See all {len(ps)} {esc(c["name"].lower())}</a>'
+                if len(ps) > PER_SECTION else "")
         sections.append(f"""
   <section class="cat" id="{c['slug']}">
     <div class="cat-head"><h2>{esc(c['name'])}</h2><a href="/shop/{c['slug']}/">See all {len(ps)}</a></div>
@@ -178,6 +186,7 @@ def build_shop():
     <ul class="grid">
 {cards}
     </ul>
+    <div class="cat-more">{more}</div>
   </section>""")
     n = len(CAT["products"])
     body = f"""
