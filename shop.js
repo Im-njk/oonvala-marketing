@@ -358,7 +358,9 @@ async function initProduct(root) {
 
 /* ---------------- bag + checkout page ---------------- */
 async function initBag() {
+  const skl = skeletonBag();
   const cat = await catalog();
+  if (skl) skl.remove();
   const list = $("#bag-items"), layout = $("#bag-layout"), empty = $("#bag-empty");
   const restore = $("#restore-bag");
   if (restore) restore.addEventListener("submit", async e => {
@@ -632,6 +634,7 @@ function initTrack(form) {
       err.textContent = "Enter your order number (like OV1001) and your 10-digit mobile number."; err.hidden = false; return;
     }
     btn.disabled = true; btn.textContent = "Checking…";
+    out.innerHTML = `<div class="sk-card" aria-hidden="true"><span class="sk sk-line w40"></span><span class="sk sk-line big w70"></span><span class="sk sk-line w90"></span><span class="sk sk-line w60"></span></div>`; out.hidden = false;
     try {
       const res = await fetch(`${API_URL}?action=track&order=${encodeURIComponent(order)}&phone=${encodeURIComponent(phone)}`);
       const j = await res.json();
@@ -670,6 +673,7 @@ function initTrack(form) {
       out.appendChild(help);
       out.hidden = false;
     } catch (ex) {
+      out.hidden = true; out.innerHTML = "";
       err.textContent = ex.message && ex.message !== "Failed to fetch" ? ex.message : "Couldn't check right now. Please try again.";
       err.hidden = false;
     } finally { btn.disabled = false; btn.textContent = "Check status"; }
@@ -945,9 +949,13 @@ function initReviews(p) {
   if (!box || !dlg) return;
   const WORDS = ["", "Poor", "Not great", "Okay", "Good", "Love it"];
   async function loadList() {
+    if (top.hidden) { top.innerHTML = `<span class="sk sk-line w-stars" aria-hidden="true"></span>`; top.hidden = false; top.dataset.sk = "1"; }
+    const unSk = () => { if (top.dataset.sk) { delete top.dataset.sk; if (!top.querySelector(".stars")) { top.hidden = true; top.innerHTML = ""; } } };
+    setTimeout(unSk, 9000);
     try {
       const j = await fetch(`${API_URL}?action=reviews&product=${encodeURIComponent(p.slug)}`).then(r => r.json());
-      if (!j.ok || !j.count) return;
+      if (!j.ok || !j.count) { unSk(); return; }
+      delete top.dataset.sk;
       $("#reviews").hidden = false;   // the section stays hidden until the first live review
       top.innerHTML = `${starsHtml(j.average)}<span>${j.average.toFixed(1)}</span><span class="muted">· ${plural(j.count, "rating")}</span>`;
       top.setAttribute("aria-label", `Rated ${j.average} out of 5 by ${plural(j.count, "buyer")}. See reviews`);
@@ -1145,4 +1153,36 @@ if ($(".card .card-meta")) loadRatings();
   // main product photo fades in when it changes
   const main = document.getElementById("main-img");
   if (main) new MutationObserver(() => { main.classList.remove("mi-swap"); void main.offsetWidth; main.classList.add("mi-swap"); }).observe(main, { attributes: true, attributeFilter: ["src"] });
+})();
+
+
+/* ---------------- skeletons: shimmer placeholders while things load ---------------- */
+function skeletonBag() {
+  const layout = document.getElementById("bag-layout");
+  if (!layout) return null;
+  const d = document.createElement("div");
+  d.className = "sk-bag"; d.setAttribute("aria-hidden", "true");
+  d.innerHTML = [0, 1].map(() => `<div class="sk-row"><span class="sk sk-img"></span><div class="sk-col"><span class="sk sk-line w60"></span><span class="sk sk-line w40"></span><span class="sk sk-line w25"></span></div></div>`).join("");
+  layout.parentNode.insertBefore(d, layout);
+  return d;
+}
+(() => {
+  const SEL = ".card-img img, .main-img img, .thumb img, .slide-img img, .ed-hero-img img, .bag-item img, .review-photo img, .rate-photos img";
+  const mark = img => {
+    if (img.dataset.skDone) return;
+    img.dataset.skDone = "1";
+    if (img.complete && img.naturalWidth) return;          // already loaded: nothing to show
+    const box = img.closest(".card-img, .main-img, .thumb, .slide-img, .ed-hero, .bag-item, .review-photo") || img.parentElement;
+    box.classList.add("sk-wait"); img.classList.add("sk-img-hide");
+    const done = () => { img.classList.remove("sk-img-hide"); box.classList.remove("sk-wait"); };
+    img.addEventListener("load", done, { once: true });
+    img.addEventListener("error", done, { once: true });
+  };
+  const scan = root => root.querySelectorAll && root.querySelectorAll(SEL).forEach(mark);
+  scan(document);
+  new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) { if (n.matches && n.matches(SEL)) mark(n); scan(n); } })))
+    .observe(document.body, { childList: true, subtree: true });
+  // the product photo: shimmer again while a new colour's photo loads
+  const main = document.getElementById("main-img");
+  if (main) new MutationObserver(() => { if (!main.complete) { main.dataset.skDone = ""; mark(main); } }).observe(main, { attributes: true, attributeFilter: ["src"] });
 })();
