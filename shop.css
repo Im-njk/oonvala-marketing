@@ -507,3 +507,4 @@ body.test-site .sticky-buy { bottom: 31px; }
   .ed-hero { width: auto; margin-left: 0; }
   .ed-hero-img img { height: auto; min-height: 0; }
 }
+.ed-hero-img img { height: auto; min-height: 0; aspect-ratio: 16 / 9; object-position: center; }
