@@ -7,7 +7,7 @@ import json, os, html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CAT = json.load(open(f"{ROOT}/data/catalog.json", encoding="utf-8"))
-V = "56"  # cache-busting version for css/js
+V = "57"  # cache-busting version for css/js
 EMAIL = "info@oonvale.in"
 IG = "https://www.instagram.com/oonvale.in/"
 SITE = "https://oonvale.in"
@@ -41,24 +41,6 @@ SPRITE = """<svg width="0" height="0" style="position:absolute" aria-hidden="tru
 <symbol id="bag" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
 </defs></svg>"""
 
-HEADER = """  <header class="topbar shopbar ed-bar">
-    <a href="/" class="wordmark" aria-label="Oonvale home">OONVALE</a>
-    <nav class="nav ed-nav" aria-label="Main">
-      <a href="/shop/">Shop all</a>
-      <a href="/shop/hoodies/">Hoodies</a>
-      <a href="/shop/t-shirts/">T-shirts</a>
-      <a href="/shop/sweatshirts/">Sweatshirts</a>
-      <a href="/shop/jackets/">Jackets</a>
-    </nav>
-    <div class="ed-icons">
-      <a href="/shop/" class="icon-link" aria-label="Search the shop"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></a>
-      <a href="/track/" class="icon-link" aria-label="Track your order"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4.5 20.5c1.2-3.8 4-5.6 7.5-5.6s6.3 1.8 7.5 5.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></a>
-      <a href="/bag/" class="bag-link" aria-label="Bag"><svg width="22" height="22" aria-hidden="true"><use href="#bag"/></svg><span class="bag-count" data-bag-count hidden>0</span></a>
-    </div>
-  </header>
-"""
-FONTS = '<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Outfit:wght@300;400;500&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">'
-
 def head(title, desc, path, og_img=None, extra=""):
     og = f'<meta property="og:image" content="{SITE}{og_img}">' if og_img else ""
     return f"""<!doctype html>
@@ -79,7 +61,7 @@ def head(title, desc, path, og_img=None, extra=""):
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  {FONTS}
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css?v={V}">
   <link rel="stylesheet" href="/shop.css?v={V}">
   {extra}
@@ -87,7 +69,15 @@ def head(title, desc, path, og_img=None, extra=""):
 <body>
 {SPRITE}
 <main class="page">
-{HEADER}"""
+  <header class="topbar shopbar">
+    <a href="/" class="wordmark" aria-label="Oonvale home">OONVALE</a>
+    <nav class="nav" aria-label="Main">
+      <a href="/shop/">Shop</a>
+      <a href="/track/">Track order</a>
+      <a href="/bag/" class="bag-link" aria-label="Bag"><svg width="22" height="22" aria-hidden="true"><use href="#bag"/></svg><span class="bag-count" data-bag-count hidden>0</span></a>
+    </nav>
+  </header>
+"""
 
 FOOT = f"""
   <footer class="footer shopfoot">
@@ -842,108 +832,6 @@ def build_policies():
 """
         write(path, head(f"{title} — Oonvale", desc, path) + body + FOOT)
 
-# ---------------------------------------------------------------- home page (editorial layout, prices from the catalogue)
-def slide(p):
-    c = p["colours"][0]
-    catname = next(x["name"] for x in CATS if x["slug"] == p["category"])
-    return f"""<li class="slide">
-        <a href="/shop/{p['slug']}/">
-          <div class="slide-img"><img src="{c['img']}" alt="{esc(p['name'])} in {esc(c['name'])}" loading="lazy" width="784" height="980"></div>
-          <span class="slide-cat">{esc(catname)}</span>
-          <span class="slide-name">{esc(p['name'])}</span>
-          <span class="price" data-price="{p['price']}" data-mrp="{p.get('mrp', p['price'])}">{price_html(p)}</span>
-        </a>
-      </li>"""
-
-def build_home():
-    pick = []
-    for c in CATS:   # two pieces from every category for the slider
-        pick += [q for q in PRODUCTS if q["category"] == c["slug"]][:2]
-    newest = max(int(q.get("vale", "01")) for q in PRODUCTS)
-    new_in = [q for q in PRODUCTS if int(q.get("vale", "01")) == newest][:8]
-    new_cat = next(x for x in CATS if x["slug"] == new_in[0]["category"])
-    cats = "".join(f'<a class="cat-tile" href="/shop/{c["slug"]}/"><span>{esc(c["name"])}</span><span class="n">{sum(1 for q in PRODUCTS if q["category"] == c["slug"])} pieces</span></a>' for c in CATS if any(q["category"] == c["slug"] for q in PRODUCTS))
-    lowest = min(q["price"] for q in PRODUCTS)
-    page = head("Oonvale — Made slow. Worn often.",
-                "Heavyweight hoodies, oversized tees, sweatshirts and jackets with quiet, minimal prints. Made to order in India. Free delivery.",
-                "/", "/assets/home/hero.jpg",
-                '<meta name="facebook-domain-verification" content="mldepx5ngnl6dagdkx4j8tr7q4hzzl">\n  <link rel="preload" as="image" href="/assets/home/hero.webp" media="(min-width: 761px)">')
-    page = page.replace('<main class="page">', '<main class="page home">', 1)
-    page += f"""
-  <section class="ed-hero">
-    <picture class="ed-hero-img">
-      <source media="(max-width: 760px)" srcset="/assets/home/hero-m.webp">
-      <source srcset="/assets/home/hero-1400.webp 1400w, /assets/home/hero.webp 2400w" sizes="(max-width: 1200px) 100vw, 1200px" type="image/webp">
-      <img src="/assets/home/hero.jpg" alt="An off-white Karma Never Misses tee, a white Chai Hours hoodie and a black varsity jacket, folded on a stone plinth" width="2400" height="1350" fetchpriority="high">
-    </picture>
-    <div class="ed-hero-copy">
-      <p class="ed-label">Oonvale · Made in India</p>
-      <h1>Made slow.<br><em>Worn often.</em></h1>
-      <p class="ed-sub">Heavy fabric, quiet prints and an easy fit. Printed to order for you, with free delivery.</p>
-      <div class="ed-ctas"><a class="ed-btn" href="/shop/">Shop now</a><a class="ed-link" href="/shop/{new_cat['slug']}/">New: {esc(new_cat['name'].lower())} →</a></div>
-    </div>
-  </section>
-
-  <section class="ed-slider" aria-labelledby="pick-title">
-    <div class="ed-head">
-      <div><p class="ed-label">The collection</p><h2 id="pick-title">Pick your piece</h2></div>
-      <div class="slider-arrows"><button type="button" class="arrow" data-dir="-1" aria-label="Previous">←</button><button type="button" class="arrow" data-dir="1" aria-label="Next">→</button></div>
-    </div>
-    <ul class="slides" id="slides">
-      {"".join(slide(q) for q in pick)}
-    </ul>
-    <div class="slider-dots" id="slider-dots" aria-hidden="true"></div>
-  </section>
-
-  <section class="ed-cats" aria-label="Shop by category">{cats}</section>
-
-  <section class="drop ed-new" aria-labelledby="drop-title">
-    <div class="ed-head">
-      <div><p class="ed-label">New in</p><h2 id="drop-title">{esc(new_cat['name'])}</h2></div>
-      <a class="ed-link" href="/shop/{new_cat['slug']}/">See all →</a>
-    </div>
-    <ul class="grid">
-{chr(10).join(card(q) for q in new_in)}
-    </ul>
-    <div class="shop-cta"><a class="ed-btn" href="/shop/">Shop all {len(PRODUCTS)} pieces</a></div>
-  </section>
-
-  <section class="ed-promise" aria-label="Why Oonvale">
-    <div><b>Free delivery</b><span>Every order, from {inr(lowest)}.</span></div>
-    <div><b>Made to order</b><span>Printed for you, so nothing sits in a warehouse.</span></div>
-    <div><b>Secure prepaid checkout</b><span>UPI, cards and net banking by Razorpay.</span></div>
-    <div><b>Damaged or misprinted?</b><span>We replace it free.</span></div>
-  </section>
-
-  <section class="waitlist" id="waitlist" aria-labelledby="waitlist-title">
-    <div class="waitlist-copy">
-      <h2 id="waitlist-title">Get offers and new drops first.</h2>
-      <p>Join the list and we'll tell you about offers, new colours and the next drop before anyone else.</p>
-    </div>
-    <form class="form" id="waitlist-form" novalidate>
-      <label>
-        <span>Name</span>
-        <input name="name" type="text" autocomplete="name" maxlength="80" placeholder="Your name">
-      </label>
-      <label>
-        <span>Email or WhatsApp number</span>
-        <input name="contact" type="text" inputmode="email" autocomplete="email" required maxlength="120" placeholder="you@email.com or 98XXXXXXXX">
-      </label>
-      <input class="hp" name="company" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button type="submit">Join the list</button>
-      <p class="fine">Offers and new drops only. No spam.</p>
-      <p class="error" role="alert" hidden></p>
-    </form>
-    <div class="form-done" id="waitlist-done" role="status" hidden>
-      <strong>You're on the list. 🙌</strong>
-      <span>We'll keep you posted on offers and new drops.</span>
-    </div>
-  </section>
-"""
-    page += FOOT.replace('<script src="/shop.js', '<script src="/script.js?v=6"></script>\n<script src="/shop.js', 1)
-    open(f"{ROOT}/index.html", "w", encoding="utf-8").write(page)
-
-
 if __name__ == "__main__":
-    build_shop(); build_products(); build_bag(); build_track(); build_claim(); build_policies(); build_home()
+    build_shop(); build_products(); build_bag(); build_track(); build_claim(); build_policies()
     print("built")

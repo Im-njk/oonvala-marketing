@@ -1112,25 +1112,3 @@ if (contactForm) initContact(contactForm);
 const filtersBar = $("#filters");
 if (filtersBar) initFilters(filtersBar);
 if ($(".card .card-meta")) loadRatings();
-
-// Home page product slider: arrows + dots
-(() => {
-  const track = document.getElementById("slides");
-  if (!track) return;
-  const dots = document.getElementById("slider-dots");
-  const pages = () => Math.max(1, Math.ceil((track.scrollWidth - 4) / track.clientWidth));
-  const draw = () => {
-    const n = pages(), i = Math.round(track.scrollLeft / track.clientWidth);
-    if (dots.children.length !== n) dots.innerHTML = "<span></span>".repeat(n);
-    [...dots.children].forEach((d, k) => d.classList.toggle("on", k === Math.min(i, n - 1)));
-  };
-  document.querySelectorAll(".slider-arrows .arrow").forEach(b => b.addEventListener("click", () => {
-    const max = track.scrollWidth - track.clientWidth, d = +b.dataset.dir;
-    let x = track.scrollLeft + d * track.clientWidth;
-    if (d > 0 && track.scrollLeft >= max - 4) x = 0; else if (d < 0 && track.scrollLeft <= 4) x = max;
-    track.scrollTo({ left: x, behavior: "smooth" });
-  }));
-  track.addEventListener("scroll", () => requestAnimationFrame(draw), { passive: true });
-  addEventListener("resize", draw);
-  draw();
-})();
