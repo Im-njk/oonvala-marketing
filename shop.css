@@ -508,3 +508,69 @@ body.test-site .sticky-buy { bottom: 31px; }
   .ed-hero-img img { height: auto; min-height: 0; }
 }
 .ed-hero-img img { height: auto; min-height: 0; aspect-ratio: 16 / 9; object-position: center; }
+
+/* ================= Micro-interactions (Jan 2027) ================= */
+@media (prefers-reduced-motion: no-preference) {
+  /* page + hero entrance */
+  body { animation: mi-fade .45s ease both; }
+  .ed-hero-img img { animation: mi-settle 1.6s cubic-bezier(.2,.7,.2,1) both; }
+  .ed-hero-copy > * { animation: mi-up .8s cubic-bezier(.2,.7,.2,1) both; }
+  .ed-hero-copy > :nth-child(2) { animation-delay: .08s; }
+  .ed-hero-copy > :nth-child(3) { animation-delay: .16s; }
+  .ed-hero-copy > :nth-child(4) { animation-delay: .24s; }
+
+  /* scroll reveal (class added by shop.js, so content shows without JS) */
+  .mi-reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); transition-delay: var(--mi-d, 0s); }
+  .mi-reveal.mi-in { opacity: 1; transform: none; }
+
+  /* buttons: lift on hover, press on click */
+  .cta, .ed-btn, .add, .save-go, .waitlist button, .see-more { transition: transform .18s ease, box-shadow .25s ease, background .2s; }
+  .cta:hover, .ed-btn:hover, .add:hover:not(:disabled), .waitlist button:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(30,30,28,.16); }
+  .cta:active, .ed-btn:active, .add:active, .waitlist button:active, .save-go:active { transform: translateY(0) scale(.97); box-shadow: none; }
+  .ed-btn .mi-arrow, .ed-link { transition: letter-spacing .25s ease; }
+
+  /* underline that draws in for text links */
+  .nav a:not(.bag-link), .foot-links a, .crumbs a { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; text-decoration: none; transition: background-size .3s ease, color .2s; }
+  .nav a:not(.bag-link):hover, .foot-links a:hover, .crumbs a:hover { background-size: 100% 1px; }
+  .ed-link { display: inline-block; transition: transform .25s ease; }
+  .ed-link:hover { transform: translateX(4px); }
+
+  /* cards: gentle lift + shadow */
+  .card > a { display: block; transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+  .card > a:hover { transform: translateY(-4px); }
+  .card-img { transition: box-shadow .35s ease; }
+  .card > a:hover .card-img { box-shadow: 0 16px 30px rgba(30,30,28,.12); }
+  .card .dot { transition: transform .2s ease; }
+  .card > a:hover .dot { transform: scale(1.15); }
+
+  /* product page controls */
+  .swatch { transition: transform .18s ease, outline-color .2s; }
+  .swatch:hover { transform: scale(1.1); }
+  .swatch:active { transform: scale(.92); }
+  .size { transition: transform .15s ease, background .2s, color .2s, border-color .2s; }
+  .size:hover { transform: translateY(-2px); }
+  .size:active { transform: scale(.94); }
+  .thumb { transition: transform .2s ease, opacity .2s; }
+  .thumb:hover { transform: translateY(-2px); }
+  .qty button { transition: transform .12s ease; }
+  .qty button:active { transform: scale(.8); }
+  .qty output.mi-tick { animation: mi-pop .25s ease; }
+  #main-img.mi-swap { animation: mi-swap .35s ease; }
+  .bag-link svg, .icon-link svg { transition: transform .2s ease; }
+  .bag-link:hover svg { transform: translateY(-2px) rotate(-6deg); }
+  .bag-link.mi-jiggle svg { animation: mi-jiggle .6s ease; }
+
+  /* form fields */
+  input, textarea, select { transition: border-color .2s, box-shadow .2s; }
+  input:focus, textarea:focus, select:focus { box-shadow: 0 0 0 3px rgba(180,87,46,.18); }
+
+  /* chips / filters */
+  .chips a { transition: transform .15s ease, background .2s, color .2s; }
+  .chips a:hover { transform: translateY(-2px); }
+}
+@keyframes mi-fade { from { opacity: 0; } }
+@keyframes mi-up { from { opacity: 0; transform: translateY(16px); } }
+@keyframes mi-settle { from { transform: scale(1.06); opacity: .6; } }
+@keyframes mi-pop { 50% { transform: scale(1.35); } }
+@keyframes mi-swap { from { opacity: .35; transform: scale(1.015); } }
+@keyframes mi-jiggle { 20% { transform: rotate(-12deg) scale(1.15); } 45% { transform: rotate(9deg); } 70% { transform: rotate(-5deg); } }

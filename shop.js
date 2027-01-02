@@ -1112,3 +1112,37 @@ if (contactForm) initContact(contactForm);
 const filtersBar = $("#filters");
 if (filtersBar) initFilters(filtersBar);
 if ($(".card .card-meta")) loadRatings();
+
+// Micro-interactions: scroll reveal, bag jiggle, qty pop, photo swap fade
+(() => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const targets = document.querySelectorAll(".card, .section-head, .cat-head, .waitlist, .reviews, .facts, .trust, .cat-more, .shop-cta");
+  if ("IntersectionObserver" in window && targets.length) {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add("mi-in"); io.unobserve(e.target); }
+    }), { rootMargin: "0px 0px -8% 0px" });
+    const vh = innerHeight;
+    targets.forEach(el => {
+      if (el.getBoundingClientRect().top < vh * 0.92) return;   // already on screen: leave it as is
+      const sibs = el.parentElement ? [...el.parentElement.children] : [];
+      el.style.setProperty("--mi-d", (Math.min(sibs.indexOf(el) % 4, 3) * 0.07) + "s");
+      el.classList.add("mi-reveal"); io.observe(el);
+    });
+  }
+  // bag icon jiggles when the count goes up
+  document.querySelectorAll(".bag-link").forEach(link => {
+    const c = link.querySelector("[data-bag-count]"); if (!c) return;
+    let last = +c.textContent || 0;
+    new MutationObserver(() => {
+      const n = +c.textContent || 0;
+      if (n > last) { link.classList.remove("mi-jiggle"); void link.offsetWidth; link.classList.add("mi-jiggle"); }
+      last = n;
+    }).observe(c, { childList: true, characterData: true, subtree: true });
+  });
+  // quantity number pops when it changes
+  const q = document.getElementById("qty");
+  if (q) new MutationObserver(() => { q.classList.remove("mi-tick"); void q.offsetWidth; q.classList.add("mi-tick"); }).observe(q, { childList: true, characterData: true, subtree: true });
+  // main product photo fades in when it changes
+  const main = document.getElementById("main-img");
+  if (main) new MutationObserver(() => { main.classList.remove("mi-swap"); void main.offsetWidth; main.classList.add("mi-swap"); }).observe(main, { attributes: true, attributeFilter: ["src"] });
+})();
