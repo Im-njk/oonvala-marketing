@@ -1186,3 +1186,49 @@ function skeletonBag() {
   const main = document.getElementById("main-img");
   if (main) new MutationObserver(() => { if (!main.complete) { main.dataset.skDone = ""; mark(main); } }).observe(main, { attributes: true, attributeFilter: ["src"] });
 })();
+
+
+/* ---------------- 3D: cursor tilt on cards and the product photo, layered hero, flip on view change ---------------- */
+(() => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const tilt = (el, surface, max) => {
+    const g = document.createElement("span"); g.className = "t3d-glare"; surface.appendChild(g);
+    let raf = 0;
+    el.addEventListener("pointermove", e => {
+      const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        surface.style.transition = "transform .08s linear";
+        surface.style.transform = `rotateX(${((.5 - y) * max).toFixed(2)}deg) rotateY(${((x - .5) * max).toFixed(2)}deg) translateZ(10px)`;
+        g.style.setProperty("--gx", (x * 100) + "%"); g.style.setProperty("--gy", (y * 100) + "%");
+        el.classList.add("t3d-on");
+      });
+    });
+    el.addEventListener("pointerleave", () => {
+      cancelAnimationFrame(raf);
+      surface.style.transition = "transform .6s cubic-bezier(.2,.7,.2,1)"; surface.style.transform = "";
+      el.classList.remove("t3d-on");
+    });
+  };
+  if (fine) {
+    const cards = c => c.querySelectorAll && c.querySelectorAll(".card:not([data-t3d])").forEach(card => {
+      card.dataset.t3d = "1"; const s = card.querySelector(".card-img"); if (s) tilt(card, s, 12);
+    });
+    cards(document);
+    new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => n.nodeType === 1 && cards(n.parentNode || n)))).observe(document.body, { childList: true, subtree: true });
+    const mi = document.querySelector(".main-img"); if (mi) tilt(mi, mi, 7);
+    // hero: text and photo drift in opposite directions for depth
+    const hero = document.querySelector(".ed-hero");
+    if (hero) hero.addEventListener("pointermove", e => {
+      const r = hero.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      hero.style.setProperty("--hx", (x * -18) + "px"); hero.style.setProperty("--hy", (y * -12) + "px");
+      hero.style.setProperty("--ix", (x * 22) + "px"); hero.style.setProperty("--iy", (y * 14) + "px");
+    });
+    if (hero) hero.addEventListener("pointerleave", () => ["--hx", "--hy", "--ix", "--iy"].forEach(k => hero.style.setProperty(k, "0px")));
+  }
+  // product photo flips in 3D when the view changes (front, back, model, colour)
+  const main = document.getElementById("main-img");
+  if (main) new MutationObserver(() => { main.classList.remove("t3d-flip", "mi-swap"); void main.offsetWidth; main.classList.add("t3d-flip"); })
+    .observe(main, { attributes: true, attributeFilter: ["src"] });
+})();
