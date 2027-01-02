@@ -499,3 +499,11 @@ body.test-site .sticky-buy { bottom: 31px; }
   .ed-hero-copy { position: static; transform: none; padding: 18px 0 22px; max-width: none; }
   .ed-hero-img img { aspect-ratio: auto; border-radius: 4px; }
 }
+/* Hero full width (edge to edge) */
+.ed-hero { width: 100vw; margin-left: calc(50% - 50vw); border-radius: 0; }
+.ed-hero-img img { height: min(56.25vw, calc(100vh - 110px)); min-height: 460px; aspect-ratio: auto; object-position: 70% center; }
+.ed-hero-copy { left: max(24px, calc(50vw - 560px + 24px)); }
+@media (max-width: 760px) {
+  .ed-hero { width: auto; margin-left: 0; }
+  .ed-hero-img img { height: auto; min-height: 0; }
+}
