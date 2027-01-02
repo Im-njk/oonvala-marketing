@@ -596,3 +596,8 @@ body.test-site .sticky-buy { bottom: 31px; }
 .sk-col { flex: 1; }
 @keyframes sk-sweep { to { transform: translateX(100%); } }
 @media (prefers-reduced-motion: reduce) { .sk::after, .sk-wait::after { animation: none; opacity: 0; } }
+.card.pop .card-img.sk-wait { overflow: visible; }
+.card.pop .card-img.sk-wait::after { display: none; }
+.card.pop .card-img.sk-wait .pop-panel { opacity: 1; background: #e9e3d9; animation: sk-pulse 1s ease-in-out infinite alternate; }
+@keyframes sk-pulse { to { background: #f3eee6; } }
+@media (prefers-reduced-motion: reduce) { .card.pop .card-img.sk-wait .pop-panel { animation: none; } }
